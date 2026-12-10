@@ -1,0 +1,976 @@
+{
+ "set": "r7a",
+ "no": 1,
+ "title": "SaaSへのWebアプリ攻撃（CSP・XSS）",
+ "source": "令和7年秋期 午後 問1",
+ "body": [
+  {
+   "type": "html",
+   "html": "<p class=\"lead\">問1　コンサルティング業務で利用するSaaSに関する次の記述を読んで，設問に答えよ。</p><p>H社では，コンサルティング業務で利用するSaaS（以下，Sサービスという）を提供している。コンサルティング業務を行う企業50社程度がSサービスを利用しており，総利用者数は1,000名程度である。</p><h3>〔Sサービスの概要〕</h3><p>Sサービスでは，利用企業ごとに複数のプロジェクトを登録できる。Sサービスの利用者には2種類のロールがある。自社の全てのプロジェクトの情報にアクセスできる管理者と，自身に割り当てられているプロジェクトの情報だけにアクセスできる一般利用者である。</p><p>Sサービスには，プロジェクトを管理する機能（以下，プロジェクト管理機能という）のほか，利用者がプロジェクト内で特定の話題ごとに“スレッド”と呼ばれるページを作成する機能（以下，スレッド作成機能という），スレッドに文章を投稿したりファイルをアップロードしたりする機能（以下，スレッド投稿機能という）などが設けられている。</p><p>Sサービスの主な機能を表1に示す。</p><div class=\"cap\">表1　Sサービスの主な機能（抜粋）</div><div class=\"tw\"><table class=\"bt\"><tr><th>機能名</th><th>機能概要</th><th>備考</th></tr><tr><td class=\"nm\">ログイン</td><td>（省略）</td><td>（省略）</td></tr><tr><td class=\"nm\">利用者管理</td><td>管理者が，利用者の登録，変更及び削除を行う。</td><td>登録された利用者には，利用企業内で一意となる利用者IDが発行される。利用者IDの形式は次のとおりである。<div class='ind'>“U”と数字8桁をつなげた文字列</div></td></tr><tr><td class=\"nm\">ロール管理</td><td>管理者が，利用者のロールを設定する。</td><td>処理の流れは次のとおりである。<ol class='tl'><li>ログイン後の画面からロール管理機能を選択すると，パス“/management/role”にリクエストがGETメソッドで送信される。csrf_tokenという一時的でランダムな文字列のトークンが発行され，ロール設定画面が表示される。</li><li>ロール設定画面で任意の利用者のロールを変更し，確定ボタンをクリックすると，パス“/management/roleset”に対して，パラメータcsrf_token，is_admin及びuser_idを含むリクエストがPOSTメソッドで送信される。パラメータis_adminは指定した利用者のロールに応じて次のいずれかが設定される。<div>－ 管理者：is_admin=1</div><div>－ 一般利用者：is_admin=0</div></li></ol></td></tr><tr><td class=\"nm\">プロジェクト管理</td><td>管理者が，プロジェクトの登録及び変更を行う。また，プロジェクトに一般利用者を割り当てる。</td><td>プロジェクトには，利用企業内で一意となるプロジェクトIDが発行される。プロジェクトIDの形式は次のとおりである。<div class='ind'>“P”と数字8桁をつなげた文字列</div></td></tr><tr><td class=\"nm\">タスク管理</td><td>利用者が，プロジェクトのタスク管理画面からタスクを登録し，タスクの担当者を割り当てる。また，タスクの更新を行う。</td><td>タスクには，次の項目を設定する。<div>・タスク名</div><div>・タスクの詳細説明</div><div>・タスクの担当者</div><div>・タスクの締切日</div><div>・タスクの進捗状況</div><div>・タスクの完了フラグ</div></td></tr><tr><td class=\"nm\">スレッド作成</td><td>利用者が，スレッドを作成する。</td><td>スレッドの作成時は，アクセスできる一般利用者を指定する。管理者は利用企業内の全てのスレッドにアクセスできる。</td></tr><tr><td class=\"nm\">スレッド投稿</td><td>利用者が，アクセスできるスレッドに文章の投稿とファイルのアップロードを行う。アップロードされたファイルは，ファイル識別子が一意になるように変更されてからサーバに保存される。</td><td>アップロードできるファイルの拡張子は，docx，xlsx，pptx，pdf，jpg，gif及びpngの7種類である。アップロードされたファイルは，スレッドにアクセスできる利用者だけがアクセスできる。ファイルの参照時及びダウンロード時のパスは次のとおりである。<div class='ind'>/files/[一意のファイル識別子].[拡張子]</div></td></tr><tr><td class=\"nm\">プロジェクト進捗管理</td><td>利用者が，プロジェクトの進捗を管理する。スケジュールの作成及び管理並びにタスクの進捗確認を行う。</td><td>未完了のタスクのうち締切日を過ぎたものは，プロジェクト進捗管理画面にそのタスク名と締切日からの経過日数が表示される。</td></tr></table></div><p>Sサービスでは，半年ごと及び新機能リリース前に診断ツールXによる<ruby>脆<rt>ぜい</rt></ruby>弱性診断を実施することにしている。診断ツールXは，送信したリクエストとそれに対するレスポンスから脆弱性を検出する。</p><p>Sサービスでは，HTTPレスポンスヘッダーにContent Security Policy（CSP）を設定している。図1に，SサービスのHTTPレスポンスヘッダーの例を示す。</p><pre class=\"fig\">HTTP/1.1 200 OK\nCache-Control: no-store\nContent-Encoding: gzip\nContent-Type: text/html; charset=UTF-8\nDate: （省略）\nX-Frame-Options: SAMEORIGIN\nStrict-Transport-Security: max-age=31536000; includeSubDomains\nSet-Cookie: JSESSIONID=e962879ef251f2117460cf0d5ce714e3; Secure; HttpOnly\nContent-Security-Policy: default-src &#x27;self&#x27;;\nContent-Length: 31337</pre><div class=\"cap\">図1　SサービスのHTTPレスポンスヘッダーの例</div><p>図1の設定では，リソースの読込みとスクリプトの実行に関する動作は次のようになる。</p><div class=\"ind\">・Sサービス以外のドメインからのリソースの読込み：<span class=\"bk\">a</span></div><div class=\"ind\">・scriptタグ内に直接記述されたスクリプトの実行：<span class=\"bk\">b</span></div><h3>〔インシデントの発生とその調査〕</h3><p>ある日，Sサービスを利用しているB社の管理者からH社に対して，“Sサービスの一般利用者であった元従業員ZのローカルPC上に，元従業員Zが割り当てられていなかったプロジェクトのファイルが保存されていたので，Sサービスに不具合がないか調査してほしい”との依頼があった。</p><p>Sサービスのシステム担当者であるUさんは，ログを確認するとともに，B社の許可を得た上で，B社の管理者の利用者IDを使ってログインし，幾つかの画面を確認した。そのうち，プロジェクト進捗管理画面のHTMLを図2に，そのHTMLが参照していたF1234567890.xlsxというファイルをテキストエディターで開いたときの内容を図3に示す。</p><pre class=\"fig\">&lt;html&gt;\n&lt;head&gt;\n    &lt;meta charset=&quot;UTF-8&quot;&gt;\n    &lt;title&gt;プロジェクト進捗管理&lt;/title&gt;\n    &lt;link href=&quot;/static/css/style.css&quot; rel=&quot;stylesheet&quot; type=&quot;text/css&quot;&gt;\n    &lt;script src=&quot;/static/js/action.js&quot;&gt;&lt;/script&gt;\n&lt;/head&gt;\n&lt;body&gt;\n    &lt;h1&gt;プロジェクト進捗管理（プロジェクトID：P00395000）&lt;/h1&gt;\n（省略）\n    &lt;div name=&quot;alert&quot;&gt;\n        &lt;div name=&quot;alert-title&quot;&gt;期限切れタスク一覧&lt;/div&gt;\n        &lt;div name=&quot;alert-description&quot;&gt;\n            次のタスクが締切日を過ぎています。&lt;br&gt;\n        &lt;/div&gt;\n        &lt;ul className=&quot;delayed-task&quot;&gt;\n            &lt;li&gt;G社のコンペ資料作成（締切日過ぎ 1日）&lt;/li&gt;\n            &lt;li&gt;G社の業界分析（締切日過ぎ 4日）&lt;/li&gt;\n            &lt;li&gt;個人タスク&lt;script src=&quot;/files/F1234567890.xlsx&quot;&gt;&lt;/script&gt;（締切日過ぎ 5日）&lt;/li&gt;\n        &lt;/ul&gt;\n    &lt;/div&gt;\n（省略）\n&lt;/body&gt;\n&lt;/html&gt;</pre><div class=\"cap\">図2　プロジェクト進捗管理画面のHTML</div><pre class=\"fig\">(async function() {\n    const response = await fetch&#40;&quot;/management/role&quot;);\n    const text = await response.text();\n    // 次の2行で csrf_token を取得\n    const tokenMatch = text.match(/id=&quot;csrf_token&quot;[^&gt;]*value=&quot;([^&quot;]+)&quot;/);\n    const csrfToken = tokenMatch[1];\n    await fetch&#40;&quot;/management/roleset&quot;, {\n        method: &quot;POST&quot;,\n        // POST メソッドのリクエスト body\n        body: new URLSearchParams({\n            &quot;csrf_token&quot;: csrfToken,\n            &quot;is_admin&quot;: &quot;1&quot;,\n            &quot;user_id&quot;: &quot;U00331001&quot;\n        })\n    });\n})();</pre><div class=\"note\">注記　整形とコメントの追記は，Uさんによるものである。</div><div class=\"cap\">図3　F1234567890.xlsxの内容</div><p>Uさんは，調査の結果，図4に示す攻撃が実行されていたことを確認した。</p><div class=\"fbox\"><ol class=\"f4\"><li value=\"1\">元従業員Zの利用者IDでアクセスできるスレッドに，F1234567890.xlsxをアップロードした。</li><li value=\"2\">当該利用者IDで，タスク管理画面から<span class=\"bk\">c</span>に次の文字列を指定して，タスクを登録した。<div class='ind2'>文字列：<span class=\"bk\">d</span></div></li><li value=\"3\">その後，2で登録したタスクが次の条件を満たしたときに，<span class=\"bk\">e</span>がプロジェクト進捗管理画面にアクセスした。<div class='ind2'>条件：未完了の状態で，かつ，<span class=\"bk\">f</span></div></li><li value=\"4\">3の結果，図2のHTMLが<span class=\"bk\">e</span>のWebブラウザに出力された。</li><li value=\"5\">4の結果，図3のスクリプトが実行された。</li><li value=\"6\">5の結果，元従業員Zの利用者IDであったU00331001に対して次の処理が行われた。<div class='ind2'>処理：<span class=\"bk\">g</span></div></li><li value=\"7\" class=\"nonum\"><span class='omit'>（省略）</span></li><li value=\"8\">元従業員Zの利用者IDで，調査依頼の発端となったファイルをダウンロードした。</li></ol></div><div class=\"cap\">図4　実行されていた攻撃</div><p>Uさんは，図4の項番2と類似した文字列が指定されたタスクが登録されていないかどうかを確認したところ，完了済みタスクの中に類似したものがあることを確認した。しかし，このタスクによる攻撃は，CSPの設定で防御できていた。</p><p>Uさんは，攻撃者がこの失敗の原因を分析し，失敗したときに使用した文字列に<u>①工夫</u>を加えることによって図4の項番2の文字列を作成し，攻撃を成功させたと推測した。</p><h3>〔インシデントへの対応及び攻撃への対策〕</h3><p>Uさんは，まず必要なインシデント対応を行った。その結果，図4以外に成功した攻撃はないことが分かった。Uさんは，結果をB社の管理者に報告した。また，ほかの利用企業で同様の攻撃がなかったかどうかを調査したところ，なかったことも分かった。</p><p>次に，図4と同様の攻撃を防止するために，次の対策を行った。</p><div class=\"pl\">(1)　図4の項番1については，アップロードされたファイルが許可された拡張子であることのチェックに加えて，次の処理を追加する。<div class=\"ind2\">処理：<span class=\"bk\">h</span></div></div><div class=\"pl\">(2)　図4の項番4について，類似の問題がないかどうか，Sサービス全体を確認したところ，問題は1箇所だけだったので，表1の機能のうち，<span class=\"bk\">i</span>について，<u>②必要な処理</u>を追加する。なお，この処理が行われていないという脆弱性は，診断ツールXでは検知されない。</div><h3>〔開発プロセスの見直し検討〕</h3><p>Uさんは，図4の項番4の脆弱性のように診断ツールXで検知されないものであっても，検知できる可能性のある検査として，次の二つも実施するという開発プロセスの見直し案を作成した。</p><div class=\"ind\">・SAST</div><div class=\"ind\">・<span class=\"bk\">j</span></div><p>Uさんは，開発プロセスの見直し案について承認を得て，見直しに着手した。</p>"
+  }
+ ],
+ "questions": [
+  {
+   "head": "設問1",
+   "level": 1,
+   "prompt": "本文中の<span class=\"bk\">a</span>，<span class=\"bk\">b</span>に入れる適切な字句を，“できる”，“できない”のいずれかでそれぞれ答えよ。",
+   "inputs": [
+    {
+     "key": "a",
+     "label": "a",
+     "heading": "設問1 a",
+     "type": "select",
+     "points": 3,
+     "options": [
+      "できる",
+      "できない"
+     ],
+     "accept": [
+      "できない"
+     ],
+     "model": "できない"
+    },
+    {
+     "key": "b",
+     "label": "b",
+     "heading": "設問1 b",
+     "type": "select",
+     "points": 3,
+     "options": [
+      "できる",
+      "できない"
+     ],
+     "accept": [
+      "できない"
+     ],
+     "model": "できない"
+    }
+   ]
+  },
+  {
+   "head": "設問2",
+   "level": 1,
+   "prompt": "〔インシデントの発生とその調査〕について答えよ。",
+   "inputs": []
+  },
+  {
+   "head": "(1)",
+   "level": 2,
+   "prompt": "図3のスクリプトは，表1中のどの機能を悪用するものか。機能名を答えよ。",
+   "inputs": [
+    {
+     "key": "q2_1",
+     "label": "(1)",
+     "heading": "設問2(1)",
+     "type": "short",
+     "points": 4,
+     "accept": [
+      "ロール管理",
+      "ロール管理機能"
+     ],
+     "model": "ロール管理"
+    }
+   ]
+  },
+  {
+   "head": "(2)",
+   "level": 2,
+   "prompt": "図4中の<span class=\"bk\">c</span>に入れる適切なタスクの項目を，表1中の字句を用いて答えよ。",
+   "inputs": [
+    {
+     "key": "c",
+     "label": "c",
+     "heading": "設問2(2) c",
+     "type": "short",
+     "points": 4,
+     "accept": [
+      "タスク名"
+     ],
+     "model": "タスク名"
+    }
+   ]
+  },
+  {
+   "head": "(3)",
+   "level": 2,
+   "prompt": "図4中の<span class=\"bk\">d</span>に入れる適切な文字列を，図2から抜き出して答えよ。",
+   "inputs": [
+    {
+     "key": "d",
+     "label": "d",
+     "heading": "設問2(3) d",
+     "type": "short",
+     "points": 4,
+     "accept": [
+      "個人タスク<script src=\"/files/F1234567890.xlsx\"></script>"
+     ],
+     "model": "個人タスク<script src=\"/files/F1234567890.xlsx\"></script>"
+    }
+   ]
+  },
+  {
+   "head": "(4)",
+   "level": 2,
+   "prompt": "図4中の<span class=\"bk\">e</span>～<span class=\"bk\">g</span>に入れる適切な字句を答えよ。",
+   "inputs": [
+    {
+     "key": "e",
+     "label": "e",
+     "heading": "設問2(4) e",
+     "type": "short",
+     "points": 4,
+     "accept": [
+      "管理者"
+     ],
+     "model": "管理者"
+    },
+    {
+     "key": "f",
+     "label": "f",
+     "heading": "設問2(4) f",
+     "type": "long",
+     "points": 4,
+     "accept": [],
+     "model": "タスクの締切日を過ぎる。"
+    },
+    {
+     "key": "g",
+     "label": "g",
+     "heading": "設問2(4) g",
+     "type": "long",
+     "points": 4,
+     "accept": [],
+     "model": "利用者のロールを管理者に設定する。"
+    }
+   ]
+  },
+  {
+   "head": "(5)",
+   "level": 2,
+   "prompt": "本文中の下線①について，工夫の内容を，具体的に答えよ。",
+   "inputs": [
+    {
+     "key": "q2_5",
+     "label": "(5)",
+     "heading": "設問2(5)",
+     "type": "long",
+     "points": 4,
+     "accept": [],
+     "model": "図3のスクリプトをSサービス内にアップロードする工夫"
+    }
+   ]
+  },
+  {
+   "head": "設問3",
+   "level": 1,
+   "prompt": "〔インシデントへの対応及び攻撃への対策〕について答えよ。",
+   "inputs": []
+  },
+  {
+   "head": "(1)",
+   "level": 2,
+   "prompt": "本文中の<span class=\"bk\">h</span>に入れる追加すべき処理の内容を，具体的に答えよ。",
+   "inputs": [
+    {
+     "key": "h",
+     "label": "h",
+     "heading": "設問3(1) h",
+     "type": "long",
+     "points": 4,
+     "accept": [],
+     "model": "アップロードされたファイルの形式が拡張子と整合しているかをチェックする。"
+    }
+   ]
+  },
+  {
+   "head": "(2)",
+   "level": 2,
+   "prompt": "本文中の<span class=\"bk\">i</span>に入れる適切な機能名を答えよ。",
+   "inputs": [
+    {
+     "key": "i",
+     "label": "i",
+     "heading": "設問3(2) i",
+     "type": "short",
+     "points": 4,
+     "accept": [
+      "プロジェクト進捗管理",
+      "プロジェクト進捗管理機能"
+     ],
+     "model": "プロジェクト進捗管理"
+    }
+   ]
+  },
+  {
+   "head": "(3)",
+   "level": 2,
+   "prompt": "本文中の下線②について，追加すべき処理の内容を，具体的に答えよ。",
+   "inputs": [
+    {
+     "key": "q3_3",
+     "label": "(3)",
+     "heading": "設問3(3)",
+     "type": "long",
+     "points": 4,
+     "accept": [],
+     "model": "出力時にエスケープ処理を施す。"
+    }
+   ]
+  },
+  {
+   "head": "設問4",
+   "level": 1,
+   "prompt": "本文中の<span class=\"bk\">j</span>に入れる適切な検査方法を，具体的に答えよ。",
+   "inputs": [
+    {
+     "key": "j",
+     "label": "j",
+     "heading": "設問4 j",
+     "type": "long",
+     "points": 4,
+     "accept": [],
+     "model": "Sサービスの仕様を理解した専門家による脆弱性検査"
+    }
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "type": "text",
+   "tone": "note",
+   "text": "配点はIPA非公表のため推定（合計50点）"
+  },
+  {
+   "type": "notes",
+   "title": "出題趣旨（要約）",
+   "tone": "aim",
+   "items": [
+    "インシデント時は、攻撃か、脆弱性が悪用されたかを調べて再発防止策を考える",
+    "本問はWebアプリの脆弱性が悪用されたインシデントが題材",
+    "セキュアプログラミングと、HTML・ECMAScriptを読み解く力を問う"
+   ]
+  },
+  {
+   "type": "text",
+   "tone": "comment",
+   "text": "全体として正答率は平均的であった（講評）"
+  }
+ ],
+ "explanation": {
+  "intro": [
+   "出題趣旨：インシデントが攻撃か・脆弱性の悪用かを調べ、再発防止策を考える力。HTMLとECMAScriptを読んで原因をつかむ力（IPA）",
+   "総評：全体の正答率は平均的（講評）",
+   "この問題の全体像：元従業員Zが①スクリプトを“xlsx”としてアップロード → ②タスク名に&lt;script src=…&gt;を仕込む → ③締切日が過ぎて管理者の進捗画面に表示 → ④管理者の権限でZを管理者に昇格 → ⑤他プロジェクトのファイルを取得、という流れ"
+  ],
+  "groups": [
+   {
+    "title": "設問1　CSPで何が止まるか",
+    "entries": [
+     {
+      "key": "a",
+      "blocks": [
+       {
+        "type": "notes",
+        "title": "根拠",
+        "tone": "reason",
+        "items": [
+         "図1：Content-Security-Policy: default-src 'self';"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "考え方",
+        "tone": "think",
+        "items": [
+         "default-src は、種類ごとの指定（script-src など）が無いときに使われる“既定の読込み元”",
+         "'self' は“このページと同じオリジン（スキーム＋ホスト＋ポート）”だけを許す",
+         "よって、Sサービス以外のドメインからは読み込めない"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "外せない要素",
+        "tone": "must",
+        "items": [
+         "“できない”を選ぶ"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "よくある誤答",
+        "tone": "wrong",
+        "items": [
+         "“できる”：CSPを“送信先の制限”と勘違いすると間違える。CSPはブラウザが“どこから読み込むか”を制限する仕組み"
+        ]
+       },
+       {
+        "type": "glossary",
+        "title": "用語",
+        "tone": "terms",
+        "terms": [
+         {
+          "term": "CSP（Content Security Policy）",
+          "desc": "サーバがレスポンスヘッダーで“このページはどこからスクリプト等を読み込んでよいか”をブラウザに指示する仕組み。XSSの被害を減らす"
+         },
+         {
+          "term": "オリジン",
+          "desc": "スキーム・ホスト・ポートの組。https://example.jp:443 など"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "key": "b",
+      "blocks": [
+       {
+        "type": "notes",
+        "title": "根拠",
+        "tone": "reason",
+        "items": [
+         "図1のCSPに 'unsafe-inline' が無い"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "考え方",
+        "tone": "think",
+        "items": [
+         "CSPを設定すると、&lt;script&gt;…&lt;/script&gt; のようにHTMLに直接書いたスクリプト（インラインスクリプト）は既定で実行されない",
+         "実行を許すには 'unsafe-inline'、nonce、ハッシュの指定が要る",
+         "図1にはどれも無いので実行できない"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "外せない要素",
+        "tone": "must",
+        "items": [
+         "“できない”を選ぶ"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "よくある誤答",
+        "tone": "wrong",
+        "items": [
+         "“できる”：'self' を“同じページ内なら何でもOK”と読むと間違える。インラインは別扱い"
+        ]
+       },
+       {
+        "type": "glossary",
+        "title": "用語",
+        "tone": "terms",
+        "terms": [
+         {
+          "term": "インラインスクリプト",
+          "desc": "HTMLの中に直接書いたスクリプト。XSSで注入されるのはたいていこれなので、CSPは既定で止める"
+         },
+         {
+          "term": "nonce",
+          "desc": "レスポンスごとに変わる使い捨ての値。この値を付けたscriptタグだけ実行を許す"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "after": [
+     {
+      "type": "notes",
+      "title": "講評（要約）",
+      "tone": "review",
+      "items": [
+       "正答率はやや低い",
+       "IPAの指摘：堅牢なWebシステムの開発・構築にはCSPの理解が重要",
+       "IPAが求めていたこと：リソース読込みを正しく制御するため、CSPの書き方と、それで何が緩和されるかを理解すること"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "設問2　攻撃の流れを読み取る",
+    "entries": [
+     {
+      "key": "q2_1",
+      "blocks": [
+       {
+        "type": "notes",
+        "title": "根拠",
+        "tone": "reason",
+        "items": [
+         "図3：fetch&#40;\"/management/role\") で csrf_token を取り出す",
+         "図3：\"/management/roleset\" に is_admin=1 と user_id をPOSTする",
+         "表1：ロール管理の処理の流れと同じパス・パラメータ"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "考え方",
+        "tone": "think",
+        "items": [
+         "図3のスクリプトが送るリクエストと、表1の各機能の“処理の流れ”を突き合わせる",
+         "パス /management/role と /management/roleset が出てくるのはロール管理だけ"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "外せない要素",
+        "tone": "must",
+        "items": [
+         "機能名“ロール管理”"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "よくある誤答",
+        "tone": "wrong",
+        "items": [
+         "利用者管理：利用者の登録・変更・削除の機能。ロール（権限）の変更はロール管理"
+        ]
+       },
+       {
+        "type": "glossary",
+        "title": "用語",
+        "tone": "terms",
+        "terms": [
+         {
+          "term": "CSRFトークン",
+          "desc": "フォームごとに発行する推測できない値。正規の画面を経由したリクエストかを確かめる"
+         },
+         {
+          "term": "fetch",
+          "desc": "JavaScriptからHTTPリクエストを送る関数。同じオリジンならcookie（セッション）付きで送られる"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "key": "c",
+      "blocks": [
+       {
+        "type": "notes",
+        "title": "根拠",
+        "tone": "reason",
+        "items": [
+         "図2：期限切れタスク一覧の li に“タスク名（締切日過ぎ n日）”が並ぶ",
+         "表1：未完了で締切日を過ぎたタスクは“タスク名と経過日数”が表示される"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "考え方",
+        "tone": "think",
+        "items": [
+         "攻撃文字列は図2の3つ目の li に現れている",
+         "表1から、画面に出るのはタスク名と経過日数だけ",
+         "経過日数はシステムが計算するので、利用者が書き込めるのはタスク名"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "外せない要素",
+        "tone": "must",
+        "items": [
+         "表1の字句“タスク名”で答える"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "よくある誤答",
+        "tone": "wrong",
+        "items": [
+         "タスクの詳細説明：画面に出ない項目なので、ここにスクリプトを入れても図2のHTMLには現れない"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "d",
+      "blocks": [
+       {
+        "type": "notes",
+        "title": "根拠",
+        "tone": "reason",
+        "items": [
+         "図2の3つ目の li：個人タスク&lt;script src=\"/files/F1234567890.xlsx\"&gt;&lt;/script&gt;（締切日過ぎ 5日）"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "考え方",
+        "tone": "think",
+        "items": [
+         "“（締切日過ぎ 5日）”は画面が自動で付ける部分なので除く",
+         "残りがタスク名として登録された文字列"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "外せない要素",
+        "tone": "must",
+        "items": [
+         "“個人タスク”から“&lt;/script&gt;”まで、図2から正確に抜き出す"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "よくある誤答",
+        "tone": "wrong",
+        "items": [
+         "“（締切日過ぎ 5日）”まで含める",
+         "“個人タスク”を落とす（見た目を普通のタスクに見せる偽装の部分も文字列の一部）"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "e",
+      "blocks": [
+       {
+        "type": "notes",
+        "title": "根拠",
+        "tone": "reason",
+        "items": [
+         "表1：ロール管理は“管理者が”利用者のロールを設定する",
+         "図4：項番3で e がプロジェクト進捗管理画面にアクセス"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "考え方",
+        "tone": "think",
+        "items": [
+         "図3のスクリプトは、画面を開いた人の権限で /management/roleset を呼ぶ",
+         "成功させるには、ロール管理を使える管理者に開かせる必要がある",
+         "本文：Uさんが“B社の管理者の利用者ID”でログインして図2を確認している点も手がかり"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "外せない要素",
+        "tone": "must",
+        "items": [
+         "“管理者”"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "よくある誤答",
+        "tone": "wrong",
+        "items": [
+         "一般利用者：ロール管理の権限がないので、スクリプトが動いても失敗する"
+        ]
+       },
+       {
+        "type": "glossary",
+        "title": "用語",
+        "tone": "terms",
+        "terms": [
+         {
+          "term": "格納型XSS",
+          "desc": "攻撃文字列がサーバに保存され、その画面を開いた人のブラウザで実行されるXSS。開いた人の権限で操作されてしまう"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "key": "f",
+      "blocks": [
+       {
+        "type": "notes",
+        "title": "根拠",
+        "tone": "reason",
+        "items": [
+         "表1：“未完了のタスクのうち締切日を過ぎたもの”が進捗管理画面に表示される",
+         "図4の条件文：“未完了の状態で，かつ，f”"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "考え方",
+        "tone": "think",
+        "items": [
+         "“未完了”は条件文に既に書いてある",
+         "残りの表示条件は“締切日を過ぎる”こと",
+         "表示されて初めて &lt;script src&gt; がHTMLに出力される"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "外せない要素",
+        "tone": "must",
+        "items": [
+         "“タスクの締切日を過ぎる”ことを書く"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "よくある誤答",
+        "tone": "wrong",
+        "items": [
+         "“タスクが登録される”：登録しただけでは進捗管理画面に出ない",
+         "“未完了である”：条件文に既にある内容の繰り返し"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "g",
+      "blocks": [
+       {
+        "type": "notes",
+        "title": "根拠",
+        "tone": "reason",
+        "items": [
+         "図3：is_admin=1、user_id=U00331001",
+         "表1：is_admin=1 は管理者"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "考え方",
+        "tone": "think",
+        "items": [
+         "U00331001 は元従業員Zの利用者ID（図4項番6）",
+         "is_admin=1 で送ると、そのIDのロールが管理者になる",
+         "管理者は全プロジェクトにアクセスできる→割り当てられていないプロジェクトのファイルを取得できた"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "外せない要素",
+        "tone": "must",
+        "items": [
+         "“ロールを管理者に設定する（変更する）”こと"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "よくある誤答",
+        "tone": "wrong",
+        "items": [
+         "“管理者のセッションを盗む”：図3はセッションを外部へ送っていない。Sサービス内でロールを変えているだけ"
+        ]
+       },
+       {
+        "type": "glossary",
+        "title": "用語",
+        "tone": "terms",
+        "terms": [
+         {
+          "term": "権限昇格",
+          "desc": "一般利用者などが、本来持たない高い権限を不正に得ること"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "key": "q2_5",
+      "blocks": [
+       {
+        "type": "notes",
+        "title": "根拠",
+        "tone": "reason",
+        "items": [
+         "本文：完了済みタスクに類似の文字列があったが、CSPで防御できていた",
+         "図1：default-src 'self'（インライン不可・自ドメインのファイルは可）",
+         "図2：script の src が /files/F1234567890.xlsx"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "考え方",
+        "tone": "think",
+        "items": [
+         "1回目の失敗は、スクリプトを &lt;script&gt;…&lt;/script&gt; で直接書いたため（設問1のbのとおり実行されない）と推測できる",
+         "'self' なら、Sサービス自身の上にあるファイルは読み込める",
+         "そこでスクリプトをxlsxとしてスレッドにアップロードし、src でそのファイルを読み込ませた"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "外せない要素",
+        "tone": "must",
+        "items": [
+         "スクリプトを“Sサービス内（自ドメイン）にアップロード”して読み込ませる、という点"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "よくある誤答",
+        "tone": "wrong",
+        "items": [
+         "“別のドメインに置いて読み込ませる”：default-src 'self' で止まる",
+         "“難読化する”：CSPは中身を見ないので、難読化してもインラインは実行されない"
+        ]
+       },
+       {
+        "type": "glossary",
+        "title": "用語",
+        "tone": "terms",
+        "terms": [
+         {
+          "term": "CSPバイパス",
+          "desc": "CSPが許している読込み元（自ドメインのアップロード領域など）を悪用してスクリプトを動かす手口"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "after": [
+     {
+      "type": "notes",
+      "title": "講評（要約）",
+      "tone": "review",
+      "items": [
+       "(1)～(4)は正答率が高い：図3・図4から攻撃内容を読み取れていた",
+       "(5)は正答率がやや低い",
+       "IPAの指摘：CSPの制御をすり抜ける攻撃手法を考えることは、スクリプト実行を防ぐ対策を立てるうえで重要。CSPの仕組みを理解してほしい"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "設問3　再発防止策",
+    "entries": [
+     {
+      "key": "h",
+      "blocks": [
+       {
+        "type": "notes",
+        "title": "根拠",
+        "tone": "reason",
+        "items": [
+         "本文：拡張子のチェックは既にある",
+         "図3：xlsxの中身がJavaScriptだった"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "考え方",
+        "tone": "think",
+        "items": [
+         "拡張子だけなら名前を変えるだけで通ってしまう",
+         "ファイルの中身（先頭のマジックナンバーなど）が拡張子どおりの形式かを確かめれば、スクリプトをxlsxとして置けない"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "外せない要素",
+        "tone": "must",
+        "items": [
+         "“ファイルの形式（中身）が拡張子と整合しているか”をチェックする"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "よくある誤答",
+        "tone": "wrong",
+        "items": [
+         "“拡張子をチェックする”：既にやっている処理の繰り返し",
+         "“ウイルスチェック”：スクリプト自体はマルウェアとして検知されるとは限らない"
+        ]
+       },
+       {
+        "type": "glossary",
+        "title": "用語",
+        "tone": "terms",
+        "terms": [
+         {
+          "term": "マジックナンバー",
+          "desc": "ファイルの先頭にある形式ごとの決まったバイト列。xlsx（ZIP形式）は“PK”で始まる"
+         },
+         {
+          "term": "Content-Type / X-Content-Type-Options: nosniff",
+          "desc": "ファイルの種類をブラウザに伝えるヘッダーと、種類の推測をやめさせる指定。あわせて使うと、xlsxをスクリプトとして実行させにくくなる"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "key": "i",
+      "blocks": [
+       {
+        "type": "notes",
+        "title": "根拠",
+        "tone": "reason",
+        "items": [
+         "図4項番4：図2のHTMLが出力された＝タスク名がそのままHTMLとして出た"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "考え方",
+        "tone": "think",
+        "items": [
+         "タスク名を（エスケープせずに）出力していたのは、期限切れタスク一覧を出すプロジェクト進捗管理画面",
+         "タスク管理画面ではない点に注意（問題は“出力する側”）"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "外せない要素",
+        "tone": "must",
+        "items": [
+         "機能名“プロジェクト進捗管理”"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "よくある誤答",
+        "tone": "wrong",
+        "items": [
+         "タスク管理：タスク名を“入力”する機能。XSSの対策は出力する側で行う"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "q3_3",
+      "blocks": [
+       {
+        "type": "notes",
+        "title": "根拠",
+        "tone": "reason",
+        "items": [
+         "図2：タスク名の &lt;script&gt; がそのままタグとして出力されている"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "考え方",
+        "tone": "think",
+        "items": [
+         "XSSの根本対策は、HTMLに出力するときに &lt; &gt; &amp; \" ' を文字として扱われる形（&amp;lt; など）に置き換えること",
+         "診断ツールXで検知されないのは、入力（タスク登録）と出力（締切日後に別画面）が時間も画面も離れているため"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "外せない要素",
+        "tone": "must",
+        "items": [
+         "“出力時”に“エスケープ処理”を施す、の両方"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "よくある誤答",
+        "tone": "wrong",
+        "items": [
+         "“入力時にscriptタグを除去する”：入力値検証は補助。表示する場所ごとに必要な処理が違うので、根本対策は出力時のエスケープ",
+         "“CSPを強化する”：今回はCSPをすり抜けられた。根本対策にならない"
+        ]
+       },
+       {
+        "type": "glossary",
+        "title": "用語",
+        "tone": "terms",
+        "terms": [
+         {
+          "term": "エスケープ処理",
+          "desc": "HTMLで特別な意味を持つ文字を、ただの文字として表示される表記に置き換えること"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "after": [
+     {
+      "type": "notes",
+      "title": "講評（要約）",
+      "tone": "review",
+      "items": [
+       "講評で個別の言及なし（正答率は問題全体と同程度と考えられる）"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "設問4　開発プロセスの見直し",
+    "entries": [
+     {
+      "key": "j",
+      "blocks": [
+       {
+        "type": "notes",
+        "title": "根拠",
+        "tone": "reason",
+        "items": [
+         "本文：“診断ツールXで検知されないものであっても、検知できる可能性のある検査”",
+         "問われているのは“開発プロセス”の見直し"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "考え方",
+        "tone": "think",
+        "items": [
+         "SASTはソースコードを機械的に調べる検査",
+         "ツールが見落とすのは、仕様に絡む問題（締切日を過ぎたら別画面に出る、など）",
+         "仕様を理解した専門家が、手動で脆弱性を検査する工程を加える"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "外せない要素",
+        "tone": "must",
+        "items": [
+         "“Sサービスの仕様を理解した”人による",
+         "“脆弱性検査（手動診断）”"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "よくある誤答",
+        "tone": "wrong",
+        "items": [
+         "ログ分析・IDの棚卸し・アノマリ検知：運用の対策で、開発プロセスではない",
+         "権限チェック・多要素認証：機能の追加で、検査ではない",
+         "WAFの導入：製品の導入で、検査ではない"
+        ]
+       },
+       {
+        "type": "glossary",
+        "title": "用語",
+        "tone": "terms",
+        "terms": [
+         {
+          "term": "SAST",
+          "desc": "ソースコードを静的に解析して脆弱性を探す検査"
+         },
+         {
+          "term": "DAST",
+          "desc": "動いているアプリにリクエストを送って脆弱性を探す検査。診断ツールXはこちら"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "after": [
+     {
+      "type": "notes",
+      "title": "講評（要約）",
+      "tone": "review",
+      "items": [
+       "正答率は低い",
+       "問われていたのは“脆弱性を検出・修正するための開発プロセス”",
+       "多かった誤答①運用の対策：ログ分析、IDの棚卸し、アノマリ検知の導入",
+       "多かった誤答②機能の追加：権限チェック、多要素認証の導入",
+       "多かった誤答③製品の導入：WAFの導入",
+       "IPAが求めていたこと：開発プロセス（テスト・検査の工程）への理解を深めること"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

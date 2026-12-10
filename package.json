@@ -5,15 +5,21 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node tools/check_build.mjs",
-    "export": "npm run build && node tools/export.mjs"
+    "typecheck": "tsc",
+    "check": "node tools/check_data.mjs",
+    "build": "node tools/check_data.mjs && tsc && vite build && node tools/check_build.mjs",
+    "export": "npm run build && node tools/export.mjs",
+    "sort-cards": "node tools/check_data.mjs --sort-cards"
   },
   "dependencies": {
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.0.2",
     "vite": "^8.4.2",
     "vite-plugin-singlefile": "^2.3.4"
   }

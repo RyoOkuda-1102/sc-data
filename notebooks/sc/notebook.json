@@ -1,0 +1,156 @@
+{
+ "title": "SC 学習ノート",
+ "output": "セキスペ過去問.html",
+ "exportTo": "~/Desktop/SC/セキスペ過去問.html",
+ "storage": "sc",
+ "sets": [
+  {
+   "id": "hin",
+   "label": "頻出",
+   "order": 99999,
+   "listLabel": "{no}. {title}"
+  },
+  {
+   "id": "r7a",
+   "label": "R7秋",
+   "order": 20252
+  },
+  {
+   "id": "r7h",
+   "label": "R7春",
+   "order": 20251
+  },
+  {
+   "id": "r6a",
+   "label": "R6秋",
+   "order": 20242
+  },
+  {
+   "id": "r6h",
+   "label": "R6春",
+   "order": 20241
+  },
+  {
+   "id": "r5a",
+   "label": "R5秋",
+   "order": 20232
+  },
+  {
+   "id": "r5h",
+   "label": "R5春",
+   "order": 20231
+  },
+  {
+   "id": "r4a",
+   "label": "R4秋",
+   "order": 20222
+  },
+  {
+   "id": "r4h",
+   "label": "R4春",
+   "order": 20221
+  },
+  {
+   "id": "r3a",
+   "label": "R3秋",
+   "order": 20212
+  },
+  {
+   "id": "r3h",
+   "label": "R3春",
+   "order": 20211
+  },
+  {
+   "id": "r2a",
+   "label": "R2秋",
+   "order": 20202
+  },
+  {
+   "id": "r1a",
+   "label": "R1秋",
+   "order": 20192
+  }
+ ],
+ "sections": [
+  {
+   "id": "a2",
+   "label": "A-Ⅱ",
+   "kind": "problems",
+   "layout": "instant",
+   "listLabel": "問{no}　{title}",
+   "toc": "remember",
+   "cardSource": {
+    "label": "{set} 問{no}",
+    "link": "解説：{label}"
+   }
+  },
+  {
+   "id": "b",
+   "label": "B",
+   "kind": "problems",
+   "layout": "graded",
+   "listLabel": "問{no}　{title}",
+   "toc": "open",
+   "cardSource": {
+    "label": "{set} 午後問{no}",
+    "link": "問題：{label}"
+   }
+  },
+  {
+   "id": "cards",
+   "label": "フラッシュカード",
+   "kind": "cards",
+   "groups": [
+    "暗号",
+    "認証・アクセス管理",
+    "Web",
+    "ネットワーク",
+    "攻撃・マルウェア",
+    "検知・運用",
+    "マネジメント・法規",
+    "開発・テスト",
+    "基礎・その他"
+   ]
+  }
+ ],
+ "redirects": [
+  [
+   "^notes$",
+   "a2"
+  ],
+  [
+   "^ex-hin(\\d+)-\\d+$",
+   "a2-hin-$1"
+  ],
+  [
+   "^ex-r(\\d+)s-(\\d+)$",
+   "a2-r$1h-$2"
+  ],
+  [
+   "^ex-r(\\d+)a-(\\d+)$",
+   "a2-r$1a-$2"
+  ]
+ ],
+ "legacyStorage": [
+  {
+   "from": "sc-a-rec",
+   "to": "a2:result",
+   "keys": "id"
+  },
+  {
+   "from": "sc-toc-open",
+   "to": "a2:toc",
+   "keys": "setLabel"
+  },
+  {
+   "from": "sc-b-ans",
+   "to": "b:answers",
+   "keys": "id"
+  },
+  {
+   "from": "sc-known",
+   "to": "cards:known",
+   "keys": "same"
+  }
+ ]
+}

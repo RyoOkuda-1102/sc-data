@@ -1,0 +1,787 @@
+{
+ "set": "r6h",
+ "no": 4,
+ "title": "Webアプリのセキュアプログラミング（Java）",
+ "source": "令和6年春期 午後 問4",
+ "body": [
+  {
+   "type": "html",
+   "html": "<p class=\"lead\">問4　Webアプリケーションプログラムに関する次の記述を読んで，設問に答えよ。</p><p>A社は，加工食品の製造・販売を行う従業員500名の会社である。問屋や直販店からの注文の受付に，商品の注文と在庫を管理するシステム（以下，業務システムという）を利用している。業務システムは，A社内に設置したサーバ上に構築されている。</p><p>このたび，販売拡大を目指して，インターネットを使ったギフト販売を行うことになり，個人顧客から注文を受けるためのWebシステム（以下，Web受注システムという）を構築することになった。</p><p>A社はITベンダーのB社との間で開発の委託契約を締結し，両社はWeb受注システムの開発に着手した。</p><h3>〔Web受注システムの要件〕</h3><p>Web受注システムの要件を表1に示す。</p><div class=\"cap\">表1　Web受注システムの要件</div><div class=\"tw\"><table class=\"bt\"><tr><th>No.</th><th>要件名</th><th>要件内容</th></tr><tr><td>1</td><td>機能</td><td>個人顧客が利用できる機能：商品検索，在庫照会，注文，決済，注文変更，注文キャンセル，注文照会，配送照会，ユーザー登録，ユーザー情報変更，パスワード変更，退会である。これら機能全てをアプリケーション（以下，APという）サーバに実装する。<br>その他の機能：（省略）</td></tr><tr><td>2</td><td>アクセス方式</td><td>Webブラウザからインターネット経由でアクセスして利用する。</td></tr><tr><td>3</td><td>想定ユーザー</td><td>個人顧客</td></tr><tr><td>4</td><td>想定ユーザー数</td><td>登録ユーザーの数が100,000までを想定</td></tr><tr><td>5</td><td>重要情報<sup>1)</sup>に該当するデータ項目</td><td>氏名，住所，電話番号，メールアドレス，パスワード，銀行口座情報，決済情報</td></tr><tr><td>6</td><td>商品数</td><td>1,000</td></tr><tr><td>7</td><td>想定トランザクション数</td><td>注文：1,000件／日<br>注文変更・注文キャンセル：各30件／日<br>注文照会・配送照会：各2,000件／日</td></tr><tr><td>8</td><td>稼働時間</td><td>24時間365日。ただし，メンテナンス時間は除く。</td></tr><tr><td>9</td><td>メンテナンス時間</td><td>毎週月曜日0:00～5:00。ただし，緊急の脆弱性修正プログラム適用など，他の日時に臨時でメンテナンスを実施する場合もある。</td></tr><tr><td>10</td><td>稼働率目標</td><td>99.9%。ただし，メンテナンス時間は除く。</td></tr><tr><td>11</td><td>開発体制</td><td>A社とB社が協働で開発する。</td></tr><tr><td>12</td><td>開発言語／DBMS</td><td>Java／RDBMS</td></tr><tr><td>13</td><td>システム基盤</td><td>APサーバ，バッチサーバ，ログサーバは，IaaS上に構築する。Web受注システムのデータベース（以下，データベースをDBという）は，クラウドサービスのマネージドDBを利用する。<br>本番環境は，本番APサーバ，本番バッチサーバ，本番ログサーバ，本番DBで構成する。<br>開発環境は，開発APサーバ，開発バッチサーバ，開発ログサーバ，開発DBで構成する。重要情報は保管されない。</td></tr><tr><td>14</td><td>サーバOS</td><td>APサーバ，バッチサーバ，ログサーバのOSはLinuxを使用する。</td></tr><tr><td>15</td><td>APログ<sup>2)</sup></td><td>APサーバのプログラム及びバッチサーバのプログラムはAPログをログサーバに転送し，ログサーバはAPログをテキストファイル形式で保存する。</td></tr><tr><td>16</td><td>APサーバの標準出力と標準エラー出力</td><td>APサーバの標準出力と標準エラー出力は，リダイレクトしてAPサーバの/var/log/serverlogディレクトリ配下のテキストファイルに出力する。なお，/var/log/serverlogディレクトリのオーナーはwebappuserであり，パーミッションは774<sup>3)</sup>とする。その配下のテキストファイルのオーナーはwebappuserであり，パーミッションは664<sup>3)</sup>とする。</td></tr><tr><td>17</td><td>システム運用</td><td>システム運用はB社に委託し，システム運用担当者はB社の要員とする。重要情報の取扱いは重要情報取扱運用者だけとし，重要情報取扱運用者はA社での役職が管理職以上の要員とする。<br>各サーバ及び各DBの管理はシステム管理責任者が行い，システム管理責任者はA社の情報システム部の管理職とする。</td></tr><tr><td>18</td><td>システムのユーザーと役割</td><td>(1) 個人顧客：Web受注システムのAPサーバで注文，決済などを行う。<br>(2) システム運用担当者：本番APサーバ及び本番バッチサーバの稼働を監視する。バッチ処理が異常終了したときは，手動で再実行する。これら以外のサーバについては，統合監視システムの画面から死活監視だけを行う。重要情報にアクセスしてはならない。<br>(3) 重要情報取扱運用者：本番環境に保管されている重要情報を参照し，個人顧客からの問合せに対応する。<br>(4) システム開発者：開発環境においてプログラムの開発・保守を行う。障害発生時は，本番ログサーバにアクセスして障害原因を調査する。重要情報にアクセスしてはならない。<br>(5) システム管理責任者：各サーバのOS，ミドルウェアの脆弱性修正プログラムの適用などのメンテナンス作業を行う。各サーバのOSアカウントを管理する。各DBのアカウント管理を行う。</td></tr><tr><td>19</td><td>パスワードの保存</td><td>パスワードは，CRYPTREC暗号リスト（令和5年3月30日版）の電子政府推奨暗号リストに記載されているハッシュ関数でハッシュ化してDBに保存する。</td></tr></table></div><div class=\"note\">注<sup>1)</sup>　A社では，扱う情報を“重要情報”と“その他の情報”に分類している。<br>注<sup>2)</sup>　システム稼働時に出力され，システム障害の際に，システム開発者が障害原因調査のために確認するファイルである。<br>注<sup>3)</sup>　chmodコマンドの絶対モードでLinuxのパーミッションを設定する。</div><h3>〔Web受注システムの設計〕</h3><p>A社とB社はWeb受注システムを設計した。</p><p>Web受注システムのサーバで定義されるOSアカウントの一覧を表2に，所属グループとその権限を表3に示す。</p><div class=\"cap\">表2　OSアカウントの一覧</div><div class=\"tw\"><table class=\"bt\"><tr><th>No.</th><th>ユーザーID</th><th>所属グループ</th><th>OSアカウントが定義されるサーバ</th><th>説明</th></tr><tr><td>1</td><td>root</td><td>root</td><td>（省略）</td><td>システム管理責任者が利用する。</td></tr><tr><td>2</td><td>operator</td><td>operation</td><td>（省略）</td><td>システム運用担当者が利用する。</td></tr><tr><td>3</td><td>personal</td><td>personal</td><td>（省略）</td><td>重要情報取扱運用者が利用する。</td></tr><tr><td>4</td><td>developer</td><td>develop</td><td>（省略）</td><td>システム開発者が利用する。</td></tr><tr><td>5</td><td>batchappuser</td><td>operation</td><td>本番バッチサーバ</td><td>データ連携機能<sup>1)</sup>の各プログラムの実行に利用される。</td></tr><tr><td>6</td><td>webappuser</td><td>personal</td><td>本番APサーバ</td><td>APサーバのプログラムの実行に利用される。</td></tr></table></div><div class=\"note\">注記　root，operation，personal，developという所属グループは各サーバに定義されている。<br>注<sup>1)</sup>　業務システムとWeb受注システムがデータ連携を行うための機能である。</div><div class=\"cap\">表3　所属グループとその権限</div><div class=\"tw\"><table class=\"bt\"><tr><th>No.</th><th>所属グループ</th><th>権限</th></tr><tr><td>1</td><td>root</td><td>特権ユーザーである。全てのアクセス権がある。</td></tr><tr><td>2</td><td>operation</td><td>一般ユーザー権限である。本番APサーバと本番バッチサーバへのアクセス権がある。</td></tr><tr><td>3</td><td>personal</td><td>一般ユーザー権限である。本番環境へのアクセス権がある。</td></tr><tr><td>4</td><td>develop</td><td>一般ユーザー権限である。開発環境と本番ログサーバへのアクセス権がある。</td></tr></table></div><div class=\"note\">注記　Web受注システムでは，OSアカウントの権限を所属グループ単位で管理する。</div><p>業務システムとWeb受注システムは，CSV形式のデータ連携用ファイル（以下，CSVファイルという）でデータ連携を行う。1時間ごとに業務システムのバッチサーバとWeb受注システムのバッチサーバにおいてCSVファイルを作成し，HTTPSで他方のバッチサーバに送信し，他方のバッチサーバでは受信したCSVファイルを保存する。保存したCSVファイルを使用してWeb受注システム又は業務システムのDBに対して更新処理を実行する。更新処理後のCSVファイルは，障害発生に備えて1週間保存する。</p><p>データ連携機能のプログラム一覧を表4に示す。</p><div class=\"cap\">表4　データ連携機能のプログラム一覧</div><div class=\"tw\"><table class=\"bt\"><tr><th>No.</th><th>プログラム名</th><th>実行するサーバ</th><th>概要</th></tr><tr><td>1</td><td>バッチ処理管理1</td><td>Web受注システムのバッチサーバ</td><td>Web受注システムの各バッチ処理のプログラムの起動，監視などを行う。</td></tr><tr><td>2</td><td>バッチ処理管理2</td><td>業務システムのバッチサーバ</td><td>業務システムの各バッチ処理のプログラムの起動，監視などを行う。</td></tr><tr><td>3</td><td>注文データCSV出力バッチ処理</td><td>Web受注システムのバッチサーバ</td><td>Web受注システムのDB内の注文テーブルから注文データを取得し，CSVファイルに出力する。</td></tr><tr><td>4</td><td>注文データCSV取込みバッチ処理</td><td>業務システムのバッチサーバ</td><td>保存されたCSVファイルを読み込んで，業務システムのDBを更新する。</td></tr><tr><td>5</td><td>在庫データCSV出力バッチ処理</td><td>業務システムのバッチサーバ</td><td>業務システムのDB内の在庫テーブルから在庫データを取得し，CSVファイルに出力する。</td></tr><tr><td>6</td><td>在庫データCSV取込みバッチ処理</td><td>Web受注システムのバッチサーバ</td><td>保存されたCSVファイルを読み込んで，Web受注システムのDBを更新する。</td></tr><tr><td>7</td><td>データ送信1バッチ処理</td><td>Web受注システムのバッチサーバ</td><td>CSVファイルを業務システムのバッチサーバにHTTPSで送信する。</td></tr><tr><td>8</td><td>データ送信2バッチ処理</td><td>業務システムのバッチサーバ</td><td>CSVファイルをWeb受注システムのバッチサーバにHTTPSで送信する。</td></tr><tr><td>9</td><td>データ受信1バッチ処理</td><td>Web受注システムのバッチサーバ</td><td>受信したCSVファイルをWeb受注システムのバッチサーバの指定されたディレクトリに保存する。</td></tr><tr><td>10</td><td>データ受信2バッチ処理</td><td>業務システムのバッチサーバ</td><td>受信したCSVファイルを業務システムのバッチサーバの指定されたディレクトリに保存する。</td></tr></table></div><p>表4のうち，No.3のプログラムの内容を図1に示す。</p><div class=\"fbox\">・注文テーブルの連携済フラグ<sup>1)</sup>が0である注文データを，CSVファイルとして平文で/var/dataディレクトリに出力する。なお，/var/dataディレクトリのオーナーはbatchappuserで，パーミッションは770<sup>2)</sup>とする。CSVファイルのオーナーはbatchappuserで，パーミッションは660<sup>2)</sup>とする。<br>・注文テーブルの内容は，次のとおりである。<div class=\"ind\">注文ID<sup>3)</sup>，注文番号，注文ユーザーID，注文日時，決済金額，銀行コード，銀行支店コード，預金種別，銀行口座番号，銀行口座氏名，注文ステータス，お届け先郵便番号，お届け先住所，お届け先電話番号，お届け先氏名，送り主郵便番号，送り主住所，送り主電話番号，送り主氏名，連携済フラグ</div></div><div class=\"note\">注<sup>1)</sup>　“0”はCSVファイル出力前であることを，“1”はCSVファイル出力後であることを示す。<br>注<sup>2)</sup>　chmodコマンドの絶対モードでLinuxのパーミッションを設定する。<br>注<sup>3)</sup>　主キーである。</div><div class=\"cap\">図1　No.3のプログラムの内容（抜粋）</div><p>Web受注システムの開発が進み，結合テスト前に，A社は，設計書とソースコードのセキュリティレビューを，セキュリティ専門会社のC社に委託した。C社の情報処理安全確保支援士（登録セキスペ）のE氏は，セキュリティレビューを実施した。</p><h3>〔データ連携機能のセキュリティレビュー〕</h3><p>E氏は，表2～4及び図1の内容では表1の要件を満たしておらず，<span class=\"bk\">a</span>がCSVファイルを閲覧できてしまうという問題を発見した。また，CSVファイルには重要情報が記録されるので，本番バッチサーバにアクセスできる者が不正に閲覧するリスクを軽減するための保険的対策も併せて実施することを提案した。具体的には，次のように提案した。</p><div class=\"pl\">(1)　問題に対しては，表2のbatchappuserについて，所属グループを<span class=\"bk\">b</span>に変更する。</div><div class=\"pl\">(2)　保険的対策としては，表4のNo.3のプログラムに暗号化を行う処理を追加し，表4のNo.<span class=\"bk\">c</span>のプログラムに復号を行う処理を追加する。</div><p>A社は，E氏の提案どおり修正することにした。</p><h3>〔ユーザー登録機能のセキュリティレビュー〕</h3><p>ユーザー登録機能は，UserDataクラスによって実現している。UserDataクラスのプログラム仕様を図2に，UserDataクラスのソースコードを図3に示す。</p><div class=\"fbox\"><div class=\"stp\" style=\"padding-left:1.2em;text-indent:-1.2em\">・addUserメソッドは，データをユーザーマスターテーブルに挿入する。</div><div class=\"stp\" style=\"padding-left:1.2em;text-indent:-1.2em\">・各インスタンス変数は，ユーザーマスターテーブルの各レコードに対応し，画面から入力された値をString型で保持する。</div><div class=\"stp\" style=\"padding-left:1.2em;text-indent:-1.2em\">・ユーザーマスターテーブルの列名は，次のとおりである。<br>ユーザーOID<sup>1)</sup>，ユーザーID，パスワード<sup>2)</sup>，氏名，郵便番号，住所，電話番号，メールアドレス，作成日時，更新日時</div></div><div class=\"note\">注<sup>1)</sup>　主キーである。オブジェクトIDであり，データを一意に識別する文字列が格納される。<br>注<sup>2)</sup>　パスワードのハッシュ値が格納される。</div><div class=\"cap\">図2　UserDataクラスのプログラム仕様（抜粋）</div><pre class=\"fig\">（省略）//package宣言，import宣言など\n 1: public UserData(HttpServletRequest request) {\n 2:   this.userId = request.getParameter(&quot;userId&quot;);\n 3:   this.password = request.getParameter(&quot;password&quot;);\n    （省略）//入力値チェックなど\n 4:   try {\n 5:     MessageDigest mdObj = MessageDigest.getInstance(&quot;SHA-1&quot;);\n 6:     byte[] hashByte = mdObj.digest(this.password.getBytes());\n 7:     this.password = String.format(&quot;%x&quot;, new BigInteger(1, hashByte));\n 8:   } catch (NoSuchAlgorithmException e) {\n 9:     log.debug(&quot;error:&quot; + e);\n10:   }\n    （省略）\n11: }\n   //引数connはDBコネクションオブジェクトを示す。\n12: public void addUser(Connection conn) {\n13:   PreparedStatement psObj;\n14:   String sql = &quot;INSERT INTO USER_MASTER&quot; +\n15:                &quot;(USER_OID, USER_ID, PASSWORD, USER_NAME, ZIP_CODE&quot; +\n                   （省略）;\n16:   try {\n17:     psObj = conn.prepareStatement(sql);\n18:     psObj.setString(1, this.userOid);\n19:     psObj.setString(2, this.userId);\n20:     psObj.setString(3, this.password);\n      （省略）\n      //次の2行はデバッグログの出力\n21:     System.out.println(&quot;SQL:&quot; + sql);\n22:     System.out.println(&quot;InsertData:&quot; + this.toString());\n      //次の2行はログサーバへのAPログの出力\n23:     log.debug(&quot;SQL:&quot; + sql);\n24:     log.debug(&quot;InsertData:&quot; + this.toString());\n25:     psObj.execute();\n26:     conn.commit();\n27:   } catch (SQLException e) {\n      （省略）//例外処理\n28:   }\n    （省略）\n29: }\n（省略）</pre><div class=\"note\">注記　log.debug()は，引数の文字列をログサーバに送信するメソッドである。</div><div class=\"cap\">図3　UserDataクラスのソースコード（抜粋）</div><p>E氏は，図3のソースコードについて，次のように指摘した。</p><div class=\"ind\">・パスワードからハッシュ値を得るためのハッシュ関数が，表1の要件を満たしていない。</div><div class=\"ind\">・今後，メンテナンスなどで実行環境を変更した場合に，<span class=\"bk\">d</span>行目で<span class=\"bk\">e</span>が発生すると，25，26行目では，パスワードが平文でユーザーマスターテーブルに保存されてしまう。</div><div class=\"ind\">・<u>①システム運用担当者とシステム開発者が，要件でアクセスが禁止されている情報にアクセスできてしまう</u>。</div><div class=\"ind\">・利用するAPサーバの実装では，変数psObjの指すメモリ領域においてメモリリークが発生する可能性がある。</div><p>E氏の指摘を受け，システム開発者は，UserDataクラスのソースコードを修正した。修正後のUserDataクラスのソースコードを図4に示す。</p><pre class=\"fig\">（省略）//package宣言，import宣言など\n 1: public UserData(HttpServletRequest request) {\n 2:   this.userId = request.getParameter(&quot;userId&quot;);\n 3:   this.password = request.getParameter(&quot;password&quot;);\n    （省略）//入力値チェックなど\n 4:   try {\n 5:     MessageDigest mdObj = MessageDigest.getInstance(&quot;【f】&quot;);\n 6:     byte[] hashByte = mdObj.digest(this.password.getBytes());\n 7:     this.password = String.format(&quot;%x&quot;, new BigInteger(1, hashByte));\n 8:   } catch (NoSuchAlgorithmException e) {\n 9:     log.debug(&quot;error:&quot; + e);\n      //回復不能な例外発生\n10:     【g】;\n11:   }\n    （省略）\n12: }\n   //引数connはDBコネクションオブジェクトを示す。\n13: public void addUser(Connection conn) {\n14:   PreparedStatement psObj = null;\n15:   String sql = &quot;INSERT INTO USER_MASTER&quot; +\n16:                &quot;(USER_OID, USER_ID, PASSWORD, USER_NAME, ZIP_CODE&quot; +\n                   （省略）;\n17:   try {\n18:     psObj = conn.prepareStatement(sql);\n19:     psObj.setString(1, this.userOid);\n20:     psObj.setString(2, this.userId);\n21:     psObj.setString(3, this.password);\n      （省略）\n22:     UserData userMaskDataObj = this.maskUserData(this);\n      //次の2行はログサーバへのAPログの出力\n23:     log.debug(&quot;SQL:&quot; + sql);\n24:     log.debug(&quot;InsertData:&quot; + userMaskDataObj.toString());\n25:     psObj.execute();\n26:     conn.commit();\n27:   } catch (SQLException e) {\n      （省略）//例外処理\n28:   } 【h】 {\n29:     if (psObj != null) {\n30:       try {\n31:         psObj.close();\n32:       } catch (SQLException e) {\n          （省略）//例外処理\n33:       }\n34:     }\n35:   }\n    （省略）\n36: }\n37: private UserData maskUserData(UserData inUserData) {\n    （省略）//UserData内の重要情報を含む変数の値を*に置換する。\n38:   return userMaskDataObj;\n39: }\n（省略）</pre><div class=\"cap\">図4　修正後のUserDataクラスのソースコード（抜粋）</div><p>図4のソースコードについて，E氏は，セキュリティレビューを再度実施した。</p><p>E氏は，図4のソースコードでは，レインボーテーブル攻撃を受けたときに攻撃が成立してしまうので，図2の仕様及び<u>②図4のソースコードの6，7行目</u>を修正すべきであると指摘した。</p><p>A社は，E氏の指摘の対応を完了した。その後，テストを実施し，Web受注システムをリリースした。</p>"
+  }
+ ],
+ "questions": [
+  {
+   "head": "設問1",
+   "level": 1,
+   "prompt": "〔データ連携機能のセキュリティレビュー〕について答えよ。",
+   "inputs": []
+  },
+  {
+   "head": "(1)",
+   "level": 2,
+   "prompt": "本文中の<span class=\"bk\">a</span>に入れる適切な字句を，解答群の中から選び，記号で答えよ。<div class='opts'><span>ア　システム運用担当者</span><span>イ　システム運用担当者とシステム開発者</span><span>ウ　システム開発者</span><span>エ　システム開発者と重要情報取扱運用者</span><span>オ　重要情報取扱運用者</span></div>",
+   "inputs": [
+    {
+     "key": "a",
+     "label": "a",
+     "heading": "設問1(1) a",
+     "type": "select",
+     "points": 4,
+     "options": [
+      "ア",
+      "イ",
+      "ウ",
+      "エ",
+      "オ"
+     ],
+     "accept": [
+      "ア"
+     ],
+     "model": "ア"
+    }
+   ]
+  },
+  {
+   "head": "(2)",
+   "level": 2,
+   "prompt": "本文中の<span class=\"bk\">b</span>に入れる適切な所属グループを，表3中から選び答えよ。",
+   "inputs": [
+    {
+     "key": "b",
+     "label": "b",
+     "heading": "設問1(2) b",
+     "type": "select",
+     "points": 5,
+     "options": [
+      "root",
+      "operation",
+      "personal",
+      "develop"
+     ],
+     "accept": [
+      "personal"
+     ],
+     "model": "personal"
+    }
+   ]
+  },
+  {
+   "head": "(3)",
+   "level": 2,
+   "prompt": "本文中の<span class=\"bk\">c</span>に入れる適切なプログラムを，表4中から選び，No.列の番号で答えよ。",
+   "inputs": [
+    {
+     "key": "c",
+     "label": "c",
+     "heading": "設問1(3) c",
+     "type": "select",
+     "points": 4,
+     "options": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10"
+     ],
+     "accept": [
+      "4"
+     ],
+     "model": "4"
+    }
+   ]
+  },
+  {
+   "head": "設問2",
+   "level": 1,
+   "prompt": "〔ユーザー登録機能のセキュリティレビュー〕について答えよ。",
+   "inputs": []
+  },
+  {
+   "head": "(1)",
+   "level": 2,
+   "prompt": "本文中の<span class=\"bk\">d</span>に入れる適切な行番号を，図3中から選び，答えよ。",
+   "inputs": [
+    {
+     "key": "d",
+     "label": "d",
+     "heading": "設問2(1) d",
+     "type": "short",
+     "points": 4,
+     "accept": [
+      "5"
+     ],
+     "model": "5"
+    }
+   ]
+  },
+  {
+   "head": "(2)",
+   "level": 2,
+   "prompt": "本文中の<span class=\"bk\">e</span>に入れる適切な字句を答えよ。",
+   "inputs": [
+    {
+     "key": "e",
+     "label": "e",
+     "heading": "設問2(2) e",
+     "type": "short",
+     "points": 4,
+     "accept": [
+      "例外",
+      "NoSuchAlgorithmException"
+     ],
+     "model": "例外"
+    }
+   ]
+  },
+  {
+   "head": "(3)",
+   "level": 2,
+   "prompt": "本文中の下線①について，システム開発者がアクセスできてしまう情報を，図2中のユーザーマスターテーブルの列名で全て答えよ。また，その情報が出力される場所を，解答群の中から選び，記号で答えよ。（システム運用担当者の部分は出題不備により成立しない）<div class='opts'><span>ア　開発ログサーバのAPログを保存したテキストファイル</span><span>イ　本番APサーバの/sbinディレクトリ配下のバイナリファイル</span><span>ウ　本番APサーバの/var/dataディレクトリ配下のCSVファイル</span><span>エ　本番APサーバの/var/log/serverlogディレクトリ配下のテキストファイル</span><span>オ　本番ログサーバのAPログを保存したテキストファイル</span></div>",
+   "inputs": [
+    {
+     "key": "q2_3a",
+     "label": "情報",
+     "heading": "設問2(3) 情報",
+     "type": "long",
+     "points": 6,
+     "accept": [],
+     "model": "パスワード，氏名，住所，電話番号，メールアドレス"
+    },
+    {
+     "key": "q2_3b",
+     "label": "場所",
+     "heading": "設問2(3) 場所",
+     "type": "select",
+     "points": 3,
+     "options": [
+      "ア",
+      "イ",
+      "ウ",
+      "エ",
+      "オ"
+     ],
+     "accept": [
+      "オ"
+     ],
+     "model": "オ"
+    }
+   ]
+  },
+  {
+   "head": "(4)",
+   "level": 2,
+   "prompt": "図4中の<span class=\"bk\">f</span>に入れる適切な字句を答えよ。",
+   "inputs": [
+    {
+     "key": "f",
+     "label": "f",
+     "heading": "設問2(4) f",
+     "type": "short",
+     "points": 4,
+     "accept": [
+      "SHA-256",
+      "SHA-384",
+      "SHA-512",
+      "SHA256",
+      "SHA384",
+      "SHA512"
+     ],
+     "model": "SHA-256（SHA-384，SHA-512も可）"
+    }
+   ]
+  },
+  {
+   "head": "(5)",
+   "level": 2,
+   "prompt": "図4中の<span class=\"bk\">g</span>に入れる適切な処理を，ソースコード又は具体的な処理内容のいずれかで答えよ。",
+   "inputs": [
+    {
+     "key": "g",
+     "label": "g",
+     "heading": "設問2(5) g",
+     "type": "long",
+     "points": 6,
+     "accept": [],
+     "model": "throw new RuntimeException(e)（ランタイムエラーを例外としてthrowする。）"
+    }
+   ]
+  },
+  {
+   "head": "(6)",
+   "level": 2,
+   "prompt": "図4中の<span class=\"bk\">h</span>に入れる適切なソースコードを答えよ。",
+   "inputs": [
+    {
+     "key": "h",
+     "label": "h",
+     "heading": "設問2(6) h",
+     "type": "short",
+     "points": 4,
+     "accept": [
+      "finally"
+     ],
+     "model": "finally"
+    }
+   ]
+  },
+  {
+   "head": "(7)",
+   "level": 2,
+   "prompt": "本文中の下線②について，図4の6，7行目をどのように修正すればよいか。修正後の適切なソースコードを解答群の中から選び，記号で答えよ。ここで，変数saltには，addUserメソッドの呼出しごとに異なる32バイトの固定長文字列が入っているものとし，ユーザーマスターテーブルの定義に変更はないものとする。<div class='opts'><b>ア</b><pre class='fig'>byte[] hashByte = mdObj.digest((salt + this.password).getBytes());\nthis.password = salt + String.format(&quot;%x&quot;, new BigInteger(1, hashByte));</pre></div><div class='opts'><b>イ</b><pre class='fig'>byte[] hashByte = mdObj.digest((salt + this.password).getBytes());\nthis.password = String.format(&quot;%x&quot;, new BigInteger(1, hashByte));</pre></div><div class='opts'><b>ウ</b><pre class='fig'>byte[] hashByte = mdObj.digest(this.password.getBytes());\nbyte[] saltByte = mdObj.digest(salt.getBytes());\nthis.password = String.format(&quot;%x&quot;, new BigInteger(1, hashByte)) + String.format(&quot;%x&quot;, new BigInteger(1, saltByte));</pre></div><div class='opts'><b>エ</b><pre class='fig'>byte[] hashByte = mdObj.digest(this.password.getBytes());\nthis.password = salt + String.format(&quot;%x&quot;, new BigInteger(1, hashByte));</pre></div><div class='opts'><b>オ</b><pre class='fig'>byte[] hashByte = mdObj.digest(this.password.getBytes());\nthis.password = String.format(&quot;%x&quot;, new BigInteger(1, hashByte));\nbyte[] saltHashByte = mdObj.digest((salt + this.password).getBytes());\nthis.password = String.format(&quot;%x&quot;, new BigInteger(1, saltHashByte));</pre></div>",
+   "inputs": [
+    {
+     "key": "q2_7",
+     "label": "(7)",
+     "heading": "設問2(7)",
+     "type": "select",
+     "points": 6,
+     "options": [
+      "ア",
+      "イ",
+      "ウ",
+      "エ",
+      "オ"
+     ],
+     "accept": [
+      "ア"
+     ],
+     "model": "ア"
+    }
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "type": "text",
+   "tone": "note",
+   "text": "配点はIPA非公表のため推定（合計50点）"
+  },
+  {
+   "type": "notes",
+   "title": "出題趣旨（要約）",
+   "tone": "aim",
+   "items": [
+    "JavaとRDBMSのWebアプリ開発で、有識者のセキュリティレビューで不備が見つかることがある",
+    "本問はJavaとRDBMSで実装したWebアプリが題材",
+    "セキュアプログラミングの能力を問う"
+   ]
+  },
+  {
+   "type": "text",
+   "tone": "comment",
+   "text": "全体として正答率は平均的であった（講評）"
+  }
+ ],
+ "explanation": {
+  "intro": [
+   "出題趣旨：Webアプリの脆弱性対策を題材に、Linuxの権限設定とセキュアコーディングを問う（講評）",
+   "総評：全体の正答率は平均的（講評）",
+   "この問題の全体像：①ファイルの権限とグループで、誰が重要情報を読めるか → ②例外処理の不備でパスワードが平文で残る・ログに出る → ③ハッシュ関数・例外・finally・ソルトでの修正"
+  ],
+  "groups": [
+   {
+    "title": "設問1　データ連携機能",
+    "entries": [
+     {
+      "key": "a",
+      "blocks": [
+       {
+        "type": "notes",
+        "title": "根拠",
+        "tone": "reason",
+        "items": [
+         "batchappuserはoperationグループ",
+         "/var/dataは770＝同じグループの人が読める",
+         "operationグループは運用担当者"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "考え方",
+        "tone": "think",
+        "items": [
+         "運用担当者が重要情報を読めてしまう",
+         "運用担当者は重要情報にアクセスしてはならない"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "外せない要素",
+        "tone": "must",
+        "items": [
+         "ア（システム運用担当者）"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "よくある誤答",
+        "tone": "wrong",
+        "items": [
+         "ウ（開発者）：developグループで、このディレクトリは読めない"
+        ]
+       },
+       {
+        "type": "glossary",
+        "title": "用語",
+        "tone": "terms",
+        "terms": [
+         {
+          "term": "パーミッション770",
+          "desc": "所有者とグループは読み書き実行でき、その他は何もできない"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "key": "b",
+      "blocks": [
+       {
+        "type": "notes",
+        "title": "根拠",
+        "tone": "reason",
+        "items": [
+         "表3：重要情報を扱えるグループ"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "考え方",
+        "tone": "think",
+        "items": [
+         "batchappuserの所属をpersonalにする"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "外せない要素",
+        "tone": "must",
+        "items": [
+         "“personal”"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "よくある誤答",
+        "tone": "wrong",
+        "items": [
+         "operation：今と同じ"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "c",
+      "blocks": [
+       {
+        "type": "notes",
+        "title": "根拠",
+        "tone": "reason",
+        "items": [
+         "表4：注文データCSVを読み込むプログラム"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "考え方",
+        "tone": "think",
+        "items": [
+         "業務システム側の取込みがNo.4"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "外せない要素",
+        "tone": "must",
+        "items": [
+         "“4”"
+        ]
+       }
+      ]
+     }
+    ],
+    "after": [
+     {
+      "type": "notes",
+      "title": "講評（要約）",
+      "tone": "review",
+      "items": [
+       "講評で個別の言及なし"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "設問2　ユーザー登録機能",
+    "entries": [
+     {
+      "key": "d",
+      "blocks": [
+       {
+        "type": "notes",
+        "title": "根拠",
+        "tone": "reason",
+        "items": [
+         "図3：getInstanceがアルゴリズムを見つけられないと例外が起きる"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "考え方",
+        "tone": "think",
+        "items": [
+         "例外が起きる行＝5行目"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "外せない要素",
+        "tone": "must",
+        "items": [
+         "“5”"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "よくある誤答",
+        "tone": "wrong",
+        "items": [
+         "catchの行"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "e",
+      "blocks": [
+       {
+        "type": "notes",
+        "title": "根拠",
+        "tone": "reason",
+        "items": [
+         "catchでログを出すだけで処理が続く"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "考え方",
+        "tone": "think",
+        "items": [
+         "例外を握りつぶすとpasswordが平文のまま保存される"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "外せない要素",
+        "tone": "must",
+        "items": [
+         "“例外”"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "q2_3a",
+      "blocks": [
+       {
+        "type": "notes",
+        "title": "根拠",
+        "tone": "reason",
+        "items": [
+         "24行目：this.toString()をAPログに出す",
+         "toStringはユーザーマスターの全項目を出す",
+         "表1：重要情報"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "考え方",
+        "tone": "think",
+        "items": [
+         "重要情報のうち、ユーザーマスターの列を全部挙げる"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "外せない要素",
+        "tone": "must",
+        "items": [
+         "“パスワード・氏名・住所・電話番号・メールアドレス”"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "よくある誤答",
+        "tone": "wrong",
+        "items": [
+         "一部だけ挙げる（“全て”の指示）"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "q2_3b",
+      "blocks": [
+       {
+        "type": "notes",
+        "title": "根拠",
+        "tone": "reason",
+        "items": [
+         "APログは本番のログサーバに集められる",
+         "開発者は本番ログサーバにアクセスできる"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "考え方",
+        "tone": "think",
+        "items": [
+         "開発者が見られる場所"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "外せない要素",
+        "tone": "must",
+        "items": [
+         "オ"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "よくある誤答",
+        "tone": "wrong",
+        "items": [
+         "開発ログサーバ：本番のAPログは出ない"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "f",
+      "blocks": [
+       {
+        "type": "notes",
+        "title": "根拠",
+        "tone": "reason",
+        "items": [
+         "電子政府推奨暗号リストのハッシュ関数"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "考え方",
+        "tone": "think",
+        "items": [
+         "SHA-256以上"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "外せない要素",
+        "tone": "must",
+        "items": [
+         "“SHA-256”（SHA-384・SHA-512も可）"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "よくある誤答",
+        "tone": "wrong",
+        "items": [
+         "“SHA-1”：運用監視暗号リストで推奨ではない",
+         "“MD5”：脆弱"
+        ]
+       },
+       {
+        "type": "glossary",
+        "title": "用語",
+        "tone": "terms",
+        "terms": [
+         {
+          "term": "CRYPTREC暗号リスト",
+          "desc": "国が推奨する暗号の一覧。電子政府推奨・推奨候補・運用監視の3つ"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "key": "g",
+      "blocks": [
+       {
+        "type": "notes",
+        "title": "根拠",
+        "tone": "reason",
+        "items": [
+         "ハッシュ化できなければ、保存してはいけない",
+         "続けると平文で保存される"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "考え方",
+        "tone": "think",
+        "items": [
+         "例外を投げ直して処理を止める"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "外せない要素",
+        "tone": "must",
+        "items": [
+         "“throw new RuntimeException(e)”"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "よくある誤答",
+        "tone": "wrong",
+        "items": [
+         "“ログを出す”だけ：今と同じ（講評の誤答）",
+         "“return”だけ：呼出し元が失敗に気付かない"
+        ]
+       },
+       {
+        "type": "glossary",
+        "title": "用語",
+        "tone": "terms",
+        "terms": [
+         {
+          "term": "例外の握りつぶし",
+          "desc": "catchで何もせず処理を続けること。想定外の状態で処理が進み脆弱性になる"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "key": "h",
+      "blocks": [
+       {
+        "type": "notes",
+        "title": "根拠",
+        "tone": "reason",
+        "items": [
+         "closeは例外が起きても必ず実行したい"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "考え方",
+        "tone": "think",
+        "items": [
+         "必ず実行されるブロック＝finally"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "外せない要素",
+        "tone": "must",
+        "items": [
+         "“finally”"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "よくある誤答",
+        "tone": "wrong",
+        "items": [
+         "“catch”：例外が無いと実行されない"
+        ]
+       },
+       {
+        "type": "glossary",
+        "title": "用語",
+        "tone": "terms",
+        "terms": [
+         {
+          "term": "finally",
+          "desc": "例外の有無にかかわらず必ず実行されるブロック。リソース解放に使う"
+         },
+         {
+          "term": "リソースリーク",
+          "desc": "使い終わったリソースを解放せず、メモリなどが減っていくこと"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "key": "q2_7",
+      "blocks": [
+       {
+        "type": "notes",
+        "title": "根拠",
+        "tone": "reason",
+        "items": [
+         "saltは呼出しごとに違う32バイト",
+         "テーブル定義は変えない＝saltを保存する列が無い"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "考え方",
+        "tone": "think",
+        "items": [
+         "salt＋パスワードをハッシュ化",
+         "saltをハッシュ値の前に付けて同じ列に保存",
+         "検証時は先頭32バイトを取り出して使う"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "外せない要素",
+        "tone": "must",
+        "items": [
+         "ア"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "よくある誤答",
+        "tone": "wrong",
+        "items": [
+         "saltを保存しない選択肢：検証できない",
+         "パスワードの後にsaltを連結して保存：取り出し位置が合わない"
+        ]
+       },
+       {
+        "type": "glossary",
+        "title": "用語",
+        "tone": "terms",
+        "terms": [
+         {
+          "term": "ソルト",
+          "desc": "ハッシュ化の前にパスワードへ足すランダム値。同じパスワードでも別のハッシュ値になり、レインボーテーブル攻撃を防ぐ"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "after": [
+     {
+      "type": "notes",
+      "title": "講評（要約）",
+      "tone": "review",
+      "items": [
+       "(5)は正答率が低い",
+       "多かった誤答：Javaの例外処理の仕様を理解していない",
+       "IPAの指摘：例外発生時の動作は脆弱性につながりやすい",
+       "IPAが求めていたこと：適切な例外処理はセキュアコーディングの基本",
+       "(6)は正答率がやや低い",
+       "IPAの指摘：例外が起きても必ず実行する仕組みがあり、リソースリークを防ぐのに重要"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

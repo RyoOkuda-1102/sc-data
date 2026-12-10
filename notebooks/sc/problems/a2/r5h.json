@@ -1,0 +1,4775 @@
+[
+ {
+  "set": "r5h",
+  "no": 1,
+  "title": "CRYPTREC暗号リスト",
+  "source": "令和5年春期 午前Ⅱ 問1",
+  "stem": [
+   {
+    "type": "html",
+    "html": "デジタル庁，総務省及び経済産業省が策定した&quot;電子政府における調達のために参照すべき暗号のリスト(CRYPTREC暗号リスト)&quot;に関する記述のうち，適切なものはどれか。"
+   }
+  ],
+  "choice": {
+   "layout": "list",
+   "options": [
+    {
+     "label": "ア",
+     "html": "CRYPTREC暗号リストにある運用監視暗号リストとは，運用監視システムにおける利用実績が十分であると判断され，電子政府において利用を推奨する暗号技術のリストである。"
+    },
+    {
+     "label": "イ",
+     "html": "CRYPTREC暗号リストにある証明書失効リストとは，政府共用認証局が公開している，危殆化した暗号技術のリストである。"
+    },
+    {
+     "label": "ウ",
+     "html": "CRYPTREC暗号リストにある推奨候補暗号リストとは，安全性及び実装性能が確認され，今後，電子政府推奨暗号リストに掲載される可能性がある暗号技術のリストである。"
+    },
+    {
+     "label": "エ",
+     "html": "CRYPTREC暗号リストにある電子政府推奨暗号リストとは，互換性維持目的に限った継続利用を推奨する暗号技術のリストである。"
+    }
+   ],
+   "answer": "ウ"
+  },
+  "hint": {
+   "title": "ヒント（問題の要点・図・用語の解説）",
+   "blocks": [
+    {
+     "type": "section",
+     "title": "問題の要点",
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "3つのリストの定義の入れ替えに注意"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "section",
+     "title": "図",
+     "blocks": [
+      {
+       "type": "figure",
+       "html": "<div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:14px;min-width:100%\"><thead><tr><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\">リスト</th><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\">中身</th></tr></thead><tbody><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">電子政府推奨暗号リスト</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">利用を推奨</td></tr><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">推奨候補暗号リスト</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">今後推奨されうる</td></tr><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">運用監視暗号リスト</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">互換性維持のため利用を容認</td></tr></tbody></table></div>"
+      }
+     ]
+    },
+    {
+     "type": "section",
+     "title": "用語の解説（基礎から順に）",
+     "blocks": [
+      {
+       "type": "terms",
+       "terms": [
+        {
+         "term": "CRYPTREC",
+         "reading": "クリプトレック",
+         "lines": [
+          "暗号の評価",
+          "Cryptography Research and Evaluation Committees（暗号技術検討会など）",
+          "電子政府で使う暗号を評価する国のプロジェクト",
+          "CRYPTREC暗号リストを公開",
+          "試験：3つのリストの区別が問われる"
+         ]
+        },
+        {
+         "term": "電子政府推奨暗号リスト",
+         "lines": [
+          "暗号の評価",
+          "e-Government Recommended Ciphers List（電子政府推奨暗号リスト）",
+          "安全性と実装性能が確認され利用を推奨する暗号",
+          "試験：推奨＝これ"
+         ]
+        },
+        {
+         "term": "推奨候補暗号リスト",
+         "lines": [
+          "暗号の評価",
+          "Candidate Recommended Ciphers List（推奨候補暗号リスト）",
+          "安全性と実装性能が確認され、今後推奨リストに入りうる暗号",
+          "試験：将来の推奨候補"
+         ]
+        },
+        {
+         "term": "運用監視暗号リスト",
+         "lines": [
+          "暗号の評価",
+          "Monitored Ciphers List（運用監視暗号リスト）",
+          "解読の危険が高まったが互換性のため利用を認める暗号",
+          "試験：互換性維持目的の継続利用"
+         ]
+        },
+        {
+         "term": "危殆化",
+         "lines": [
+          "暗号の評価",
+          "Compromise（安全性が損なわれること）",
+          "暗号の安全性が下がり使えなくなること",
+          "例：計算機の性能向上で解読可能に",
+          "試験：危殆化した暗号は使わない"
+         ]
+        },
+        {
+         "term": "CRL",
+         "lines": [
+          "関連",
+          "Certificate Revocation List（証明書失効リスト）",
+          "有効期限内に失効した証明書の一覧",
+          "シリアル番号で記載する",
+          "CAが公開する",
+          "試験：期限切れではなく失効を載せる"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "explanation": [
+   {
+    "type": "list",
+    "items": [
+     "推奨候補暗号リスト＝将来の推奨候補"
+    ]
+   },
+   {
+    "type": "section",
+    "title": "正解（ウ）の理由",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "安全性・実装性能が確認済み",
+       "今後推奨リストに載る可能性がある"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "他の選択肢が違う理由",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       {
+        "html": "ア",
+        "children": [
+         "運用監視＝互換性維持のための継続利用"
+        ]
+       },
+       {
+        "html": "イ",
+        "children": [
+         "CRLは証明書の失効リスト",
+         "CRYPTRECのリストではない"
+        ]
+       },
+       {
+        "html": "エ",
+        "children": [
+         "これは運用監視暗号リストの説明"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "覚えどころ",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "推奨／推奨候補／運用監視の3つ"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "set": "r5h",
+  "no": 2,
+  "title": "Pass the Hash",
+  "source": "令和5年春期 午前Ⅱ 問2",
+  "stem": [
+   {
+    "type": "html",
+    "html": "Pass the Hash攻撃はどれか。"
+   }
+  ],
+  "choice": {
+   "layout": "list",
+   "options": [
+    {
+     "label": "ア",
+     "html": "パスワードのハッシュ値から導出された平文パスワードを使ってログインする。"
+    },
+    {
+     "label": "イ",
+     "html": "パスワードのハッシュ値だけでログインできる仕組みを悪用してログインする。"
+    },
+    {
+     "label": "ウ",
+     "html": "パスワードを固定し，利用者IDの文字列のハッシュ化を繰り返しながら様々な利用者IDを試してログインする。"
+    },
+    {
+     "label": "エ",
+     "html": "ハッシュ化されずに保存されている平文パスワードを使ってログインする。"
+    }
+   ],
+   "answer": "イ"
+  },
+  "hint": {
+   "title": "ヒント（問題の要点・図・用語の解説）",
+   "blocks": [
+    {
+     "type": "section",
+     "title": "問題の要点",
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Pass＝渡す"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "section",
+     "title": "図",
+     "blocks": [
+      {
+       "type": "figure",
+       "html": "<svg viewBox=\"0 0 640 258\" width=\"100%\" role=\"img\" aria-label=\"侵入したPCからハッシュ値を盗む、① ハッシュ値で認証、② ログイン成功\" style=\"max-width:640px;display:block\"><defs><marker id=\"r5s2-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.6\"/></marker></defs><rect x=\"65\" y=\"10\" width=\"190\" height=\"40\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"160\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">攻撃者</text><line x1=\"160\" y1=\"50\" x2=\"160\" y2=\"248\" stroke=\"var(--bd)\" stroke-dasharray=\"4 4\"/><rect x=\"385\" y=\"10\" width=\"190\" height=\"40\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"480\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">サーバ</text><line x1=\"480\" y1=\"50\" x2=\"480\" y2=\"248\" stroke=\"var(--bd)\" stroke-dasharray=\"4 4\"/><text x=\"160\" y=\"90\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--red)\">侵入したPCからハッシュ値を盗む</text><text x=\"320\" y=\"140\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\">① ハッシュ値で認証</text><line x1=\"162\" y1=\"152\" x2=\"476\" y2=\"152\" stroke=\"var(--red)\" stroke-width=\"2.2\" marker-end=\"url(#r5s2-a)\"/><text x=\"320\" y=\"196\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\">② ログイン成功</text><line x1=\"478\" y1=\"208\" x2=\"164\" y2=\"208\" stroke=\"var(--red)\" stroke-width=\"2.2\" marker-end=\"url(#r5s2-a)\"/></svg>"
+      }
+     ]
+    },
+    {
+     "type": "section",
+     "title": "用語の解説（基礎から順に）",
+     "blocks": [
+      {
+       "type": "terms",
+       "terms": [
+        {
+         "term": "ハッシュ関数",
+         "lines": [
+          "基本",
+          "Hash function（要約関数）",
+          "データから固定長の値を作る関数",
+          "元に戻せない",
+          "例：SHA-256",
+          "試験：改ざん検知・署名に使う"
+         ]
+        },
+        {
+         "term": "認証",
+         "lines": [
+          "基本",
+          "Authentication（本人確認）",
+          "相手が本人かを確かめること",
+          "例：パスワード、指紋",
+          "試験：認可とは別の段階"
+         ]
+        },
+        {
+         "term": "Pass the Hash攻撃",
+         "reading": "パス・ザ・ハッシュ攻撃",
+         "lines": [
+          "攻撃",
+          "Pass the Hash（ハッシュを渡す）攻撃",
+          "盗んだパスワードのハッシュ値でそのままログインする攻撃",
+          "平文パスワードは不要",
+          "試験：ハッシュ値だけで認証できる仕組みを悪用"
+         ]
+        },
+        {
+         "term": "パスワードリスト攻撃",
+         "lines": [
+          "攻撃",
+          "list-based attack／リスト型攻撃",
+          "流出したIDとパスワードを使う",
+          "他サイトへのログインを試す",
+          "試験：原因はパスワードの使い回し",
+          "試験：対策：使い回し禁止・多要素認証"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "explanation": [
+   {
+    "type": "list",
+    "items": [
+     "ハッシュ値そのものを渡して認証させる",
+     "平文パスワードは不要"
+    ]
+   },
+   {
+    "type": "section",
+    "title": "正解（イ）の理由",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "一部の認証方式はハッシュ値で照合する",
+       "ハッシュ値を盗めば平文を知らなくても通る"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "他の選択肢が違う理由",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       {
+        "html": "ア",
+        "children": [
+         "ハッシュ値を解読する攻撃（Pass the Hashではない）"
+        ]
+       },
+       {
+        "html": "ウ",
+        "children": [
+         "逆総当たりに近い攻撃"
+        ]
+       },
+       {
+        "html": "エ",
+        "children": [
+         "平文保存の不備を突く攻撃"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "覚えどころ",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "Pass the Hash＝ハッシュ値でそのままログイン"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "set": "r5h",
+  "no": 3,
+  "title": "SAML認証の流れ",
+  "source": "令和5年春期 午前Ⅱ 問3",
+  "stem": [
+   {
+    "type": "html",
+    "html": "シングルサインオンの実装方式の一つであるSAML認証の流れとして，適切なものはどれか。"
+   }
+  ],
+  "choice": {
+   "layout": "list",
+   "options": [
+    {
+     "label": "ア",
+     "html": "IdP(Identity Provider)が利用者認証を行い，認証成功後に発行されるアサーションをSP(Service Provider)が検証し、問題がなければクライアントがSPにアクセスする。"
+    },
+    {
+     "label": "イ",
+     "html": "Webサーバに導入されたエージェントが認証サーバと連携して利用者認証を行い，クライアントは認証成功後に利用者に発行されるcookieを使用してSPにアクセスする。"
+    },
+    {
+     "label": "ウ",
+     "html": "認証サーバはKerberosプロトコルを使って利用者認証を行い，クライアントは認証成功後に発行されるチケットを使用してSPにアクセスする。"
+    },
+    {
+     "label": "エ",
+     "html": "リバースプロキシで利用者認証が行われ，クライアントは認証成功後にリバースプロキシ経由でSPにアクセスする。"
+    }
+   ],
+   "answer": "ア"
+  },
+  "hint": {
+   "title": "ヒント（問題の要点・図・用語の解説）",
+   "blocks": [
+    {
+     "type": "section",
+     "title": "問題の要点",
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "SSOの方式ごとの流れ"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "section",
+     "title": "図",
+     "blocks": [
+      {
+       "type": "figure",
+       "html": "<svg viewBox=\"0 0 640 370\" width=\"100%\" role=\"img\" aria-label=\"① アクセス、② IdPへ誘導、③ ログイン、④ アサーション、⑤ アサーションを提示→検証\" style=\"max-width:640px;display:block\"><defs><marker id=\"r5s3-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.6\"/></marker></defs><rect x=\"12\" y=\"10\" width=\"190\" height=\"40\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"107\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">利用者</text><line x1=\"107\" y1=\"50\" x2=\"107\" y2=\"360\" stroke=\"var(--bd)\" stroke-dasharray=\"4 4\"/><rect x=\"225\" y=\"10\" width=\"190\" height=\"40\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"320\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">IdP</text><line x1=\"320\" y1=\"50\" x2=\"320\" y2=\"360\" stroke=\"var(--bd)\" stroke-dasharray=\"4 4\"/><rect x=\"438\" y=\"10\" width=\"190\" height=\"40\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"533\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">SP</text><line x1=\"533\" y1=\"50\" x2=\"533\" y2=\"360\" stroke=\"var(--bd)\" stroke-dasharray=\"4 4\"/><text x=\"320\" y=\"84\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\">① アクセス</text><line x1=\"109\" y1=\"96\" x2=\"529\" y2=\"96\" stroke=\"var(--blue)\" stroke-width=\"2.2\" marker-end=\"url(#r5s3-a)\"/><text x=\"320\" y=\"140\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\">② IdPへ誘導</text><line x1=\"531\" y1=\"152\" x2=\"111\" y2=\"152\" stroke=\"var(--blue)\" stroke-width=\"2.2\" marker-end=\"url(#r5s3-a)\"/><text x=\"213\" y=\"196\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\">③ ログイン</text><line x1=\"109\" y1=\"208\" x2=\"316\" y2=\"208\" stroke=\"var(--blue)\" stroke-width=\"2.2\" marker-end=\"url(#r5s3-a)\"/><text x=\"213\" y=\"252\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\">④ アサーション</text><line x1=\"318\" y1=\"264\" x2=\"111\" y2=\"264\" stroke=\"var(--blue)\" stroke-width=\"2.2\" marker-end=\"url(#r5s3-a)\"/><text x=\"320\" y=\"308\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\">⑤ アサーションを提示→検証</text><line x1=\"109\" y1=\"320\" x2=\"529\" y2=\"320\" stroke=\"var(--blue)\" stroke-width=\"2.2\" marker-end=\"url(#r5s3-a)\"/></svg>"
+      }
+     ]
+    },
+    {
+     "type": "section",
+     "title": "用語の解説（基礎から順に）",
+     "blocks": [
+      {
+       "type": "terms",
+       "terms": [
+        {
+         "term": "SAML",
+         "reading": "サムル",
+         "lines": [
+          "SAML",
+          "Security Assertion Markup Language（セキュリティ表明マークアップ言語）",
+          "認証結果をXMLでやり取りする規格",
+          "IdPが発行し、各サービスが信頼する",
+          "試験：ドメインをまたぐSSOに使う",
+          "試験：利用者IDを自動生成はしない"
+         ]
+        },
+        {
+         "term": "IdP",
+         "lines": [
+          "SAML",
+          "Identity Provider（認証情報の提供者）",
+          "利用者の認証を担当するサービス",
+          "例：Googleでログイン",
+          "他のサービスに認証結果を渡す",
+          "試験：SSO・SAML・OIDCの中心"
+         ]
+        },
+        {
+         "term": "SP",
+         "lines": [
+          "SAML",
+          "Service Provider（サービス提供者）",
+          "利用者が使いたいサービス側",
+          "IdPの認証結果を信頼する",
+          "試験：SAMLでアサーションを検証"
+         ]
+        },
+        {
+         "term": "アサーション",
+         "lines": [
+          "SAML",
+          "Assertion（表明）",
+          "IdPが出す認証結果の証明書類",
+          "SAMLではXMLで書く",
+          "試験：SPが検証してアクセスを許す"
+         ]
+        },
+        {
+         "term": "シングルサインオン",
+         "lines": [
+          "他のSSO方式",
+          "SSO：Single Sign-On（一度のログイン）",
+          "1回のログインで複数システムを使える仕組み",
+          "パスワード管理の手間が減る",
+          "試験：方式：SAML、エージェント、リバースプロキシ、代理認証"
+         ]
+        },
+        {
+         "term": "エージェント方式",
+         "lines": [
+          "他のSSO方式",
+          "Agent（代理プログラム）方式",
+          "各サーバにSSO用の部品を入れる方式",
+          "部品が認証状態を確認する",
+          "試験：サーバ側の改修が必要"
+         ]
+        },
+        {
+         "term": "Kerberos",
+         "reading": "ケルベロス",
+         "lines": [
+          "他のSSO方式",
+          "Kerberos（ケルベロス。認証方式の名前）",
+          "チケットを使う認証方式",
+          "認証サーバが発行したチケットで各サーバを使う",
+          "試験：チケット＝Kerberos"
+         ]
+        },
+        {
+         "term": "リバースプロキシ方式",
+         "lines": [
+          "他のSSO方式",
+          "Reverse proxy（逆向きの代理サーバ）方式",
+          "サーバの手前の中継サーバで認証する方式",
+          "全通信がこの中継サーバを通る",
+          "試験：通信が集中→負荷・単一障害点"
+         ]
+        },
+        {
+         "term": "Cookie",
+         "reading": "クッキー",
+         "lines": [
+          "他のSSO方式",
+          "Cookie（クッキー）",
+          "ブラウザに保存する小さなデータ",
+          "例：ログイン状態の保持",
+          "試験：属性で安全性を高める"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "explanation": [
+   {
+    "type": "list",
+    "items": [
+     "IdPが認証しアサーションを発行",
+     "SPが検証してアクセスを許す"
+    ]
+   },
+   {
+    "type": "section",
+    "title": "正解（ア）の理由",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "認証はIdPに任せる",
+       "SPはアサーションの署名を検証する"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "他の選択肢が違う理由",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       {
+        "html": "イ",
+        "children": [
+         "エージェント方式"
+        ]
+       },
+       {
+        "html": "ウ",
+        "children": [
+         "Kerberos方式"
+        ]
+       },
+       {
+        "html": "エ",
+        "children": [
+         "リバースプロキシ方式"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "覚えどころ",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "SAML：IdP→アサーション→SP"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "set": "r5h",
+  "no": 4,
+  "title": "衝突発見困難性",
+  "source": "令和5年春期 午前Ⅱ 問4",
+  "stem": [
+   {
+    "type": "html",
+    "html": "ハッシュ関数の性質の一つである衝突発見困難性に関する記述のうち，適切なものはどれか。"
+   }
+  ],
+  "choice": {
+   "layout": "list",
+   "options": [
+    {
+     "label": "ア",
+     "html": "SHA-256の衝突発見困難性を示す，ハッシュ値が一致する二つの元のメッセージの発見に要する最大の計算量は，256の2乗である。"
+    },
+    {
+     "label": "イ",
+     "html": "SHA-256の衝突発見困難性を示す，ハッシュ値の元のメッセージの発見に要する最大の計算量は，2の256乗である。"
+    },
+    {
+     "label": "ウ",
+     "html": "衝突発見困難性とは，ハッシュ値が与えられたときに，元のメッセージの発見に要する計算量が大きいことによる，発見の困難性のことである。"
+    },
+    {
+     "label": "エ",
+     "html": "衝突発見困難性とは，ハッシュ値が一致する二つの元のメッセージの発見に要する計算量が大きいことによる，発見の困難性のことである。"
+    }
+   ],
+   "answer": "エ"
+  },
+  "hint": {
+   "title": "ヒント（問題の要点・図・用語の解説）",
+   "blocks": [
+    {
+     "type": "section",
+     "title": "問題の要点",
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "衝突と原像の区別"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "section",
+     "title": "図",
+     "blocks": [
+      {
+       "type": "figure",
+       "html": "<div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:14px;min-width:100%\"><thead><tr><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\">性質</th><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\">探すもの</th><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\">SHA-256の目安</th></tr></thead><tbody><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">衝突発見困難性</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">同じ値になる2つの元</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">約2の128乗</td></tr><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">原像計算困難性</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">値から元の1つ</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">約2の256乗</td></tr></tbody></table></div>"
+      }
+     ]
+    },
+    {
+     "type": "section",
+     "title": "用語の解説（基礎から順に）",
+     "blocks": [
+      {
+       "type": "terms",
+       "terms": [
+        {
+         "term": "ハッシュ関数",
+         "lines": [
+          "ハッシュ",
+          "Hash function（要約関数）",
+          "データから固定長の値を作る関数",
+          "元に戻せない",
+          "例：SHA-256",
+          "試験：改ざん検知・署名に使う"
+         ]
+        },
+        {
+         "term": "SHA-256",
+         "reading": "シャー256",
+         "lines": [
+          "ハッシュ",
+          "Secure Hash Algorithm 256（256ビットの安全なハッシュ）",
+          "256ビットのハッシュ値を出す関数",
+          "試験：衝突探索は誕生日攻撃で約2の128乗"
+         ]
+        },
+        {
+         "term": "衝突発見困難性",
+         "lines": [
+          "性質",
+          "Collision resistance（衝突しにくさ）",
+          "同じハッシュ値になる2つのメッセージを見つけるのが難しい性質",
+          "試験：2つの元を探す＝衝突",
+          "試験：SHA-256では約2の128乗の計算量"
+         ]
+        },
+        {
+         "term": "原像計算困難性",
+         "lines": [
+          "性質",
+          "Preimage resistance（一方向性）",
+          "ハッシュ値から元のメッセージを求めるのが難しい性質",
+          "試験：1つのハッシュ値から元を探す＝原像"
+         ]
+        },
+        {
+         "term": "誕生日攻撃",
+         "lines": [
+          "性質",
+          "Birthday attack（誕生日のパラドックスを使う攻撃）",
+          "衝突を総当たりより少ない計算で見つける方法",
+          "nビットなら約2のn/2乗",
+          "試験：衝突発見の計算量の根拠"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "explanation": [
+   {
+    "type": "list",
+    "items": [
+     "衝突＝同じハッシュ値の2つのメッセージ",
+     "見つけるのが難しい性質"
+    ]
+   },
+   {
+    "type": "section",
+    "title": "正解（エ）の理由",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "2つの元が衝突する＝同じ値になる",
+       "それを見つけにくい性質"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "他の選択肢が違う理由",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       {
+        "html": "ア",
+        "children": [
+         "256の2乗ではない（約2の128乗）"
+        ]
+       },
+       {
+        "html": "イ",
+        "children": [
+         "元を探すのは原像の話"
+        ]
+       },
+       {
+        "html": "ウ",
+        "children": [
+         "これは原像計算困難性の定義"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "覚えどころ",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "衝突＝2つ、原像＝1つの値から元"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "set": "r5h",
+  "no": 5,
+  "title": "カミンスキー攻撃",
+  "source": "令和5年春期 午前Ⅱ 問5",
+  "stem": [
+   {
+    "type": "html",
+    "html": "DNSに対するカミンスキー攻撃(Kaminsky&#x27;s attack)への対策はどれか。"
+   }
+  ],
+  "choice": {
+   "layout": "list",
+   "options": [
+    {
+     "label": "ア",
+     "html": "DNSキャッシュサーバと権威DNSサーバとの計2台の冗長構成とすることによって，過負荷によるサーバダウンのリスクを大幅に低減させる。"
+    },
+    {
+     "label": "イ",
+     "html": "SPF(Sender Policy Framework)を用いてDNSリソースレコードを認証することによって，電子メールの送信元ドメインが詐称されていないかどうかを確認する。"
+    },
+    {
+     "label": "ウ",
+     "html": "問合せ時の送信元ポート番号をランダム化することによって，DNSキャッシュサーバに偽の情報がキャッシュされる確率を大幅に低減させる。"
+    },
+    {
+     "label": "エ",
+     "html": "プレースホルダを用いたエスケープ処理を行うことによって，不正なSQL構文によるDNSリソースレコードの書換えを防ぐ。"
+    }
+   ],
+   "answer": "ウ"
+  },
+  "hint": {
+   "title": "ヒント（問題の要点・図・用語の解説）",
+   "blocks": [
+    {
+     "type": "section",
+     "title": "問題の要点",
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "攻撃の仕組みから対策を考える"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "section",
+     "title": "図",
+     "blocks": [
+      {
+       "type": "figure",
+       "html": "<svg viewBox=\"0 0 640 314\" width=\"100%\" role=\"img\" aria-label=\"① 存在しない名前を大量に問合せ、② 問合せ（ID・ポート番号つき）、③ 偽の応答を大量に送る、IDとポートが合えば偽情報を保存\" style=\"max-width:640px;display:block\"><defs><marker id=\"r5s5-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.6\"/></marker></defs><rect x=\"12\" y=\"10\" width=\"190\" height=\"40\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"107\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">攻撃者</text><line x1=\"107\" y1=\"50\" x2=\"107\" y2=\"304\" stroke=\"var(--bd)\" stroke-dasharray=\"4 4\"/><rect x=\"225\" y=\"10\" width=\"190\" height=\"40\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"320\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">キャッシュDNSサーバ</text><line x1=\"320\" y1=\"50\" x2=\"320\" y2=\"304\" stroke=\"var(--bd)\" stroke-dasharray=\"4 4\"/><rect x=\"438\" y=\"10\" width=\"190\" height=\"40\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"533\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">権威DNSサーバ</text><line x1=\"533\" y1=\"50\" x2=\"533\" y2=\"304\" stroke=\"var(--bd)\" stroke-dasharray=\"4 4\"/><text x=\"213\" y=\"84\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\">① 存在しない名前を大量に問合せ</text><line x1=\"109\" y1=\"96\" x2=\"316\" y2=\"96\" stroke=\"var(--red)\" stroke-width=\"2.2\" marker-end=\"url(#r5s5-a)\"/><text x=\"427\" y=\"140\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\">② 問合せ（ID・ポート番号つき）</text><line x1=\"322\" y1=\"152\" x2=\"529\" y2=\"152\" stroke=\"var(--blue)\" stroke-width=\"2.2\" marker-end=\"url(#r5s5-a)\"/><text x=\"213\" y=\"196\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\">③ 偽の応答を大量に送る</text><line x1=\"109\" y1=\"208\" x2=\"316\" y2=\"208\" stroke=\"var(--red)\" stroke-width=\"2.2\" marker-end=\"url(#r5s5-a)\"/><text x=\"320\" y=\"258\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--red)\">IDとポートが合えば偽情報を保存</text></svg>"
+      }
+     ]
+    },
+    {
+     "type": "section",
+     "title": "用語の解説（基礎から順に）",
+     "blocks": [
+      {
+       "type": "terms",
+       "terms": [
+        {
+         "term": "DNS",
+         "lines": [
+          "DNS",
+          "Domain Name System（ドメイン名の仕組み）",
+          "ドメイン名とIPアドレスを対応させる仕組み",
+          "例：example.com→192.0.2.1",
+          "試験：SPF・DKIM・DMARCの情報もDNSに置く"
+         ]
+        },
+        {
+         "term": "キャッシュDNSサーバ",
+         "lines": [
+          "DNS",
+          "Caching DNS server（問合せ結果を覚えるDNSサーバ）",
+          "利用者の代わりに問い合わせ結果を保存して答えるサーバ",
+          "試験：ポイズニングの標的"
+         ]
+        },
+        {
+         "term": "権威DNSサーバ",
+         "lines": [
+          "DNS",
+          "Authoritative DNS server（正式な管理DNSサーバ）",
+          "ドメインの情報を持ち答えるサーバ",
+          "試験：DNSSECでは署名する側"
+         ]
+        },
+        {
+         "term": "リソースレコード",
+         "lines": [
+          "DNS",
+          "Resource record（DNSの登録情報）",
+          "DNSに登録する1件の情報",
+          "例：Aレコード、MXレコード",
+          "試験：DNSSECで署名される"
+         ]
+        },
+        {
+         "term": "DNSキャッシュポイズニング",
+         "lines": [
+          "攻撃と対策",
+          "DNS cache poisoning（DNSキャッシュの汚染）",
+          "キャッシュDNSサーバに偽の情報を覚えさせる攻撃",
+          "利用者を偽サイトへ誘導する",
+          "試験：カミンスキー攻撃はその強力な手法"
+         ]
+        },
+        {
+         "term": "カミンスキー攻撃",
+         "lines": [
+          "攻撃と対策",
+          "Kaminsky&#x27;s attack（カミンスキー氏が示した攻撃）",
+          "存在しない名前を大量に問い合わせて偽の応答を混ぜる攻撃",
+          "キャッシュDNSサーバに偽情報を覚えさせる",
+          "試験：対策：送信元ポート番号のランダム化、DNSSEC"
+         ]
+        },
+        {
+         "term": "ソースポートランダム化",
+         "lines": [
+          "攻撃と対策",
+          "Source port randomization（送信元ポートの乱数化）",
+          "問合せの送信元ポート番号を毎回ランダムにする",
+          "偽応答が当たる確率を下げる",
+          "試験：カミンスキー攻撃の対策"
+         ]
+        },
+        {
+         "term": "DNSSEC",
+         "reading": "ディーエヌエスセック",
+         "lines": [
+          "攻撃と対策",
+          "DNS Security Extensions（DNSセキュリティ拡張）",
+          "DNSの応答にデジタル署名を付ける仕組み",
+          "リゾルバが署名を検証する",
+          "試験：暗号化はしない。改ざん検知"
+         ]
+        },
+        {
+         "term": "SPF",
+         "lines": [
+          "Sender Policy Framework（送信者ポリシーの枠組み）",
+          "送信を許すサーバのIPをDNSに公開する方式",
+          "受信側が送信元IPと照合",
+          "試験：IPアドレスで確認"
+         ]
+        },
+        {
+         "term": "プレースホルダ",
+         "lines": [
+          "Placeholder（あとで値を入れる場所）",
+          "SQL文の形を先に決め、値は後から安全に入れる仕組み",
+          "入力がSQL文として解釈されない",
+          "試験：SQLインジェクションの根本対策"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "explanation": [
+   {
+    "type": "list",
+    "items": [
+     "送信元ポートをランダムにすると",
+     "偽応答が当たりにくくなる"
+    ]
+   },
+   {
+    "type": "section",
+    "title": "正解（ウ）の理由",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "偽応答はIDとポート番号の一致が必要",
+       "ポートもランダムなら当てる組合せが激増"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "他の選択肢が違う理由",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       {
+        "html": "ア",
+        "children": [
+         "冗長化は過負荷対策"
+        ]
+       },
+       {
+        "html": "イ",
+        "children": [
+         "SPFはメールの送信元確認"
+        ]
+       },
+       {
+        "html": "エ",
+        "children": [
+         "SQLインジェクション対策"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "覚えどころ",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "カミンスキー攻撃対策：ポートのランダム化、DNSSEC"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "set": "r5h",
+  "no": 6,
+  "title": "デジタル証明書",
+  "source": "令和5年春期 午前Ⅱ 問6",
+  "stem": [
+   {
+    "type": "html",
+    "html": "デジタル証明書に関する記述のうち，適切なものはどれか。"
+   }
+  ],
+  "choice": {
+   "layout": "list",
+   "options": [
+    {
+     "label": "ア",
+     "html": "S/MIMEやTLSで利用するデジタル証明書の規格は，ITU-T X.400で標準化されている。"
+    },
+    {
+     "label": "イ",
+     "html": "TLSにおいて，デジタル証明書は，通信データの暗号化のための鍵交換や通信相手の認証に利用されている。"
+    },
+    {
+     "label": "ウ",
+     "html": "認証局が発行するデジタル証明書は，申請者の秘密鍵に対して認証局がデジタル署名したものである。"
+    },
+    {
+     "label": "エ",
+     "html": "ルート認証局は，下位の認証局の公開鍵にルート認証局の公開鍵でデジタル署名したデジタル証明書を発行する。"
+    }
+   ],
+   "answer": "イ"
+  },
+  "hint": {
+   "title": "ヒント（問題の要点・図・用語の解説）",
+   "blocks": [
+    {
+     "type": "section",
+     "title": "問題の要点",
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "鍵と規格の取り違えに注意"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "section",
+     "title": "図",
+     "blocks": [
+      {
+       "type": "figure",
+       "html": "<svg viewBox=\"0 0 640 76\" width=\"100%\" role=\"img\" aria-label=\"ルート認証局 自分の秘密鍵で署名 中間認証局の証明書  サーバ証明書 サーバの公開鍵入り\" style=\"max-width:640px;display:block\"><defs><marker id=\"r5s6-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.6\"/></marker></defs><rect x=\"10\" y=\"10\" width=\"180\" height=\"56\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"100\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">ルート認証局</text><text x=\"100\" y=\"54\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mu)\">自分の秘密鍵で署名</text><rect x=\"230\" y=\"10\" width=\"180\" height=\"56\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"320\" y=\"43\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">中間認証局の証明書</text><rect x=\"450\" y=\"10\" width=\"180\" height=\"56\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"540\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">サーバ証明書</text><text x=\"540\" y=\"54\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mu)\">サーバの公開鍵入り</text><line x1=\"192\" y1=\"38.0\" x2=\"226\" y2=\"38.0\" stroke=\"var(--blue)\" stroke-width=\"2\" marker-end=\"url(#r5s6-a)\"/><line x1=\"412\" y1=\"38.0\" x2=\"446\" y2=\"38.0\" stroke=\"var(--blue)\" stroke-width=\"2\" marker-end=\"url(#r5s6-a)\"/></svg>"
+      }
+     ]
+    },
+    {
+     "type": "section",
+     "title": "用語の解説（基礎から順に）",
+     "blocks": [
+      {
+       "type": "terms",
+       "terms": [
+        {
+         "term": "デジタル証明書",
+         "lines": [
+          "証明書",
+          "Digital certificate（電子証明書）",
+          "公開鍵の持ち主を認証局が証明するもの",
+          "例：サーバ証明書",
+          "試験：OAuthでは使わない"
+         ]
+        },
+        {
+         "term": "X.509",
+         "lines": [
+          "証明書",
+          "X.509（ITU-T規格番号）",
+          "デジタル証明書とCRLの形式を決めた規格",
+          "試験：インターネットではRFC 5280で規定"
+         ]
+        },
+        {
+         "term": "X.400",
+         "lines": [
+          "証明書",
+          "X.400（メッセージ通信の規格）",
+          "電子メール（メッセージ通信）の国際規格",
+          "試験：証明書の規格はX.509"
+         ]
+        },
+        {
+         "term": "認証局",
+         "lines": [
+          "証明書",
+          "CA：Certification Authority（認証局）",
+          "デジタル証明書を発行する機関",
+          "証明書に自分のデジタル署名を付ける",
+          "試験：失効した証明書はCRLで公開"
+         ]
+        },
+        {
+         "term": "ルート認証局",
+         "lines": [
+          "証明書",
+          "Root CA（最上位の認証局）",
+          "信頼の起点となる最上位の認証局",
+          "自分の秘密鍵で下位CAの証明書に署名",
+          "試験：署名は公開鍵ではなく秘密鍵"
+         ]
+        },
+        {
+         "term": "中間認証局",
+         "lines": [
+          "証明書",
+          "Intermediate CA（中間の認証局）",
+          "ルート認証局から証明書を受けた下位の認証局",
+          "試験：証明書チェーンをつなぐ"
+         ]
+        },
+        {
+         "term": "公開鍵",
+         "lines": [
+          "鍵",
+          "Public key（公開する鍵）",
+          "誰に渡してもよい鍵",
+          "署名の検証や暗号化に使う",
+          "試験：秘密鍵と必ずペア"
+         ]
+        },
+        {
+         "term": "秘密鍵",
+         "lines": [
+          "鍵",
+          "Private key（本人だけが持つ鍵）",
+          "公開鍵と対になる非公開の鍵",
+          "署名の作成や復号に使う",
+          "試験：絶対に外へ出さない"
+         ]
+        },
+        {
+         "term": "デジタル署名",
+         "lines": [
+          "鍵",
+          "Digital signature（電子的な署名）",
+          "秘密鍵で作り公開鍵で確かめる署名",
+          "送り主の確認と改ざん検知",
+          "試験：署名＝秘密鍵、検証＝公開鍵"
+         ]
+        },
+        {
+         "term": "TLS",
+         "lines": [
+          "鍵",
+          "Transport Layer Security（トランスポート層セキュリティ）",
+          "TCP通信を暗号化するプロトコル",
+          "例：HTTPSの鍵マーク",
+          "試験：TCP上で動く。UDP版はDTLS"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "explanation": [
+   {
+    "type": "list",
+    "items": [
+     "TLSで証明書は",
+     "鍵交換と相手の認証に使う"
+    ]
+   },
+   {
+    "type": "section",
+    "title": "正解（イ）の理由",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "証明書には相手の公開鍵が入っている",
+       "その公開鍵で鍵交換・認証を行う"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "他の選択肢が違う理由",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       {
+        "html": "ア",
+        "children": [
+         "証明書の規格はX.509",
+         "X.400はメッセージ通信"
+        ]
+       },
+       {
+        "html": "ウ",
+        "children": [
+         "署名するのは申請者の公開鍵",
+         "秘密鍵は渡さない"
+        ]
+       },
+       {
+        "html": "エ",
+        "children": [
+         "署名は秘密鍵で行う"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "覚えどころ",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "証明書＝公開鍵＋CAの署名（CAの秘密鍵で）"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "set": "r5h",
+  "no": 7,
+  "title": "CTRモード",
+  "source": "令和5年春期 午前Ⅱ 問7",
+  "stem": [
+   {
+    "type": "html",
+    "html": "ブロック暗号の暗号利用モードの一つであるCTR(Counter)モードに関する記述のうち，適切なものはどれか。"
+   }
+  ],
+  "choice": {
+   "layout": "list",
+   "options": [
+    {
+     "label": "ア",
+     "html": "暗号化と復号の処理において，出力は，入力されたブロックと鍵ストリームとの排他的論理和である。"
+    },
+    {
+     "label": "イ",
+     "html": "暗号化の処理において，平文のデータ長がブロック長の倍数でないときにパディングが必要である。"
+    },
+    {
+     "label": "ウ",
+     "html": "ビット誤りがある暗号文を復号すると，ビット誤りのあるブロック全体と次のブロックの対応するビットが平文ではビット誤りになる。"
+    },
+    {
+     "label": "エ",
+     "html": "複数ブロックの暗号化の処理は並列に実行できないが，複数ブロックの復号の処理は並列に実行できる。"
+    }
+   ],
+   "answer": "ア"
+  },
+  "hint": {
+   "title": "ヒント（問題の要点・図・用語の解説）",
+   "blocks": [
+    {
+     "type": "section",
+     "title": "問題の要点",
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "CTRとCBCの特徴の区別"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "section",
+     "title": "図",
+     "blocks": [
+      {
+       "type": "figure",
+       "html": "<svg viewBox=\"0 0 640 76\" width=\"100%\" role=\"img\" aria-label=\"カウンタ値 1,2,3… ブロック暗号で暗号化 鍵ストリーム 平文とXOR 暗号文\" style=\"max-width:640px;display:block\"><defs><marker id=\"r5s7-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.6\"/></marker></defs><rect x=\"10\" y=\"10\" width=\"180\" height=\"56\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"100\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">カウンタ値</text><text x=\"100\" y=\"54\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mu)\">1,2,3…</text><rect x=\"230\" y=\"10\" width=\"180\" height=\"56\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"320\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">ブロック暗号で暗号化</text><text x=\"320\" y=\"54\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mu)\">鍵ストリーム</text><rect x=\"450\" y=\"10\" width=\"180\" height=\"56\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"540\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">平文とXOR</text><text x=\"540\" y=\"54\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mu)\">暗号文</text><line x1=\"192\" y1=\"38.0\" x2=\"226\" y2=\"38.0\" stroke=\"var(--blue)\" stroke-width=\"2\" marker-end=\"url(#r5s7-a)\"/><line x1=\"412\" y1=\"38.0\" x2=\"446\" y2=\"38.0\" stroke=\"var(--blue)\" stroke-width=\"2\" marker-end=\"url(#r5s7-a)\"/></svg>"
+      }
+     ]
+    },
+    {
+     "type": "section",
+     "title": "用語の解説（基礎から順に）",
+     "blocks": [
+      {
+       "type": "terms",
+       "terms": [
+        {
+         "term": "共通鍵暗号方式",
+         "lines": [
+          "暗号の基本",
+          "Symmetric key cryptography（共通鍵暗号）",
+          "暗号化と復号に同じ鍵を使う方式",
+          "例：AES",
+          "高速だが鍵の受け渡しが課題",
+          "試験：鍵の安全な共有が弱点"
+         ]
+        },
+        {
+         "term": "ブロック暗号",
+         "lines": [
+          "暗号の基本",
+          "Block cipher（ブロック単位の暗号）",
+          "決まった長さのブロックごとに暗号化する方式",
+          "例：AES",
+          "試験：暗号利用モードと組み合わせる"
+         ]
+        },
+        {
+         "term": "AES",
+         "lines": [
+          "暗号の基本",
+          "Advanced Encryption Standard（高度暗号化標準）",
+          "代表的な共通鍵暗号",
+          "試験：TLS 1.3ではGCMなどAEADで使う"
+         ]
+        },
+        {
+         "term": "暗号利用モード",
+         "lines": [
+          "暗号の基本",
+          "Mode of operation（ブロック暗号の使い方）",
+          "ブロック暗号で長いデータを暗号化する方法",
+          "例：CBC、CTR、GCM",
+          "試験：モードごとの特徴が問われる"
+         ]
+        },
+        {
+         "term": "CTRモード",
+         "lines": [
+          "モード",
+          "Counter（カウンタ）モード",
+          "カウンタを暗号化した鍵ストリームと排他的論理和をとる方式",
+          "パディング不要",
+          "暗号化も復号も並列処理できる",
+          "試験：出力＝入力 XOR 鍵ストリーム"
+         ]
+        },
+        {
+         "term": "CBCモード",
+         "lines": [
+          "モード",
+          "Cipher Block Chaining（暗号ブロック連鎖）モード",
+          "前のブロックの結果を次に混ぜる暗号の使い方",
+          "試験：TLS 1.3では使えない"
+         ]
+        },
+        {
+         "term": "鍵ストリーム",
+         "lines": [
+          "モード",
+          "Key stream（鍵の流れ）",
+          "暗号化に使う乱数のような列",
+          "CTRではカウンタを暗号化して作る",
+          "試験：平文と排他的論理和をとる"
+         ]
+        },
+        {
+         "term": "排他的論理和",
+         "lines": [
+          "モード",
+          "XOR：exclusive OR（どちらか一方だけ）",
+          "2つのビットが違えば1、同じなら0",
+          "同じ値で2回XORすると元に戻る",
+          "試験：CTRモードの暗号化・復号"
+         ]
+        },
+        {
+         "term": "パディング",
+         "lines": [
+          "モード",
+          "Padding（詰め物）",
+          "データをブロック長の倍数にそろえる詰め物",
+          "試験：CTRモードでは不要"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "explanation": [
+   {
+    "type": "list",
+    "items": [
+     "出力＝入力 XOR 鍵ストリーム",
+     "暗号化も復号も同じ処理"
+    ]
+   },
+   {
+    "type": "section",
+    "title": "正解（ア）の理由",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "カウンタを暗号化して鍵ストリームを作る",
+       "平文とXORで暗号化、もう一度XORで復号"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "他の選択肢が違う理由",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       {
+        "html": "イ",
+        "children": [
+         "CTRはパディング不要"
+        ]
+       },
+       {
+        "html": "ウ",
+        "children": [
+         "これはCBCの誤り伝搬",
+         "CTRは該当ビットだけ"
+        ]
+       },
+       {
+        "html": "エ",
+        "children": [
+         "CTRは暗号化も並列にできる"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "覚えどころ",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "CTR：XOR、パディング不要、並列OK、誤りは1ビットだけ"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "set": "r5h",
+  "no": 8,
+  "title": "ISMAP管理基準",
+  "source": "令和5年春期 午前Ⅱ 問8",
+  "stem": [
+   {
+    "type": "html",
+    "html": "政府情報システムのためのセキュリティ評価制度に用いられる&quot;ISMAP管理基準&quot;が基礎としているものはどれか。"
+   }
+  ],
+  "choice": {
+   "layout": "list",
+   "options": [
+    {
+     "label": "ア",
+     "html": "FIPS 140-3(暗号モジュールのセキュリティ要求事項)"
+    },
+    {
+     "label": "イ",
+     "html": "ISO/IEC 27018:2019(個人識別情報(PII)プロセッサとして作動するパブリッククラウドにおけるPIIの保護のための実施基準)"
+    },
+    {
+     "label": "ウ",
+     "html": "JIS Q 15001:2017(個人情報保護マネジメントシステム－要求事項)"
+    },
+    {
+     "label": "エ",
+     "html": "日本セキュリティ監査協会&quot;クラウド情報セキュリティ管理基準(平成28年度版)&quot;"
+    }
+   ],
+   "answer": "エ"
+  },
+  "hint": {
+   "title": "ヒント（問題の要点・図・用語の解説）",
+   "blocks": [
+    {
+     "type": "section",
+     "title": "問題の要点",
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "ISMAPの成り立ち"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "section",
+     "title": "図",
+     "blocks": [
+      {
+       "type": "figure",
+       "html": "<svg viewBox=\"0 0 500 101\" width=\"100%\" role=\"img\" aria-label=\"JIS Q 2700127002・27017 → クラウド情報セキュリティ管理基準（JASA） → ISMAP管理基準\" style=\"max-width:500px;display:block\"><defs><marker id=\"r5s8fx\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.6\"/></marker></defs><rect x=\"10\" y=\"10\" width=\"122\" height=\"81\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" /><text x=\"71\" y=\"46\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"normal\" fill=\"var(--ink)\">JIS Q 27001</text><text x=\"71\" y=\"64\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"normal\" fill=\"var(--ink)\">27002・27017</text><line x1=\"134\" y1=\"50\" x2=\"164\" y2=\"50\" stroke=\"var(--blue)\" stroke-width=\"2\" marker-end=\"url(#r5s8fx)\"/><rect x=\"168\" y=\"10\" width=\"164\" height=\"81\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" /><text x=\"250\" y=\"36\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"normal\" fill=\"var(--ink)\">クラウド情報</text><text x=\"250\" y=\"55\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"normal\" fill=\"var(--ink)\">セキュリティ管理基準</text><text x=\"250\" y=\"74\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"normal\" fill=\"var(--mu)\">JASA</text><line x1=\"334\" y1=\"50\" x2=\"364\" y2=\"50\" stroke=\"var(--blue)\" stroke-width=\"2\" marker-end=\"url(#r5s8fx)\"/><rect x=\"368\" y=\"10\" width=\"122\" height=\"81\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" /><text x=\"429\" y=\"55\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"normal\" fill=\"var(--ink)\">ISMAP管理基準</text></svg>"
+      }
+     ]
+    },
+    {
+     "type": "section",
+     "title": "用語の解説（基礎から順に）",
+     "blocks": [
+      {
+       "type": "terms",
+       "terms": [
+        {
+         "term": "ISMAP",
+         "reading": "イスマップ",
+         "lines": [
+          "ISMAP",
+          "Information system Security Management and Assessment Program（政府情報システムのためのセキュリティ評価制度）",
+          "政府が使うクラウドを事前に評価・登録する制度",
+          "試験：通称イスマップ"
+         ]
+        },
+        {
+         "term": "ISMAP管理基準",
+         "reading": "イスマップ管理基準",
+         "lines": [
+          "ISMAP",
+          "ISMAP control criteria（ISMAPの管理基準）",
+          "ISMAPの評価に使う基準",
+          "クラウド情報セキュリティ管理基準が基礎",
+          "試験：基礎＝JASAのクラウド情報セキュリティ管理基準"
+         ]
+        },
+        {
+         "term": "FIPS 140-3",
+         "reading": "フィップス140-3",
+         "lines": [
+          "規格",
+          "Federal Information Processing Standards Publication 140-3（米国連邦情報処理規格140-3）",
+          "暗号モジュールのセキュリティ要求事項",
+          "米国NISTが策定",
+          "試験：暗号モジュール＝FIPS 140"
+         ]
+        },
+        {
+         "term": "JIS Q 15001",
+         "lines": [
+          "規格",
+          "JIS Q 15001（個人情報保護マネジメントシステム）",
+          "個人情報保護の仕組みの規格",
+          "プライバシーマークの基準",
+          "試験：ISMAPの基礎ではない"
+         ]
+        },
+        {
+         "term": "ISMS",
+         "lines": [
+          "規格",
+          "Information Security Management System（情報セキュリティマネジメントシステム）",
+          "組織の情報セキュリティを管理する仕組み",
+          "規格：JIS Q 27001",
+          "試験：27017はクラウド向けの追加管理策"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "explanation": [
+   {
+    "type": "list",
+    "items": [
+     "JASAのクラウド情報セキュリティ管理基準",
+     "を基礎にしている"
+    ]
+   },
+   {
+    "type": "section",
+    "title": "正解（エ）の理由",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "クラウド向けの管理基準を基にした",
+       "さらに政府統一基準の内容を加えた"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "他の選択肢が違う理由",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       {
+        "html": "ア",
+        "children": [
+         "暗号モジュールの規格"
+        ]
+       },
+       {
+        "html": "イ",
+        "children": [
+         "クラウドの個人情報保護の規格"
+        ]
+       },
+       {
+        "html": "ウ",
+        "children": [
+         "プライバシーマークの基準"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "覚えどころ",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "ISMAP管理基準の基礎＝クラウド情報セキュリティ管理基準"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "set": "r5h",
+  "no": 9,
+  "title": "NIST CSF",
+  "source": "令和5年春期 午前Ⅱ 問9",
+  "stem": [
+   {
+    "type": "html",
+    "html": "NIST&quot;サイバーセキュリティフレームワーク：重要インフラのサイバーセキュリティを改善するためのフレームワーク1.1版&quot;における&quot;フレームワークコア&quot;を構成する機能はどれか。"
+   }
+  ],
+  "choice": {
+   "layout": "list",
+   "options": [
+    {
+     "label": "ア",
+     "html": "観察，状況判断，意思決定，行動"
+    },
+    {
+     "label": "イ",
+     "html": "識別，防御，検知，対応，復旧"
+    },
+    {
+     "label": "ウ",
+     "html": "準備，検知と分析，封じ込め/根絶/復旧，事件後の対応"
+    },
+    {
+     "label": "エ",
+     "html": "責任，戦略，パフォーマンス，適合，人間行動"
+    }
+   ],
+   "answer": "イ"
+  },
+  "hint": {
+   "title": "ヒント（問題の要点・図・用語の解説）",
+   "blocks": [
+    {
+     "type": "section",
+     "title": "問題の要点",
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "似た並びの区別"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "section",
+     "title": "図",
+     "blocks": [
+      {
+       "type": "figure",
+       "html": "<svg viewBox=\"0 0 640 76\" width=\"100%\" role=\"img\" aria-label=\"識別  防御  検知  対応  復旧 \" style=\"max-width:640px;display:block\"><defs><marker id=\"r5s9-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.6\"/></marker></defs><rect x=\"10\" y=\"10\" width=\"92\" height=\"56\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"56\" y=\"43\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">識別</text><rect x=\"142\" y=\"10\" width=\"92\" height=\"56\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"188\" y=\"43\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">防御</text><rect x=\"274\" y=\"10\" width=\"92\" height=\"56\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"320\" y=\"43\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">検知</text><rect x=\"406\" y=\"10\" width=\"92\" height=\"56\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"452\" y=\"43\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">対応</text><rect x=\"538\" y=\"10\" width=\"92\" height=\"56\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"584\" y=\"43\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">復旧</text><line x1=\"104\" y1=\"38.0\" x2=\"138\" y2=\"38.0\" stroke=\"var(--blue)\" stroke-width=\"2\" marker-end=\"url(#r5s9-a)\"/><line x1=\"236\" y1=\"38.0\" x2=\"270\" y2=\"38.0\" stroke=\"var(--blue)\" stroke-width=\"2\" marker-end=\"url(#r5s9-a)\"/><line x1=\"368\" y1=\"38.0\" x2=\"402\" y2=\"38.0\" stroke=\"var(--blue)\" stroke-width=\"2\" marker-end=\"url(#r5s9-a)\"/><line x1=\"500\" y1=\"38.0\" x2=\"534\" y2=\"38.0\" stroke=\"var(--blue)\" stroke-width=\"2\" marker-end=\"url(#r5s9-a)\"/></svg>"
+      }
+     ]
+    },
+    {
+     "type": "section",
+     "title": "用語の解説（基礎から順に）",
+     "blocks": [
+      {
+       "type": "terms",
+       "terms": [
+        {
+         "term": "NIST",
+         "reading": "ニスト",
+         "lines": [
+          "機関",
+          "National Institute of Standards and Technology（米国国立標準技術研究所）",
+          "米国の標準を作る研究所",
+          "試験：FIPS・SCAPを策定"
+         ]
+        },
+        {
+         "term": "NISTサイバーセキュリティフレームワーク",
+         "reading": "ニスト・サイバーセキュリティフレームワーク",
+         "lines": [
+          "枠組み",
+          "NIST CSF：Cybersecurity Framework（サイバーセキュリティフレームワーク）",
+          "サイバー対策の考え方を整理した枠組み",
+          "コアは識別・防御・検知・対応・復旧",
+          "試験：フレームワークコア＝5つの機能（2.0では統治を追加）"
+         ]
+        },
+        {
+         "term": "OODAループ",
+         "reading": "ウーダループ",
+         "lines": [
+          "枠組み",
+          "Observe・Orient・Decide・Act（観察・状況判断・意思決定・行動）",
+          "状況に素早く対応する意思決定の流れ",
+          "試験：問9アの説明"
+         ]
+        },
+        {
+         "term": "CSIRT",
+         "reading": "シーサート",
+         "lines": [
+          "枠組み",
+          "Computer Security Incident Response Team（シーサート）",
+          "セキュリティ事故に対応する組織内チーム",
+          "試験：SIM3で成熟度を評価"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "explanation": [
+   {
+    "type": "list",
+    "items": [
+     "識別・防御・検知・対応・復旧"
+    ]
+   },
+   {
+    "type": "section",
+    "title": "正解（イ）の理由",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "CSF 1.1のコアは5つの機能",
+       "2.0では「統治」が加わり6つ"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "他の選択肢が違う理由",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       {
+        "html": "ア",
+        "children": [
+         "OODAループ"
+        ]
+       },
+       {
+        "html": "ウ",
+        "children": [
+         "インシデント対応の段階（NIST SP 800-61）"
+        ]
+       },
+       {
+        "html": "エ",
+        "children": [
+         "ITガバナンスの原則（JIS Q 38500）"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "覚えどころ",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "CSF＝識別・防御・検知・対応・復旧"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "set": "r5h",
+  "no": 10,
+  "title": "WAFのフォールスポジティブ",
+  "source": "令和5年春期 午前Ⅱ 問10",
+  "stem": [
+   {
+    "type": "html",
+    "html": "WAFにおけるフォールスポジティブに該当するものはどれか。"
+   }
+  ],
+  "choice": {
+   "layout": "list",
+   "options": [
+    {
+     "label": "ア",
+     "html": "HTMLの特殊文字&quot;&lt;&quot;を検出したときに通信を遮断するようにWAFを設定した場合，&quot;&lt;&quot;などの数式を含んだ正当なHTTPリクエストが送信されたとき，WAFが攻撃として検知し，遮断する。"
+    },
+    {
+     "label": "イ",
+     "html": "HTTPリクエストのうち，RFCなどに仕様が明確に定義されておらず，Webアプリケーションソフトウェアの開発者が独自の仕様で追加したフィールドについてはWAFが検査しないという仕様を悪用して，攻撃の命令を埋め込んだHTTPリクエストが送信されたとき，WAFが遮断しない。"
+    },
+    {
+     "label": "ウ",
+     "html": "HTTPリクエストのパラメータ中に許可しない文字列を検出したときに通信を遮断するようにWAFを設定した場合，許可しない文字列をパラメータ中に含んだ不正なHTTPリクエストが送信されたとき，WAFが攻撃として検知し，遮断する。"
+    },
+    {
+     "label": "エ",
+     "html": "悪意のある通信を正常な通信と見せかけ，HTTPリクエストを分割して送信されたとき，WAFが遮断しない。"
+    }
+   ],
+   "answer": "ア"
+  },
+  "hint": {
+   "title": "ヒント（問題の要点・図・用語の解説）",
+   "blocks": [
+    {
+     "type": "section",
+     "title": "問題の要点",
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "正常/攻撃 × 遮断/通過の4通り"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "section",
+     "title": "図",
+     "blocks": [
+      {
+       "type": "figure",
+       "html": "<div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:14px;min-width:100%\"><thead><tr><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\"></th><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\">遮断した</th><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\">通過させた</th></tr></thead><tbody><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">正常な通信</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">フォールスポジティブ（誤検知）</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">正しい</td></tr><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">攻撃の通信</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">正しい</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">フォールスネガティブ（見逃し）</td></tr></tbody></table></div>"
+      }
+     ]
+    },
+    {
+     "type": "section",
+     "title": "用語の解説（基礎から順に）",
+     "blocks": [
+      {
+       "type": "terms",
+       "terms": [
+        {
+         "term": "HTTP",
+         "lines": [
+          "Webの基本",
+          "HyperText Transfer Protocol（ハイパーテキスト転送プロトコル）",
+          "WebブラウザとWebサーバの通信規約",
+          "リクエストとレスポンスでやり取り",
+          "試験：ヘッダーでセキュリティ設定できる"
+         ]
+        },
+        {
+         "term": "HTTPリクエスト",
+         "lines": [
+          "Webの基本",
+          "HTTP request（HTTPの要求）",
+          "ブラウザがサーバに送る要求",
+          "例：ページ取得、フォーム送信",
+          "試験：パラメータに攻撃が仕込まれる"
+         ]
+        },
+        {
+         "term": "RFC",
+         "lines": [
+          "Webの基本",
+          "Request for Comments（コメント募集）",
+          "インターネット技術の標準文書",
+          "例：HTTPの仕様",
+          "試験：規格の出典として登場"
+         ]
+        },
+        {
+         "term": "WAF",
+         "reading": "ワフ",
+         "lines": [
+          "WAFと判定",
+          "Web Application Firewall（Webアプリケーション用ファイアウォール）",
+          "Webアプリへの攻撃を通信の中身で防ぐ装置",
+          "例：SQLインジェクションの遮断",
+          "試験：誤検知・見逃しが問われる"
+         ]
+        },
+        {
+         "term": "フォールスポジティブ",
+         "lines": [
+          "WAFと判定",
+          "False positive（誤検知）",
+          "正常なものを攻撃と判定すること",
+          "例：数式の「&lt;」で遮断",
+          "試験：正常→遮断＝フォールスポジティブ"
+         ]
+        },
+        {
+         "term": "フォールスネガティブ",
+         "lines": [
+          "WAFと判定",
+          "False negative（見逃し）",
+          "攻撃を正常と判定して通すこと",
+          "例：分割された攻撃を素通し",
+          "試験：攻撃→通過＝フォールスネガティブ"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "explanation": [
+   {
+    "type": "list",
+    "items": [
+     "正常な数式の「&lt;」を攻撃と判定",
+     "＝誤検知（フォールスポジティブ）"
+    ]
+   },
+   {
+    "type": "section",
+    "title": "正解（ア）の理由",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "数式の「&lt;」は正常な入力",
+       "それを遮断＝正常を攻撃扱い"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "他の選択肢が違う理由",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       {
+        "html": "イ",
+        "children": [
+         "攻撃を通した＝見逃し",
+         "フォールスネガティブ"
+        ]
+       },
+       {
+        "html": "ウ",
+        "children": [
+         "攻撃を遮断＝正しい動作"
+        ]
+       },
+       {
+        "html": "エ",
+        "children": [
+         "分割された攻撃を通した",
+         "フォールスネガティブ"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "覚えどころ",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "ポジティブ＝攻撃と判定",
+       "フォールス＝判定が誤り",
+       "R6秋 問12とほぼ同じ問題"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "set": "r5h",
+  "no": 11,
+  "title": "タイミング攻撃",
+  "source": "令和5年春期 午前Ⅱ 問11",
+  "stem": [
+   {
+    "type": "html",
+    "html": "サイドチャネル攻撃の手法であるタイミング攻撃の対策として，最も適切なものはどれか。"
+   }
+  ],
+  "choice": {
+   "layout": "list",
+   "options": [
+    {
+     "label": "ア",
+     "html": "演算アルゴリズムに処理を追加して，秘密情報の違いによって演算の処理時間に差異が出ないようにする。"
+    },
+    {
+     "label": "イ",
+     "html": "故障を検出する機構を設けて，検出したら秘密情報を破壊する。"
+    },
+    {
+     "label": "ウ",
+     "html": "コンデンサを挿入して，電力消費量が時間的に均一になるようにする。"
+    },
+    {
+     "label": "エ",
+     "html": "保護層を備えて，内部のデータが不正に書き換えられないようにする。"
+    }
+   ],
+   "answer": "ア"
+  },
+  "hint": {
+   "title": "ヒント（問題の要点・図・用語の解説）",
+   "blocks": [
+    {
+     "type": "section",
+     "title": "問題の要点",
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "攻撃の手がかりと対策の対応"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "section",
+     "title": "図",
+     "blocks": [
+      {
+       "type": "figure",
+       "html": "<div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:14px;min-width:100%\"><thead><tr><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\">攻撃</th><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\">手がかり</th><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\">対策</th></tr></thead><tbody><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">タイミング攻撃</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">処理時間</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">時間を一定に</td></tr><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">電力解析</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">消費電力</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">電力を均一に</td></tr><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">故障利用攻撃</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">誤動作</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">故障検出で秘密を消去</td></tr></tbody></table></div>"
+      }
+     ]
+    },
+    {
+     "type": "section",
+     "title": "用語の解説（基礎から順に）",
+     "blocks": [
+      {
+       "type": "terms",
+       "terms": [
+        {
+         "term": "サイドチャネル攻撃",
+         "lines": [
+          "攻撃",
+          "Side-channel attack（副次的な経路からの攻撃）",
+          "処理時間・消費電力などから秘密情報を推測する攻撃",
+          "試験：タイミング攻撃・電力解析など"
+         ]
+        },
+        {
+         "term": "タイミング攻撃",
+         "lines": [
+          "攻撃",
+          "Timing attack（処理時間を使う攻撃）",
+          "処理時間の差から秘密情報を推測する攻撃",
+          "試験：対策：処理時間を一定にする"
+         ]
+        },
+        {
+         "term": "耐タンパ性",
+         "lines": [
+          "対策",
+          "Tamper resistance（こじ開けへの強さ）",
+          "内部の秘密情報を不正に読まれにくい性質",
+          "例：ICカード",
+          "試験：故障検出・電力均一化などで高める"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "explanation": [
+   {
+    "type": "list",
+    "items": [
+     "処理時間から秘密を推測される",
+     "→ 時間に差が出ないようにする"
+    ]
+   },
+   {
+    "type": "section",
+    "title": "正解（ア）の理由",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "秘密情報で処理時間が変わると推測される",
+       "処理を追加して時間をそろえる"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "他の選択肢が違う理由",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       {
+        "html": "イ",
+        "children": [
+         "故障利用攻撃への対策"
+        ]
+       },
+       {
+        "html": "ウ",
+        "children": [
+         "電力解析への対策"
+        ]
+       },
+       {
+        "html": "エ",
+        "children": [
+         "改ざんへの対策"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "覚えどころ",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "タイミング攻撃→処理時間を一定に"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "set": "r5h",
+  "no": 12,
+  "title": "シグネチャ型IPS",
+  "source": "令和5年春期 午前Ⅱ 問12",
+  "stem": [
+   {
+    "type": "html",
+    "html": "インラインモードで動作するシグネチャ型IPSの特徴はどれか。"
+   }
+  ],
+  "choice": {
+   "layout": "list",
+   "options": [
+    {
+     "label": "ア",
+     "html": "IPSが監視対象の通信経路を流れる全ての通信パケットを経路外からキャプチャできるように通信経路上のスイッチのミラーポートに接続され，通常時の通信から外れた通信を不正と判断して遮断する。"
+    },
+    {
+     "label": "イ",
+     "html": "IPSが監視対象の通信経路を流れる全ての通信パケットを経路外からキャプチャできるように通信経路上のスイッチのミラーポートに接続され，定義した異常な通信と合致する通信を不正と判断して遮断する。"
+    },
+    {
+     "label": "ウ",
+     "html": "IPSが監視対象の通信を通過させるように通信経路上に設置され，通常時の通信から外れた通信を不正と判断して遮断する。"
+    },
+    {
+     "label": "エ",
+     "html": "IPSが監視対象の通信を通過させるように通信経路上に設置され，定義した異常な通信と合致する通信を不正と判断して遮断する。"
+    }
+   ],
+   "answer": "エ"
+  },
+  "hint": {
+   "title": "ヒント（問題の要点・図・用語の解説）",
+   "blocks": [
+    {
+     "type": "section",
+     "title": "問題の要点",
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "設置方法2種×検知方式2種"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "section",
+     "title": "図",
+     "blocks": [
+      {
+       "type": "figure",
+       "html": "<div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:14px;min-width:100%\"><thead><tr><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\"></th><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\">通常から外れる（アノマリ型）</th><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\">異常と一致（シグネチャ型）</th></tr></thead><tbody><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">ミラーポート接続</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">ア</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">イ</td></tr><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">経路上（インライン）</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">ウ</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">エ ← 正解</td></tr></tbody></table></div>"
+      }
+     ]
+    },
+    {
+     "type": "section",
+     "title": "用語の解説（基礎から順に）",
+     "blocks": [
+      {
+       "type": "terms",
+       "terms": [
+        {
+         "term": "インラインモード",
+         "lines": [
+          "設置方法",
+          "Inline mode（経路の途中に入る形）",
+          "通信が装置を必ず通る設置方法",
+          "通信を止められる",
+          "試験：ミラーポート接続は遮断できない"
+         ]
+        },
+        {
+         "term": "ミラーポート",
+         "lines": [
+          "設置方法",
+          "Mirror port（複製ポート）",
+          "スイッチの通信のコピーを出すポート",
+          "監視装置をつなぐ",
+          "試験：コピーを見るだけで遮断は不可"
+         ]
+        },
+        {
+         "term": "IPS",
+         "lines": [
+          "検知",
+          "Intrusion Prevention System（侵入防止システム）",
+          "不正な通信を検知して遮断する装置",
+          "通信経路上に置く",
+          "試験：遮断するにはインラインで設置"
+         ]
+        },
+        {
+         "term": "シグネチャ型",
+         "lines": [
+          "検知",
+          "Signature（特徴パターン）検知型",
+          "攻撃のパターンを定義し、一致したら不正",
+          "既知の攻撃に強い",
+          "試験：異常を定義→一致を検知",
+          "試験：未知の攻撃に弱い"
+         ]
+        },
+        {
+         "term": "アノマリ型",
+         "lines": [
+          "検知",
+          "Anomaly（異常）検知型",
+          "普段の通信を定義し、外れたら不正と判断",
+          "未知の攻撃も見つけられる",
+          "試験：正常を定義→外れを検知",
+          "試験：誤検知が多め"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "explanation": [
+   {
+    "type": "list",
+    "items": [
+     "インライン＝経路上",
+     "シグネチャ型＝定義した異常と一致を検知"
+    ]
+   },
+   {
+    "type": "section",
+    "title": "正解（エ）の理由",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "経路上にあるので遮断できる",
+       "既知の攻撃パターンと照合"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "他の選択肢が違う理由",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       {
+        "html": "ア",
+        "children": [
+         "ミラーポート接続かつアノマリ型"
+        ]
+       },
+       {
+        "html": "イ",
+        "children": [
+         "シグネチャ型だがミラーポート接続"
+        ]
+       },
+       {
+        "html": "ウ",
+        "children": [
+         "インラインだがアノマリ型"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "覚えどころ",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "R6秋 問13（アノマリ型）と対になる問題"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "set": "r5h",
+  "no": 13,
+  "title": "証拠保全の順番",
+  "source": "令和5年春期 午前Ⅱ 問13",
+  "stem": [
+   {
+    "type": "html",
+    "html": "マルウェア感染の調査対象のPCに対して，電源を切る前に全ての証拠保全を行いたい。ARPキャッシュを取得した後に保全すべき情報のうち，最も優先して保全すべきものはどれか。"
+   }
+  ],
+  "choice": {
+   "layout": "list",
+   "options": [
+    {
+     "label": "ア",
+     "html": "調査対象のPCで動的に追加されたルーティングテーブル"
+    },
+    {
+     "label": "イ",
+     "html": "調査対象のPCに増設されたHDDにある個人情報を格納したテキストファイル"
+    },
+    {
+     "label": "ウ",
+     "html": "調査対象のPCのVPN接続情報を記録しているVPNサーバ内のログ"
+    },
+    {
+     "label": "エ",
+     "html": "調査対象のPCのシステムログファイル"
+    }
+   ],
+   "answer": "ア"
+  },
+  "hint": {
+   "title": "ヒント（問題の要点・図・用語の解説）",
+   "blocks": [
+    {
+     "type": "section",
+     "title": "問題の要点",
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "揮発性の高い順"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "section",
+     "title": "図",
+     "blocks": [
+      {
+       "type": "figure",
+       "html": "<svg viewBox=\"0 0 560 101\" width=\"100%\" role=\"img\" aria-label=\"メモリ上の情報（ARP・経路表） → 一時ファイル → ディスク上のファイル（ログ・文書） → 外部のログ\" style=\"max-width:560px;display:block\"><defs><marker id=\"r5s13fx\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.6\"/></marker></defs><rect x=\"10\" y=\"10\" width=\"122\" height=\"81\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" /><text x=\"71\" y=\"46\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"normal\" fill=\"var(--ink)\">メモリ上の情報</text><text x=\"71\" y=\"64\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"normal\" fill=\"var(--mu)\">ARP・経路表</text><line x1=\"134\" y1=\"50\" x2=\"164\" y2=\"50\" stroke=\"var(--blue)\" stroke-width=\"2\" marker-end=\"url(#r5s13fx)\"/><rect x=\"168\" y=\"10\" width=\"108\" height=\"81\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" /><text x=\"222\" y=\"55\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"normal\" fill=\"var(--ink)\">一時ファイル</text><line x1=\"278\" y1=\"50\" x2=\"308\" y2=\"50\" stroke=\"var(--blue)\" stroke-width=\"2\" marker-end=\"url(#r5s13fx)\"/><rect x=\"312\" y=\"10\" width=\"108\" height=\"81\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" /><text x=\"366\" y=\"36\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"normal\" fill=\"var(--ink)\">ディスク上の</text><text x=\"366\" y=\"55\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"normal\" fill=\"var(--ink)\">ファイル</text><text x=\"366\" y=\"74\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"normal\" fill=\"var(--mu)\">ログ・文書</text><line x1=\"422\" y1=\"50\" x2=\"452\" y2=\"50\" stroke=\"var(--blue)\" stroke-width=\"2\" marker-end=\"url(#r5s13fx)\"/><rect x=\"456\" y=\"10\" width=\"94\" height=\"81\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" /><text x=\"503\" y=\"55\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"normal\" fill=\"var(--ink)\">外部のログ</text></svg>"
+      }
+     ]
+    },
+    {
+     "type": "section",
+     "title": "用語の解説（基礎から順に）",
+     "blocks": [
+      {
+       "type": "terms",
+       "terms": [
+        {
+         "term": "デジタルフォレンジックス",
+         "lines": [
+          "フォレンジックス",
+          "Digital forensics（電子的な鑑識）",
+          "事件の証拠を電子機器から集め分析すること",
+          "試験：消えやすい情報から先に保全"
+         ]
+        },
+        {
+         "term": "証拠保全",
+         "lines": [
+          "フォレンジックス",
+          "Evidence preservation（証拠を守ること）",
+          "証拠を変えずに確保すること",
+          "試験：揮発性の高い順に保全"
+         ]
+        },
+        {
+         "term": "揮発性",
+         "lines": [
+          "フォレンジックス",
+          "Volatility（消えやすさ）",
+          "電源を切ると消える性質",
+          "例：メモリ上の情報",
+          "試験：揮発性の高い順：メモリ系→ディスク"
+         ]
+        },
+        {
+         "term": "ARPキャッシュ",
+         "reading": "アープキャッシュ",
+         "lines": [
+          "保全対象",
+          "ARP cache（ARPの記憶）",
+          "IPとMACの対応を一時的に覚えた表",
+          "電源を切ると消える",
+          "試験：揮発性が高い"
+         ]
+        },
+        {
+         "term": "ルーティングテーブル",
+         "lines": [
+          "保全対象",
+          "Routing table（経路表）",
+          "宛先ごとの送り先をまとめた表",
+          "動的な経路はメモリ上",
+          "試験：電源を切ると消える"
+         ]
+        },
+        {
+         "term": "VPN",
+         "lines": [
+          "保全対象",
+          "Virtual Private Network（仮想専用網）",
+          "公衆網の上に専用線のような通信路を作る技術",
+          "例：自宅から社内へ接続",
+          "試験：トンネリングと暗号化で実現"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "explanation": [
+   {
+    "type": "list",
+    "items": [
+     "消えやすい順に保全",
+     "ARPキャッシュと同じくメモリ上の経路表"
+    ]
+   },
+   {
+    "type": "section",
+    "title": "正解（ア）の理由",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "動的な経路表はメモリ上",
+       "電源を切ると消える"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "他の選択肢が違う理由",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       {
+        "html": "イ",
+        "children": [
+         "ディスク上のファイルは電源を切っても残る"
+        ]
+       },
+       {
+        "html": "ウ",
+        "children": [
+         "VPNサーバのログはPCの電源と無関係"
+        ]
+       },
+       {
+        "html": "エ",
+        "children": [
+         "ログファイルはディスクに残る"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "覚えどころ",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "保全は揮発性の高い順"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "set": "r5h",
+  "no": 14,
+  "title": "WPA3-Enterprise",
+  "source": "令和5年春期 午前Ⅱ 問14",
+  "stem": [
+   {
+    "type": "html",
+    "html": "無線LANの暗号化通信を実装するための規格に関する記述のうち，適切なものはどれか。"
+   }
+  ],
+  "choice": {
+   "layout": "list",
+   "options": [
+    {
+     "label": "ア",
+     "html": "EAPは，クライアントPCとアクセスポイントとの間で，あらかじめ登録した共通鍵による暗号化通信を実装するための規格である。"
+    },
+    {
+     "label": "イ",
+     "html": "RADIUSは，クライアントPCとアクセスポイントとの間で公開鍵暗号方式による暗号化通信を実装するための規格である。"
+    },
+    {
+     "label": "ウ",
+     "html": "SSIDは，クライアントPCで利用する秘密鍵であり，公開鍵暗号方式による暗号化通信を実装するための規格で規定されている。"
+    },
+    {
+     "label": "エ",
+     "html": "WPA3-Enterpriseは，IEEE802.1Xの規格に沿った利用者認証及び動的に配布される暗号化鍵を用いた暗号化通信を実装するための方式である。"
+    }
+   ],
+   "answer": "エ"
+  },
+  "hint": {
+   "title": "ヒント（問題の要点・図・用語の解説）",
+   "blocks": [
+    {
+     "type": "section",
+     "title": "問題の要点",
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "名前と役割の取り違え"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "section",
+     "title": "図",
+     "blocks": [
+      {
+       "type": "figure",
+       "html": "<svg viewBox=\"0 0 640 182\" width=\"100%\" role=\"img\" aria-label=\"PC サプリカント AP オーセンティケータ RADIUSサーバ 認証 →  認証後に鍵を動的配布 \" style=\"max-width:640px;display:block\"><defs><marker id=\"r5s14-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.6\"/></marker></defs><rect x=\"10\" y=\"10\" width=\"180\" height=\"56\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"100\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">PC</text><text x=\"100\" y=\"54\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mu)\">サプリカント</text><rect x=\"230\" y=\"10\" width=\"180\" height=\"56\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"320\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">AP</text><text x=\"320\" y=\"54\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mu)\">オーセンティケータ</text><rect x=\"450\" y=\"10\" width=\"180\" height=\"56\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"540\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">RADIUSサーバ</text><text x=\"540\" y=\"54\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mu)\">認証</text><line x1=\"192\" y1=\"38.0\" x2=\"226\" y2=\"38.0\" stroke=\"var(--blue)\" stroke-width=\"2\" marker-end=\"url(#r5s14-a)\"/><line x1=\"412\" y1=\"38.0\" x2=\"446\" y2=\"38.0\" stroke=\"var(--blue)\" stroke-width=\"2\" marker-end=\"url(#r5s14-a)\"/><rect x=\"230\" y=\"116\" width=\"180\" height=\"56\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"320\" y=\"149\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">認証後に鍵を動的配布</text><line x1=\"320\" y1=\"68\" x2=\"320\" y2=\"112\" stroke=\"var(--blue)\" stroke-width=\"2\" marker-end=\"url(#r5s14-a)\"/></svg>"
+      }
+     ]
+    },
+    {
+     "type": "section",
+     "title": "用語の解説（基礎から順に）",
+     "blocks": [
+      {
+       "type": "terms",
+       "terms": [
+        {
+         "term": "アクセスポイント",
+         "lines": [
+          "無線LAN",
+          "Access Point（無線LANの親機）",
+          "無線端末を有線LANにつなぐ機器",
+          "試験：802.1Xではオーセンティケータ"
+         ]
+        },
+        {
+         "term": "SSID",
+         "lines": [
+          "無線LAN",
+          "Service Set Identifier（無線LANのネットワーク名）",
+          "無線LANの識別名",
+          "試験：鍵ではない"
+         ]
+        },
+        {
+         "term": "WPA3",
+         "lines": [
+          "無線LAN",
+          "Wi-Fi Protected Access 3（無線LANの保護規格 第3版）",
+          "無線LANの最新の暗号化・認証規格",
+          "SAEで総当たりに強い",
+          "試験：Enhanced Openと区別"
+         ]
+        },
+        {
+         "term": "WPA3-Enterprise",
+         "lines": [
+          "無線LAN",
+          "WPA3-Enterprise（企業向けWPA3）",
+          "802.1Xで利用者を認証する企業向けWPA3",
+          "鍵は動的に配られる",
+          "試験：個人向けはWPA3-Personal"
+         ]
+        },
+        {
+         "term": "IEEE 802.1X",
+         "lines": [
+          "認証",
+          "IEEE 802.1X（ポート単位の認証規格）",
+          "LANにつなぐ前に利用者を認証する規格",
+          "3役：サプリカント、オーセンティケータ、認証サーバ",
+          "試験：AP＝オーセンティケータ＋RADIUSクライアント"
+         ]
+        },
+        {
+         "term": "EAP",
+         "reading": "イープ",
+         "lines": [
+          "認証",
+          "Extensible Authentication Protocol（拡張可能な認証プロトコル）",
+          "802.1Xで使う認証の手順",
+          "例：EAP-TLS（証明書で認証）",
+          "試験：方式によって認証方法を選べる"
+         ]
+        },
+        {
+         "term": "RADIUS",
+         "reading": "ラディウス",
+         "lines": [
+          "認証",
+          "Remote Authentication Dial In User Service（遠隔認証の仕組み）",
+          "利用者の認証をまとめて行うプロトコル",
+          "例：社内無線LANのログイン確認",
+          "機器ごとにID管理しなくて済む",
+          "試験：AAAを提供する代表例",
+          "試験：UDPを使う"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "explanation": [
+   {
+    "type": "list",
+    "items": [
+     "802.1Xで利用者を認証",
+     "動的に配る鍵で暗号化"
+    ]
+   },
+   {
+    "type": "section",
+    "title": "正解（エ）の理由",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "企業向けは利用者ごとに認証",
+       "鍵も接続ごとに配られる"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "他の選択肢が違う理由",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       {
+        "html": "ア",
+        "children": [
+         "EAPは認証の手順",
+         "暗号化の規格ではない"
+        ]
+       },
+       {
+        "html": "イ",
+        "children": [
+         "RADIUSは認証サーバのプロトコル"
+        ]
+       },
+       {
+        "html": "ウ",
+        "children": [
+         "SSIDはネットワーク名"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "覚えどころ",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "WPA3-Enterprise＝802.1X＋動的な鍵"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "set": "r5h",
+  "no": 15,
+  "title": "DKIM",
+  "source": "令和5年春期 午前Ⅱ 問15",
+  "stem": [
+   {
+    "type": "html",
+    "html": "DKIM(DomainKeys Identified Mail)の説明はどれか。"
+   }
+  ],
+  "choice": {
+   "layout": "list",
+   "options": [
+    {
+     "label": "ア",
+     "html": "送信側メールサーバにおいてデジタル署名を電子メールのヘッダーに付加し，受信側メールサーバにおいてそのデジタル署名を公開鍵によって検証する仕組み"
+    },
+    {
+     "label": "イ",
+     "html": "送信側メールサーバにおいて利用者が認証された場合，電子メールの送信が許可される仕組み"
+    },
+    {
+     "label": "ウ",
+     "html": "電子メールのヘッダーや配送経路の情報から得られる送信元情報を用いて，電子メール送信元のIPアドレスを検証する仕組み"
+    },
+    {
+     "label": "エ",
+     "html": "ネットワーク機器において，内部ネットワークから外部のメールサーバのTCPポート番号25への直接の通信を禁止する仕組み"
+    }
+   ],
+   "answer": "ア"
+  },
+  "hint": {
+   "title": "ヒント（問題の要点・図・用語の解説）",
+   "blocks": [
+    {
+     "type": "section",
+     "title": "問題の要点",
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "メール関連の仕組みの区別"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "section",
+     "title": "図",
+     "blocks": [
+      {
+       "type": "figure",
+       "html": "<svg viewBox=\"0 0 640 258\" width=\"100%\" role=\"img\" aria-label=\"① 署名付きメール、② 公開鍵を取得、署名を検証\" style=\"max-width:640px;display:block\"><defs><marker id=\"r5s15-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.6\"/></marker></defs><rect x=\"12\" y=\"10\" width=\"190\" height=\"40\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"107\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">送信側サーバ</text><line x1=\"107\" y1=\"50\" x2=\"107\" y2=\"248\" stroke=\"var(--bd)\" stroke-dasharray=\"4 4\"/><rect x=\"225\" y=\"10\" width=\"190\" height=\"40\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"320\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">DNS</text><line x1=\"320\" y1=\"50\" x2=\"320\" y2=\"248\" stroke=\"var(--bd)\" stroke-dasharray=\"4 4\"/><rect x=\"438\" y=\"10\" width=\"190\" height=\"40\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"533\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">受信側サーバ</text><line x1=\"533\" y1=\"50\" x2=\"533\" y2=\"248\" stroke=\"var(--bd)\" stroke-dasharray=\"4 4\"/><text x=\"320\" y=\"84\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\">① 署名付きメール</text><line x1=\"109\" y1=\"96\" x2=\"529\" y2=\"96\" stroke=\"var(--blue)\" stroke-width=\"2.2\" marker-end=\"url(#r5s15-a)\"/><text x=\"427\" y=\"140\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\">② 公開鍵を取得</text><line x1=\"531\" y1=\"152\" x2=\"324\" y2=\"152\" stroke=\"var(--blue)\" stroke-width=\"2.2\" marker-end=\"url(#r5s15-a)\"/><text x=\"510\" y=\"202\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--blue)\">署名を検証</text></svg>"
+      }
+     ]
+    },
+    {
+     "type": "section",
+     "title": "用語の解説（基礎から順に）",
+     "blocks": [
+      {
+       "type": "terms",
+       "terms": [
+        {
+         "term": "SMTP",
+         "lines": [
+          "メール",
+          "Simple Mail Transfer Protocol（簡易メール転送プロトコル）",
+          "メールを送るためのプロトコル",
+          "25番・587番ポートを使う",
+          "試験：送信元を簡単に偽れる"
+         ]
+        },
+        {
+         "term": "DNS",
+         "lines": [
+          "メール",
+          "Domain Name System（ドメイン名の仕組み）",
+          "ドメイン名とIPアドレスを対応させる仕組み",
+          "例：example.com→192.0.2.1",
+          "試験：SPF・DKIM・DMARCの情報もDNSに置く"
+         ]
+        },
+        {
+         "term": "DKIM",
+         "reading": "ディーキム",
+         "lines": [
+          "対策",
+          "DomainKeys Identified Mail（ドメイン鍵で識別するメール）",
+          "メールに電子署名を付ける方式",
+          "公開鍵はDNSに公開",
+          "改ざんも検知できる",
+          "試験：署名で確認"
+         ]
+        },
+        {
+         "term": "SPF",
+         "lines": [
+          "対策",
+          "Sender Policy Framework（送信者ポリシーの枠組み）",
+          "送信を許すサーバのIPをDNSに公開する方式",
+          "受信側が送信元IPと照合",
+          "試験：IPアドレスで確認"
+         ]
+        },
+        {
+         "term": "SMTP-AUTH",
+         "lines": [
+          "対策",
+          "SMTP Authentication（メール送信時の認証）",
+          "メール送信時に利用者を認証する仕組み",
+          "IDとパスワードで送信者を確認",
+          "試験：送信サーバの不正利用対策。ドメイン認証ではない"
+         ]
+        },
+        {
+         "term": "OP25B",
+         "lines": [
+          "対策",
+          "Outbound Port 25 Blocking（外向き25番ポートの遮断）",
+          "プロバイダ外への25番ポート送信を止める対策",
+          "迷惑メールの直接送信を防ぐ",
+          "試験：代わりに587番を使う"
+         ]
+        },
+        {
+         "term": "デジタル署名",
+         "lines": [
+          "対策",
+          "Digital signature（電子的な署名）",
+          "秘密鍵で作り公開鍵で確かめる署名",
+          "送り主の確認と改ざん検知",
+          "試験：署名＝秘密鍵、検証＝公開鍵"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "explanation": [
+   {
+    "type": "list",
+    "items": [
+     "送信側が署名を付け",
+     "受信側が公開鍵で検証"
+    ]
+   },
+   {
+    "type": "section",
+    "title": "正解（ア）の理由",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "公開鍵はDNSで公開",
+       "改ざんとなりすましを検知"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "他の選択肢が違う理由",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       {
+        "html": "イ",
+        "children": [
+         "SMTP-AUTH"
+        ]
+       },
+       {
+        "html": "ウ",
+        "children": [
+         "SPF"
+        ]
+       },
+       {
+        "html": "エ",
+        "children": [
+         "OP25B"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "覚えどころ",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "DKIM＝署名、SPF＝IP"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "set": "r5h",
+  "no": 16,
+  "title": "OP25B",
+  "source": "令和5年春期 午前Ⅱ 問16",
+  "stem": [
+   {
+    "type": "html",
+    "html": "インターネットサービスプロバイダ(ISP)が，OP25Bを導入する目的の一つはどれか。"
+   }
+  ],
+  "choice": {
+   "layout": "list",
+   "options": [
+    {
+     "label": "ア",
+     "html": "ISP管理外のネットワークに対するISP管理下のネットワークからのICMPパケットによるDDoS攻撃を遮断する。"
+    },
+    {
+     "label": "イ",
+     "html": "ISP管理外のネットワークに向けてISP管理下のネットワークから送信されるスパムメールを制限する。"
+    },
+    {
+     "label": "ウ",
+     "html": "ISP管理下のネットワークに対するISP管理外のネットワークからのICMPパケットによるDDoS攻撃を遮断する。"
+    },
+    {
+     "label": "エ",
+     "html": "ISP管理下のネットワークに向けてISP管理外のネットワークから送信されるスパムメールを制限する。"
+    }
+   ],
+   "answer": "イ"
+  },
+  "hint": {
+   "title": "ヒント（問題の要点・図・用語の解説）",
+   "blocks": [
+    {
+     "type": "section",
+     "title": "問題の要点",
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Outbound＝内から外"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "section",
+     "title": "図",
+     "blocks": [
+      {
+       "type": "figure",
+       "html": "<svg viewBox=\"0 0 640 76\" width=\"100%\" role=\"img\" aria-label=\"ISPの利用者PC  ISP 外向き25番を遮断 外部のメールサーバ \" style=\"max-width:640px;display:block\"><defs><marker id=\"r5s16-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.6\"/></marker></defs><rect x=\"10\" y=\"10\" width=\"180\" height=\"56\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"100\" y=\"43\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">ISPの利用者PC</text><rect x=\"230\" y=\"10\" width=\"180\" height=\"56\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"320\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">ISP</text><text x=\"320\" y=\"54\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mu)\">外向き25番を遮断</text><rect x=\"450\" y=\"10\" width=\"180\" height=\"56\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"540\" y=\"43\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">外部のメールサーバ</text><line x1=\"192\" y1=\"38.0\" x2=\"226\" y2=\"38.0\" stroke=\"var(--blue)\" stroke-width=\"2\" marker-end=\"url(#r5s16-a)\"/><line x1=\"412\" y1=\"38.0\" x2=\"446\" y2=\"38.0\" stroke=\"var(--blue)\" stroke-width=\"2\" marker-end=\"url(#r5s16-a)\"/></svg>"
+      }
+     ]
+    },
+    {
+     "type": "section",
+     "title": "用語の解説（基礎から順に）",
+     "blocks": [
+      {
+       "type": "terms",
+       "terms": [
+        {
+         "term": "ISP",
+         "lines": [
+          "組織",
+          "Internet Service Provider（インターネット接続事業者）",
+          "インターネット接続を提供する事業者",
+          "例：プロバイダ",
+          "試験：NOTICEで利用者へ連絡"
+         ]
+        },
+        {
+         "term": "OP25B",
+         "lines": [
+          "メール対策",
+          "Outbound Port 25 Blocking（外向き25番ポートの遮断）",
+          "プロバイダ外への25番ポート送信を止める対策",
+          "迷惑メールの直接送信を防ぐ",
+          "試験：代わりに587番を使う"
+         ]
+        },
+        {
+         "term": "サブミッションポート",
+         "lines": [
+          "メール対策",
+          "Submission port（メール投稿用ポート、587番）",
+          "利用者がメールを送信サーバへ出す専用ポート",
+          "SMTP-AUTHで認証する",
+          "試験：迷惑メール対策で25番の代わり"
+         ]
+        },
+        {
+         "term": "スパムメール",
+         "lines": [
+          "メール対策",
+          "Spam mail（迷惑メール）",
+          "受信者が望まない大量送信メール",
+          "試験：対策：送信ドメイン認証、OP25B"
+         ]
+        },
+        {
+         "term": "ICMP",
+         "lines": [
+          "Internet Control Message Protocol（インターネット制御通知プロトコル）",
+          "IP通信の異常や状態を伝えるプロトコル",
+          "例：ping、到達不能の通知",
+          "試験：メッセージの種類が問われる"
+         ]
+        },
+        {
+         "term": "DDoS攻撃",
+         "reading": "ディードス攻撃",
+         "lines": [
+          "Distributed Denial of Service（分散型サービス妨害）攻撃",
+          "多数の機器から一斉に行うDoS攻撃",
+          "例：ボットネットを使う",
+          "試験：CASBでは防げない"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "explanation": [
+   {
+    "type": "list",
+    "items": [
+     "自社の利用者が外へ出すスパムを止める"
+    ]
+   },
+   {
+    "type": "section",
+    "title": "正解（イ）の理由",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "感染PCからの直接送信を止める",
+       "正規の送信は587番＋認証で行う"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "他の選択肢が違う理由",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       {
+        "html": "ア",
+        "children": [
+         "ICMPのDDoSとは無関係"
+        ]
+       },
+       {
+        "html": "ウ",
+        "children": [
+         "外から内への攻撃対策ではない"
+        ]
+       },
+       {
+        "html": "エ",
+        "children": [
+         "外から入ってくるスパムは対象外"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "覚えどころ",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "OP25B＝外向き25番を遮断、内→外のスパム対策"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "set": "r5h",
+  "no": 17,
+  "title": "SQLインジェクション対策",
+  "source": "令和5年春期 午前Ⅱ 問17",
+  "stem": [
+   {
+    "type": "html",
+    "html": "SQLインジェクション対策について，Webアプリケーションプログラムの実装における対策と，Webアプリケーションプログラムの実装以外の対策の組みとして，適切なものはどれか。"
+   }
+  ],
+  "choice": {
+   "layout": "list",
+   "options": [
+    {
+     "label": "ア",
+     "html": "実装：アプリ中でシェルを起動しない／実装以外：chroot環境でWebサーバを稼働させる"
+    },
+    {
+     "label": "イ",
+     "html": "実装：セッションIDを乱数で生成する／実装以外：TLSによって通信内容を秘匿する"
+    },
+    {
+     "label": "ウ",
+     "html": "実装：パス名やファイル名をパラメータとして受け取らないようにする／実装以外：重要なファイルを公開領域に置かない"
+    },
+    {
+     "label": "エ",
+     "html": "実装：プレースホルダを利用する／実装以外：アプリが利用するDBアカウントのデータベースアクセス権限を必要最小限にする"
+    }
+   ],
+   "answer": "エ"
+  },
+  "hint": {
+   "title": "ヒント（問題の要点・図・用語の解説）",
+   "blocks": [
+    {
+     "type": "section",
+     "title": "問題の要点",
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "どの攻撃への対策か"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "section",
+     "title": "図",
+     "blocks": [
+      {
+       "type": "figure",
+       "html": "<div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:14px;min-width:100%\"><thead><tr><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\">選択肢</th><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\">対象の攻撃</th></tr></thead><tbody><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">ア</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">OSコマンドインジェクション</td></tr><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">イ</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">セッションハイジャック</td></tr><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">ウ</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">ディレクトリトラバーサル</td></tr><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">エ</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">SQLインジェクション</td></tr></tbody></table></div>"
+      }
+     ]
+    },
+    {
+     "type": "section",
+     "title": "用語の解説（基礎から順に）",
+     "blocks": [
+      {
+       "type": "terms",
+       "terms": [
+        {
+         "term": "SQLインジェクション",
+         "lines": [
+          "攻撃",
+          "SQL injection（SQLの注入）",
+          "入力にSQLを混ぜてDBを不正に操作する攻撃",
+          "試験：対策：プレースホルダ、DB権限の最小化"
+         ]
+        },
+        {
+         "term": "OSコマンドインジェクション",
+         "lines": [
+          "攻撃",
+          "OS command injection（OS命令の注入）",
+          "入力にOSのコマンドを混ぜて実行させる攻撃",
+          "例：PHPのexec関数に渡る入力を悪用",
+          "試験：シェルを不正に実行＝OSコマンドインジェクション"
+         ]
+        },
+        {
+         "term": "セッションハイジャック",
+         "lines": [
+          "攻撃",
+          "Session hijacking（セッションの乗っ取り）",
+          "セッションIDを盗んで本人になりすます攻撃",
+          "試験：対策：推測困難なID、Secure属性"
+         ]
+        },
+        {
+         "term": "ディレクトリトラバーサル",
+         "lines": [
+          "攻撃",
+          "Directory traversal（ディレクトリをたどる攻撃）",
+          "../などでファイルの場所をさかのぼり不正に読む攻撃",
+          "試験：対策：パス名を受け取らない"
+         ]
+        },
+        {
+         "term": "プレースホルダ",
+         "lines": [
+          "対策",
+          "Placeholder（あとで値を入れる場所）",
+          "SQL文の形を先に決め、値は後から安全に入れる仕組み",
+          "入力がSQL文として解釈されない",
+          "試験：SQLインジェクションの根本対策"
+         ]
+        },
+        {
+         "term": "最小権限",
+         "lines": [
+          "対策",
+          "Least privilege（必要最小限の権限）",
+          "必要な権限だけを与える原則",
+          "試験：被害の範囲を小さくする"
+         ]
+        },
+        {
+         "term": "chroot",
+         "reading": "チェンジルート",
+         "lines": [
+          "対策",
+          "change root（ルートディレクトリの変更）",
+          "プログラムが見えるフォルダを限定する仕組み",
+          "試験：OSコマンドインジェクションの被害を抑える"
+         ]
+        },
+        {
+         "term": "セッションID",
+         "lines": [
+          "対策",
+          "Session ID（接続を識別する番号）",
+          "ログイン状態を識別する値",
+          "推測できない乱数で作る",
+          "試験：盗まれるとなりすまされる"
+         ]
+        },
+        {
+         "term": "TLS",
+         "lines": [
+          "対策",
+          "Transport Layer Security（トランスポート層セキュリティ）",
+          "TCP通信を暗号化するプロトコル",
+          "例：HTTPSの鍵マーク",
+          "試験：TCP上で動く。UDP版はDTLS"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "explanation": [
+   {
+    "type": "list",
+    "items": [
+     "プレースホルダ＋DB権限の最小化"
+    ]
+   },
+   {
+    "type": "section",
+    "title": "正解（エ）の理由",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "プレースホルダで入力をSQLとして扱わない",
+       "権限最小化で被害を抑える"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "他の選択肢が違う理由",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       {
+        "html": "ア",
+        "children": [
+         "OSコマンドインジェクション対策"
+        ]
+       },
+       {
+        "html": "イ",
+        "children": [
+         "セッションハイジャック対策"
+        ]
+       },
+       {
+        "html": "ウ",
+        "children": [
+         "ディレクトリトラバーサル対策"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "覚えどころ",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "SQLインジェクション＝プレースホルダ"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "set": "r5h",
+  "no": 18,
+  "title": "回線の計算",
+  "source": "令和5年春期 午前Ⅱ 問18",
+  "stem": [
+   {
+    "type": "html",
+    "html": "1台のサーバと複数台のクライアントが，1Gビット／秒のLANで接続されている。業務のピーク時には，クライアント1台につき1分当たり6Mバイトのデータをサーバからダウンロードする。このとき，同時使用してもピーク時に業務を滞りなく遂行できるクライアント数は何台までか。ここで，LANの伝送効率は50%，サーバ及びクライアント内の処理時間は無視できるものとし，1Gビット／秒＝10⁹ビット／秒，1Mバイト＝10⁶バイトとする。"
+   }
+  ],
+  "choice": {
+   "layout": "list",
+   "options": [
+    {
+     "label": "ア",
+     "html": "10"
+    },
+    {
+     "label": "イ",
+     "html": "625"
+    },
+    {
+     "label": "ウ",
+     "html": "1,250"
+    },
+    {
+     "label": "エ",
+     "html": "5,000"
+    }
+   ],
+   "answer": "イ"
+  },
+  "hint": {
+   "title": "ヒント（問題の要点・図・用語の解説）",
+   "blocks": [
+    {
+     "type": "section",
+     "title": "問題の要点",
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "ビットとバイト、分と秒をそろえる"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "section",
+     "title": "図",
+     "blocks": [
+      {
+       "type": "figure",
+       "html": "<div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:14px;min-width:100%\"><thead><tr><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\">手順</th><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\">計算</th><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\">結果</th></tr></thead><tbody><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">実効速度</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">1G×50%</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">500Mビット/秒</td></tr><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">バイトに</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">500÷8</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">62.5Mバイト/秒</td></tr><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">1台あたり</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">6Mバイト÷60秒</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">0.1Mバイト/秒</td></tr><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">台数</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">62.5÷0.1</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">625台</td></tr></tbody></table></div>"
+      }
+     ]
+    },
+    {
+     "type": "section",
+     "title": "用語の解説（基礎から順に）",
+     "blocks": [
+      {
+       "type": "terms",
+       "terms": [
+        {
+         "term": "伝送効率",
+         "lines": [
+          "計算",
+          "Transmission efficiency（実際に使える割合）",
+          "回線速度のうち実際にデータを送れる割合",
+          "試験：実効速度＝回線速度×伝送効率"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "explanation": [
+   {
+    "type": "list",
+    "items": [
+     "実効500Mビット/秒＝62.5Mバイト/秒",
+     "1台0.1Mバイト/秒 → 625台"
+    ]
+   },
+   {
+    "type": "section",
+    "title": "正解（イ）の理由",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "単位をそろえて割り算する"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "他の選択肢が違う理由",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       {
+        "html": "ア",
+        "children": [
+         "桁が大きく違う"
+        ]
+       },
+       {
+        "html": "ウ",
+        "children": [
+         "伝送効率50%を考えていない"
+        ]
+       },
+       {
+        "html": "エ",
+        "children": [
+         "ビットとバイトの換算ミス"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "覚えどころ",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "1バイト＝8ビット",
+       "伝送効率を掛ける"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "set": "r5h",
+  "no": 19,
+  "title": "スパニングツリー",
+  "source": "令和5年春期 午前Ⅱ 問19",
+  "stem": [
+   {
+    "type": "html",
+    "html": "スパニングツリープロトコルが適用されている複数のブリッジから成るネットワークにおいて，任意の一つのリンクの両端のブリッジのうち，ルートブリッジまでの経路コストが小さいブリッジの側にあるポートを何と呼ぶか。"
+   }
+  ],
+  "choice": {
+   "layout": "list",
+   "options": [
+    {
+     "label": "ア",
+     "html": "アクセスポート(Access Port)"
+    },
+    {
+     "label": "イ",
+     "html": "代表ポート(Designated Port)"
+    },
+    {
+     "label": "ウ",
+     "html": "トランクポート(Trunk Port)"
+    },
+    {
+     "label": "エ",
+     "html": "ルートポート(Root Port)"
+    }
+   ],
+   "answer": "イ"
+  },
+  "hint": {
+   "title": "ヒント（問題の要点・図・用語の解説）",
+   "blocks": [
+    {
+     "type": "section",
+     "title": "問題の要点",
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "リンクごとか、ブリッジごとか"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "section",
+     "title": "図",
+     "blocks": [
+      {
+       "type": "figure",
+       "html": "<div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:14px;min-width:100%\"><thead><tr><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\">ポート</th><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\">決まる単位</th><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\">意味</th></tr></thead><tbody><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">ルートポート</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">ブリッジごと</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">ルートへ向かう出口</td></tr><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">代表ポート</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">リンクごと</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">ルートに近い側</td></tr></tbody></table></div>"
+      }
+     ]
+    },
+    {
+     "type": "section",
+     "title": "用語の解説（基礎から順に）",
+     "blocks": [
+      {
+       "type": "terms",
+       "terms": [
+        {
+         "term": "ブリッジ",
+         "lines": [
+          "機器",
+          "Bridge（橋）",
+          "ネットワーク同士をつなぐ第2層の機器",
+          "スイッチとほぼ同じ",
+          "試験：STPの用語として登場"
+         ]
+        },
+        {
+         "term": "スイッチ",
+         "lines": [
+          "機器",
+          "Switch（L2スイッチ）",
+          "同じネットワーク内で通信を振り分ける機器",
+          "MACアドレスで宛先を判断",
+          "試験：ミラーポートを持つ"
+         ]
+        },
+        {
+         "term": "スパニングツリープロトコル",
+         "lines": [
+          "STP",
+          "STP：Spanning Tree Protocol（全域木プロトコル）",
+          "スイッチ網のループを防ぐ仕組み",
+          "一部のポートを止めて木構造にする",
+          "試験：ルートブリッジ・ルートポート・代表ポート"
+         ]
+        },
+        {
+         "term": "ルートブリッジ",
+         "lines": [
+          "STP",
+          "Root bridge（根のブリッジ）",
+          "スパニングツリーの中心になるブリッジ",
+          "試験：ここまでのコストで役割が決まる"
+         ]
+        },
+        {
+         "term": "ルートポート",
+         "lines": [
+          "STP",
+          "Root port（根へ向かうポート）",
+          "各ブリッジでルートブリッジに最も近いポート",
+          "試験：ブリッジごとに1つ"
+         ]
+        },
+        {
+         "term": "代表ポート",
+         "lines": [
+          "STP",
+          "Designated port（代表ポート）",
+          "各リンクでルートブリッジに近い側のポート",
+          "試験：リンクごとに1つ"
+         ]
+        },
+        {
+         "term": "VLAN",
+         "reading": "ブイラン",
+         "lines": [
+          "Virtual LAN（仮想LAN）",
+          "1台のスイッチを論理的に分ける仕組み",
+          "アクセスポート・トランクポートがある",
+          "試験：STPのポートの役割とは別"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "explanation": [
+   {
+    "type": "list",
+    "items": [
+     "リンクごとにルートに近い側",
+     "＝代表ポート"
+    ]
+   },
+   {
+    "type": "section",
+    "title": "正解（イ）の理由",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "各リンクの代表となるポート",
+       "ルートまでのコストが小さい側"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "他の選択肢が違う理由",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       {
+        "html": "ア",
+        "children": [
+         "VLANで1つのVLANに属するポート"
+        ]
+       },
+       {
+        "html": "ウ",
+        "children": [
+         "VLANで複数VLANを運ぶポート"
+        ]
+       },
+       {
+        "html": "エ",
+        "children": [
+         "ブリッジごとのルートへの出口"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "覚えどころ",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "リンクごと＝代表ポート、ブリッジごと＝ルートポート"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "set": "r5h",
+  "no": 20,
+  "title": "ブロードキャストアドレス",
+  "source": "令和5年春期 午前Ⅱ 問20",
+  "stem": [
+   {
+    "type": "html",
+    "html": "サブネット192.168.10.0/24において使用できる2種類のブロードキャストアドレス192.168.10.255と255.255.255.255とに関する記述のうち，適切なものはどれか。"
+   }
+  ],
+  "choice": {
+   "layout": "list",
+   "options": [
+    {
+     "label": "ア",
+     "html": "192.168.10.255と255.255.255.255とは，ともにサブネット内のブロードキャストに使用される。"
+    },
+    {
+     "label": "イ",
+     "html": "192.168.10.255はサブネットの外からのブロードキャストだけに使用され，サブネット内のブロードキャストには使用できない。"
+    },
+    {
+     "label": "ウ",
+     "html": "255.255.255.255は互換性のために残されており，ブロードキャストには192.168.10.255を使用することが推奨されている。"
+    },
+    {
+     "label": "エ",
+     "html": "255.255.255.255はサブネットの外へのブロードキャストだけに使用され，サブネット内のブロードキャストには使用できない。"
+    }
+   ],
+   "answer": "ア"
+  },
+  "hint": {
+   "title": "ヒント（問題の要点・図・用語の解説）",
+   "blocks": [
+    {
+     "type": "section",
+     "title": "問題の要点",
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "2種類の違い"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "section",
+     "title": "図",
+     "blocks": [
+      {
+       "type": "figure",
+       "html": "<div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:14px;min-width:100%\"><thead><tr><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\">アドレス</th><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\">種類</th><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\">届く範囲</th></tr></thead><tbody><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">192.168.10.255</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">ディレクテッド</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">そのサブネット（外からも指定可）</td></tr><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">255.255.255.255</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">リミテッド</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">自分のサブネットだけ</td></tr></tbody></table></div>"
+      }
+     ]
+    },
+    {
+     "type": "section",
+     "title": "用語の解説（基礎から順に）",
+     "blocks": [
+      {
+       "type": "terms",
+       "terms": [
+        {
+         "term": "IPアドレス",
+         "lines": [
+          "アドレス",
+          "IP＝Internet Protocol（インターネットの通信規約）",
+          "ネットワーク上の住所の番号",
+          "例：192.0.2.10",
+          "試験：送信元と宛先の2つがある"
+         ]
+        },
+        {
+         "term": "サブネット",
+         "lines": [
+          "アドレス",
+          "Subnet（小分けしたネットワーク）",
+          "1つのネットワークを分割した小さなネットワーク",
+          "試験：分割数と1つあたりの台数を計算"
+         ]
+        },
+        {
+         "term": "ブロードキャストアドレス",
+         "lines": [
+          "アドレス",
+          "Broadcast address（一斉送信アドレス）",
+          "同じネットワークの全機器宛のアドレス",
+          "例：192.168.1.255",
+          "試験：1つ送ると全員が受け取る→Smurfに悪用"
+         ]
+        },
+        {
+         "term": "ディレクテッドブロードキャスト",
+         "lines": [
+          "アドレス",
+          "Directed broadcast（指定ブロードキャスト）",
+          "特定のネットワーク宛てのブロードキャスト",
+          "例：192.168.10.255",
+          "試験：サブネット内でも使える"
+         ]
+        },
+        {
+         "term": "リミテッドブロードキャスト",
+         "lines": [
+          "アドレス",
+          "Limited broadcast（限定ブロードキャスト）",
+          "255.255.255.255宛て",
+          "自分のネットワーク内だけに届く",
+          "試験：サブネット内で使える"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "explanation": [
+   {
+    "type": "list",
+    "items": [
+     "どちらもサブネット内の一斉送信に使える"
+    ]
+   },
+   {
+    "type": "section",
+    "title": "正解（ア）の理由",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "255.255.255.255は自分のサブネット内",
+       "192.168.10.255もサブネット内で使える"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "他の選択肢が違う理由",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       {
+        "html": "イ",
+        "children": [
+         "サブネット内でも使える"
+        ]
+       },
+       {
+        "html": "ウ",
+        "children": [
+         "互換性のためという規定はない"
+        ]
+       },
+       {
+        "html": "エ",
+        "children": [
+         "外へは出ない（内だけ）"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "覚えどころ",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "255.255.255.255＝ルータを越えない"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "set": "r5h",
+  "no": 21,
+  "title": "GRANT文",
+  "source": "令和5年春期 午前Ⅱ 問21",
+  "stem": [
+   {
+    "type": "html",
+    "html": "次のSQL文をA表の所有者が発行したときの、利用者BへのA表に関する権限の付与を説明したものはどれか。GRANT ALL PRIVILEGES ON A TO B WITH GRANT OPTION"
+   }
+  ],
+  "choice": {
+   "layout": "list",
+   "options": [
+    {
+     "label": "ア",
+     "html": "SELECT権限，UPDATE権限，INSERT権限，DELETE権限などの全ての権限，及びそれらの付与権を付与する。"
+    },
+    {
+     "label": "イ",
+     "html": "SELECT権限，UPDATE権限，INSERT権限，DELETE権限などの全ての権限を付与するが，それらの付与権は付与しない。"
+    },
+    {
+     "label": "ウ",
+     "html": "SELECT権限，UPDATE権限，INSERT権限，DELETE権限は付与しないが，それらの付与権だけを付与する。"
+    },
+    {
+     "label": "エ",
+     "html": "SELECT権限及びSELECT権限の付与権を付与するが，UPDATE権限，INSERT権限，DELETE権限，及びそれらの付与権は付与しない。"
+    }
+   ],
+   "answer": "ア"
+  },
+  "hint": {
+   "title": "ヒント（問題の要点・図・用語の解説）",
+   "blocks": [
+    {
+     "type": "section",
+     "title": "問題の要点",
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "2つのキーワードの意味"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "section",
+     "title": "図",
+     "blocks": [
+      {
+       "type": "figure",
+       "html": "<svg viewBox=\"0 0 640 76\" width=\"100%\" role=\"img\" aria-label=\"A表の所有者  利用者B 全権限＋付与権 利用者C Bが権限を与えられる\" style=\"max-width:640px;display:block\"><defs><marker id=\"r5s21-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.6\"/></marker></defs><rect x=\"10\" y=\"10\" width=\"180\" height=\"56\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"100\" y=\"43\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">A表の所有者</text><rect x=\"230\" y=\"10\" width=\"180\" height=\"56\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"320\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">利用者B</text><text x=\"320\" y=\"54\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mu)\">全権限＋付与権</text><rect x=\"450\" y=\"10\" width=\"180\" height=\"56\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"540\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">利用者C</text><text x=\"540\" y=\"54\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mu)\">Bが権限を与えられる</text><line x1=\"192\" y1=\"38.0\" x2=\"226\" y2=\"38.0\" stroke=\"var(--blue)\" stroke-width=\"2\" marker-end=\"url(#r5s21-a)\"/><line x1=\"412\" y1=\"38.0\" x2=\"446\" y2=\"38.0\" stroke=\"var(--blue)\" stroke-width=\"2\" marker-end=\"url(#r5s21-a)\"/></svg>"
+      }
+     ]
+    },
+    {
+     "type": "section",
+     "title": "用語の解説（基礎から順に）",
+     "blocks": [
+      {
+       "type": "terms",
+       "terms": [
+        {
+         "term": "SQL",
+         "reading": "エスキューエル",
+         "lines": [
+          "SQL",
+          "Structured Query Language（構造化問い合わせ言語）",
+          "データベースを操作する言語",
+          "例：SELECTで検索",
+          "試験：条件式の優先順位に注意"
+         ]
+        },
+        {
+         "term": "GRANT文",
+         "reading": "グラント文",
+         "lines": [
+          "SQL",
+          "GRANT statement（権限付与文）",
+          "表への操作権限を与えるSQL文",
+          "試験：WITH GRANT OPTIONで他人に与える権利も渡す"
+         ]
+        },
+        {
+         "term": "WITH GRANT OPTION",
+         "lines": [
+          "SQL",
+          "WITH GRANT OPTION（付与権つき）",
+          "受け取った権限を他人に与える権利も付ける指定",
+          "試験：付与権ごと渡す"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "explanation": [
+   {
+    "type": "list",
+    "items": [
+     "ALL PRIVILEGES＝全ての権限",
+     "WITH GRANT OPTION＝付与権も"
+    ]
+   },
+   {
+    "type": "section",
+    "title": "正解（ア）の理由",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "ALL PRIVILEGESで全操作",
+       "WITH GRANT OPTIONで他人に与える権利も"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "他の選択肢が違う理由",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       {
+        "html": "イ",
+        "children": [
+         "付与権も付与される"
+        ]
+       },
+       {
+        "html": "ウ",
+        "children": [
+         "権限そのものも付与される"
+        ]
+       },
+       {
+        "html": "エ",
+        "children": [
+         "SELECTだけではない"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "覚えどころ",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "WITH GRANT OPTION＝付与権つき"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "set": "r5h",
+  "no": 22,
+  "title": "ペネトレーションテスト",
+  "source": "令和5年春期 午前Ⅱ 問22",
+  "stem": [
+   {
+    "type": "html",
+    "html": "IoT機器のペネトレーションテスト(Penetration Test)の説明として，適切なものはどれか。"
+   }
+  ],
+  "choice": {
+   "layout": "list",
+   "options": [
+    {
+     "label": "ア",
+     "html": "開発の最終段階に，IoT機器と通信対象となるサーバ及びネットワーク全体の動作が仕様書どおりであることをテストする。"
+    },
+    {
+     "label": "イ",
+     "html": "回路図，ソースコードなどのシステムの内部構造を参照して，仕様確認のためのテストを行う。"
+    },
+    {
+     "label": "ウ",
+     "html": "恒温恒湿器を用いて，要求仕様で定められた温湿度条件で動作するかどうか，耐久性はどうかをテストする。"
+    },
+    {
+     "label": "エ",
+     "html": "ネットワーク，バス，デバッグインタフェースなどの脆弱性を利用して，IoT機器への攻撃と侵入を試みるテストを行う。"
+    }
+   ],
+   "answer": "エ"
+  },
+  "hint": {
+   "title": "ヒント（問題の要点・図・用語の解説）",
+   "blocks": [
+    {
+     "type": "section",
+     "title": "問題の要点",
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Penetration＝侵入"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "section",
+     "title": "図",
+     "blocks": [
+      {
+       "type": "figure",
+       "html": "<svg viewBox=\"0 0 472 82\" width=\"100%\" role=\"img\" aria-label=\"攻撃者の視点で → ネットワーク・バス・デバッグ端子から → 侵入を試す\" style=\"max-width:472px;display:block\"><defs><marker id=\"r5s22fx\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.6\"/></marker></defs><rect x=\"10\" y=\"10\" width=\"122\" height=\"62\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" /><text x=\"71\" y=\"46\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"normal\" fill=\"var(--ink)\">攻撃者の視点で</text><line x1=\"134\" y1=\"41\" x2=\"164\" y2=\"41\" stroke=\"var(--blue)\" stroke-width=\"2\" marker-end=\"url(#r5s22fx)\"/><rect x=\"168\" y=\"10\" width=\"164\" height=\"62\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" /><text x=\"250\" y=\"36\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"normal\" fill=\"var(--ink)\">ネットワーク・バス・</text><text x=\"250\" y=\"55\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"normal\" fill=\"var(--ink)\">デバッグ端子から</text><line x1=\"334\" y1=\"41\" x2=\"364\" y2=\"41\" stroke=\"var(--blue)\" stroke-width=\"2\" marker-end=\"url(#r5s22fx)\"/><rect x=\"368\" y=\"10\" width=\"94\" height=\"62\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" /><text x=\"415\" y=\"46\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"normal\" fill=\"var(--ink)\">侵入を試す</text></svg>"
+      }
+     ]
+    },
+    {
+     "type": "section",
+     "title": "用語の解説（基礎から順に）",
+     "blocks": [
+      {
+       "type": "terms",
+       "terms": [
+        {
+         "term": "IoT機器",
+         "lines": [
+          "機器",
+          "Internet of Things（モノのインターネット）機器",
+          "ネットにつながる家電・カメラなど",
+          "試験：初期パスワードのまま狙われる"
+         ]
+        },
+        {
+         "term": "デバッグインタフェース",
+         "lines": [
+          "機器",
+          "Debug interface（開発用の接続口）",
+          "機器の開発用の端子",
+          "例：JTAG、UART",
+          "試験：残っていると侵入口になる"
+         ]
+        },
+        {
+         "term": "ペネトレーションテスト",
+         "lines": [
+          "テスト",
+          "Penetration test（侵入テスト）",
+          "実際に攻撃して侵入できるかを試すテスト",
+          "試験：IoTではデバッグ端子なども狙う"
+         ]
+        },
+        {
+         "term": "ホワイトボックステスト",
+         "lines": [
+          "テスト",
+          "White-box test（中身を見るテスト）",
+          "内部構造に着目して動作を確かめる",
+          "試験：問23ウの説明"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "explanation": [
+   {
+    "type": "list",
+    "items": [
+     "実際に攻撃・侵入を試みるテスト"
+    ]
+   },
+   {
+    "type": "section",
+    "title": "正解（エ）の理由",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "攻撃者と同じ手口で侵入を試す",
+       "IoTでは物理的な端子も対象"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "他の選択肢が違う理由",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       {
+        "html": "ア",
+        "children": [
+         "システムテスト（総合テスト）"
+        ]
+       },
+       {
+        "html": "イ",
+        "children": [
+         "ホワイトボックステスト"
+        ]
+       },
+       {
+        "html": "ウ",
+        "children": [
+         "環境試験"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "覚えどころ",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "ペネトレーションテスト＝侵入テスト"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "set": "r5h",
+  "no": 23,
+  "title": "プログラムの著作権",
+  "source": "令和5年春期 午前Ⅱ 問23",
+  "stem": [
+   {
+    "type": "html",
+    "html": "プログラムの著作権管理上，不適切な行為はどれか。"
+   }
+  ],
+  "choice": {
+   "layout": "list",
+   "options": [
+    {
+     "label": "ア",
+     "html": "公開されているプロトコルに基づいて，他社が販売しているソフトウェアと同等の機能をもつソフトウェアを独自に開発して販売した。"
+    },
+    {
+     "label": "イ",
+     "html": "使用，複製及び改変する権利を付与するというソースコード使用許諾契約を締結した上で，許諾対象のソフトウェアを改変して製品に組み込み、当該許諾契約の範囲内で製品を販売した。"
+    },
+    {
+     "label": "ウ",
+     "html": "ソフトウェアハウスと使用許諾契約を締結し，契約上は複製権の許諾は受けていないが，使用許諾を受けたソフトウェアにはプロテクトが掛けられていたので，そのプロテクトを外し，バックアップのために複製した。"
+    },
+    {
+     "label": "エ",
+     "html": "他人のソフトウェアを正当な手段で入手し，試験又は研究のために逆コンパイルを行った。"
+    }
+   ],
+   "answer": "ウ"
+  },
+  "hint": {
+   "title": "ヒント（問題の要点・図・用語の解説）",
+   "blocks": [
+    {
+     "type": "section",
+     "title": "問題の要点",
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "「不適切」を選ぶ"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "section",
+     "title": "図",
+     "blocks": [
+      {
+       "type": "figure",
+       "html": "<div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:14px;min-width:100%\"><thead><tr><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\">行為</th><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\">評価</th></tr></thead><tbody><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">ア：プロトコルに基づき独自開発</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">適切</td></tr><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">イ：許諾の範囲で改変・販売</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">適切</td></tr><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">ウ：プロテクトを外して複製</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">不適切</td></tr><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">エ：試験・研究のための逆コンパイル</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">適切</td></tr></tbody></table></div>"
+      }
+     ]
+    },
+    {
+     "type": "section",
+     "title": "用語の解説（基礎から順に）",
+     "blocks": [
+      {
+       "type": "terms",
+       "terms": [
+        {
+         "term": "著作権",
+         "lines": [
+          "権利",
+          "Copyright（著作権）",
+          "創作物を保護する権利",
+          "プログラムも対象",
+          "試験：プロテクト解除による複製は不可"
+         ]
+        },
+        {
+         "term": "使用許諾契約",
+         "lines": [
+          "権利",
+          "License agreement（利用の許可の契約）",
+          "ソフトの使い方を決める契約",
+          "試験：許諾外の複製は違反"
+         ]
+        },
+        {
+         "term": "逆コンパイル",
+         "lines": [
+          "行為",
+          "Decompile（逆変換）",
+          "実行形式からソースコードに近い形に戻すこと",
+          "試験：試験・研究目的は認められる"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "explanation": [
+   {
+    "type": "list",
+    "items": [
+     "プロテクトを外して複製",
+     "＝不適切"
+    ]
+   },
+   {
+    "type": "section",
+    "title": "正解（ウ）の理由",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "技術的な保護を回避した複製は認められない",
+       "契約でも複製は許諾されていない"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "他の選択肢が違う理由",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       {
+        "html": "ア",
+        "children": [
+         "プロトコルは著作物ではない"
+        ]
+       },
+       {
+        "html": "イ",
+        "children": [
+         "許諾の範囲内"
+        ]
+       },
+       {
+        "html": "エ",
+        "children": [
+         "試験・研究目的は認められる"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "覚えどころ",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "プロテクト解除による複製はNG"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "set": "r5h",
+  "no": 24,
+  "title": "問題管理",
+  "source": "令和5年春期 午前Ⅱ 問24",
+  "stem": [
+   {
+    "type": "html",
+    "html": "サービスマネジメントにおける問題管理において実施する活動はどれか。"
+   }
+  ],
+  "choice": {
+   "layout": "list",
+   "options": [
+    {
+     "label": "ア",
+     "html": "インシデントの発生後に暫定的にサービスを復旧させ，業務を継続できるようにする。"
+    },
+    {
+     "label": "イ",
+     "html": "インシデントの発生後に未知の根本原因を特定し，恒久的な解決策を策定する。"
+    },
+    {
+     "label": "ウ",
+     "html": "インシデントの発生に備えて，復旧のための設計をする。"
+    },
+    {
+     "label": "エ",
+     "html": "インシデントの発生を記録し，関係する部署に状況を連絡する。"
+    }
+   ],
+   "answer": "イ"
+  },
+  "hint": {
+   "title": "ヒント（問題の要点・図・用語の解説）",
+   "blocks": [
+    {
+     "type": "section",
+     "title": "問題の要点",
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "インシデント管理との区別"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "section",
+     "title": "図",
+     "blocks": [
+      {
+       "type": "figure",
+       "html": "<svg viewBox=\"0 0 640 76\" width=\"100%\" role=\"img\" aria-label=\"インシデント管理 早く元に戻す 問題管理 根本原因を直す\" style=\"max-width:640px;display:block\"><defs><marker id=\"r5s24-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.6\"/></marker></defs><rect x=\"10\" y=\"10\" width=\"290\" height=\"56\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"155\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">インシデント管理</text><text x=\"155\" y=\"54\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mu)\">早く元に戻す</text><rect x=\"340\" y=\"10\" width=\"290\" height=\"56\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"485\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">問題管理</text><text x=\"485\" y=\"54\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mu)\">根本原因を直す</text><line x1=\"302\" y1=\"38.0\" x2=\"336\" y2=\"38.0\" stroke=\"var(--blue)\" stroke-width=\"2\" marker-end=\"url(#r5s24-a)\"/></svg>"
+      }
+     ]
+    },
+    {
+     "type": "section",
+     "title": "用語の解説（基礎から順に）",
+     "blocks": [
+      {
+       "type": "terms",
+       "terms": [
+        {
+         "term": "インシデント管理",
+         "lines": [
+          "サービスマネジメント",
+          "Incident management（インシデント管理）",
+          "サービスを早く元に戻す活動",
+          "記録・連絡・暫定対応",
+          "試験：暫定復旧＝インシデント管理"
+         ]
+        },
+        {
+         "term": "問題管理",
+         "lines": [
+          "サービスマネジメント",
+          "Problem management（問題管理）",
+          "インシデントの根本原因を特定し恒久対策を作る活動",
+          "試験：根本原因＝問題管理"
+         ]
+        },
+        {
+         "term": "可用性",
+         "lines": [
+          "サービスマネジメント",
+          "Availability（使える状態）",
+          "必要なときに使える度合い",
+          "例：稼働率99.9%",
+          "試験：情報セキュリティの3要素の1つ"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "explanation": [
+   {
+    "type": "list",
+    "items": [
+     "根本原因を特定し",
+     "恒久的な解決策を作る"
+    ]
+   },
+   {
+    "type": "section",
+    "title": "正解（イ）の理由",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "問題＝インシデントの根本原因"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "他の選択肢が違う理由",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       {
+        "html": "ア",
+        "children": [
+         "インシデント管理"
+        ]
+       },
+       {
+        "html": "ウ",
+        "children": [
+         "可用性・サービス継続管理"
+        ]
+       },
+       {
+        "html": "エ",
+        "children": [
+         "インシデント管理"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "覚えどころ",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "暫定＝インシデント管理、恒久＝問題管理"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "set": "r5h",
+  "no": 25,
+  "title": "リスクアプローチ",
+  "source": "令和5年春期 午前Ⅱ 問25",
+  "stem": [
+   {
+    "type": "html",
+    "html": "システム監査基準(平成30年)に基づくシステム監査において，リスクに基づく監査計画の策定(リスクアプローチ)で考慮すべき事項として、適切なものはどれか。"
+   }
+  ],
+  "choice": {
+   "layout": "list",
+   "options": [
+    {
+     "label": "ア",
+     "html": "監査対象の不備を見逃して監査の結論を誤る監査リスクを完全に回避する監査計画を策定する。"
+    },
+    {
+     "label": "イ",
+     "html": "情報システムリスクの大小にかかわらず、全ての監査対象に対して一律に監査資源を配分する。"
+    },
+    {
+     "label": "ウ",
+     "html": "情報システムリスクは，情報システムに係るリスクと，情報の管理に係るリスクの二つに大別されることに留意する。"
+    },
+    {
+     "label": "エ",
+     "html": "情報システムリスクは常に一定ではないことから，情報システムリスクの特性の変化及び変化がもたらす影響に留意する。"
+    }
+   ],
+   "answer": "エ"
+  },
+  "hint": {
+   "title": "ヒント（問題の要点・図・用語の解説）",
+   "blocks": [
+    {
+     "type": "section",
+     "title": "問題の要点",
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "リスクアプローチの考え方"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "section",
+     "title": "図",
+     "blocks": [
+      {
+       "type": "figure",
+       "html": "<svg viewBox=\"0 0 640 76\" width=\"100%\" role=\"img\" aria-label=\"リスクを評価  大きい所に重点配分  変化に応じて見直す \" style=\"max-width:640px;display:block\"><defs><marker id=\"r5s25-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.6\"/></marker></defs><rect x=\"10\" y=\"10\" width=\"180\" height=\"56\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"100\" y=\"43\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">リスクを評価</text><rect x=\"230\" y=\"10\" width=\"180\" height=\"56\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"320\" y=\"43\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">大きい所に重点配分</text><rect x=\"450\" y=\"10\" width=\"180\" height=\"56\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"540\" y=\"43\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">変化に応じて見直す</text><line x1=\"192\" y1=\"38.0\" x2=\"226\" y2=\"38.0\" stroke=\"var(--blue)\" stroke-width=\"2\" marker-end=\"url(#r5s25-a)\"/><line x1=\"412\" y1=\"38.0\" x2=\"446\" y2=\"38.0\" stroke=\"var(--blue)\" stroke-width=\"2\" marker-end=\"url(#r5s25-a)\"/></svg>"
+      }
+     ]
+    },
+    {
+     "type": "section",
+     "title": "用語の解説（基礎から順に）",
+     "blocks": [
+      {
+       "type": "terms",
+       "terms": [
+        {
+         "term": "システム監査",
+         "lines": [
+          "監査",
+          "System audit（システム監査）",
+          "情報システムを独立した立場で点検すること",
+          "試験：指摘事項＝統制の不備"
+         ]
+        },
+        {
+         "term": "システム監査基準",
+         "lines": [
+          "監査",
+          "System audit standards（システム監査基準）",
+          "システム監査人の行動規範・手順を定めた経済産業省の基準",
+          "試験：リスクアプローチ"
+         ]
+        },
+        {
+         "term": "リスクアプローチ",
+         "lines": [
+          "監査",
+          "Risk approach（リスクに基づく方法）",
+          "リスクの大きい所に監査資源を重点配分する考え方",
+          "試験：リスクの変化にも留意"
+         ]
+        },
+        {
+         "term": "監査リスク",
+         "lines": [
+          "監査",
+          "Audit risk（監査で誤る危険）",
+          "不備を見逃し誤った結論を出す危険",
+          "試験：完全にはなくせない"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "explanation": [
+   {
+    "type": "list",
+    "items": [
+     "リスクは変化する",
+     "変化とその影響に留意"
+    ]
+   },
+   {
+    "type": "section",
+    "title": "正解（エ）の理由",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "技術や環境でリスクは変わる",
+       "変化を計画に反映する"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "他の選択肢が違う理由",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       {
+        "html": "ア",
+        "children": [
+         "監査リスクは完全には回避できない"
+        ]
+       },
+       {
+        "html": "イ",
+        "children": [
+         "リスクに応じて配分する"
+        ]
+       },
+       {
+        "html": "ウ",
+        "children": [
+         "基準の大別の仕方と異なる（推測）"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "覚えどころ",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "リスクアプローチ＝重点配分＋変化に留意"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

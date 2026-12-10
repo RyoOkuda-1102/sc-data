@@ -1,7 +1,9 @@
-// ビルド後の点検：dist/セキスペ過去問.html に外部読み込みが無いことを確かめる（あれば失敗にする）
+// ビルド後の点検：出来上がりのHTMLに外部読み込みが無いことを確かめる（あれば失敗にする）
 import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { ROOT, notebookConfig } from './notebook.mjs';
 
-const html = readFileSync(new URL('../dist/セキスペ過去問.html', import.meta.url), 'utf8');
+const html = readFileSync(join(ROOT, 'dist', notebookConfig().output), 'utf8');
 const rules = [
   [/<script[^>]+src=/i, '外部script'],
   [/<link[^>]+href=["']?(https?:)?\/\//i, '外部CSS・フォント'],

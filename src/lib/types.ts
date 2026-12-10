@@ -1,0 +1,152 @@
+// データの型。試験の名前や区分（午前・午後など）はここに書かない。すべて notebook.json とデータで決める
+
+/** HTMLの文字列（問題文・解説など）。画面ではそのままHTMLとして表示する */
+export type Html = string;
+
+// ---------- 問題集の設定（notebooks/<名前>/notebook.json） ----------
+
+export interface Notebook {
+  title: string; // タブに出る題名
+  output: string; // 出来上がりのファイル名（dist/ の下）
+  exportTo?: string; // npm run export のコピー先（~ はホームフォルダ）
+  storage: string; // ブラウザへの保存のキーの頭
+  sets: QuestionSet[]; // 問題のまとまり（試験回など）
+  sections: Section[]; // 上のタブの並び
+  redirects?: [pattern: string, replacement: string][]; // 古いURLの # を新しい形へ移す（正規表現）
+  legacyStorage?: LegacyStorage[]; // 古い保存キーからの引き継ぎ
+}
+
+/** 問題のまとまり。order が大きいほど一覧の上に来る */
+export interface QuestionSet {
+  id: string;
+  label: string;
+  order: number;
+  listLabel?: string; // このまとまりだけ一覧の書き方を変えるとき（{no}・{title}）
+}
+
+export type Section = ProblemSection | CardSection;
+
+export interface ProblemSection {
+  id: string;
+  label: string;
+  kind: 'problems';
+  layout: Layout;
+  listLabel: string; // 一覧の1行の書き方（{no}・{title}）
+  toc: 'remember' | 'open'; // 一覧の開閉：remember＝開いたものを覚える、open＝いつも全部開く
+  cardSource?: { label: string; link: string }; // カードの出典の書き方（{set}・{no}・{label}）
+}
+
+export interface CardSection {
+  id: string;
+  label: string;
+  kind: 'cards';
+  groups: string[]; // 分野の並び
+}
+
+/**
+ * 問題の画面の形
+ * - instant：解答欄が1つ。選ぶとすぐ正誤と解説が出る
+ * - graded：解答欄が複数。全部書いてからまとめて採点する
+ */
+export type Layout = 'instant' | 'graded';
+
+export interface LegacyStorage {
+  from: string; // 古いキー
+  to: string; // 新しいキー（storage の後ろに付ける部分）
+  keys: 'id' | 'setLabel' | 'same'; // 中身のキーの直し方：問題 id を redirects で直す／試験回の名前を id に直す／そのまま
+}
+
+// ---------- 中身の部品 ----------
+
+/** 箇条書きの1行。入れ子にできる */
+export type Item = Html | { html: Html; children: Item[] };
+
+/** 見た目の種類（解説の色分けなど） */
+export type Tone = 'reason' | 'think' | 'must' | 'wrong' | 'terms' | 'review' | 'aim' | 'note' | 'comment';
+
+export type Block =
+  | { type: 'html'; html: Html } // HTMLそのまま
+  | { type: 'figure'; html: Html } // 図（SVGなど）
+  | { type: 'text'; text: string; tone?: Tone } // 文字だけの1段落
+  | { type: 'list'; items: Item[] } // 箇条書き
+  | { type: 'section'; title: Html; blocks: Block[] } // 見出しと中身
+  | { type: 'terms'; terms: Term[] } // 用語の解説
+  | { type: 'notes'; title: string; tone: Tone; items: Html[] } // 見出し付きのメモ（根拠・考え方など）
+  | { type: 'glossary'; title: string; tone: Tone; terms: { term: Html; desc: Html }[] }; // 用語と説明の対
+
+export interface Term {
+  term: Html;
+  reading?: string;
+  lines: Item[];
+}
+
+// ---------- 問題 ----------
+
+/** 問題に共通の部分。id は「区分-まとまり-番号」で、読み込むときに作る */
+interface ProblemBase {
+  set: string;
+  no: number;
+  title: string;
+  source: Html; // 出典
+}
+
+/** 選ぶとすぐ正誤が出る問題 */
+export interface InstantProblem extends ProblemBase {
+  stem: Block[]; // 問題文
+  choice: Choice; // 選択肢と正解
+  hint?: { title: Html; blocks: Block[] }; // 開閉できるヒント
+  explanation: Block[]; // 解答後に出す解説
+}
+
+export type Choice = { answer: string } & (
+  | { layout: 'list'; options: { label: string; html: Html }[] }
+  | { layout: 'table'; head: Html[]; options: { label: string; cells: Html[] }[] }
+  | { layout: 'raw'; options: { label: string; html: Html; style: string }[] }
+);
+
+/** 解答欄をまとめて採点する問題 */
+export interface GradedProblem extends ProblemBase {
+  body: Block[]; // 問題文
+  questions: QuestionGroup[]; // 設問と解答欄
+  summary: Block[]; // 採点後に出すまとめ（配点の注記・出題趣旨など）
+  explanation?: {
+    intro: Html[];
+    groups: { title: Html; entries: { key: string; blocks: Block[] }[]; after: Block[] }[];
+  };
+}
+
+export interface QuestionGroup {
+  head: string;
+  level: 1 | 2; // 1：大きい設問、2：その中の小問
+  prompt: Html;
+  inputs: Input[];
+}
+
+export interface Input {
+  key: string;
+  label: string; // 解答欄の横の短い名前
+  heading: string; // 解説で使う長い名前
+  type: 'select' | 'short' | 'long';
+  points: number;
+  options?: string[];
+  accept: string[]; // 自動で〇にする答え
+  model: string; // 解答例
+}
+
+/** 読み込んだあとの問題（id・区分が付く） */
+export type Problem =
+  | (InstantProblem & { id: string; section: string; layout: 'instant' })
+  | (GradedProblem & { id: string; section: string; layout: 'graded' });
+
+// ---------- 単語帳 ----------
+
+export interface Card {
+  term: string;
+  reading?: string;
+  gloss: string; // 英語の正式名や言いかえ
+  group: string; // 分野（cards の groups のどれか）
+  meaning: string[];
+  points: string[];
+  related: string[];
+  from: string[]; // 出典の問題 id
+}

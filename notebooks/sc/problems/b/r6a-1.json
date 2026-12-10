@@ -1,0 +1,748 @@
+{
+ "set": "r6a",
+ "no": 1,
+ "title": "インシデントレスポンス（ログ解析）",
+ "source": "令和6年秋期 午後 問1",
+ "body": [
+  {
+   "type": "html",
+   "html": "<p class=\"lead\">問1　インシデントレスポンスに関する次の記述を読んで，設問に答えよ。</p><p>L社は，従業員100名のソフトウェア開発会社である。L社の社内システムは，情報システム部（以下，情シス部という）が，運用及びインシデント対応を行っている。</p><p>L社は，E社のSaaSを使用している。L社のネットワーク構成を図1に，図1の各構成要素の仕様，機能及び利用方法を表1に示す。</p><svg viewBox=\"0 0 640 345\" width=\"100%\" role=\"img\" aria-label=\"図1 L社のネットワーク構成\" style=\"max-width:640px;display:block;margin:auto\"><defs><marker id=\"bm\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M1 1L9 5L1 9\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"1.5\"/></marker></defs><rect x=\"5\" y=\"5\" width=\"120\" height=\"190\" fill=\"none\" stroke=\"var(--ink)\"/><text x=\"11\" y=\"20\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--ink)\">E社SaaS</text><rect x=\"15\" y=\"30\" width=\"100\" height=\"30\" fill=\"var(--soft)\" stroke=\"var(--ink)\"/><text x=\"65.0\" y=\"42.23076923076923\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--ink)\">プロキシ</text><text x=\"65.0\" y=\"56.23076923076923\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--ink)\">サービス</text><rect x=\"15\" y=\"68\" width=\"100\" height=\"30\" fill=\"var(--soft)\" stroke=\"var(--ink)\"/><text x=\"65.0\" y=\"80.23076923076923\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--ink)\">マルウェア</text><text x=\"65.0\" y=\"94.23076923076923\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--ink)\">対策サービス</text><rect x=\"15\" y=\"106\" width=\"100\" height=\"26\" fill=\"var(--soft)\" stroke=\"var(--ink)\"/><text x=\"65.0\" y=\"123.23076923076923\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--ink)\">メールサービス</text><rect x=\"15\" y=\"140\" width=\"100\" height=\"26\" fill=\"var(--soft)\" stroke=\"var(--ink)\"/><text x=\"65.0\" y=\"157.23076923076923\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--ink)\">DNSサービス</text><ellipse cx=\"65\" cy=\"240\" rx=\"55\" ry=\"14\" fill=\"var(--soft)\" stroke=\"var(--ink)\"/><text x=\"65\" y=\"244.23076923076923\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--ink)\">インターネット</text><polyline points=\"65,195 65,226\" fill=\"none\" stroke=\"var(--ink)\"/><polyline points=\"120,240 165,240\" fill=\"none\" stroke=\"var(--ink)\"/><rect x=\"140\" y=\"5\" width=\"495\" height=\"315\" fill=\"none\" stroke=\"var(--ink)\"/><text x=\"146\" y=\"20\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--ink)\">L社</text><rect x=\"150\" y=\"30\" width=\"140\" height=\"160\" fill=\"none\" stroke=\"var(--ink)\" stroke-dasharray=\"6 4\"/><text x=\"156\" y=\"45\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--ink)\">オフィスLAN</text><rect x=\"160\" y=\"60\" width=\"45\" height=\"26\" fill=\"var(--soft)\" stroke=\"var(--ink)\"/><text x=\"182.5\" y=\"77.23076923076923\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--ink)\">AP</text><rect x=\"225\" y=\"60\" width=\"55\" height=\"26\" fill=\"var(--soft)\" stroke=\"var(--ink)\"/><text x=\"252.5\" y=\"77.23076923076923\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--ink)\">L2SW</text><polyline points=\"205,73 225,73\" fill=\"none\" stroke=\"var(--ink)\"/><text x=\"182\" y=\"110\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">⚡</text><rect x=\"160\" y=\"130\" width=\"110\" height=\"32\" fill=\"var(--soft)\" stroke=\"var(--ink)\"/><text x=\"215.0\" y=\"143.23076923076923\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--ink)\">シンクライアント</text><text x=\"215.0\" y=\"157.23076923076923\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--ink)\">PC</text><rect x=\"300\" y=\"15\" width=\"330\" height=\"160\" fill=\"none\" stroke=\"var(--ink)\" stroke-dasharray=\"6 4\"/><text x=\"306\" y=\"30\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--ink)\">仮想環境LAN</text><rect x=\"310\" y=\"40\" width=\"50\" height=\"24\" fill=\"var(--soft)\" stroke=\"var(--ink)\"/><text x=\"335.0\" y=\"56.23076923076923\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--ink)\">L2SW</text><rect x=\"380\" y=\"45\" width=\"240\" height=\"120\" fill=\"none\" stroke=\"var(--ink)\"/><text x=\"386\" y=\"60\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--ink)\">仮想環境</text><rect x=\"390\" y=\"70\" width=\"60\" height=\"30\" fill=\"var(--soft)\" stroke=\"var(--ink)\"/><text x=\"420.0\" y=\"82.23076923076923\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--ink)\">仮想</text><text x=\"420.0\" y=\"96.23076923076923\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--ink)\">スイッチ</text><rect x=\"470\" y=\"115\" width=\"90\" height=\"30\" fill=\"var(--soft)\" stroke=\"var(--ink)\"/><text x=\"515.0\" y=\"134.23076923076923\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--ink)\">仮想PC</text><polyline points=\"360,55 390,85\" fill=\"none\" stroke=\"var(--ink)\"/><polyline points=\"450,90 470,130\" fill=\"none\" stroke=\"var(--ink)\"/><rect x=\"175\" y=\"225\" width=\"60\" height=\"26\" fill=\"var(--soft)\" stroke=\"var(--ink)\"/><text x=\"205.0\" y=\"242.23076923076923\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--ink)\">FW</text><rect x=\"270\" y=\"225\" width=\"60\" height=\"26\" fill=\"var(--soft)\" stroke=\"var(--ink)\"/><text x=\"300.0\" y=\"242.23076923076923\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--ink)\">L3SW</text><polyline points=\"235,238 270,238\" fill=\"none\" stroke=\"var(--ink)\"/><polyline points=\"165,240 175,238\" fill=\"none\" stroke=\"var(--ink)\"/><polyline points=\"252,86 252,190 290,190 300,225\" fill=\"none\" stroke=\"var(--ink)\"/><polyline points=\"335,64 300,225\" fill=\"none\" stroke=\"var(--ink)\"/><rect x=\"345\" y=\"185\" width=\"280\" height=\"90\" fill=\"none\" stroke=\"var(--ink)\" stroke-dasharray=\"6 4\"/><text x=\"351\" y=\"200\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--ink)\">サーバLAN</text><rect x=\"370\" y=\"225\" width=\"60\" height=\"26\" fill=\"var(--soft)\" stroke=\"var(--ink)\"/><text x=\"400.0\" y=\"242.23076923076923\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--ink)\">L2SW</text><rect x=\"470\" y=\"200\" width=\"140\" height=\"26\" fill=\"var(--soft)\" stroke=\"var(--ink)\"/><text x=\"540.0\" y=\"217.23076923076923\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--ink)\">ドメインサーバ</text><rect x=\"470\" y=\"240\" width=\"140\" height=\"26\" fill=\"var(--soft)\" stroke=\"var(--ink)\"/><text x=\"540.0\" y=\"257.2307692307692\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--ink)\">ファイルサーバ</text><polyline points=\"330,238 370,238\" fill=\"none\" stroke=\"var(--ink)\"/><polyline points=\"430,238 470,213\" fill=\"none\" stroke=\"var(--ink)\"/><polyline points=\"430,238 470,253\" fill=\"none\" stroke=\"var(--ink)\"/><rect x=\"150\" y=\"270\" width=\"320\" height=\"45\" fill=\"none\" stroke=\"var(--ink)\" stroke-dasharray=\"6 4\"/><text x=\"156\" y=\"285\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--ink)\">サポートLAN</text><rect x=\"160\" y=\"283\" width=\"90\" height=\"26\" fill=\"var(--soft)\" stroke=\"var(--ink)\"/><text x=\"205.0\" y=\"299.84615384615387\" text-anchor=\"middle\" font-size=\"10\" fill=\"var(--ink)\">バックアップサーバ</text><rect x=\"275\" y=\"283\" width=\"50\" height=\"26\" fill=\"var(--soft)\" stroke=\"var(--ink)\"/><text x=\"300.0\" y=\"300.2307692307692\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--ink)\">L2SW</text><rect x=\"335\" y=\"283\" width=\"90\" height=\"26\" fill=\"var(--soft)\" stroke=\"var(--ink)\"/><text x=\"380.0\" y=\"300.2307692307692\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--ink)\">保守用PC</text><polyline points=\"250,296 275,296\" fill=\"none\" stroke=\"var(--ink)\"/><polyline points=\"325,296 335,296\" fill=\"none\" stroke=\"var(--ink)\"/><polyline points=\"300,251 300,283\" fill=\"none\" stroke=\"var(--ink)\"/><text x=\"5\" y=\"340\" text-anchor=\"start\" font-size=\"10\" fill=\"var(--ink)\">FW：ファイアウォール　L2SW/L3SW：レイヤー2/3スイッチ　AP：無線LANアクセスポイント</text></svg><div class=\"note\">L3SW：レイヤー3スイッチ　仮想環境：物理サーバ上で仮想スイッチと複数の仮想PCを稼働させる環境</div><div class=\"cap\">図1　L社のネットワーク構成（抜粋）</div><div class=\"cap\">表1　図1の各構成要素の仕様，機能及び利用方法（抜粋）</div><div class=\"tw\"><table class=\"bt\"><tr><th>構成要素</th><th>仕様，機能及び利用方法</th></tr><tr><td class=nm>ドメインサーバ</td><td>・ドメイン名ad01というL社の社内ドメインを管理する。<br>・L社の各従業員には一つのドメインユーザーが割り当てられている。<br>・ドメインユーザーが登録されており，プロキシサービス，メールサービス，L社内のサーバ，仮想PC及び保守用PC（以下，L社内のサーバ，仮想PC及び保守用PCをL社内ホストという）にログオンする際の利用者認証に利用される。<br>・ログオンは，ドメインユーザーの利用者IDとパスワードで行う。</td></tr><tr><td class=nm>プロキシサービス</td><td>・専用のプログラム（以下，Qプログラム<sup>1)</sup>という）をL社内ホストにインストールする必要がある。Qプログラムがドメインサーバに接続され，ドメインユーザーが認証されると，利用可能になる。<br>・QプログラムがインストールされたL社内ホストからインターネットへのHTTP通信及びHTTPS通信を全て中継する。<br>・HTTPS通信を復号してURLフィルタリング機能を適用し，再暗号化することができる。<br>・URLフィルタリング機能では，ドメインユーザーごとに指定されたURLへのアクセスを許可又は拒否することができる。<div class='ind'>－ 次の3種類のリストがあり，上から順にURLフィルタリングが適用される。</div><div class='ind2'>・管理者許可リスト：管理者が設定できる。アクセスが許可されるURLのリストである。“全て”と記載すると，全てのURLへのアクセスが許可される。何も設定しないとリストは無視される。</div><div class='ind2'>・管理者拒否リスト：管理者が設定できる。アクセスが拒否されるURLのリストである。“全て”と記載すると，全てのURLへのアクセスが拒否される。何も設定しないとリストは無視される。設定されたURLへのアクセスが拒否されたときは，情シス部にアラートメールが送付されるように設定している。</div><div class='ind2'>・ベンダー拒否リスト：E社から日次で提供される。アクセスが拒否されるURLのリストであり，マルウェア感染などのカテゴリがある。アクセスが拒否されたURLがマルウェア感染のカテゴリに一致したときは，情シス部にアラートメールが送付されるように設定している。</div><div class='ind'>－ どのリストにも該当しない場合は，アクセスは許可される。</div>・管理用のWebページから，各種設定の変更と通信ログの確認ができる。</td></tr><tr><td class=nm>マルウェア対策サービス</td><td>・L社内ホストに導入しているマルウェア対策ソフトを管理する。<br>・管理用のWebページから，各種設定の変更，マルウェア定義ファイルの適用状況の確認，マルウェア対策ソフトの稼働状況の確認及びマルウェア検知のログの確認ができる。<br>・マルウェアが検知されたときは，情シス部にアラートメールが送付される。</td></tr><tr><td class=nm>仮想PC</td><td>・L社の従業員には，一人1台割り当てられている。<br>・従業員がシンクライアントPCからRDPで接続して利用する。<br>・従業員が利用するアカウントは，ドメインユーザーであり，仮想PC上のローカルアドミニストレーター権限をもっている。<br>・各ドメインユーザーは，割り当てられた仮想PCにだけログオンできる。<br>・ホスト名はPC-x<sup>2)</sup>である。<br>・マルウェア感染が確認された場合，情シス部が仮想環境の仮想スイッチから切り離し，感染拡大を防ぐ。</td></tr><tr><td class=nm>ファイルサーバ</td><td>・L社の顧客情報，設計書など，社外秘に指定されている情報（以下，社外秘情報Lという）を保管する。<br>・社外秘情報Lは，仮想PCには保管せず，ファイルサーバに保管するルールにしている。<br>・利用時はドメインサーバでの認証が必要である。<br>・ホスト名はfilesvである。</td></tr><tr><td class=nm>保守用PC</td><td>・L社内のサーバと仮想PCを保守するための専用のPCである。インシデント発生時は本PCで調査を行う。<br>・保守用ツールのほか，ネットワークトラフィック調査及びフォレンジック用のツールがインストールされている。</td></tr></table></div><div class=\"note\">注<sup>1)</sup>　HTTP及びHTTPS通信をプロキシサービスに送り，そのログを取得する機能をもつ。<br>注<sup>2)</sup>　xには，英大文字が1字以上入る。</div><h3>〔ツールの開発〕</h3><p>情シス部のX主任とYさんは，インシデント対応時にログの調査に手間どらないように，証拠データを収集するツール（以下，Fツールという）を開発することにした。Fツールの概要を図2に示す。</p><div class=\"fbox\">■機能<div class=\"ind\">・インシデント対応時に1台の仮想PC上で，インシデント対応に必要なログ，レジストリなどの証拠データを収集元から収集し，表2に示す出力ファイルを出力する。</div><div class=\"ind\">・証拠データの収集元及び保存先並びに出力ファイルの出力先は，設定ファイルで指定する。</div>■使い方<div class=\"ind\">・仮想PCが稼働しているときは，仮想PC上で実行する。</div><div class=\"ind\">・仮想PCが稼働していないときは，保守用PCに仮想PCのディスクイメージをコピーしてマウントし，保守用PC上で実行する。</div></div><div class=\"cap\">図2　Fツールの概要（抜粋）</div><div class=\"cap\">表2　Fツールの出力ファイル</div><div class=\"tw\"><table class=\"bt\"><tr><th>ファイル名</th><th>記載される内容</th></tr><tr><td class=nm>file.csv</td><td>ファイルの生成，参照，更新，削除及び実行のログ</td></tr><tr><td class=nm>srv.csv</td><td>サービス及びタスク<sup>1)</sup>の登録，削除，開始及び停止のログ</td></tr><tr><td class=nm>auth.csv</td><td>認証<sup>2)</sup>の成功と失敗，アカウントの作成，特権の利用，イベントログの消去などのログ</td></tr><tr><td class=nm>net1.csv</td><td>Qプログラムのログ</td></tr><tr><td class=nm>net2.csv</td><td>プロセスごとの1時間のネットワーク送受信量の記録</td></tr><tr><td class=nm>time.csv</td><td>file.csv，srv.csv，auth.csv，net1.csvを結合して時刻順に並べ替えたもの</td></tr></table></div><div class=\"note\">注<sup>1)</sup>　決められたスケジュール及び指定したイベントをトリガーに実行されるプログラム<br>注<sup>2)</sup>　対話型，ネットワーク，サービス，RDPなど，ログオンの種類も記録される。</div><h3>〔インシデント発生時のFツール活用〕</h3><p>12月6日，情シス部のYさんは，プロキシサービスからアラートメールを受信した。Yさんが，アラートメールを確認したところ，PC-Aが，https://○○○.com/にアクセスしようとしてアクセスが拒否されたこと及びそのURLがベンダー拒否リストのマルウェア感染のカテゴリに一致したことが分かり，上司のX主任に報告した。</p><p>PC-Aが割り当てられている従業員に連絡した上で，X主任は，PC-Aを一旦，仮想スイッチから切り離してFツールを実行し，Fツールの出力ファイルとプロキシサービスの通信ログから，https://○○○.com/にアクセスした原因を調査するようにYさんに指示した。</p><p>PC-AでのFツールの出力ファイルのうち，time.csvを表3に，net2.csvを表4に，プロキシサービスの通信ログのうち送信元がPC-Aであるものを表5に示す。</p><div class=\"cap\">表3　PC-Aのtime.csv（抜粋）</div><div class=\"tw\"><table class=\"bt\"><tr><th>日時</th><th>事象</th><th>ファイル名</th></tr><tr><td>12/04 22:12:28</td><td>https://○○search.com/に接続を試みた。</td><td>net1.csv</td></tr><tr><td>12/04 22:20:34</td><td>https://△△△.com/に接続を試みた。</td><td>net1.csv</td></tr><tr><td>12/04 22:32:48</td><td>i.ps1が作成された。</td><td>file.csv</td></tr><tr><td>12/04 22:33:12</td><td>i.ps1がPowerShellで実行された。</td><td>file.csv</td></tr><tr><td>12/04 22:33:21</td><td>“タスク名：install”が登録された。</td><td>srv.csv</td></tr><tr><td>12/04 22:33:22</td><td>“タスク名：install”が実行された。</td><td>srv.csv</td></tr><tr><td>12/04 22:33:25</td><td>https://△△△.com/に接続を試みた。</td><td>net1.csv</td></tr><tr><td>12/04 22:34:28</td><td>VSCAN_SVC<sup>1)</sup>が停止された。</td><td>srv.csv</td></tr><tr><td>12/04 22:38:12</td><td>Dドライブのファイルが参照された。</td><td>file.csv</td></tr><tr><td colspan=\"3\">（省略）<sup>2)</sup></td></tr><tr><td>12/04 22:42:06</td><td>¥¥filesvのファイルが参照された。</td><td>file.csv</td></tr><tr><td colspan=\"3\">（省略）<sup>3)</sup></td></tr><tr><td>12/04 22:59:07</td><td>s.rarが作成された。</td><td>file.csv</td></tr><tr><td>12/04 23:00:05</td><td>https://△△△.com/に接続を試みた。</td><td>net1.csv</td></tr><tr><td>12/04 23:10:05</td><td>s.rarが削除された。</td><td>file.csv</td></tr><tr><td>12/04 23:31:15</td><td>PC-Aからドメインサーバに，ad01¥user019でRDP接続が失敗した。</td><td>auth.csv</td></tr><tr><td>12/04 23:32:05</td><td>PC-AからPC-Bに，ad01¥user019で，RDP接続が失敗した。</td><td>auth.csv</td></tr><tr><td>12/04 23:32:16</td><td>PC-AからPC-Bに，.¥administratorで，RDP接続が失敗した。</td><td>auth.csv</td></tr><tr><td>12/04 23:32:22</td><td>PC-AからPC-Bに，.¥administratorで，RDP接続が失敗した。</td><td>auth.csv</td></tr><tr><td>12/04 23:32:35</td><td>PC-AからPC-Cに，ad01¥user019で，RDP接続が失敗した。</td><td>auth.csv</td></tr><tr><td>12/04 23:32:51</td><td>PC-AからPC-Cに，.¥administratorで，RDP接続が許可された。</td><td>auth.csv</td></tr><tr><td>12/04 23:35:01</td><td>PC-AからPC-Dに，ad01¥user019で，RDP接続が失敗した。</td><td>auth.csv</td></tr><tr><td>12/04 23:35:17</td><td>PC-AからPC-Dに，.¥administratorで，RDP接続が失敗した。</td><td>auth.csv</td></tr><tr><td>12/04 23:35:21</td><td>PC-AからPC-Dに，.¥administratorで，RDP接続が失敗した。</td><td>auth.csv</td></tr><tr><td>12/04 23:35:36</td><td>PC-AからPC-Eに，ad01¥user019で，RDP接続が失敗した。</td><td>auth.csv</td></tr><tr><td>12/04 23:35:45</td><td>PC-AからPC-Eに，.¥administratorで，RDP接続が失敗した。</td><td>auth.csv</td></tr><tr><td>12/04 23:35:52</td><td>PC-AからPC-Eに，.¥administratorで，RDP接続が失敗した。</td><td>auth.csv</td></tr><tr><td>12/04 23:36:02</td><td>PC-AからPC-Fに，ad01¥user019で，RDP接続が失敗した。</td><td>auth.csv</td></tr><tr><td>12/04 23:36:15</td><td>PC-AからPC-Fに，.¥administratorで，RDP接続が失敗した。</td><td>auth.csv</td></tr><tr><td>12/04 23:36:24</td><td>PC-AからPC-Fに，.¥administratorで，RDP接続が失敗した。</td><td>auth.csv</td></tr><tr><td>12/04 23:37:35</td><td>PC-AからPC-Gに，ad01¥user019で，RDP接続が失敗した。</td><td>auth.csv</td></tr><tr><td>12/04 23:37:49</td><td>PC-AからPC-Gに，.¥administratorで，RDP接続が失敗した。</td><td>auth.csv</td></tr><tr><td>12/04 23:37:54</td><td>PC-AからPC-Gに，.¥administratorで，RDP接続が失敗した。</td><td>auth.csv</td></tr><tr><td colspan=\"3\">（省略）<sup>4)</sup></td></tr><tr><td>12/05 22:34:05</td><td>https://○○○.com/に接続を試みた。</td><td>net1.csv</td></tr><tr><td>12/05 23:34:05</td><td>https://○○○.com/に接続を試みた。</td><td>net1.csv</td></tr><tr><td>12/06 00:34:05</td><td>https://○○○.com/に接続を試みた。</td><td>net1.csv</td></tr><tr><td>12/06 01:34:04</td><td>https://○○○.com/に接続を試みた。</td><td>net1.csv</td></tr><tr><td>12/06 02:34:03</td><td>https://○○○.com/に接続を試みた。</td><td>net1.csv</td></tr><tr><td>12/06 02:34:04</td><td>https://○○○.com/に接続を試みた。</td><td>net1.csv</td></tr><tr><td>12/06 02:34:05</td><td>https://□□□.com/に接続を試みた。</td><td>net1.csv</td></tr><tr><td>12/06 03:34:05</td><td>https://□□□.com/に接続を試みた。</td><td>net1.csv</td></tr><tr><td>12/06 04:34:05</td><td>https://□□□.com/に接続を試みた。</td><td>net1.csv</td></tr><tr><td>12/06 05:34:04</td><td>https://□□□.com/に接続を試みた。</td><td>net1.csv</td></tr></table></div><div class=\"note\">注記1　アカウント名の表記はdomainhost¥userNNNとしている。domainhostにはドメイン名又はホスト名が，userNNNには利用者IDがそれぞれ入る。ただし，domainhostが“.”の場合は，userNNNは仮想PCのローカルユーザーであることを示す。<br>注記2　12/04 22:33:25から12/05 22:34:05の間に発生したhttps://○○○.com/への接続試行ログは省略している。<br>注<sup>1)</sup>　マルウェア対策ソフトのサービス名である。<br>注<sup>2)</sup>　Dドライブのファイルの参照ログだけである。<br>注<sup>3)</sup>　¥¥filesvのファイルの参照ログだけである。<br>注<sup>4)</sup>　RDP接続の失敗ログだけである。</div><div class=\"cap\">表4　PC-Aのnet2.csv（抜粋）</div><div class=\"tw\"><table class=\"bt\"><tr><th>日時</th><th>プロセス</th><th>ネットワーク送受信量（Mバイト）</th></tr><tr><td>12/04 23:05:40</td><td>Webブラウザ</td><td>4.5</td></tr><tr><td>12/04 23:05:40</td><td>C:¥（省略）¥powershell.exe</td><td>810.0</td></tr><tr><td>12/05 00:05:40</td><td>C:¥（省略）¥powershell.exe</td><td>196.0</td></tr><tr><td colspan=\"3\">（省略）<sup>1)</sup></td></tr><tr><td>12/06 00:05:40</td><td>C:¥（省略）¥powershell.exe</td><td>0.1</td></tr><tr><td>12/06 01:05:40</td><td>C:¥（省略）¥powershell.exe</td><td>0.1</td></tr><tr><td>12/06 02:05:40</td><td>C:¥（省略）¥powershell.exe</td><td>0.1</td></tr><tr><td>12/06 03:05:40</td><td>C:¥（省略）¥powershell.exe</td><td>0.1</td></tr><tr><td>12/06 04:05:40</td><td>C:¥（省略）¥powershell.exe</td><td>0.1</td></tr><tr><td>12/06 05:05:40</td><td>C:¥（省略）¥powershell.exe</td><td>0.1</td></tr></table></div><div class=\"note\">注記　プロセスごとの，毎時5分40秒までの1時間のネットワーク送受信量の記録である。<br>注<sup>1)</sup>　C:¥（省略）¥powershell.exeのネットワーク送受信量の行だけである。</div><div class=\"cap\">表5　プロキシサービスの通信ログのうち送信元がPC-Aであるもの（抜粋）</div><div class=\"tw\"><table class=\"bt\"><tr><th>日時</th><th>利用者ID</th><th>宛先</th><th>宛先ポート番号</th><th>フィルタアクション</th><th>送受信量（Mバイト）</th></tr><tr><td>12/04 22:12:28</td><td>ad01¥user019</td><td>https://○○search.com/</td><td>443</td><td>許可</td><td>1.0</td></tr><tr><td>12/04 22:20:34</td><td>ad01¥user019</td><td>https://△△△.com/i.ps1</td><td>443</td><td>許可</td><td>2.0</td></tr><tr><td>12/04 22:33:25</td><td>ad01¥user019</td><td>https://△△△.com/v/q.ps1</td><td>443</td><td>許可</td><td>4.0</td></tr><tr><td>12/04 23:00:05</td><td>ad01¥user019</td><td>https://△△△.com/v/upl</td><td>443</td><td>許可</td><td>511.0</td></tr><tr><td>12/04 23:34:02</td><td>ad01¥user019</td><td>https://○○○.com/</td><td>443</td><td>許可</td><td>0.1</td></tr><tr><td colspan=\"6\">（省略）<sup>1)</sup></td></tr><tr><td>12/05 22:34:05</td><td>ad01¥user019</td><td>https://○○○.com/</td><td>443</td><td>許可</td><td>0.1</td></tr><tr><td>12/05 23:34:05</td><td>ad01¥user019</td><td>https://○○○.com/</td><td>443</td><td>許可</td><td>0.1</td></tr><tr><td>12/06 00:34:05</td><td>ad01¥user019</td><td>https://○○○.com/</td><td>443</td><td>許可</td><td>0.1</td></tr><tr><td>12/06 01:34:04</td><td>ad01¥user019</td><td>https://○○○.com/</td><td>443</td><td>許可</td><td>0.1</td></tr><tr><td>12/06 02:34:03</td><td>ad01¥user019</td><td>https://○○○.com/</td><td>443</td><td>拒否</td><td>－</td></tr><tr><td>12/06 02:34:04</td><td>ad01¥user019</td><td>https://○○○.com/</td><td>443</td><td>拒否</td><td>－</td></tr><tr><td>12/06 02:34:05</td><td>ad01¥user019</td><td>https://□□□.com/</td><td>443</td><td>許可</td><td>0.1</td></tr><tr><td>12/06 03:34:05</td><td>ad01¥user019</td><td>https://□□□.com/</td><td>443</td><td>許可</td><td>0.1</td></tr><tr><td>12/06 04:34:05</td><td>ad01¥user019</td><td>https://□□□.com/</td><td>443</td><td>許可</td><td>0.1</td></tr><tr><td>12/06 05:34:04</td><td>ad01¥user019</td><td>https://□□□.com/</td><td>443</td><td>許可</td><td>0.1</td></tr></table></div><div class=\"note\">注<sup>1)</sup>　一つ前のログと同じhttps://○○○.com/への許可された通信のログだけである。</div><h3>〔暫定対策と追加調査の実施〕</h3><p>X主任とYさんは，PC-Aがマルウェアに感染し，PC-A及び<span class=\"bk\">a</span>上のファイルのほか，<span class=\"bk\">b</span>上のファイルのうち，アカウント<span class=\"bk\">c</span>でアクセス可能なファイルがインターネットに送信されているおそれがあると考え，図3の暫定対策と追加調査を行った。</p><div class=\"fbox\">暫定対策<div class=\"ind\">1　マルウェア感染拡大とこれ以上のファイルの送信を防ぐために，ドメインサーバでアカウント<span class=\"bk\">c</span>の<span class=\"bk\">d</span>を行う。</div><div class=\"ind\">2　ファイルの送信を防ぐために，<u>①プロキシサービスで対策を行う</u>。</div>追加調査<div class=\"ind\">1　表3から，PC-Aから<span class=\"bk\">a</span>にマルウェア感染が拡大している可能性があると考えられるので，<span class=\"bk\">a</span>についてPC-Aと同様の調査を行う。</div><div class=\"ind\">2　プロキシサービスのログで，PC-A，<span class=\"bk\">a</span>のほかに<u>②マルウェアに感染しているL社内ホストがないか調査を行う</u>。</div></div><div class=\"cap\">図3　暫定対策と追加調査</div><p>また，X主任はPC-Aの証拠データと，PC-Aの調査で収集できたi.ps1をセキュリティ専門会社であるC社に提供し，解析を依頼した。C社の解析結果を図4に示す。</p><div class=\"fbox\">i.ps1の動作<div class=\"ind\">(a)　タスクを登録する。登録するタスクの設定は次のとおりである。既に同じタスク名のタスクが登録されている場合は何もしない。<div class=\"ind2\">タスク名：install<br>実行時に使うアカウント：タスク登録時に，ログオンしているアカウント<br>登録するスクリプトの動作：https://△△△.com/v/q.ps1をメモリ上に展開し，実行する。<br>タスク実行のトリガー：ログオン時に実行される。</div></div><div class=\"ind\">(b)　タスクを登録した後に，(a)で登録したタスクを実行する。</div><br>q.ps1の動作<div class=\"ind\">解析に用いたファイルは，当社が12月6日15時に，https://△△△.com/v/q.ps1からダウンロードしたものである。次は，当社が入手した脅威情報を加味したものである。</div><div class=\"ind\">(c)　マルウェア対策ソフトを停止する。</div><div class=\"ind\">(d)　特定のディスク領域とネットワークドライブのファイルをRAR形式でアーカイブファイルにまとめ，https://△△△.com/v/uplを使ってアップロードする。</div><div class=\"ind\">(e)　1時間おきにhttps://○○○.com/にコネクトバック通信をする。</div><div class=\"ind\">(f)　(e)の通信ができない場合，リトライ通信を1回行う。リトライ通信に失敗した場合は，https://□□□.com/にコネクトバック通信をし，以降は，1時間おきにhttps://□□□.com/にコネクトバック通信をする。</div><div class=\"ind\">(g)　パスワード又はパスワードハッシュをPCのメモリ上から窃取する。</div><div class=\"ind\">(h)　pingコマンドを使ってホストを探索し，RDP接続を試みる。RDP接続に失敗した場合，何もしない。</div><div class=\"ind\">(i)　RDP接続に成功すると，接続先でi.ps1の実行を試みる。</div></div><div class=\"cap\">図4　C社の解析結果（概要）</div><p>Yさんは図4の解析結果から，図3の追加調査の1及び2では，図4で解析したマルウェアが，今後，活動する可能性があるL社内ホストを見逃したおそれがあると考えた。Yさんは<u>③追加調査の3として，L社内ホストの全てに対して新たな調査を行う</u>必要があるのではないかとX主任に相談した。X主任は同意し，調査には時間が掛かるので，調査と並行して，<u>④図4のマルウェアの活動を自動的に検出する新たな仕組み</u>を作るように指示した。</p><p>この追加調査の3では，<span class=\"bk\">a</span>だけがマルウェアに感染した可能性があることが判明し，必要な対処を行った。また，新たにマルウェアの活動は検出されなかったので，復旧に向け対応を進めることにした。</p><h3>〔技術的対策の立案〕</h3><p>X主任とYさんは，今回と同様のマルウェア感染が起きた場合に備えて，図3の暫定対策以外に，攻撃者による目的実行までの活動を阻止するための技術的対策を，表6のとおりにまとめた。</p><div class=\"cap\">表6　攻撃者による目的実行までの活動を阻止するための技術的対策</div><div class=\"tw\"><table class=\"bt\"><tr><th>今回の攻撃者による活動</th><th>技術的対策</th></tr><tr><td>i.ps1とq.ps1をPC-Aで実行させた。</td><td>PowerShellの実行ポリシーを設定し，署名のないスクリプトの実行を禁止する。</td></tr><tr><td>PC-Aからマルウェア感染を広げた。</td><td><span class=\"bk\">e</span>。</td></tr><tr><td>q.ps1がファイルを不正に持ち出した。</td><td><span class=\"bk\">f</span>。</td></tr></table></div><p>今後，表6中の技術的対策について，X主任とYさんが中心となって導入の計画立案を進めることにした。</p>"
+  }
+ ],
+ "questions": [
+  {
+   "head": "設問1",
+   "level": 1,
+   "prompt": "〔暫定対策と追加調査の実施〕について答えよ。",
+   "inputs": []
+  },
+  {
+   "head": "(1)",
+   "level": 2,
+   "prompt": "本文中及び図3中の<span class=\"bk\">a</span>に入れる適切なホスト名を答えよ。",
+   "inputs": [
+    {
+     "key": "a",
+     "label": "a",
+     "heading": "設問1(1) a",
+     "type": "short",
+     "points": 4,
+     "accept": [
+      "PC-C"
+     ],
+     "model": "PC-C"
+    }
+   ]
+  },
+  {
+   "head": "(2)",
+   "level": 2,
+   "prompt": "本文中の<span class=\"bk\">b</span>に入れる適切なホスト名を答えよ。",
+   "inputs": [
+    {
+     "key": "b",
+     "label": "b",
+     "heading": "設問1(2) b",
+     "type": "short",
+     "points": 4,
+     "accept": [
+      "filesv"
+     ],
+     "model": "filesv"
+    }
+   ]
+  },
+  {
+   "head": "(3)",
+   "level": 2,
+   "prompt": "本文中及び図3中の<span class=\"bk\">c</span>に入れる適切なアカウント名を，表3の注記1に従って答えよ。",
+   "inputs": [
+    {
+     "key": "c",
+     "label": "c",
+     "heading": "設問1(3) c",
+     "type": "short",
+     "points": 4,
+     "accept": [
+      "ad01¥user019",
+      "ad01\\user019",
+      "ad01＼user019"
+     ],
+     "model": "ad01¥user019"
+    }
+   ]
+  },
+  {
+   "head": "(4)",
+   "level": 2,
+   "prompt": "図3中の<span class=\"bk\">d</span>に入れる適切な対策を10字以内で答えよ。",
+   "inputs": [
+    {
+     "key": "d",
+     "label": "d",
+     "heading": "設問1(4) d",
+     "type": "short",
+     "points": 4,
+     "accept": [
+      "無効化",
+      "アカウントの無効化",
+      "停止",
+      "ロック"
+     ],
+     "model": "無効化"
+    }
+   ]
+  },
+  {
+   "head": "(5)",
+   "level": 2,
+   "prompt": "図3中の下線①について，対策の内容を，具体的に答えよ。",
+   "inputs": [
+    {
+     "key": "q1_5",
+     "label": "(5)",
+     "heading": "設問1(5)",
+     "type": "long",
+     "points": 5,
+     "accept": [],
+     "model": "全てのドメインユーザーに対して，https://△△△.com/，https://□□□.com/及びhttps://○○○.com/を管理者拒否リストに登録する。"
+    }
+   ]
+  },
+  {
+   "head": "(6)",
+   "level": 2,
+   "prompt": "図3中の下線②について，調査の内容を，具体的に答えよ。",
+   "inputs": [
+    {
+     "key": "q1_6",
+     "label": "(6)",
+     "heading": "設問1(6)",
+     "type": "long",
+     "points": 5,
+     "accept": [],
+     "model": "https://○○○.com/，https://△△△.com/又はhttps://□□□.com/に通信したL社内ホストがないか調査する。"
+    }
+   ]
+  },
+  {
+   "head": "(7)",
+   "level": 2,
+   "prompt": "本文中の下線③について，調査の内容を，具体的に答えよ。",
+   "inputs": [
+    {
+     "key": "q1_7",
+     "label": "(7)",
+     "heading": "設問1(7)",
+     "type": "long",
+     "points": 5,
+     "accept": [],
+     "model": "タスク名がinstallであるタスクが登録されているL社内ホストがないか調査する。"
+    }
+   ]
+  },
+  {
+   "head": "(8)",
+   "level": 2,
+   "prompt": "本文中の下線④について，検出する仕組みを，二つ答えよ。",
+   "inputs": [
+    {
+     "key": "q1_8a",
+     "label": "1つ目",
+     "heading": "設問1(8) 1つ目",
+     "type": "long",
+     "points": 5,
+     "accept": [],
+     "model": "マルウェア対策サービスのログから，マルウェア対策ソフトが停止したL社内ホストを検出する。"
+    },
+    {
+     "key": "q1_8b",
+     "label": "2つ目",
+     "heading": "設問1(8) 2つ目",
+     "type": "long",
+     "points": 5,
+     "accept": [],
+     "model": "ドメインサーバのログから，RDP接続をくり返しているL社内ホストを検出する。"
+    }
+   ]
+  },
+  {
+   "head": "設問2",
+   "level": 1,
+   "prompt": "表6中の<span class=\"bk\">e</span>，<span class=\"bk\">f</span>に入れる適切な字句を答えよ。",
+   "inputs": [
+    {
+     "key": "e",
+     "label": "e",
+     "heading": "設問2 e",
+     "type": "long",
+     "points": 4,
+     "accept": [],
+     "model": "仮想PCへのRDP接続に対して，IPアドレスによる接続元制限を行う"
+    },
+    {
+     "key": "f",
+     "label": "f",
+     "heading": "設問2 f",
+     "type": "long",
+     "points": 5,
+     "accept": [],
+     "model": "L社内にDLPを導入し，ファイルの持出しを制限する"
+    }
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "type": "text",
+   "tone": "note",
+   "text": "配点はIPA非公表のため推定（合計50点）"
+  },
+  {
+   "type": "notes",
+   "title": "出題趣旨（要約）",
+   "tone": "aim",
+   "items": [
+    "攻撃はエンドポイントへの侵入から始まることが多く、ログ分析が重要",
+    "インシデント時は、どんな攻撃かをログから推測・確認する対応力が必要",
+    "本問はログを解析する能力と技術的対策を立案する能力を問う"
+   ]
+  },
+  {
+   "type": "text",
+   "tone": "comment",
+   "text": "全体として正答率は平均的であった（講評）"
+  }
+ ],
+ "explanation": {
+  "intro": [
+   "出題趣旨：インシデントでは、複数のログから被害の範囲を調べ、対策を立てる力が必要（IPA）",
+   "総評：全体の正答率は平均的（講評）",
+   "この問題の全体像：①ログから侵入経路・横展開先・漏えい経路を特定 → ②暫定対策（無効化・URL拒否）と追加調査 → ③マルウェアの動きごとに検知の仕組みを考える → ④恒久対策（RDP制限・DLP）"
+  ],
+  "groups": [
+   {
+    "title": "設問1　暫定対策と追加調査",
+    "entries": [
+     {
+      "key": "a",
+      "blocks": [
+       {
+        "type": "notes",
+        "title": "根拠",
+        "tone": "reason",
+        "items": [
+         "表3：RDP接続のうち、成功したのはPC-Cへの接続だけ",
+         "表3：アカウントは.¥administrator（ローカル管理者）",
+         "図4(i)：接続先でi.ps1を実行"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "考え方",
+        "tone": "think",
+        "items": [
+         "失敗が並ぶ中で“成功した”1件が横展開の先"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "外せない要素",
+        "tone": "must",
+        "items": [
+         "PC-C"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "よくある誤答",
+        "tone": "wrong",
+        "items": [
+         "PC-A：最初に感染したPC（接続“元”）",
+         "失敗したホストを書く"
+        ]
+       },
+       {
+        "type": "glossary",
+        "title": "用語",
+        "tone": "terms",
+        "terms": [
+         {
+          "term": "横展開（ラテラルムーブメント）",
+          "desc": "侵入した端末から、社内の別の端末へ広がっていくこと"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "key": "b",
+      "blocks": [
+       {
+        "type": "notes",
+        "title": "根拠",
+        "tone": "reason",
+        "items": [
+         "ログに¥¥filesv…のパスでファイルが参照されている"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "考え方",
+        "tone": "think",
+        "items": [
+         "¥¥ホスト名¥共有名 はネットワークドライブ（共有フォルダ）の書き方"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "外せない要素",
+        "tone": "must",
+        "items": [
+         "filesv"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "よくある誤答",
+        "tone": "wrong",
+        "items": [
+         "ad01：ドメインサーバで、ファイル共有ではない"
+        ]
+       },
+       {
+        "type": "glossary",
+        "title": "用語",
+        "tone": "terms",
+        "terms": [
+         {
+          "term": "UNCパス",
+          "desc": "¥¥サーバ名¥共有名¥… の形で共有フォルダを指す書き方"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "key": "c",
+      "blocks": [
+       {
+        "type": "notes",
+        "title": "根拠",
+        "tone": "reason",
+        "items": [
+         "PC-Aの利用者がドメインにログオンしたアカウント",
+         "表3注記1：“ドメイン名¥アカウント名”で書く"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "考え方",
+        "tone": "think",
+        "items": [
+         "マルウェアは利用者の権限のまま動く",
+         "ファイルサーバへのアクセスもこのアカウント"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "外せない要素",
+        "tone": "must",
+        "items": [
+         "ad01¥user019（注記の形式どおり）"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "よくある誤答",
+        "tone": "wrong",
+        "items": [
+         "“user019”だけ：注記1の形式に合わない",
+         ".¥administrator：ローカルアカウントで、ファイルサーバには使えない"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "d",
+      "blocks": [
+       {
+        "type": "notes",
+        "title": "根拠",
+        "tone": "reason",
+        "items": [
+         "図4(g)：資格情報（パスワード）が窃取されている"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "考え方",
+        "tone": "think",
+        "items": [
+         "パスワードが漏れたアカウントは、まず使えなくする",
+         "パスワード変更より確実で、すぐできる"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "外せない要素",
+        "tone": "must",
+        "items": [
+         "“無効化”（10字以内）"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "よくある誤答",
+        "tone": "wrong",
+        "items": [
+         "“削除”：調査に必要な情報も消える",
+         "“監視”：止めることにならない"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "q1_5",
+      "blocks": [
+       {
+        "type": "notes",
+        "title": "根拠",
+        "tone": "reason",
+        "items": [
+         "マルウェアは攻撃者の3つのURLと通信",
+         "プロキシの“管理者拒否リスト”：全利用者に効き、アクセス時にアラートが出る"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "考え方",
+        "tone": "think",
+        "items": [
+         "個別のPCではなく“全ドメインユーザー”に適用",
+         "3つのURLを漏れなく挙げる"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "外せない要素",
+        "tone": "must",
+        "items": [
+         "全てのドメインユーザーが対象",
+         "3つのURL（△△△・□□□・○○○）を",
+         "管理者拒否リストに登録"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "よくある誤答",
+        "tone": "wrong",
+        "items": [
+         "URLを1つだけ書く",
+         "“利用者拒否リスト”：利用者が自分で外せる"
+        ]
+       },
+       {
+        "type": "glossary",
+        "title": "用語",
+        "tone": "terms",
+        "terms": [
+         {
+          "term": "C&Cサーバ",
+          "desc": "マルウェアに命令を送り、盗んだデータを受け取る攻撃者のサーバ"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "key": "q1_6",
+      "blocks": [
+       {
+        "type": "notes",
+        "title": "根拠",
+        "tone": "reason",
+        "items": [
+         "同じマルウェアが他のホストにもいれば、同じURLへ通信している"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "考え方",
+        "tone": "think",
+        "items": [
+         "プロキシのログで、攻撃者のURLへの通信“元”を探す"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "外せない要素",
+        "tone": "must",
+        "items": [
+         "3つのURLのいずれかに",
+         "通信した“L社内ホスト”がないか"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "よくある誤答",
+        "tone": "wrong",
+        "items": [
+         "“PC-Aの通信を調べる”：既に分かっている"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "q1_7",
+      "blocks": [
+       {
+        "type": "notes",
+        "title": "根拠",
+        "tone": "reason",
+        "items": [
+         "マルウェアは“install”という名前のタスクを登録し、ログオン時に動く",
+         "ログオンしていないホストは、まだ通信していない"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "考え方",
+        "tone": "think",
+        "items": [
+         "通信ログだけでは見つからない感染ホストがある",
+         "タスクが登録済みかで探す"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "外せない要素",
+        "tone": "must",
+        "items": [
+         "タスク名“install”の",
+         "タスクが登録されたホストを探す"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "よくある誤答",
+        "tone": "wrong",
+        "items": [
+         "“通信ログを調べる”：(6)と同じで、未ログオンのホストが漏れる"
+        ]
+       },
+       {
+        "type": "glossary",
+        "title": "用語",
+        "tone": "terms",
+        "terms": [
+         {
+          "term": "タスクスケジューラ",
+          "desc": "決めた時刻やログオン時にプログラムを自動実行するWindowsの機能。マルウェアの永続化によく使われる"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "key": "q1_8a",
+      "blocks": [
+       {
+        "type": "notes",
+        "title": "根拠",
+        "tone": "reason",
+        "items": [
+         "図4(c)：マルウェア対策ソフトを停止する"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "考え方",
+        "tone": "think",
+        "items": [
+         "止まったことは“マルウェア対策サービスのログ”に残る"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "外せない要素",
+        "tone": "must",
+        "items": [
+         "マルウェア対策サービスのログから",
+         "ソフトが停止したホストを検出"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "よくある誤答",
+        "tone": "wrong",
+        "items": [
+         "ログの種類を書かない（講評の誤答）"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "q1_8b",
+      "blocks": [
+       {
+        "type": "notes",
+        "title": "根拠",
+        "tone": "reason",
+        "items": [
+         "図4(h)：社内の他PCへRDP接続を繰り返し試みる"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "考え方",
+        "tone": "think",
+        "items": [
+         "ログオン試行は“ドメインサーバのログ”に残る"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "外せない要素",
+        "tone": "must",
+        "items": [
+         "ドメインサーバのログから",
+         "RDP接続を繰り返すホストを検出"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "よくある誤答",
+        "tone": "wrong",
+        "items": [
+         "“RDPを禁止する”：検出の仕組みではない"
+        ]
+       }
+      ]
+     }
+    ],
+    "after": [
+     {
+      "type": "notes",
+      "title": "講評（要約）",
+      "tone": "review",
+      "items": [
+       "(3)は正答率が高い",
+       "IPAの評価：複数のログから被害の可能性を適切に読めていた",
+       "(8)は正答率が平均的",
+       "多かった誤答：どのログを確認するかが書かれていない",
+       "IPAが求めていたこと：マルウェアの動作ごとに“どのログに何が残るか”を考え、検知の仕組みを設計する力"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "設問2　恒久対策",
+    "entries": [
+     {
+      "key": "e",
+      "blocks": [
+       {
+        "type": "notes",
+        "title": "根拠",
+        "tone": "reason",
+        "items": [
+         "仮想PCから他の仮想PCへのRDPで広がった",
+         "正規の利用はシンクライアントPCから仮想PCへの接続だけ"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "考え方",
+        "tone": "think",
+        "items": [
+         "接続元をIPアドレスで限定し、仮想PC同士のRDPを止める"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "外せない要素",
+        "tone": "must",
+        "items": [
+         "仮想PCへのRDP接続を",
+         "“接続元IPアドレス”で制限"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "よくある誤答",
+        "tone": "wrong",
+        "items": [
+         "“RDPを全面禁止”：業務で使えなくなる"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "f",
+      "blocks": [
+       {
+        "type": "notes",
+        "title": "根拠",
+        "tone": "reason",
+        "items": [
+         "マルウェアは利用者の通常の権限でファイルを持ち出した"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "考え方",
+        "tone": "think",
+        "items": [
+         "権限を絞っても、利用者が見られるファイルは持ち出せる",
+         "持出しそのものを止める＝DLP"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "外せない要素",
+        "tone": "must",
+        "items": [
+         "“DLP”を導入",
+         "ファイルの“持出しを制限”"
+        ]
+       },
+       {
+        "type": "notes",
+        "title": "よくある誤答",
+        "tone": "wrong",
+        "items": [
+         "“アクセス権を最小限にする”（講評の誤答）：今回の持出しは防げない"
+        ]
+       },
+       {
+        "type": "glossary",
+        "title": "用語",
+        "tone": "terms",
+        "terms": [
+         {
+          "term": "DLP",
+          "desc": "Data Loss Prevention。機密データの外部への送信や持出しを検知・遮断する仕組み"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "after": [
+     {
+      "type": "notes",
+      "title": "講評（要約）",
+      "tone": "review",
+      "items": [
+       "fは正答率がやや低い",
+       "多かった誤答：ファイルサーバのアクセス権を最小限にする",
+       "IPAの指摘：マルウェアは特別な権限なしにファイルを持ち出している",
+       "IPAが求めていたこと：実際に起きた持出しを防げる対策を選ぶ"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

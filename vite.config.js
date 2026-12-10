@@ -1,48 +1,68 @@
-// ビルド設定：React を使い、出来上がりを外部読み込みなしの1ファイル（dist/セキスペ過去問.html）にまとめる
+// ビルド設定：React を使い、選んだ問題集を外部読み込みなしの1ファイル（dist/<output>）にまとめる
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { viteSingleFile } from 'vite-plugin-singlefile';
-import { readFileSync } from 'node:fs';
-import { resolve, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { existsSync, readdirSync, readFileSync, renameSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { notebookConfig, notebookDir } from './tools/notebook.mjs';
 
-const ROOT = dirname(fileURLToPath(import.meta.url));
+const NB_DIR = notebookDir();
+const NB = notebookConfig();
 
-// data/ のJSONの取り込み方
+// 問題集の取り込み：notebooks/<名前>/ の notebook.json・problems/<区分>/*.json・cards.json を
+// まとめて1つのモジュール（virtual:notebook）にする。
 // 問題文には「<script src=…>」のような文字そのものが答えとして含まれる。
 // そのまま埋め込むと外部読み込みの点検に引っかかるので、
-// 「<」を < の形にしたJSON文字列として埋め込み、表示するときに元に戻す。
-function dataJson() {
-  const PREFIX = '\0scjson:';
+// 「<」を \u003c の形にしたJSON文字列として埋め込み、表示するときに元に戻す。
+function notebookModule() {
+  const ID = 'virtual:notebook';
+  const files = () => {
+    const out = { config: join(NB_DIR, 'notebook.json'), cards: join(NB_DIR, 'cards.json'), problems: [] };
+    const pdir = join(NB_DIR, 'problems');
+    if (existsSync(pdir))
+      for (const sec of readdirSync(pdir).sort())
+        for (const f of readdirSync(join(pdir, sec)).sort()) if (f.endsWith('.json')) out.problems.push([sec, join(pdir, sec, f)]);
+    return out;
+  };
   return {
-    name: 'sc-data-json',
-    enforce: 'pre',
-    resolveId(source, importer) {
-      if (!source.endsWith('.json') || !importer) return null;
-      const file = resolve(dirname(importer), source);
-      if (!file.includes('/data/')) return null;
-      return PREFIX + file + '.mjs';
-    },
+    name: 'notebook-module',
+    resolveId: (id) => (id === ID ? '\0' + ID : null),
     load(id) {
-      if (!id.startsWith(PREFIX)) return null;
-      const file = id.slice(PREFIX.length, -'.mjs'.length);
-      this.addWatchFile(file);
-      const text = JSON.stringify(JSON.parse(readFileSync(file, 'utf8')))
-        .replace(/</g, '\\u003c')
-        .replace(/fetch\(/g, 'fetch\\u0028');
+      if (id !== '\0' + ID) return null;
+      const f = files();
+      const read = (file) => {
+        this.addWatchFile(file);
+        return JSON.parse(readFileSync(file, 'utf8'));
+      };
+      const data = {
+        config: read(f.config),
+        cards: existsSync(f.cards) ? read(f.cards) : [],
+        problems: f.problems.map(([section, file]) => ({ section, data: read(file) })),
+      };
+      const text = JSON.stringify(data).replace(/</g, '\\u003c').replace(/fetch\(/g, 'fetch\\u0028');
       return `export default JSON.parse(${JSON.stringify(text)});`;
     },
   };
 }
 
+// 題名を入れ、出来上がりのファイル名を notebook.json の output にする
+function notebookPage() {
+  return {
+    name: 'notebook-page',
+    transformIndexHtml: (html) => html.replace('%NOTEBOOK_TITLE%', NB.title),
+    closeBundle() {
+      const dist = resolve(dirname(NB_DIR), '..', 'dist');
+      if (existsSync(resolve(dist, 'index.html'))) renameSync(resolve(dist, 'index.html'), resolve(dist, NB.output));
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [dataJson(), react(), viteSingleFile()],
+  plugins: [notebookModule(), react(), viteSingleFile(), notebookPage()],
   build: {
     outDir: 'dist',
     emptyOutDir: true,
     assetsInlineLimit: 100000000,
     modulePreload: false,
-    // 入口のファイル名がそのまま出力名になる（dist/セキスペ過去問.html）
-    rollupOptions: { input: resolve(ROOT, 'セキスペ過去問.html') },
   },
 });
