@@ -1,9 +1,12 @@
-// ビルド設定：React を使い、出来上がりを外部読み込みなしの1ファイル（dist/index.html）にまとめる
+// ビルド設定：React を使い、出来上がりを外部読み込みなしの1ファイル（dist/セキスペ過去問.html）にまとめる
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { viteSingleFile } from 'vite-plugin-singlefile';
 import { readFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = dirname(fileURLToPath(import.meta.url));
 
 // data/ のJSONの取り込み方
 // 問題文には「<script src=…>」のような文字そのものが答えとして含まれる。
@@ -39,5 +42,7 @@ export default defineConfig({
     emptyOutDir: true,
     assetsInlineLimit: 100000000,
     modulePreload: false,
+    // 入口のファイル名がそのまま出力名になる（dist/セキスペ過去問.html）
+    rollupOptions: { input: resolve(ROOT, 'セキスペ過去問.html') },
   },
 });

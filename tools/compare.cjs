@@ -1,10 +1,10 @@
-// 旧版（legacy/index.html）と新版（dist/index.html）の中身と動きを比べる
+// 旧版（legacy/index.html）と新版（dist/セキスペ過去問.html）の中身と動きを比べる
 // 使い方: NODE_PATH=$(npm root -g) node tools/compare.cjs
 const { chromium } = require('playwright');
 const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const OLD = 'file://' + ROOT + '/legacy/index.html';
-const NEW = 'file://' + ROOT + '/dist/index.html';
+const NEW = 'file://' + ROOT + '/dist/セキスペ過去問.html';
 const T = (s) => String(s || '').replace(/\s+/g, ' ').trim();
 
 async function a2(p, url, ids) {

@@ -28,7 +28,7 @@ const steps = [
       const ctx = await b.newContext({ viewport: { width: w, height: 860 } });
       const p = await ctx.newPage();
       for (const [name, h, act] of steps) {
-        await p.goto('file://' + ROOT + '/' + ver + '/index.html' + h);
+        await p.goto('file://' + ROOT + '/' + (ver === 'dist' ? 'dist/セキスペ過去問.html' : 'legacy/index.html') + h);
         await p.evaluate(() => localStorage.clear());
         await p.reload();
         await p.waitForTimeout(250);

@@ -11,7 +11,8 @@
 | `data/cards.json` | フラッシュカード |
 | `src/` | 画面（React）。`A2View.jsx`・`BView.jsx`・`CardsView.jsx` |
 | `src/legacy.css` | 見た目（旧版のCSSをそのまま移したもの） |
-| `dist/index.html` | 出来上がり。これを学習ノートとして公開する |
+| `セキスペ過去問.html` | ビルドの入口（ひな形）。ブラウザで直接開いても何も出ない |
+| `dist/セキスペ過去問.html` | 出来上がり。ブラウザで開くのはこれ。学習ノートとして公開する |
 | `tools/` | 点検・比較用のスクリプト |
 | `legacy/` | React化する前の作り（2026-12-10時点）。比べる基準として残す |
 
@@ -19,7 +20,8 @@
 
 ```sh
 npm install        # 初回だけ
-npm run build      # dist/index.html を作り、外部読み込みが無いか点検する
+npm run build      # dist/セキスペ過去問.html を作り、外部読み込みが無いか点検する
+npm run export     # build したうえで ~/Desktop/SC/セキスペ過去問.html に上書きコピー（Mac用）
 npm run dev        # 手元で確認しながら直すとき
 ```
 
@@ -27,7 +29,8 @@ npm run dev        # 手元で確認しながら直すとき
 
 - 問題文・解説・カードの中身 → `data/` のJSONを直す
 - 見た目・動き → `src/` を直す
-- `dist/index.html` は直接直さない（作り直すと消える）
+- `dist/` の中は直接直さない（作り直すと消える）
+- 上書きコピー先を変えるときは `SC_EXPORT=/別の/場所.html npm run export`
 - 直したら `npm run build` が「外部読み込みなし」で終わることを確かめる
 
 ## データの形

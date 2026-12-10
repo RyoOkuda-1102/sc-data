@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node tools/check_build.mjs"
+    "build": "vite build && node tools/check_build.mjs",
+    "export": "npm run build && node tools/export.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",
