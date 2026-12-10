@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>支援士 学習ノート</title>
+<style>
+/* VOICE: 落ち着いた学習ノート。知識ゼロでも順に読める
+   IDEA: 赤ペン添削の解答ノートと単語帳を1冊に綴じたもの
+   PICTURE: 各問のシーケンス図、カードの表裏
+   COLOUR and TYPE: 白地に墨、攻撃＝朱、応答＝藍。ヒラギノ系
+   LAYOUT: 上部タブで解説／カード、1カラム */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14161b);--ink:light-dark(#1b1d22,#e9eaee);--mu:light-dark(#5f6470,#a3a8b4);--bd:light-dark(#e2e4ea,#2c3039);--red:light-dark(#c1121f,#ff6b6b);--blue:light-dark(#0b4f8a,#7fb6ff);--ac:light-dark(#534AB7,#AFA9EC);--soft:light-dark(#f5f6f9,#1c1f26);--card:light-dark(#f6f5fb,#22232b);--ok:light-dark(#fdeced,#3a1c20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI",Meiryo,system-ui,sans-serif;overflow-x:clip}
+main{max-width:760px;margin:0 auto;padding:12px max(4vw,16px) 48px}
+[hidden]{display:none!important}
+button,select{font:inherit;font-size:15px;min-height:40px;padding:6px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}
+button:focus-visible,select:focus-visible,li:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.sub{color:var(--mu);font-size:13px;text-align:center;margin-top:8px}
+a{color:var(--blue)}
+code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.92em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.tabs{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--bd);display:flex;justify-content:center;gap:4px;padding:8px}
+.tabs button{border:0;border-radius:0;border-bottom:3px solid transparent;background:none;min-width:120px}
+.tabs button[aria-current=true]{border-bottom-color:var(--ac);color:var(--ac);font-weight:600}
+</style>
+<nav class="tabs"><button id="tabEx">解説</button><button id="tabCards">暗記カード</button></nav>
+<main>
+<style>
+.toc h2{font-size:15px;color:var(--ac);margin:18px 0 4px}
+.toc ul,.ix ul{padding:0;margin:0}
+.toc li,.ix li{list-style:none;cursor:pointer;padding:10px 4px;border-bottom:1px solid var(--bd);display:flex;justify-content:space-between;gap:8px}
+.ex h1{font-size:clamp(22px,4vw,32px);line-height:1.2;margin:4px 0 8px;text-wrap:balance}
+.ex h2{font-size:19px;margin:36px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--bd)}
+.ex h3{font-size:16px;margin:18px 0 2px;color:var(--blue)}
+.ex ul{margin:4px 0;padding-left:1.3em}.ex li{margin:2px 0}
+.src{color:var(--mu);font-size:14px}
+.ans{background:var(--ok);border-left:4px solid var(--red);padding:14px 18px;margin:16px 0}
+.ans b{color:var(--red);font-size:20px}
+.q{background:var(--soft);padding:12px 16px;font-size:15px}
+.q ol{list-style:none;padding:0;margin:8px 0 0}.q li{padding:2px 0}
+.exbar{margin:8px 0}
+</style>
+<div id="exView">
+<div id="toc" class="toc"></div>
+<div class="exbar"><button id="back" hidden>← 目次へ</button></div>
+<!-- __EXPL_END__ -->
+</div>
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 12px}
+.card{min-height:280px;border:1px solid var(--bd);border-radius:16px;background:var(--card);padding:24px;cursor:pointer;display:flex;flex-direction:column;justify-content:center}
+.term{font-size:28px;font-weight:600;text-align:center}
+.back ul{margin:4px 0 10px;padding-left:1.2em;line-height:1.7}
+.back h3{font-size:13px;color:var(--ac);margin:10px 0 0}
+.nav{display:flex;justify-content:space-between;gap:8px;margin-top:12px}
+.nav button{flex:1}
+.cnt{color:var(--mu);font-size:13px}
+.ix h2{font-size:14px;color:var(--ac);margin:16px 0 4px}
+.dup{color:var(--red);font-size:12px}
+</style>
+<div id="cardView" hidden>
+<div class="bar"><select id="cat"></select><select id="mode"><option value="all">すべて</option><option value="todo">未習得のみ</option></select><button id="shuf">シャッフル</button><button id="idx">一覧</button><span class="cnt" id="cnt"></span></div>
+<div class="card" id="card"></div>
+<div id="index" hidden></div>
+<div class="nav"><button id="prev">前へ</button><button id="ng">まだ</button><button id="ok">覚えた</button><button id="next">次へ</button></div>
+</div>
+</main>
+<script>
+{
+const CARDS=[
+// __CARDS_END__
+];
+let view='notes';
+const exs=[...document.querySelectorAll('section.ex')];
+function srcLink(s){const e=exs.find(e=>e.dataset.k+' 問'+e.dataset.q===s);return e?'<a href="#'+e.id+'">解説：'+esc(s)+'</a>':esc(s||'')}
+let known={};try{known=JSON.parse(localStorage.getItem('sc-known')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('sc-known',JSON.stringify(known))}catch(e){}};
+const $=id=>document.getElementById(id);
+let list=[],i=0,flip=false;
+const cats=['すべて',...new Set(CARDS.map(c=>c.c))];
+$('cat').innerHTML=cats.map(c=>'<option>'+esc(c)+'</option>').join('');
+function esc(s){return String(s).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]))}
+function ul(a){return a&&a.length?'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':''}
+function build(){const c=$('cat').value,m=$('mode').value;list=CARDS.filter(x=>(c==='すべて'||x.c===c)&&(m==='all'||!known[x.t]));i=0;flip=false;show()}
+function show(){const n=list.length,k=CARDS.filter(x=>known[x.t]).length;
+$('cnt').textContent=(n?(i+1)+' / '+n:'0枚')+'（習得 '+k+' / '+CARDS.length+'）';
+if(!n){$('card').innerHTML='<div class="sub">該当するカードなし</div>';return}
+const x=list[i];
+$('card').innerHTML=flip
+?'<div class="back"><div class="term" style="font-size:20px">'+esc(x.t)+'</div>'+(x.r?'<div class="sub">'+esc(x.r)+'</div>':'')+'<h3>意味</h3>'+ul(x.m)+'<h3>試験のポイント</h3>'+ul(x.p)+(x.rel&&x.rel.length?'<h3>関連</h3>'+ul(x.rel):'')+'<div class="sub">'+srcLink(x.s)+'</div></div>'
+:'<div class="term">'+esc(x.t)+'</div><div class="sub">'+esc(x.r||'')+'　'+esc(x.c)+(known[x.t]?'　✓習得':'')+'</div><div class="sub">タップで裏返す</div>'}
+function go(d){if(!list.length)return;i=(i+d+list.length)%list.length;flip=false;show()}
+$('card').onclick=e=>{if(e.target.closest('a'))return;flip=!flip;show()};
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
+$('ok').onclick=()=>{if(list[i]){known[list[i].t]=1;save();go(1)}};
+$('ng').onclick=()=>{if(list[i]){delete known[list[i].t];save();go(1)}};
+$('shuf').onclick=()=>{for(let a=list.length-1;a>0;a--){const b=Math.floor(Math.random()*(a+1));[list[a],list[b]]=[list[b],list[a]]}i=0;flip=false;show()};
+$('cat').onchange=build;$('mode').onchange=build;
+document.onkeydown=e=>{if(ixOn||view!=='cards')return;if(e.key===' '){e.preventDefault();flip=!flip;show()}else if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1)};
+const norm=s=>String(s).normalize('NFKC').toLowerCase().replace(/[\s・\-\/_]/g,'');
+const dupc={};CARDS.forEach(x=>{const k=norm(x.t);dupc[k]=(dupc[k]||0)+1});
+let ixOn=false;
+function renderIndex(){const g={};CARDS.forEach((x,n)=>{(g[x.c]=g[x.c]||[]).push(n)});
+$('index').innerHTML='<div class="ix">'+Object.keys(g).map(c=>'<h2>'+esc(c)+'（'+g[c].length+'語）</h2><ul>'+g[c].sort((a,b)=>CARDS[a].t.localeCompare(CARDS[b].t,'ja')).map(n=>{const x=CARDS[n];return '<li data-n="'+n+'"><span>'+(known[x.t]?'✓ ':'')+esc(x.t)+(dupc[norm(x.t)]>1?' <span class="dup">重複</span>':'')+'</span><span class="sub" style="margin:0">'+esc(x.s||'')+'</span></li>'}).join('')+'</ul>').join('')+'</div>'}
+function toggleIx(on){ixOn=on;$('index').hidden=!on;$('card').hidden=on;document.querySelector('.nav').hidden=on;$('idx').textContent=on?'カードへ':'一覧';if(on)renderIndex()}
+$('idx').onclick=()=>toggleIx(!ixOn);
+$('index').onclick=e=>{const li=e.target.closest('li');if(!li)return;const x=CARDS[+li.dataset.n];$('cat').value='すべて';$('mode').value='all';list=CARDS.slice();i=list.indexOf(x);flip=false;toggleIx(false);show()};
+function ykey(k){const m=String(k).match(/^([RH])(\d+)(春|秋)/);return m?((m[1]==='R'?2018:1988)+ +m[2])*2+(m[3]==='秋'?1:0):0}
+function renderToc(){const g={};exs.forEach(e=>{(g[e.dataset.k]=g[e.dataset.k]||[]).push(e)});
+const ks=Object.keys(g).sort((a,b)=>ykey(b)-ykey(a));
+$('toc').innerHTML=ks.length?ks.map(k=>'<h2>'+esc(k)+'（'+g[k].length+'問）</h2><ul>'+g[k].sort((a,b)=>a.dataset.q-b.dataset.q).map(e=>'<li tabindex="0" data-id="'+esc(e.id)+'"><span>問'+esc(e.dataset.q)+'　'+esc(e.dataset.t)+'</span><span class="sub" style="margin:0">→</span></li>').join('')+'</ul>').join(''):'<p class="sub">まだ解説なし</p>'}
+$('toc').onclick=e=>{const li=e.target.closest('li');if(li)location.hash=li.dataset.id};
+$('toc').onkeydown=e=>{const li=e.target.closest('li');if(li&&e.key==='Enter')location.hash=li.dataset.id};
+$('back').onclick=()=>{location.hash='notes'};
+$('tabEx').onclick=()=>{location.hash='notes'};
+$('tabCards').onclick=()=>{location.hash='cards'};
+function route(){const h=location.hash.slice(1);view=h==='cards'?'cards':'notes';
+$('cardView').hidden=view!=='cards';$('exView').hidden=view==='cards';
+$('tabEx').setAttribute('aria-current',view==='notes');$('tabCards').setAttribute('aria-current',view==='cards');
+const open=view==='notes'&&exs.some(e=>e.id===h)?h:null;
+exs.forEach(e=>e.hidden=e.id!==open);$('toc').hidden=!!open;$('back').hidden=!open;window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);
+renderToc();build();route();
+}
+</script></body></html>

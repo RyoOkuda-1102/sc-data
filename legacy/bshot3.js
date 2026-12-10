@@ -1,0 +1,10 @@
+const {chromium}=require('playwright');const id=process.argv[2];
+(async()=>{const b=await chromium.launch();const errs=[];
+const p=await b.newPage({viewport:{width:1400,height:900}});p.on('pageerror',e=>errs.push(String(e)));
+await p.goto('file:///home/claude/scmemo/note_all.html#b');await p.waitForTimeout(300);await p.screenshot({path:'vb_toc.png'});
+await p.goto('file:///home/claude/scmemo/note_all.html#'+id);await p.waitForTimeout(300);await p.screenshot({path:'vb_'+id+'_1.png'});
+await p.click('.bq:not([hidden]) .bgrade');await p.waitForTimeout(300);await p.screenshot({path:'vb_'+id+'_2.png'});
+const q=await b.newPage({viewport:{width:390,height:844}});q.on('pageerror',e=>errs.push(String(e)));
+await q.goto('file:///home/claude/scmemo/note_all.html#'+id);await q.waitForTimeout(300);
+const ov=await q.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);await q.screenshot({path:'vb_'+id+'_sp.png'});
+console.log('overflow',ov,'errs',errs);await b.close();})();

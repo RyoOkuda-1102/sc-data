@@ -1,0 +1,13 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();const errs=[];
+const p=await b.newPage({viewport:{width:1400,height:900}});p.on('pageerror',e=>errs.push(String(e)));
+await p.goto('file:///home/claude/scmemo/note_all.html#b-r7a-1');await p.waitForTimeout(300);
+await p.$eval('.bbody',e=>e.scrollTop=1500);await p.mouse.move(1000,500);await p.mouse.wheel(0,600);await p.waitForTimeout(300);
+await p.screenshot({path:'vf_pc.png'});
+console.log('pc docScroll',await p.evaluate(()=>[document.documentElement.scrollHeight,innerHeight,scrollY]));
+const q=await b.newPage({viewport:{width:390,height:844}});q.on('pageerror',e=>errs.push(String(e)));
+await q.goto('file:///home/claude/scmemo/note_all.html#b-r7a-1');await q.waitForTimeout(300);
+await q.$eval('.bbody',e=>e.scrollTop=2000);await q.waitForTimeout(200);await q.screenshot({path:'vf_sp.png'});
+console.log('sp docScroll',await q.evaluate(()=>[document.documentElement.scrollHeight,innerHeight]));
+await q.goto('file:///home/claude/scmemo/note_all.html#notes');await q.waitForTimeout(200);console.log('bopen after leave',await q.evaluate(()=>document.body.className));
+console.log(errs);await b.close();})();
