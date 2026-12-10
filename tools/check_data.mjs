@@ -8,22 +8,40 @@ import { ROOT, notebookDir } from './notebook.mjs';
 const DIR = notebookDir();
 const ng = [];
 const warn = [];
-const read = (f) => JSON.parse(readFileSync(f, 'utf8'));
 const where = (f) => relative(ROOT, f);
 const isStr = (v) => typeof v === 'string' && v.length > 0;
-const need = (cond, msg) => cond || ng.push(msg);
+// 条件が成り立たなければ NG を記録する。成り立ったかを返す（if (!need(…)) continue のように使う）
+const need = (cond, msg) => {
+  if (!cond) ng.push(msg);
+  return !!cond;
+};
+const isObj = (v) => typeof v === 'object' && v !== null && !Array.isArray(v);
+// 配列でなければ NG を出して空の配列として扱う（形が崩れていても点検を最後まで続けるため）
+const list = (v, msg) => (Array.isArray(v) ? v : (msg && ng.push(msg), []));
+// JSON として読めなければ NG を出して fallback を返す
+function read(f, fallback = null) {
+  try {
+    return JSON.parse(readFileSync(f, 'utf8'));
+  } catch (e) {
+    ng.push(`${where(f)}: 読めない（${e.message}）`);
+    return fallback;
+  }
+}
 
 // ---------- notebook.json ----------
-const nb = read(join(DIR, 'notebook.json'));
+const nbRead = read(join(DIR, 'notebook.json'));
+const nb = isObj(nbRead) ? nbRead : (ng.push('notebook.json: 中身がオブジェクトでない'), {});
 for (const k of ['title', 'output', 'storage']) need(isStr(nb[k]), `notebook.json: ${k} がない`);
 const sets = new Map();
-for (const s of nb.sets ?? []) {
+for (const s of list(nb.sets, 'notebook.json: sets が配列でない')) {
+  if (!need(isObj(s), `notebook.json: sets の書き方が違う ${JSON.stringify(s)}`)) continue;
   need(isStr(s.id) && isStr(s.label) && typeof s.order === 'number', `notebook.json: sets の書き方が違う ${JSON.stringify(s)}`);
   need(!sets.has(s.id), `notebook.json: sets の id が重複 ${s.id}`);
   sets.set(s.id, s);
 }
 const sections = new Map();
-for (const s of nb.sections ?? []) {
+for (const s of list(nb.sections, 'notebook.json: sections が配列でない')) {
+  if (!need(isObj(s) && isStr(s.id), `notebook.json: sections の書き方が違う ${JSON.stringify(s)}`)) continue;
   need(!sections.has(s.id), `notebook.json: sections の id が重複 ${s.id}`);
   sections.set(s.id, s);
   if (s.kind === 'problems') {
@@ -37,39 +55,38 @@ const cardSection = [...sections.values()].find((s) => s.kind === 'cards');
 // ---------- 部品 ----------
 const TONES = ['reason', 'think', 'must', 'wrong', 'terms', 'review', 'aim', 'note', 'comment'];
 function checkItems(items, at) {
-  need(Array.isArray(items), `${at}: items が配列でない`);
-  for (const it of items ?? []) {
+  for (const it of list(items, `${at}: items が配列でない`)) {
     if (typeof it === 'string') continue;
-    need(isStr(it?.html) && Array.isArray(it.children), `${at}: 箇条書きの1行の形が違う`);
-    if (Array.isArray(it?.children)) checkItems(it.children, at);
+    if (!need(isObj(it) && isStr(it.html), `${at}: 箇条書きの1行の形が違う`)) continue;
+    checkItems(it.children, at);
   }
 }
 function checkBlocks(blocks, at) {
-  if (!need(Array.isArray(blocks), `${at}: 部品の並びが配列でない`)) return;
-  blocks.forEach((b, i) => {
+  list(blocks, `${at}: 部品の並びが配列でない`).forEach((b, i) => {
     const a = `${at}[${i}]`;
     switch (b?.type) {
       case 'html':
       case 'figure':
         return need(typeof b.html === 'string', `${a}: html がない`);
       case 'text':
-        return need(typeof b.text === 'string', `${a}: text がない`);
+        need(typeof b.text === 'string', `${a}: text がない`);
+        return need(b.tone === undefined || TONES.includes(b.tone), `${a}: tone が違う ${b.tone}`);
       case 'list':
         return checkItems(b.items, a);
       case 'section':
         need(isStr(b.title), `${a}: 見出しがない`);
         return checkBlocks(b.blocks, a);
       case 'terms':
-        return b.terms.forEach((t) => {
-          need(isStr(t.term), `${a}: 用語がない`);
+        return list(b.terms, `${a}: terms が配列でない`).forEach((t) => {
+          if (!need(isObj(t) && isStr(t.term), `${a}: 用語がない`)) return;
           checkItems(t.lines, a);
         });
       case 'notes':
         need(isStr(b.title) && TONES.includes(b.tone), `${a}: title か tone が違う`);
-        return need(Array.isArray(b.items) && b.items.every(isStr), `${a}: items が文字の配列でない`);
+        return need(list(b.items, `${a}: items が配列でない`).every(isStr), `${a}: items が文字の配列でない`);
       case 'glossary':
         need(isStr(b.title) && TONES.includes(b.tone), `${a}: title か tone が違う`);
-        return need(b.terms.every((t) => isStr(t.term) && isStr(t.desc)), `${a}: 用語と説明の対が違う`);
+        return need(list(b.terms, `${a}: terms が配列でない`).every((t) => isObj(t) && isStr(t.term) && isStr(t.desc)), `${a}: 用語と説明の対が違う`);
       default:
         ng.push(`${a}: 知らない部品 ${b?.type}`);
     }
@@ -79,12 +96,13 @@ function checkBlocks(blocks, at) {
 // ---------- 問題 ----------
 const problems = new Map();
 const pdir = join(DIR, 'problems');
-for (const sec of existsSync(pdir) ? readdirSync(pdir) : []) {
+for (const sec of existsSync(pdir) ? readdirSync(pdir, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name) : []) {
   const s = sections.get(sec);
   if (!need(s?.kind === 'problems', `problems/${sec}: notebook.json の sections に無い区分`)) continue;
   for (const f of readdirSync(join(pdir, sec)).filter((f) => f.endsWith('.json'))) {
     const file = join(pdir, sec, f);
     for (const p of [read(file)].flat()) {
+      if (!need(isObj(p), `${where(file)}: 問題がオブジェクトでない`)) continue;
       const id = `${sec}-${p.set}-${p.no}`;
       const at = `${where(file)} ${id}`;
       need(sets.has(p.set), `${at}: notebook.json の sets に無いまとまり ${p.set}`);
@@ -101,35 +119,47 @@ for (const sec of existsSync(pdir) ? readdirSync(pdir) : []) {
 function checkInstant(p, at) {
   checkBlocks(p.stem, at + ' stem');
   checkBlocks(p.explanation, at + ' explanation');
-  if (p.hint) checkBlocks(p.hint.blocks, at + ' hint');
-  const c = p.choice ?? {};
+  if (p.hint !== undefined) {
+    need(isObj(p.hint) && isStr(p.hint.title), `${at}: hint の title がない`);
+    checkBlocks(p.hint?.blocks, at + ' hint');
+  }
+  const c = isObj(p.choice) ? p.choice : (ng.push(`${at}: choice がない`), {});
   need(['list', 'table', 'raw'].includes(c.layout), `${at}: choice.layout が違う`);
-  const labels = (c.options ?? []).map((o) => o.label);
+  const options = list(c.options, `${at}: choice.options が配列でない`);
+  const labels = options.map((o) => o?.label);
   need(labels.length >= 2 && new Set(labels).size === labels.length, `${at}: 選択肢が足りないか、記号が重複`);
   need(labels.includes(c.answer), `${at}: 正解 ${c.answer} が選択肢に無い`);
-  if (c.layout === 'table') need(c.options.every((o) => o.cells?.length === c.head?.length), `${at}: 表の列の数が見出しと合わない`);
+  if (c.layout === 'table') {
+    const cols = list(c.head, `${at}: 表の見出し（choice.head）が配列でない`).length;
+    need(options.every((o) => Array.isArray(o?.cells) && o.cells.length === cols), `${at}: 表の列の数が見出しと合わない`);
+  }
 }
 
 function checkGraded(p, at) {
   checkBlocks(p.body, at + ' body');
   checkBlocks(p.summary, at + ' summary');
   const keys = [];
-  for (const g of p.questions ?? []) {
-    need(isStr(g.head) && [1, 2].includes(g.level), `${at}: 設問の head か level が違う`);
-    for (const it of g.inputs ?? []) {
+  for (const g of list(p.questions, `${at}: questions が配列でない`)) {
+    if (!need(isObj(g) && isStr(g.head) && [1, 2].includes(g.level), `${at}: 設問の head か level が違う`)) continue;
+    for (const it of list(g.inputs, `${at}: 設問 ${g.head} の inputs が配列でない`)) {
+      if (!need(isObj(it), `${at}: 解答欄の形が違う`)) continue;
       keys.push(it.key);
       need(isStr(it.key) && isStr(it.label) && isStr(it.heading), `${at}: 解答欄 ${it.key} の key・label・heading`);
       need(['select', 'short', 'long'].includes(it.type), `${at}: 解答欄 ${it.key} の type が違う`);
       need(typeof it.points === 'number', `${at}: 解答欄 ${it.key} の points がない`);
-      need(it.type !== 'select' || it.options?.length >= 2, `${at}: 解答欄 ${it.key} の options が足りない`);
+      need(it.type !== 'select' || (Array.isArray(it.options) && it.options.length >= 2), `${at}: 解答欄 ${it.key} の options が足りない`);
       need(Array.isArray(it.accept) && isStr(it.model), `${at}: 解答欄 ${it.key} の accept か model がない`);
     }
   }
   need(keys.length && new Set(keys).size === keys.length, `${at}: 解答欄が無いか、key が重複`);
-  if (!p.explanation) return;
+  if (p.explanation === undefined) return;
+  const ex = isObj(p.explanation) ? p.explanation : (ng.push(`${at}: explanation の形が違う`), {});
+  need(list(ex.intro, `${at}: explanation.intro が配列でない`).every(isStr), `${at}: explanation.intro が文字の配列でない`);
   const seen = [];
-  for (const g of p.explanation.groups ?? []) {
-    for (const e of g.entries ?? []) {
+  for (const g of list(ex.groups, `${at}: explanation.groups が配列でない`)) {
+    if (!need(isObj(g) && isStr(g.title), `${at}: 解説のまとまりに title がない`)) continue;
+    for (const e of list(g.entries, `${at} 解説 ${g.title}: entries が配列でない`)) {
+      if (!need(isObj(e), `${at} 解説 ${g.title}: 解答欄ごとの解説の形が違う`)) continue;
       seen.push(e.key);
       need(keys.includes(e.key), `${at}: 解説の ${e.key} に当たる解答欄が無い`);
       checkBlocks(e.blocks, `${at} 解説 ${e.key}`);
@@ -143,10 +173,10 @@ function checkGraded(p, at) {
 // ---------- カード ----------
 const cardFile = join(DIR, 'cards.json');
 if (existsSync(cardFile)) {
-  let cards = read(cardFile);
+  let cards = list(read(cardFile, []), 'cards.json: 中身が配列でない');
   const groups = cardSection?.groups ?? [];
   const collator = new Intl.Collator('ja');
-  const order = (a, b) => groups.indexOf(a.group) - groups.indexOf(b.group) || collator.compare(a.term, b.term);
+  const order = (a, b) => groups.indexOf(a?.group) - groups.indexOf(b?.group) || collator.compare(String(a?.term), String(b?.term));
   if (process.argv.includes('--sort-cards')) {
     cards = cards.slice().sort(order);
     writeFileSync(cardFile, JSON.stringify(cards, null, 1) + '\n');
@@ -155,19 +185,20 @@ if (existsSync(cardFile)) {
   const norm = (s) => s.normalize('NFKC').toLowerCase().replace(/[\s・\-/_（）()]/g, '');
   const terms = new Map();
   cards.forEach((c, i) => {
-    const at = `cards.json ${c.term ?? i + '枚目'}`;
+    const at = `cards.json ${c?.term ?? i + 1 + '枚目'}`;
+    if (!need(isObj(c), `${at}: カードの形が違う`)) return;
     need(isStr(c.term) && typeof c.gloss === 'string', `${at}: term か gloss がない`);
     need(groups.includes(c.group), `${at}: 分野 ${c.group} が notebook.json の groups に無い`);
     for (const k of ['meaning', 'points', 'related', 'from']) need(Array.isArray(c[k]), `${at}: ${k} が配列でない`);
     need(c.meaning?.length > 0, `${at}: 意味がない`);
-    for (const id of c.from ?? []) need(problems.has(id), `${at}: 出典の問題 ${id} が無い`);
-    const n = norm(c.term ?? '');
+    for (const id of list(c.from)) need(problems.has(id), `${at}: 出典の問題 ${id} が無い`);
+    const n = norm(String(c.term ?? ''));
     need(!terms.has(n), `${at}: 「${terms.get(n)}」と重複（表記ゆれを含む）`);
     terms.set(n, c.term);
   });
   const firstUnsorted = cards.findIndex((c, i) => i > 0 && order(cards[i - 1], c) > 0);
   need(firstUnsorted < 0, `cards.json: 並び順が崩れている（${cards[firstUnsorted]?.term} のあたり）。npm run sort-cards で直す`);
-  const missingRel = new Set(cards.flatMap((c) => c.related ?? []).filter((r) => !terms.has(norm(r))));
+  const missingRel = new Set(cards.flatMap((c) => list(c?.related)).filter(isStr).filter((r) => !terms.has(norm(r))));
   if (missingRel.size) warn.push(`カードの関連に、カードが無い語が ${missingRel.size}個（${[...missingRel].slice(0, 8).join('・')}…）`);
 }
 

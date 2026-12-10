@@ -1,4 +1,4 @@
-// 選択肢：ふつうの一覧／表／図や式の3種類
+// 選択肢：ふつうの一覧／表／図や式の3種類。1〜9 キーで、その番目の選択肢を押せる（data-key）
 import { html } from '../lib/blocks';
 import { styleOf } from '../lib/dom';
 import type { Choice } from '../lib/types';
@@ -21,8 +21,8 @@ export default function ChoiceOptions({ choice, mark, onChoose }: Props) {
                 <th key={i} {...html(h)} />
               ))}
             </tr>
-            {choice.options.map((r) => (
-              <tr key={r.label} data-c={r.label} className={mark(r.label)} onClick={() => onChoose(r.label)}>
+            {choice.options.map((r, i) => (
+              <tr key={r.label} data-c={r.label} data-key={i + 1} className={mark(r.label)} onClick={() => onChoose(r.label)}>
                 <td>{r.label}</td>
                 {r.cells.map((t, i) => (
                   <td key={i} {...html(t)} />
@@ -37,16 +37,16 @@ export default function ChoiceOptions({ choice, mark, onChoose }: Props) {
   if (choice.layout === 'raw') {
     return (
       <ol className="pc">
-        {choice.options.map((x) => (
-          <li key={x.label} data-c={x.label} className={mark(x.label)} style={styleOf(x.style)} onClick={() => onChoose(x.label)} {...html(x.html)} />
+        {choice.options.map((x, i) => (
+          <li key={x.label} data-c={x.label} data-key={i + 1} className={mark(x.label)} style={styleOf(x.style)} onClick={() => onChoose(x.label)} {...html(x.html)} />
         ))}
       </ol>
     );
   }
   return (
     <ol className="pc">
-      {choice.options.map((x) => (
-        <li key={x.label} data-c={x.label} className={mark(x.label)} onClick={() => onChoose(x.label)}>
+      {choice.options.map((x, i) => (
+        <li key={x.label} data-c={x.label} data-key={i + 1} className={mark(x.label)} onClick={() => onChoose(x.label)}>
           <span className="cb">{x.label}</span>
           <span className="ct" {...html(x.html)} />
         </li>

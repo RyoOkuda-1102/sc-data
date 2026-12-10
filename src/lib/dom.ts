@@ -5,10 +5,18 @@ export function narrow(): boolean {
   return !matchMedia('(min-width:1100px)').matches;
 }
 
-/** 上のタブの高さをCSS変数 --tabh に入れる（固定表示の位置合わせ用） */
-export function syncTabHeight(): void {
-  const t = document.querySelector<HTMLElement>('.tabs');
-  if (t) document.documentElement.style.setProperty('--tabh', t.offsetHeight + 'px');
+/** 要素の大きさが変わるたびに fn を呼ぶ（その場でも1回呼ぶ）。戻り値で見張りをやめる */
+export function observeSize(el: HTMLElement, fn: () => void): () => void {
+  fn();
+  const ro = new ResizeObserver(() => fn());
+  ro.observe(el);
+  return () => ro.disconnect();
+}
+
+/** 上のタブの高さを、CSS変数 --tabh に入れ続ける（固定表示の位置合わせ用）。ref に渡す */
+export function trackTabHeight(el: HTMLElement | null): (() => void) | void {
+  if (!el) return;
+  return observeSize(el, () => document.documentElement.style.setProperty('--tabh', el.offsetHeight + 'px'));
 }
 
 /** キー操作を受け付けてよいか（修飾キーや入力欄の中では受け付けない） */
@@ -21,8 +29,11 @@ export function plainKey(e: KeyboardEvent): boolean {
 export function styleOf(s: string): Record<string, string> {
   const o: Record<string, string> = {};
   for (const part of s.split(';')) {
-    const [k, v] = part.split(':');
-    if (k && v) o[k.trim().replace(/-([a-z])/g, (_, c: string) => c.toUpperCase())] = v.trim();
+    const at = part.indexOf(':');
+    if (at < 0) continue;
+    const k = part.slice(0, at);
+    const v = part.slice(at + 1);
+    if (k.trim() && v.trim()) o[k.trim().replace(/-([a-z])/g, (_, c: string) => c.toUpperCase())] = v.trim();
   }
   return o;
 }

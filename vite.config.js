@@ -2,6 +2,7 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { viteSingleFile } from 'vite-plugin-singlefile';
+import { spawnSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, renameSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { notebookConfig, notebookDir } from './tools/notebook.mjs';
@@ -14,8 +15,11 @@ const NB = notebookConfig();
 // 問題文には「<script src=…>」のような文字そのものが答えとして含まれる。
 // そのまま埋め込むと外部読み込みの点検に引っかかるので、
 // 「<」を \u003c の形にしたJSON文字列として埋め込み、表示するときに元に戻す。
+// npm run dev のときは、読み込むたびにデータの点検（tools/check_data.mjs）を走らせ、NG なら画面にエラーを出す。
+// 問題ファイルを足したり消したりしたときも、取り込み直して画面を読み込み直す。
 function notebookModule() {
   const ID = 'virtual:notebook';
+  let serve = false;
   const files = () => {
     const out = { config: join(NB_DIR, 'notebook.json'), cards: join(NB_DIR, 'cards.json'), problems: [] };
     const pdir = join(NB_DIR, 'problems');
@@ -26,9 +30,25 @@ function notebookModule() {
   };
   return {
     name: 'notebook-module',
+    configResolved: (c) => void (serve = c.command === 'serve'),
+    configureServer(server) {
+      server.watcher.add(NB_DIR);
+      const refresh = (file) => {
+        if (!file.startsWith(NB_DIR) || !file.endsWith('.json')) return;
+        const m = server.moduleGraph.getModuleById('\0' + ID);
+        if (m) server.moduleGraph.invalidateModule(m);
+        server.ws.send({ type: 'full-reload' });
+      };
+      server.watcher.on('add', refresh);
+      server.watcher.on('unlink', refresh);
+    },
     resolveId: (id) => (id === ID ? '\0' + ID : null),
     load(id) {
       if (id !== '\0' + ID) return null;
+      if (serve) {
+        const r = spawnSync(process.execPath, ['tools/check_data.mjs'], { encoding: 'utf8' });
+        if (r.status !== 0) this.error(r.stderr + r.stdout);
+      }
       const f = files();
       const read = (file) => {
         this.addWatchFile(file);

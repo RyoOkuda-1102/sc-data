@@ -1,16 +1,12 @@
 // 単語帳：表で用語、裏で意味。分野と習得状況で絞り込める。一覧は分野ごとに開閉する
-import { useEffect, useMemo, useState } from 'react';
-import { plainKey } from '../lib/dom';
+//   スペースで裏返す、← →で前後（data-key。lib/keys.ts）
+import { useState } from 'react';
 import { CARDS, fill, PROBLEM_BY_ID, PROBLEM_SECTIONS, SETS } from '../lib/notebook';
 import { useStored } from '../lib/storage';
 import type { Card, CardSection } from '../lib/types';
 
 type Mode = 'all' | 'todo' | 'done'; // すべて／未習得／習得済
 const ALL = 'すべて';
-const norm = (s: string) => s.normalize('NFKC').toLowerCase().replace(/[\s・\-/_]/g, '');
-// 同じ語（表記ゆれ含む）が何枚あるか
-const DUP: Record<string, number> = {};
-for (const x of CARDS) DUP[norm(x.term)] = (DUP[norm(x.term)] ?? 0) + 1;
 
 /** 出典の表示とリンク先（区分の cardSource の書き方で作る） */
 function sourceOf(x: Card): { label: string; link?: string; href?: string } {
@@ -73,21 +69,6 @@ export default function CardsView({ section, active }: { section: CardSection; a
     setIxOn(false);
   };
 
-  // キー操作：スペースで裏返す、← →で前後
-  useEffect(() => {
-    if (!active || ixOn) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (!plainKey(e)) return;
-      if (e.key === ' ') {
-        e.preventDefault();
-        setFlip((f) => !f);
-      } else if (e.key === 'ArrowRight') step(1);
-      else if (e.key === 'ArrowLeft') step(-1);
-    };
-    addEventListener('keydown', onKey);
-    return () => removeEventListener('keydown', onKey);
-  });
-
   const total = CARDS.filter((x) => known[x.term]).length;
   const n = list.length;
   const x = list[i];
@@ -115,12 +96,12 @@ export default function CardsView({ section, active }: { section: CardSection; a
           {(n ? i + 1 + ' / ' + n : '0枚') + '（習得済 ' + total + ' / ' + CARDS.length + '）'}
         </span>
       </div>
-      <div className="card" id="card" hidden={ixOn} onClick={(e) => !(e.target as HTMLElement).closest('a') && setFlip(!flip)}>
+      <div className="card" id="card" data-key=" " hidden={ixOn} onClick={(e) => !(e.target as HTMLElement).closest('a') && setFlip(!flip)}>
         {!x ? <div className="sub">該当するカードなし</div> : flip ? <Back x={x} /> : <Front x={x} known={!!known[x.term]} />}
       </div>
       {ixOn && <Index cards={pick()} known={known} onOpen={openFromIndex} />}
       <div className="nav" hidden={ixOn}>
-        <button id="prev" onClick={() => step(-1)}>
+        <button id="prev" data-key="ArrowLeft" onClick={() => step(-1)}>
           前へ
         </button>
         <button id="ng" onClick={() => mark(false)}>
@@ -129,7 +110,7 @@ export default function CardsView({ section, active }: { section: CardSection; a
         <button id="ok" onClick={() => mark(true)}>
           習得済
         </button>
-        <button id="next" onClick={() => step(1)}>
+        <button id="next" data-key="ArrowRight" onClick={() => step(1)}>
           次へ
         </button>
       </div>
@@ -178,14 +159,10 @@ function Back({ x }: { x: Card }) {
   );
 }
 
-// 一覧：分野ごとに開閉（最初は全部閉じる）
+// 一覧：分野ごとに開閉（最初は全部閉じる）。カードは「分野の順 → 語の五十音順」に並んでいる（データの点検で確かめている）
 function Index({ cards, known, onOpen }: { cards: Card[]; known: Record<string, 1>; onOpen: (x: Card) => void }) {
-  const groups = useMemo(() => {
-    const g: Record<string, Card[]> = {};
-    for (const x of cards) (g[x.group] ??= []).push(x);
-    for (const k in g) g[k].sort((a, b) => a.term.localeCompare(b.term, 'ja'));
-    return g;
-  }, [cards]);
+  const groups: Record<string, Card[]> = {};
+  for (const x of cards) (groups[x.group] ??= []).push(x);
   const ks = Object.keys(groups);
   return (
     <div id="index">
@@ -201,12 +178,6 @@ function Index({ cards, known, onOpen }: { cards: Card[]; known: Record<string, 
                 <li key={n} onClick={() => onOpen(x)}>
                   <span>
                     {(known[x.term] ? '✓ ' : '') + x.term}
-                    {DUP[norm(x.term)] > 1 && (
-                      <>
-                        {' '}
-                        <span className="dup">重複</span>
-                      </>
-                    )}
                   </span>
                   <span className="sub" style={{ margin: 0 }}>
                     {sourceOf(x).label}

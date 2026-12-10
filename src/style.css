@@ -283,12 +283,12 @@ html {
   min-height: 45px;
 }
 
-body.open-instant .scorebar {
+body:has(section.ex) .scorebar {
   margin-top: 0;
   flex: none;
 }
 
-body:not(.open-instant) .v-instant>.exbar:not(.exbot) {
+body:not(:has(section.ex)) .v-instant>.exbar:not(.exbot) {
   display: none!important;
 }
 
@@ -528,40 +528,40 @@ details.hint>h2:first-of-type {
   margin-top: 8px;
 }
 
-body.open-instant main {
+body:has(section.ex) main {
   padding-top: 0;
   padding-bottom: 0;
 }
 
-body.open-instant .v-instant {
+body:has(section.ex) .v-instant {
   display: flex;
   flex-direction: column;
   height: calc(100dvh - var(--tabh,57px));
 }
 
-body.open-instant .v-instant>.exbar {
+body:has(section.ex) .v-instant>.exbar {
   flex: none;
   margin: 6px 0;
 }
 
-body.open-instant .exbot {
+body:has(section.ex) .exbot {
   display: none!important;
 }
 
-body.open-instant section.ex {
+body:has(section.ex) section.ex {
   flex: 1;
   min-height: 0;
   display: flex;
   flex-direction: column;
 }
 
-body.open-instant section.ex>.src {
+body:has(section.ex) section.ex>.src {
   font-size: 12px;
   line-height: 1.4;
   flex: none;
 }
 
-body.open-instant section.ex>h1 {
+body:has(section.ex) section.ex>h1 {
   font-size: 18px;
   line-height: 1.35;
   margin: 0 0 6px;
@@ -571,23 +571,23 @@ body.open-instant section.ex>h1 {
   flex: none;
 }
 
-body.open-instant .exgrid {
+body:has(section.ex) .exgrid {
   flex: 1;
   min-height: 0;
   border-top: 1px solid var(--bd);
 }
 
-body.open-instant .exmain {
+body:has(section.ex) .exmain {
   overflow: auto;
   height: 100%;
   padding: 0 4px 24px;
 }
 
 @media (min-width:1100px) {
-  body.open-instant .exgrid {
+  body:has(section.ex) .exgrid {
     grid-template-rows: 100%;
   }
-  body.open-instant .expanel {
+  body:has(section.ex) .expanel {
     position: static;
     height: 100%;
     max-height: none;
@@ -625,9 +625,6 @@ body.open-instant .exmain {
     max-height: calc(100vh - 90px);
     overflow: auto;
     padding: 0 4px 16px;
-  }
-  .pclose, #reopen, .popen {
-    display: none!important;
   }
 }
 
@@ -675,7 +672,7 @@ body.open-instant .exmain {
   }
 }
 
-body.open-instant .exmain>.q {
+body:has(section.ex) .exmain>.q {
   margin-top: 12px;
 }
 
@@ -683,26 +680,26 @@ body.open-instant .exmain>.q {
   display: none;
 }
 
-body.open-instant .expanel {
+body:has(section.ex) .expanel {
   padding-top: 12px;
 }
 
 @media (max-width:1099px) {
-  body.open-instant .exgrid {
+  body:has(section.ex) .exgrid {
     display: flex;
     flex-direction: column;
     overflow: auto;
     height: auto;
     padding: 0 4px 24px;
   }
-  body.open-instant .exmain {
+  body:has(section.ex) .exmain {
     display: contents;
   }
-  body.open-instant .exmain>.q {
+  body:has(section.ex) .exmain>.q {
     order: 1;
     margin-top: 8px;
   }
-  body.open-instant .expanel, body.open-instant .expanel.open {
+  body:has(section.ex) .expanel, body:has(section.ex) .expanel.open {
     order: 2;
     position: static;
     max-height: none;
@@ -714,20 +711,17 @@ body.open-instant .expanel {
     z-index: auto;
     background: transparent;
   }
-  body.open-instant .exmain>:not(.q) {
+  body:has(section.ex) .exmain>:not(.q) {
     order: 3;
   }
-  body.open-instant .expanel .pq h2 {
+  body:has(section.ex) .expanel .pq h2 {
     display: none;
   }
-  body.open-instant .expanel:not(.open) .pbody {
+  body:has(section.ex) .expanel:not(.open) .pbody {
     display: block;
   }
-  body.open-instant .expanel .pbody[hidden] {
+  body:has(section.ex) .expanel .pbody[hidden] {
     display: none;
-  }
-  .pclose, #reopen, .popen {
-    display: none!important;
   }
 }
 
@@ -824,11 +818,6 @@ body.open-instant .expanel {
 
 .ix details li:last-child {
   border-bottom: 0;
-}
-
-.dup {
-  color: var(--red);
-  font-size: 12px;
 }
 
 .v-graded .bbar {
@@ -1236,36 +1225,36 @@ textarea.bin {
   padding: 4px 10px;
 }
 
-body.open-graded main {
+body:has(section.bq) main {
   padding-top: 0;
   padding-bottom: 0;
 }
 
-body.open-graded section.bq {
+body:has(section.bq) section.bq {
   display: flex;
   flex-direction: column;
   height: calc(100dvh - var(--tabh,57px));
 }
 
-body.open-graded .bgrid {
+body:has(section.bq) .bgrid {
   flex: 1;
   min-height: 0;
 }
 
-body.open-graded .bbody {
+body:has(section.bq) .bbody {
   overflow: auto;
   padding: 12px 4px 24px;
 }
 
 @media (min-width:1100px) {
-  body.open-graded .bgrid {
+  body:has(section.bq) .bgrid {
     display: grid;
     grid-template-rows: 100%;
   }
-  body.open-graded .bbody {
+  body:has(section.bq) .bbody {
     height: 100%;
   }
-  body.open-graded .bpanel {
+  body:has(section.bq) .bpanel {
     position: static;
     height: 100%;
     max-height: none;
@@ -1275,7 +1264,7 @@ body.open-graded .bbody {
 }
 
 @media (max-width:1099px) {
-  body.open-graded .bbody {
+  body:has(section.bq) .bbody {
     height: 100%;
   }
 }
@@ -1497,4 +1486,24 @@ body.open-graded .bbody {
   padding: 4px 12px;
   cursor: pointer;
   font-size: 13px;
+}
+
+/* スクロールする枠の右に、スクロールバーの分の余白を取る
+   Mac のスクロールバーは中身の上に重ねて出るので、余白が無いと枠線や文字の端に被る。
+   マウス・トラックパッドで操作する画面だけ（スマホは幅を詰めない） */
+@media (hover:hover) and (pointer:fine) {
+  body:has(section.ex) .exmain,
+  body:has(section.ex) .expanel,
+  body:has(section.bq) .bbody,
+  body:has(section.bq) .bpanel {
+    padding-right: 14px;
+  }
+}
+@media (hover:hover) and (pointer:fine) and (max-width:1099px) {
+  body:has(section.ex) .exgrid {
+    padding-right: 14px;
+  }
+  .bpanel.open .bcont {
+    padding-right: 10px;
+  }
 }

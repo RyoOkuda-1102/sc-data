@@ -2,7 +2,8 @@
 //   #<区分>        → その区分の一覧
 //   #<問題 id>     → その問題（id は「区分-まとまり-番号」）
 //   #<カードの区分> → 単語帳
-import { useEffect, useState } from 'react';
+// # はブラウザの「戻る」「進む」やアドレス欄でも変わるので、React の外の値として読む（useSyncExternalStore）
+import { useSyncExternalStore } from 'react';
 import { NOTEBOOK, PROBLEM_BY_ID, SECTIONS } from './notebook';
 
 /** 古い形の # を新しい形に直す（notebook.json の redirects） */
@@ -14,24 +15,42 @@ export function redirect(hash: string): string {
   return hash;
 }
 
+const currentHash = () => redirect(location.hash.slice(1));
+
 export function go(hash: string): void {
   location.hash = hash;
 }
 
+/**
+ * 起動時に1回だけ呼ぶ：古い形の # を書き換え、# が変わるたびに画面の先頭へ戻す
+ * （ボタンでも「戻る」「進む」でも同じように動く）
+ */
+export function installRouting(): void {
+  const fix = () => {
+    const h = location.hash.slice(1);
+    if (currentHash() !== h) history.replaceState(null, '', '#' + currentHash());
+  };
+  // 問題の要素は id が # と同じなので、ブラウザがそこへ飛ぶ。描画のあとにも先頭へ戻して打ち消す
+  const top = () => {
+    window.scrollTo(0, 0);
+    requestAnimationFrame(() => window.scrollTo(0, 0));
+  };
+  fix();
+  top();
+  addEventListener('hashchange', () => {
+    fix();
+    top();
+  });
+}
+
+function subscribe(onChange: () => void) {
+  addEventListener('hashchange', onChange);
+  return () => removeEventListener('hashchange', onChange);
+}
+
 /** 今の # と、それが指す区分・問題 */
 export function useRoute() {
-  const read = () => {
-    const h = location.hash.slice(1);
-    const r = redirect(h);
-    if (r !== h) history.replaceState(null, '', '#' + r);
-    return r;
-  };
-  const [hash, setHash] = useState(read);
-  useEffect(() => {
-    const on = () => setHash(read());
-    addEventListener('hashchange', on);
-    return () => removeEventListener('hashchange', on);
-  }, []);
+  const hash = useSyncExternalStore(subscribe, currentHash);
   const problem = PROBLEM_BY_ID[hash];
   const section = problem?.section ?? SECTIONS.find((s) => s.id === hash)?.id ?? SECTIONS[0].id;
   return { hash, section, problem };

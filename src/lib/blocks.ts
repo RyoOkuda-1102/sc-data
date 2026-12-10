@@ -2,7 +2,8 @@
 //   画面では、入れ物の要素にこの HTML をそのまま入れる
 import type { Block, Html, Item, Term, Tone } from './types';
 
-const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+/** HTML として表示する文字の & < > を書き換える */
+export const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const list = (items: Html[]) => '<ul>' + items.map((t) => `<li>${t}</li>`).join('') + '</ul>';
 

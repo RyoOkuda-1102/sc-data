@@ -1,10 +1,10 @@
 // 解答欄をまとめて採点する問題：問題文（左）と、設問・解答欄（右。狭い画面では下に重なる）
 //   採点すると、解答例・自己採点のチェック・まとめが出て、左は「問題文／解説」を切り替えられる
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import AnswerInput from '../components/AnswerInput';
-import NavButtons, { useArrowKeys } from '../components/NavButtons';
-import { blocksHtml, html } from '../lib/blocks';
-import { narrow, normalizeAnswer, syncTabHeight } from '../lib/dom';
+import NavButtons from '../components/NavButtons';
+import { blocksHtml, escape, html } from '../lib/blocks';
+import { narrow, normalizeAnswer, observeSize } from '../lib/dom';
 import { neighbors } from '../lib/notebook';
 import { go } from '../lib/route';
 import { load, save } from '../lib/storage';
@@ -13,10 +13,9 @@ import type { GradedProblem as G, Problem, ProblemSection } from '../lib/types';
 interface Props {
   p: Extract<Problem, { layout: 'graded' }>;
   section: ProblemSection;
-  active: boolean;
 }
 
-export default function GradedProblem({ p, section, active }: Props) {
+export default function GradedProblem({ p, section }: Props) {
   const ANSWERS = `${section.id}:answers`; // 解答欄に書いた内容（問題ごと）
   const inputs = p.questions.flatMap((g) => g.inputs);
   const total = inputs.reduce((s, it) => s + it.points, 0);
@@ -27,7 +26,8 @@ export default function GradedProblem({ p, section, active }: Props) {
   const [tab, setTab] = useState<'q' | 'e'>('q'); // q：問題文、e：解説
   const [flash, setFlash] = useState<string | null>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
-  const panelRef = useRef<HTMLElement>(null);
+  const flashTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const panelRef = useRef<HTMLElement | null>(null);
   const contRef = useRef<HTMLDivElement>(null);
   const { prev, next } = neighbors(p);
 
@@ -70,26 +70,19 @@ export default function GradedProblem({ p, section, active }: Props) {
     setTab('e');
     setFlash(k);
     requestAnimationFrame(() => document.getElementById(`${p.id}-x-${k}`)?.scrollIntoView({ block: 'start' }));
-    setTimeout(() => setFlash(null), 1200);
+    clearTimeout(flashTimer.current);
+    flashTimer.current = setTimeout(() => setFlash(null), 1200);
     if (narrow()) setOpen(false);
   };
 
-  // 狭い画面では解答欄が下に重なるので、その高さ分だけ本文の下に余白を足す
-  useLayoutEffect(() => {
-    const pad = () => {
-      syncTabHeight();
-      if (!bodyRef.current || !panelRef.current) return;
-      bodyRef.current.style.paddingBottom = narrow() ? panelRef.current.offsetHeight + 16 + 'px' : '';
-    };
-    pad();
-    addEventListener('resize', pad);
-    return () => removeEventListener('resize', pad);
-  });
-
-  useEffect(() => {
-    bodyRef.current?.scrollTo(0, 0);
+  // 狭い画面では解答欄が下に重なるので、その高さ分だけ本文の下に余白を足す（解答欄の大きさが変わるたびに合わせる）
+  const panel = useCallback((el: HTMLElement | null) => {
+    panelRef.current = el;
+    if (!el) return;
+    return observeSize(el, () => {
+      if (bodyRef.current) bodyRef.current.style.paddingBottom = narrow() ? el.offsetHeight + 16 + 'px' : '';
+    });
   }, []);
-  useArrowKeys(active, prev, next);
 
   const filled = inputs.filter((it) => (ans[it.key] ?? '').trim()).length;
   const score = inputs.reduce((s, it) => s + (checked[it.key] ? it.points : 0), 0);
@@ -129,7 +122,7 @@ export default function GradedProblem({ p, section, active }: Props) {
             <div style={{ display: 'contents' }} {...html(blocksHtml(p.body))} />
           )}
         </div>
-        <aside className={'bpanel' + (graded ? ' graded' : '') + (open ? ' open' : '')} ref={panelRef}>
+        <aside className={'bpanel' + (graded ? ' graded' : '') + (open ? ' open' : '')} ref={panel}>
           <div className="bhead" role="button" tabIndex={0} onClick={toggleHead} onKeyDown={(e) => e.key === 'Enter' && toggleHead()}>
             <b>設問と解答欄</b>
             <span className="bprog">
@@ -178,7 +171,6 @@ function isAccepted(value: string, accept: string[]): boolean {
   return !!value.trim() && accept.some((a) => normalizeAnswer(a) === normalizeAnswer(value));
 }
 
-const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 // 詳しい解説：はじめに → まとまりごとに、各解答欄の解説と、まとまりの後ろの部品（講評など）
 function Explanation({ p, flash }: { p: G & { id: string }; flash: string | null }) {

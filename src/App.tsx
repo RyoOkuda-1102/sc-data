@@ -1,6 +1,7 @@
 // 画面全体：上のタブ（notebook.json の sections の順）と、URL の # に応じた画面の切り替え
-import { useEffect, useRef } from 'react';
-import { syncTabHeight } from './lib/dom';
+//   画面が変わったときの先頭へのスクロールは lib/route.ts、キー操作は lib/keys.ts で行う
+import { useRef } from 'react';
+import { trackTabHeight } from './lib/dom';
 import { SECTIONS } from './lib/notebook';
 import { go, useRoute } from './lib/route';
 import CardsView from './views/CardsView';
@@ -12,21 +13,9 @@ export default function App() {
   const last = useRef<Record<string, string>>({});
   last.current[section] = hash || section;
 
-  // 画面が変わったら一番上へ戻す
-  useEffect(() => {
-    window.scrollTo(0, 0);
-    requestAnimationFrame(() => window.scrollTo(0, 0));
-    syncTabHeight();
-  }, [hash]);
-
-  useEffect(() => {
-    addEventListener('resize', syncTabHeight);
-    return () => removeEventListener('resize', syncTabHeight);
-  }, []);
-
   return (
     <>
-      <nav className="tabs">
+      <nav className="tabs" ref={trackTabHeight}>
         {SECTIONS.map((s) => (
           <button
             key={s.id}
