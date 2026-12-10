@@ -12,13 +12,15 @@
 | `notebooks/<名前>/notebook.json` | 問題集の設定（題名・出力名・試験回・区分・カードの分野など） |
 | `notebooks/<名前>/problems/<区分>/*.json` | 問題。1ファイルに1問でも、配列で何問でもよい |
 | `notebooks/<名前>/cards.json` | 単語帳のカード |
+| `notebooks/<名前>/GUIDE.md` | その問題集だけの決めごと（資料・試験回の id・書き方・カードの分野の中身など） |
+| `.claude/skills/notebook/` | データを足すときの手順（Claude Code の skill。どの問題集でも共通） |
 | `src/lib/types.ts` | データの型（形の正本） |
 | `src/lib/` | 読み込み・保存・URL・部品をHTMLにする処理 |
 | `src/views/`・`src/layouts/`・`src/components/` | 画面 |
 | `src/style.css` | 見た目 |
 | `index.html` | ビルドの入口（ひな形） |
 | `dist/<出力名>` | 出来上がり。ブラウザで開くのはこれ |
-| `tools/` | データの点検・ビルド後の点検・デスクトップへのコピー |
+| `tools/` | データの点検・ビルド後の点検・別の場所へのコピー |
 | `legacy/` | React化する前の作り（2026-12-10時点） |
 
 ## 作り方
@@ -26,12 +28,14 @@
 ```sh
 npm install          # 初回だけ
 npm run build        # データの点検 → 型の点検 → dist/ に出力 → 外部読み込みの点検
-npm run export       # build したうえで notebook.json の exportTo に上書きコピー
+npm run export       # build したうえで notebook.json の exportTo に上書きコピー（エイリアスの無いPC用）
 npm run check        # データの点検だけ
 npm run sort-cards   # カードを「分野の順 → 語の五十音順」に並べ直す
-npm run dev          # 手元で確認しながら直すとき
+npm run dev          # 手元で確認しながら直すとき（開くたびにデータの点検も走る）
 ```
 
+- 学習ノートは `dist/<出力名>` を開いて使う。エイリアスやショートカットを置いておけば、ビルドするだけで最新になる（ふだん開く場所は各問題集の `GUIDE.md`）
+  - エイリアスやショートカットを作れないときだけ、`npm run export` でコピーする
 - 問題集が1冊だけなら、それをビルドする。2冊以上あるときは `NOTEBOOK=<名前> npm run build`
 - コピー先を一時的に変えるときは `SC_EXPORT=/別の/場所.html npm run export`
 - `dist/` の中は直接直さない（作り直すと消える）
@@ -44,7 +48,7 @@ npm run dev          # 手元で確認しながら直すとき
 
 | 項目 | 意味 |
 | --- | --- |
-| `title`・`output`・`exportTo` | 題名・出力ファイル名・コピー先 |
+| `title`・`output`・`exportTo` | 題名・出力ファイル名・`npm run export` のコピー先 |
 | `storage` | ブラウザへの保存のキーの頭（`<storage>:<区分>:<名前>`） |
 | `sets` | 問題のまとまり（試験回など）。`id`・`label`（表示名）・`order`（大きいほど一覧の上） |
 | `sections` | 上のタブの並び。問題の区分は `kind: "problems"`、単語帳は `kind: "cards"` |
