@@ -1,0 +1,812 @@
+{
+ "id": "b-r7h-3",
+ "exam": "R7春",
+ "no": 3,
+ "title": "スマホアプリの脆弱性（アクセスキー・WebView）",
+ "src": "情報処理安全確保支援士 令和7年春期 午後 問3",
+ "pointNote": "配点はIPA非公表のため推定（合計50点）",
+ "shushi": [
+  "JVNには国内企業が開発したスマホアプリの脆弱性が公表されている",
+  "本問はスマホアプリの脆弱性が題材",
+  "脆弱性への対策の能力を問う"
+ ],
+ "overall": "全体として正答率はやや低かった（講評）",
+ "body": "<p class=\"lead\">問3　スマートフォン用アプリケーションプログラムの開発に関する次の記述を読んで，設問に答えよ。</p><p>A社は，撮影機器の販売や写真のプリントサービスを全国に200店舗で展開する従業員2,000名の企業である。実店舗の運営に加え，インターネットを介して撮影機器の販売を行うECサイト事業を有している。このたび，会員がスマートフォン（以下，スマホという）用アプリケーションプログラム（以下，スマホ用アプリケーションプログラムをスマホアプリという）を通じて，写真入りのカレンダーなどのグッズ（以下，フォトグッズという）を注文できるサービス（以下，Eサービスという）を新規に開始することになった。Eサービス用スマホアプリ（以下，Fアプリという）は国内で流通する主要なスマホOSであるOS-αとOS-βの過去5年以内に正式リリースされたバージョンをサポートする。</p><h3>〔Eサービスの説明〕</h3><p>Eサービスは，Fアプリとサーバサイドのシステム群で構成される。Fアプリは，インターネットを介してEサービス用Webサーバ（以下，A社Webサーバといい，FQDNはwww.a-sha.co.jpとする）及び大手クラウドサービスプロバイダC社のクラウドストレージサービス（以下，Cサービスという）との間でHTTPSを使用して通信する。フォトグッズの作成に使う写真は，FアプリからCサービスにアップロードする。Eサービスのネットワーク構成を図1に，機能概要を図2に，Fアプリの画面構成を図3に，フォトグッズの注文処理の流れを図4に，Cサービスの仕様を図5に示す。</p><svg viewBox=\"0 0 600 150\" width=\"100%\" role=\"img\" aria-label=\"図1 Eサービスのネットワーク構成\" style=\"max-width:600px;display:block;margin:auto\"><defs><marker id=\"bm\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M1 1L9 5L1 9\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"1.5\"/></marker></defs><rect x=\"5\" y=\"5\" width=\"120\" height=\"130\" fill=\"none\" stroke=\"var(--ink)\"/><text x=\"11\" y=\"20\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--ink)\">スマホ</text><rect x=\"25\" y=\"50\" width=\"80\" height=\"34\" fill=\"var(--soft)\" stroke=\"var(--ink)\"/><text x=\"65.0\" y=\"71.61538461538461\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">Fアプリ</text><ellipse cx=\"225\" cy=\"67\" rx=\"70\" ry=\"16\" fill=\"var(--soft)\" stroke=\"var(--ink)\"/><text x=\"225\" y=\"71.61538461538461\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">インターネット</text><polyline points=\"105,67 155,67\" fill=\"none\" stroke=\"var(--ink)\"/><polyline points=\"295,67 330,67\" fill=\"none\" stroke=\"var(--ink)\"/><rect x=\"325\" y=\"30\" width=\"270\" height=\"60\" fill=\"none\" stroke=\"var(--ink)\"/><text x=\"331\" y=\"45\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--ink)\">A社</text><rect x=\"340\" y=\"55\" width=\"50\" height=\"26\" fill=\"var(--soft)\" stroke=\"var(--ink)\"/><text x=\"365.0\" y=\"72.61538461538461\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">FW</text><rect x=\"405\" y=\"55\" width=\"95\" height=\"26\" fill=\"var(--soft)\" stroke=\"var(--ink)\"/><text x=\"452.5\" y=\"72.23076923076923\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--ink)\">A社Webサーバ</text><rect x=\"515\" y=\"55\" width=\"70\" height=\"26\" fill=\"var(--soft)\" stroke=\"var(--ink)\"/><text x=\"550.0\" y=\"72.23076923076923\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--ink)\">DBサーバ</text><polyline points=\"390,68 405,68\" fill=\"none\" stroke=\"var(--ink)\"/><polyline points=\"500,68 515,68\" fill=\"none\" stroke=\"var(--ink)\"/><polyline points=\"225,83 225,115 325,115\" fill=\"none\" stroke=\"var(--ink)\"/><rect x=\"325\" y=\"103\" width=\"90\" height=\"26\" fill=\"var(--soft)\" stroke=\"var(--ink)\"/><text x=\"370.0\" y=\"120.61538461538461\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">Cサービス</text><text x=\"5\" y=\"148\" text-anchor=\"start\" font-size=\"11\" fill=\"var(--ink)\">FW：ファイアウォール　DBサーバ：データベースサーバ</text></svg><div class=\"cap\">図1　Eサービスのネットワーク構成（概要）</div><div class=\"fbox\"><div class=\"stp\">1.　新規会員登録機能<br>Eサービスを利用するための新規会員登録を行う。</div><div class=\"stp\">2.　ログイン機能<br>会員IDとパスワードでログインする。ログインした会員には，認証トークン<sup>1)</sup>が払い出され，ログアウトするまでの間，Fアプリに保存される。認証トークンは，A社Webサーバ上で会員のセッションを識別するために使用する推測困難な値である。</div><div class=\"stp\">3.　フォトグッズ注文機能<br>Fアプリ上でフォトグッズを注文する。ログイン済み会員だけが利用できる。<br>なお，フォトグッズは，指定したA社の実店舗で受け取ることができる。</div><div class=\"stp\">4.　キャンペーン案内機能<br>キャンペーンのWebページ（以下，キャンペーンページという）を表示する。ログイン済み会員だけが利用できる。<br>なお，キャンペーンに応募することによって，フォトグッズの割引などに利用可能なクーポンを入手できる。会員には，電子メール（以下，メールという）などを通じて，期間限定のキャンペーンを案内する。キャンペーンの内容は，2週間ごとに更新される。</div></div><div class=\"note\">注<sup>1)</sup>　認証トークンは，ログイン後にFアプリがA社WebサーバにHTTPリクエストを送信する際，Authorizationヘッダーに指定される。</div><div class=\"cap\">図2　Eサービスの機能概要（抜粋）</div><svg viewBox=\"0 0 620 190\" width=\"100%\" role=\"img\" aria-label=\"図3 Fアプリの画面構成\" style=\"max-width:620px;display:block;margin:auto\"><defs><marker id=\"b7h3a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M1 1L9 5L1 9\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"1.5\"/></marker></defs><text x=\"75\" y=\"14\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">初期画面</text><text x=\"225\" y=\"14\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">ログイン画面</text><text x=\"375\" y=\"14\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">ホーム画面</text><text x=\"530\" y=\"14\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">キャンペーン案内画面</text><rect x=\"5\" y=\"25\" width=\"140\" height=\"150\" fill=\"none\" stroke=\"var(--ink)\"/><text x=\"11\" y=\"40\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--ink)\"></text><rect x=\"160\" y=\"25\" width=\"135\" height=\"150\" fill=\"none\" stroke=\"var(--ink)\"/><text x=\"166\" y=\"40\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--ink)\"></text><rect x=\"310\" y=\"25\" width=\"135\" height=\"150\" fill=\"none\" stroke=\"var(--ink)\"/><text x=\"316\" y=\"40\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--ink)\"></text><rect x=\"460\" y=\"25\" width=\"150\" height=\"150\" fill=\"none\" stroke=\"var(--ink)\"/><text x=\"466\" y=\"40\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--ink)\"></text><rect x=\"15\" y=\"55\" width=\"120\" height=\"22\" rx=\"11\" fill=\"var(--soft)\" stroke=\"var(--ink)\"/><text x=\"75.0\" y=\"70\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--ink)\">新規会員登録へ</text><rect x=\"15\" y=\"125\" width=\"120\" height=\"22\" rx=\"11\" fill=\"var(--soft)\" stroke=\"var(--ink)\"/><text x=\"75.0\" y=\"140\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--ink)\">ログイン画面へ</text><text x=\"170\" y=\"48\" text-anchor=\"start\" font-size=\"11\" fill=\"var(--ink)\">会員ID</text><rect x=\"170\" y=\"55\" width=\"115\" height=\"18\" fill=\"var(--soft)\" stroke=\"var(--ink)\"/><text x=\"227.5\" y=\"68.61538461538461\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\"></text><text x=\"170\" y=\"95\" text-anchor=\"start\" font-size=\"11\" fill=\"var(--ink)\">パスワード</text><rect x=\"170\" y=\"102\" width=\"115\" height=\"18\" fill=\"var(--soft)\" stroke=\"var(--ink)\"/><text x=\"227.5\" y=\"115.61538461538461\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\"></text><rect x=\"175\" y=\"140\" width=\"105\" height=\"22\" rx=\"11\" fill=\"var(--soft)\" stroke=\"var(--ink)\"/><text x=\"227.5\" y=\"155\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--ink)\">ログイン</text><rect x=\"320\" y=\"50\" width=\"115\" height=\"22\" rx=\"11\" fill=\"var(--soft)\" stroke=\"var(--ink)\"/><text x=\"377.5\" y=\"65\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--ink)\">フォトグッズ注文</text><rect x=\"320\" y=\"95\" width=\"115\" height=\"22\" rx=\"11\" fill=\"var(--soft)\" stroke=\"var(--ink)\"/><text x=\"377.5\" y=\"110\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--ink)\">キャンペーン案内</text><rect x=\"320\" y=\"140\" width=\"115\" height=\"22\" rx=\"11\" fill=\"var(--soft)\" stroke=\"var(--ink)\"/><text x=\"377.5\" y=\"155\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--ink)\">ログアウト</text><rect x=\"470\" y=\"35\" width=\"130\" height=\"130\" fill=\"none\" stroke=\"var(--ink)\" stroke-dasharray=\"6 4\"/><text x=\"535\" y=\"96\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">キャンペーン</text><text x=\"535\" y=\"112\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">ページ</text><polyline points=\"135,136 158,136\" fill=\"none\" stroke=\"var(--ink)\" marker-end=\"url(#b7h3a)\"/><polyline points=\"280,151 308,151\" fill=\"none\" stroke=\"var(--ink)\" stroke-dasharray=\"6 4\" marker-end=\"url(#b7h3a)\"/><polyline points=\"435,106 468,106\" fill=\"none\" stroke=\"var(--ink)\" stroke-dasharray=\"6 4\" marker-end=\"url(#b7h3a)\"/></svg><div class=\"note\">→：ボタンが押下されたときの画面遷移　⇢（破線）：適切な値を入力してボタンが押下されたときの画面遷移<br>注記　キャンペーンページはHTML形式で作成し，A社Webサーバにアップロードしておく。</div><div class=\"cap\">図3　Fアプリの画面構成（抜粋）</div><svg viewBox=\"0 0 600 405\" width=\"100%\" role=\"img\" aria-label=\"図4 フォトグッズの注文処理の流れ\" style=\"max-width:600px;display:block;margin:auto\"><defs><marker id=\"b7h3b\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M1 1L9 5L1 9\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"1.5\"/></marker></defs><rect x=\"10\" y=\"5\" width=\"100\" height=\"26\" fill=\"var(--soft)\" stroke=\"var(--ink)\"/><text x=\"60.0\" y=\"22.615384615384613\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">Fアプリ</text><rect x=\"250\" y=\"5\" width=\"100\" height=\"26\" fill=\"var(--soft)\" stroke=\"var(--ink)\"/><text x=\"300.0\" y=\"22.615384615384613\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">A社Webサーバ</text><rect x=\"490\" y=\"5\" width=\"100\" height=\"26\" fill=\"var(--soft)\" stroke=\"var(--ink)\"/><text x=\"540.0\" y=\"22.615384615384613\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">Cサービス</text><polyline points=\"60,31 60,400\" fill=\"none\" stroke=\"var(--ink)\"/><polyline points=\"300,31 300,400\" fill=\"none\" stroke=\"var(--ink)\"/><polyline points=\"540,31 540,400\" fill=\"none\" stroke=\"var(--ink)\"/><polyline points=\"60,62 296,62\" fill=\"none\" stroke=\"var(--ink)\" marker-end=\"url(#b7h3b)\"/><text x=\"180\" y=\"56\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">フォトグッズを注文</text><rect x=\"278\" y=\"80\" width=\"44\" height=\"20\" fill=\"var(--bg,#fff)\" stroke=\"var(--ink)\"/><text x=\"300.0\" y=\"94.23076923076923\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--ink)\">(あ)</text><polyline points=\"300,110 330,110 330,128 304,128\" fill=\"none\" stroke=\"var(--ink)\" marker-end=\"url(#b7h3b)\"/><text x=\"336\" y=\"116\" text-anchor=\"start\" font-size=\"11\" fill=\"var(--ink)\">注文内容をDBサーバに登録し，</text><text x=\"336\" y=\"131\" text-anchor=\"start\" font-size=\"11\" fill=\"var(--ink)\">注文番号を採番</text><rect x=\"278\" y=\"140\" width=\"44\" height=\"20\" fill=\"var(--bg,#fff)\" stroke=\"var(--ink)\"/><text x=\"300.0\" y=\"154.23076923076923\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--ink)\">(い)</text><polyline points=\"300,180 64,180\" fill=\"none\" stroke=\"var(--ink)\" marker-end=\"url(#b7h3b)\"/><text x=\"180\" y=\"174\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">注文番号を通知</text><rect x=\"38\" y=\"192\" width=\"44\" height=\"20\" fill=\"var(--bg,#fff)\" stroke=\"var(--ink)\"/><text x=\"60.0\" y=\"206.23076923076923\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--ink)\">(う)</text><polyline points=\"60,225 90,225 90,243 64,243\" fill=\"none\" stroke=\"var(--ink)\" marker-end=\"url(#b7h3b)\"/><text x=\"96\" y=\"231\" text-anchor=\"start\" font-size=\"11\" fill=\"var(--ink)\">写真を“nnnnnnnn.zip”という</text><text x=\"96\" y=\"246\" text-anchor=\"start\" font-size=\"11\" fill=\"var(--ink)\">ファイル名でZIP形式に圧縮</text><rect x=\"38\" y=\"255\" width=\"44\" height=\"20\" fill=\"var(--bg,#fff)\" stroke=\"var(--ink)\"/><text x=\"60.0\" y=\"269.2307692307692\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--ink)\">(え)</text><polyline points=\"60,295 536,295\" fill=\"none\" stroke=\"var(--ink)\" marker-end=\"url(#b7h3b)\"/><text x=\"150\" y=\"289\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">nnnnnnnn.zipをアップロード</text><rect x=\"518\" y=\"315\" width=\"44\" height=\"20\" fill=\"var(--bg,#fff)\" stroke=\"var(--ink)\"/><text x=\"540.0\" y=\"329.2307692307692\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--ink)\">(お)</text><polyline points=\"540,375 64,375\" fill=\"none\" stroke=\"var(--ink)\" marker-end=\"url(#b7h3b)\"/><text x=\"450\" y=\"369\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">アップロード成功を通知</text></svg><div class=\"note\">注記　“nnnnnnnn”は注文番号であり，00000001から始まる十進数の連番である。</div><div class=\"cap\">図4　フォトグッズの注文処理の流れ</div><div class=\"fbox\"><div class=\"stp\">1.　サービスの概要</div><div class=\"ind\">(1)　Cサービスはマルチテナントのストレージサービスである。テナントの管理権限をもつ利用者（以下，管理者という）が作成したストレージに対し，テナントの作成したシステム（以下，利用システムという）からファイルのアップロードやダウンロード（以下，アップロード，ダウンロードを併せてファイル操作という）を行う。</div><div class=\"ind\">(2)　管理者は，ストレージの作成時に任意のストレージ名を設定する。ストレージを作成すると，Cサービスからアクセスキーが発行される。アクセスキーはストレージごとに異なる40字の英数字である。</div><div class=\"ind\">(3)　利用システムは，ストレージ上のファイルをURLのパスで指定する。例えば，ストレージ“●●●”上のファイル“▲▲▲”をファイル操作する際は，“/●●●/▲▲▲”を指定する。ファイルのアップロードにはHTTPのPUTメソッドを，ファイルのダウンロードにはGETメソッドを用いる。</div><div class=\"ind\">(4)　利用システムは，次の方式a又は方式bでファイル操作を行う。</div><div class=\"stp\">2.　方式a</div><div class=\"ind\">(1)　説明<br>アクセスキーをHTTPリクエストのAuthorizationヘッダーに指定する方式である。利用システムは，Cサービスから発行されたアクセスキーを用いることによって，アクセスキーに対応するストレージに格納された全てのファイルに対するファイル操作が可能となる。Authorizationヘッダーに正しいアクセスキーが指定されていない場合，ファイル操作は拒否される。</div><div class=\"ind\">(2)　使用例<br>アクセスキー“○○○”を指定して，ストレージ“abc”上のファイル“xyz”をダウンロードする際に送信するHTTPリクエストの例を次に示す。<pre class=\"fig\">リクエストライン　　：GET /abc/xyz HTTP/1.1\nヘッダーフィールド：Host: storage.c-sha.jp\n　　　　　　　　　　　Authorization: Bearer ○○○</pre></div><div class=\"stp\">3.　方式b</div><div class=\"ind\">(1)　説明<br>有効期限（Expires）と署名値（Signature）をクエリパラメータとして付加したURL（以下，署名付きURLという）を用いて，特定のファイルに対するファイル操作を一時的に可能とする方式である。ここで，Expiresパラメータに指定する有効期限はUNIXタイムスタンプ形式である。署名値の生成は次のように行う。<div class=\"ind\">(i)　GET又はPUTから始まり，パス中の“/●●●/▲▲▲?Expires=【有効期限】”で終わる文字列を署名対象文字列とする。</div><div class=\"ind\">(ii)　アクセスキーを秘密鍵とする。</div><div class=\"ind\">(iii)　署名対象文字列と秘密鍵からHMAC-SHA256値を求める。</div><div class=\"ind\">(iv)　(iii)で求めた値をbase64urlエンコードする。</div>利用システムは，署名付きURLを生成し，ファイル操作を許可する利用者に伝える。伝えられた利用者は，署名付きURLを指定してHTTPリクエストを送ることによって，ファイル操作ができる。有効期限が切れた場合やサーバ側で署名値の検証が失敗した場合は，ファイル操作が拒否される。</div><div class=\"ind\">(2)　使用例<br>ストレージ“abc”上のファイル“xyz”をダウンロードする場合で，かつ，署名値が“△△△”の場合のHTTPリクエストの例を次に示す。xyzは，日本時間の2025年5月30日0時0分0秒，つまりUNIXタイムスタンプで1748530800までの間，ダウンロードが許可されている。<pre class=\"fig\">リクエストライン　　：GET /abc/xyz?Expires=1748530800&amp;Signature=△△△ HTTP/1.1\nヘッダーフィールド：Host: storage.c-sha.jp</pre></div></div><div class=\"cap\">図5　Cサービスの仕様（抜粋）</div><p>Eサービスで使うCサービスのストレージ名は，e-serviceである。Fアプリでは，方式aを利用する。アクセスキーは，鍵長256ビットの共通鍵とAES-CBCアルゴリズムで暗号化し，Fアプリ内にリソースとして保存する。Cサービスのストレージ名並びにAES-CBCの共通鍵及び初期ベクトルは，Fアプリのコード中に定数として定義する。</p><h3>〔キャンペーン案内機能の実装方法〕</h3><p>Fアプリでのキャンペーンページの表示には，WebViewという仕組みを用いる。WebViewは，スマホOSの提供する仕組みであり，スマホアプリの画面の一部にWebページを表示させることができる。キャンペーンページのHTMLは，WebViewを用いて，Fアプリの画面上に表示させる。</p><p>会員に送るキャンペーン案内のメール本文中には，Fアプリでキャンペーンページを表示するためのURL（以下，F-URLという）を含める。会員がメールアプリからF-URLを開くと，Fアプリが起動し，WebView上にキャンペーンページが表示される。キャンペーンページからキャンペーンに応募する際の会員のセッションの識別には，Fアプリに保存されている認証トークンを用いる。OS-αでは，キャンペーンページが表示された後に，WebViewの機能によってキャンペーンページ上のECMAScriptコードがFアプリのgetToken関数を呼び出す。これによって，認証トークンがFアプリからキャンペーンページに引き渡される。OS-βでは別の方式で同様の機能を実現する。キャンペーンページ上のECMAScriptコードを図6に示す。</p><pre class=\"fig\">const token = f_app.getToken();</pre><div class=\"cap\">図6　キャンペーンページ上のECMAScriptコード</div><p>キャンペーンページ以外からgetToken関数を悪用されないように，getToken関数の内部では，図7のように呼出し元のWebページのURLを確認する。</p><svg viewBox=\"0 0 560 260\" width=\"100%\" role=\"img\" aria-label=\"図7 getToken関数の処理の流れ\" style=\"max-width:560px;display:block;margin:auto\"><defs><marker id=\"b7h3c\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M1 1L9 5L1 9\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"1.5\"/></marker></defs><rect x=\"30\" y=\"5\" width=\"220\" height=\"28\" rx=\"14\" fill=\"var(--soft)\" stroke=\"var(--ink)\"/><text x=\"140\" y=\"24\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">開始</text><polyline points=\"140,33 140,48\" fill=\"none\" stroke=\"var(--ink)\" marker-end=\"url(#b7h3c)\"/><polygon points=\"140,48 260,95 140,142 20,95\" fill=\"var(--soft)\" stroke=\"var(--ink)\"/><text x=\"140\" y=\"90\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--ink)\">呼出し元のWebページのURLの</text><text x=\"140\" y=\"105\" text-anchor=\"middle\" font-size=\"10\" fill=\"var(--ink)\">先頭は“https://www.a-sha.co.jp”か。</text><polyline points=\"140,142 140,160\" fill=\"none\" stroke=\"var(--ink)\" marker-end=\"url(#b7h3c)\"/><text x=\"148\" y=\"155\" text-anchor=\"start\" font-size=\"11\" fill=\"var(--ink)\">Yes</text><rect x=\"30\" y=\"160\" width=\"220\" height=\"30\" fill=\"var(--soft)\" stroke=\"var(--ink)\"/><text x=\"140.0\" y=\"179.6153846153846\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">認証トークンを返す。</text><polyline points=\"260,95 420,95 420,160\" fill=\"none\" stroke=\"var(--ink)\"/><text x=\"270\" y=\"90\" text-anchor=\"start\" font-size=\"11\" fill=\"var(--ink)\">No</text><rect x=\"320\" y=\"160\" width=\"200\" height=\"30\" fill=\"var(--soft)\" stroke=\"var(--ink)\"/><text x=\"420.0\" y=\"172.23076923076923\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--ink)\">空文字列，つまり長さ0の</text><text x=\"420.0\" y=\"186.23076923076923\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--ink)\">文字列を返す。</text><polyline points=\"420,190 420,207\" fill=\"none\" stroke=\"var(--ink)\"/><polyline points=\"420,207 144,207\" fill=\"none\" stroke=\"var(--ink)\" marker-end=\"url(#b7h3c)\"/><polyline points=\"140,190 140,220\" fill=\"none\" stroke=\"var(--ink)\" marker-end=\"url(#b7h3c)\"/><rect x=\"30\" y=\"220\" width=\"220\" height=\"28\" rx=\"14\" fill=\"var(--soft)\" stroke=\"var(--ink)\"/><text x=\"140\" y=\"239\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">終了</text></svg><div class=\"cap\">図7　getToken関数の処理の流れ</div><p>F-URLの例を図8に示す。</p><pre class=\"fig\">f-app://campaign?url=https://www.a-sha.co.jp/campaign/□□□</pre><div class=\"note\">注記1　“f-app”はカスタムURLスキームである。<br>注記2　“□□□”はキャンペーンページのURLのパスである。</div><div class=\"cap\">図8　F-URLの例</div><h3>〔Fアプリの<ruby>脆<rt>ぜい</rt></ruby>弱性診断結果〕</h3><p>A社は，セキュリティ専門会社のD社に依頼してFアプリの脆弱性診断を実施した。その結果，表1に示す脆弱性が検出された。</p><div class=\"cap\">表1　脆弱性診断結果（抜粋）</div><div class=\"tw\"><table class=\"bt\"><tr><th>脆弱性</th><th>脆弱性の概要</th><th>解説</th></tr><tr><td class=nm>1</td><td>サーバ証明書の検証不備がある。</td><td>Fアプリは，HTTPSでサーバと接続する際，サーバ証明書の検証エラーがあっても無視し，通信を続行する。そのため，HTTPS通信の内容が盗聴されたり，改ざんされたりするおそれがある。盗聴されると，<u>①盗聴した内容からアクセスキーとストレージ名を攻撃者が取得する</u>おそれがある。<br>（省略）</td></tr><tr><td class=nm>2</td><td>Cサービスのアクセスキーの保護に不備がある。</td><td><u>②攻撃者がFアプリから平文のアクセスキーとストレージ名を取得できる</u>。そのアクセスキーを用いて，<u>③攻撃者がEサービスの全利用者の写真を不正にダウンロードする</u>おそれがある。<br>（省略）</td></tr><tr><td class=nm>3</td><td>F-URLの処理にアクセス制御の不備がある。</td><td>F-URLのurlクエリパラメータに，<u>④細工したURL</u>が指定されることによって，攻撃者のWebサイトにアクセスしてしまうおそれがある。また，攻撃者が会員の認証トークンを取得するおそれがある。<br>（省略）</td></tr></table></div><h3>〔脆弱性1〕</h3><p>Fアプリの開発チームに所属するUさんは，D社のSさんが開催する診断結果報告会に参加した。</p><p>Uさんは，脆弱性1が作り込まれた経緯を説明した。Uさんによると，FアプリとA社Webサーバとの間の通信内容に異常がないかどうかを調査するために，開発用PCで通信解析ツールを利用した。この通信解析ツールはプロキシサーバとして動作する。このツールを利用すると，Fアプリでは，サーバ証明書の検証エラーが発生し，FアプリとA社Webサーバとの間の通信が中断されてしまった。そこで，インターネット上のある記事でエラーが発生しても通信を続行する方法が紹介されていたのを参考にして，Fアプリのコードを変更したということであった。</p><p>この通信解析ツールを利用し，“https://www.a-sha.co.jp/campaign/□□□”にアクセスした際のレイヤー4～7の通信フローの例を図9に示す。</p><svg viewBox=\"-45 0 645 650\" width=\"100%\" role=\"img\" aria-label=\"図9 通信解析ツールを利用した際の通信フローの例\" style=\"max-width:645px;display:block;margin:auto\"><defs><marker id=\"b7h3d\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M1 1L9 5L1 9\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"1.5\"/></marker><marker id=\"b7h3ds\" viewBox=\"0 0 10 10\" refX=\"1\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M9 1L1 5L9 9\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"1.5\"/></marker></defs><rect x=\"5\" y=\"5\" width=\"110\" height=\"26\" fill=\"var(--soft)\" stroke=\"var(--ink)\"/><text x=\"60.0\" y=\"22.615384615384613\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">スマホ</text><rect x=\"245\" y=\"5\" width=\"110\" height=\"26\" fill=\"var(--soft)\" stroke=\"var(--ink)\"/><text x=\"300.0\" y=\"22.615384615384613\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">通信解析ツール</text><rect x=\"485\" y=\"5\" width=\"110\" height=\"26\" fill=\"var(--soft)\" stroke=\"var(--ink)\"/><text x=\"540.0\" y=\"22.615384615384613\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">A社Webサーバ</text><polyline points=\"60,31 60,640\" fill=\"none\" stroke=\"var(--ink)\"/><polyline points=\"300,31 300,640\" fill=\"none\" stroke=\"var(--ink)\"/><polyline points=\"540,31 540,640\" fill=\"none\" stroke=\"var(--ink)\"/><line x1=\"60\" y1=\"55\" x2=\"297\" y2=\"55\" stroke=\"var(--ink)\" marker-end=\"url(#b7h3d)\" marker-start=\"url(#b7h3ds)\"/><text x=\"180.0\" y=\"49\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--ink)\">TCPの3ウェイハンドシェイク</text><line x1=\"60\" y1=\"95\" x2=\"297\" y2=\"95\" stroke=\"var(--ink)\" marker-end=\"url(#b7h3d)\"/><foreignObject x=\"90\" y=\"71\" width=\"200\" height=\"22\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"font-size:12px\"><span class=\"bk\">a</span> を送信</div></foreignObject><line x1=\"300\" y1=\"130\" x2=\"63\" y2=\"130\" stroke=\"var(--ink)\" marker-end=\"url(#b7h3d)\"/><foreignObject x=\"90\" y=\"106\" width=\"200\" height=\"22\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"font-size:12px\"><span class=\"bk\">b</span> を送信</div></foreignObject><line x1=\"60\" y1=\"170\" x2=\"297\" y2=\"170\" stroke=\"var(--ink)\" marker-end=\"url(#b7h3d)\"/><foreignObject x=\"90\" y=\"146\" width=\"200\" height=\"22\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"font-size:12px\"><span class=\"bk\">c</span> を送信</div></foreignObject><rect x=\"215\" y=\"185\" width=\"170\" height=\"24\" fill=\"var(--soft)\" stroke=\"var(--ink)\"/><text x=\"300.0\" y=\"201.23076923076923\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--ink)\">⑤サーバ証明書を生成¹⁾</text><foreignObject x=\"95\" y=\"215\" width=\"200\" height=\"150\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"font-size:12px;line-height:1.75\">次の順にまとめて送信<br>(1) <span class=\"bk\">d</span><br>(2) Encrypted Extensions<br>(3) <span class=\"bk\">e</span><br>(4) <span class=\"bk\">f</span><br>(5) <span class=\"bk\">g</span></div></foreignObject><line x1=\"300\" y1=\"370\" x2=\"63\" y2=\"370\" stroke=\"var(--ink)\" marker-end=\"url(#b7h3d)\"/><line x1=\"60\" y1=\"405\" x2=\"297\" y2=\"405\" stroke=\"var(--ink)\" marker-end=\"url(#b7h3d)\"/><foreignObject x=\"90\" y=\"381\" width=\"200\" height=\"22\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"font-size:12px\"><span class=\"bk\">g</span> を送信</div></foreignObject><line x1=\"60\" y1=\"445\" x2=\"297\" y2=\"445\" stroke=\"var(--ink)\" marker-end=\"url(#b7h3d)\"/><foreignObject x=\"90\" y=\"421\" width=\"200\" height=\"22\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"font-size:12px\"><span class=\"bk\">h</span> を送信</div></foreignObject><polyline points=\"30,160 22,160 22,410 30,410\" fill=\"none\" stroke=\"var(--ink)\"/><text x=\"16\" y=\"290\" text-anchor=\"end\" font-size=\"11\" fill=\"var(--ink)\">TLS</text><text x=\"16\" y=\"305\" text-anchor=\"end\" font-size=\"11\" fill=\"var(--ink)\">ハンド</text><text x=\"16\" y=\"320\" text-anchor=\"end\" font-size=\"11\" fill=\"var(--ink)\">シェイク</text><line x1=\"300\" y1=\"480\" x2=\"537\" y2=\"480\" stroke=\"var(--ink)\" marker-end=\"url(#b7h3d)\" marker-start=\"url(#b7h3ds)\"/><text x=\"420.0\" y=\"474\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--ink)\">TCPの3ウェイハンドシェイク</text><rect x=\"310\" y=\"492\" width=\"220\" height=\"24\" fill=\"var(--soft)\" stroke=\"var(--ink)\"/><text x=\"420.0\" y=\"508.2307692307692\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--ink)\">左記のTLSハンドシェイクと同様のフロー</text><line x1=\"300\" y1=\"555\" x2=\"537\" y2=\"555\" stroke=\"var(--ink)\" marker-end=\"url(#b7h3d)\"/><foreignObject x=\"330\" y=\"531\" width=\"200\" height=\"22\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"font-size:12px\"><span class=\"bk\">h</span> を送信</div></foreignObject><line x1=\"540\" y1=\"595\" x2=\"303\" y2=\"595\" stroke=\"var(--ink)\" marker-end=\"url(#b7h3d)\"/><foreignObject x=\"330\" y=\"571\" width=\"200\" height=\"22\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"font-size:12px\"><span class=\"bk\">b</span> を送信</div></foreignObject><line x1=\"300\" y1=\"630\" x2=\"63\" y2=\"630\" stroke=\"var(--ink)\" marker-end=\"url(#b7h3d)\"/><foreignObject x=\"90\" y=\"606\" width=\"200\" height=\"22\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"font-size:12px\"><span class=\"bk\">b</span> を送信</div></foreignObject></svg><div class=\"note\">注記　通信解析ツールのプライベートIPアドレスは，○○○.○○○.○○○.○○○とする。<br>注<sup>1)</sup>　通信解析ツールは，自身のプライベート認証局機能を用いる。</div><div class=\"cap\">図9　通信解析ツールを利用した際の通信フローの例（抜粋）</div><p>Uさんは，通信解析ツールを利用してテストを行う際も通信を正常に続行させる方法をチーム内で話し合った。その結果，今後，開発用のスマホに<u>⑥必要な設定</u>を行うことにした。加えて，OS-αではテストを行う際だけその設定を有効化するように，Fアプリの中にも設定を追加した。</p><h3>〔脆弱性2〕</h3><p>脆弱性2への対応について，Sさんからは方式bを利用し，その際に署名付きURLの生成を図4中の<span class=\"bk\">i</span>の時点で行ってはどうかとの提案があった。UさんはSさんの提案を了承した。</p><h3>〔脆弱性3〕</h3><p>次は，脆弱性3についてのUさんとSさんの会話である。</p><div class=\"talk\"><div class=\"stp\" style=\"padding-left:5em;text-indent:-5em\">Uさん：対策として，図7の処理を修正します。</div><div class=\"stp\" style=\"padding-left:5em;text-indent:-5em\">Sさん：図7の処理を修正すれば，認証トークンを盗まれるリスクは回避できます。しかし，Webブラウザと比べると，<u>⑦フィッシングサイトにアクセスしてしまっても気付くことができないというFアプリの仕様上の問題点が残ります</u>。フィッシングサイトに気付くことができるようにするための機能か，そもそもフィッシングサイトにアクセスできないようにする機能が必要です。</div><div class=\"stp\" style=\"padding-left:5em;text-indent:-5em\">Uさん：はい。図7の処理の修正に加えて，<u>⑧フィッシングサイトにアクセスできないようにする機能を実装します</u>。</div></div><p>A社は，検出された脆弱性を修正し，Eサービスの提供を開始した。</p>",
+ "questions": [
+  {
+   "head": "設問1",
+   "prompt": "〔Fアプリの脆弱性診断結果〕について答えよ。",
+   "items": []
+  },
+  {
+   "head": "(1)",
+   "prompt": "表1中の下線①について，アクセスキーを取得する方法を，具体的に答えよ。",
+   "items": [
+    {
+     "k": "q1_1",
+     "label": "(1)",
+     "type": "long",
+     "pts": 5,
+     "accept": [],
+     "model": "Cサービスに送られたHTTPリクエストのAuthorizationヘッダーから取り出す。",
+     "expl": [
+      "方式aではアクセスキーをAuthorizationヘッダーに入れて送る",
+      "パスにはストレージ名も入っている"
+     ],
+     "comment": null
+    }
+   ]
+  },
+  {
+   "head": "(2)",
+   "prompt": "表1中の下線②について，アクセスキーを取得する方法を，具体的に答えよ。",
+   "items": [
+    {
+     "k": "q1_2",
+     "label": "(2)",
+     "type": "long",
+     "pts": 5,
+     "accept": [],
+     "model": "Fアプリを解析し，暗号化されたアクセスキー並びに共通鍵及び初期ベクトルを入手し，暗号化されたアクセスキーをAES-CBCで復号する。",
+     "expl": [
+      "暗号化したキーも、復号に使う鍵・IVもアプリ内にある",
+      "アプリを解析すれば全部そろう"
+     ],
+     "comment": null
+    }
+   ]
+  },
+  {
+   "head": "(3)",
+   "prompt": "表1中の下線③について，ダウンロードする方法を，具体的に答えよ。",
+   "items": [
+    {
+     "k": "q1_3",
+     "label": "(3)",
+     "type": "long",
+     "pts": 5,
+     "accept": [],
+     "model": "ファイル名に含まれる注文番号を00000001から順に増やしてダウンロードを試行する。",
+     "expl": [
+      "ファイル名は注文番号＝00000001からの連番",
+      "アクセスキーがあれば全ファイルを操作できる（方式a）"
+     ],
+     "comment": "設問1(3)は正答率が低かった。具体的な方法を問うたが抽象的な解答が散見された（講評）"
+    }
+   ]
+  },
+  {
+   "head": "(4)",
+   "prompt": "表1中の下線④について，攻撃者のWebサイトにアクセスさせることができるように細工したURLの例を，攻撃者が取得したドメイン名をk-sha.co.jpとした場合で答えよ。",
+   "items": [
+    {
+     "k": "q1_4",
+     "label": "(4)",
+     "type": "long",
+     "pts": 5,
+     "accept": [],
+     "model": "https://www.a-sha.co.jp.k-sha.co.jp/（他にhttps://www.a-sha.co.jp@k-sha.co.jp/，https://k-sha.co.jp/）",
+     "expl": [
+      "図7は“https://www.a-sha.co.jp”で始まるかだけを見る",
+      "末尾に“/”まで確認しないので、サブドメインやuserinfo（@）で通り抜けられる",
+      "トークンを渡さないだけで、攻撃者サイト自体は表示される"
+     ],
+     "comment": null
+    }
+   ]
+  },
+  {
+   "head": "設問2",
+   "prompt": "〔脆弱性1〕について答えよ。",
+   "items": []
+  },
+  {
+   "head": "(1)",
+   "prompt": "図9中の下線⑤について，サーバ証明書のSubject Alternative Nameの値を，具体的に答えよ。",
+   "items": [
+    {
+     "k": "q2_1",
+     "label": "(1)",
+     "type": "short",
+     "pts": 3,
+     "accept": [
+      "www.a-sha.co.jp"
+     ],
+     "model": "www.a-sha.co.jp",
+     "expl": [
+      "ツールは接続先になりすます証明書を作る",
+      "SANは接続先のFQDN"
+     ],
+     "comment": null
+    }
+   ]
+  },
+  {
+   "head": "(2)",
+   "prompt": "図9中の<span class=\"bk\">a</span>～<span class=\"bk\">h</span>に入れる適切な字句を，解答群の中から選び，記号で答えよ。<div class='opts'><span>ア　Certificate</span><span>イ　Certificate Verify</span><span>ウ　Client Hello</span><span>エ　CONNECT ○○○.○○○.○○○.○○○:443 HTTP/1.1</span><span>オ　CONNECT www.a-sha.co.jp:443 HTTP/1.1</span><span>カ　Finished</span><span>キ　GET /campaign/□□□ HTTP/1.1</span><span>ク　HTTPステータスコード101 (Switching Protocols)</span><span>ケ　HTTPステータスコード200 (OK)</span><span>コ　Server Hello</span></div>",
+   "items": [
+    {
+     "k": "a",
+     "label": "a",
+     "type": "select",
+     "pts": 1,
+     "accept": [
+      "オ"
+     ],
+     "model": "オ",
+     "expl": [
+      "プロキシへはCONNECTで接続先を指定"
+     ],
+     "comment": null,
+     "options": [
+      "ア",
+      "イ",
+      "ウ",
+      "エ",
+      "オ",
+      "カ",
+      "キ",
+      "ク",
+      "ケ",
+      "コ"
+     ]
+    },
+    {
+     "k": "b",
+     "label": "b",
+     "type": "select",
+     "pts": 1,
+     "accept": [
+      "ケ"
+     ],
+     "model": "ケ",
+     "expl": [
+      "CONNECT成功＝200。最後のbはGETへの応答の200"
+     ],
+     "comment": null,
+     "options": [
+      "ア",
+      "イ",
+      "ウ",
+      "エ",
+      "オ",
+      "カ",
+      "キ",
+      "ク",
+      "ケ",
+      "コ"
+     ]
+    },
+    {
+     "k": "c",
+     "label": "c",
+     "type": "select",
+     "pts": 1,
+     "accept": [
+      "ウ"
+     ],
+     "model": "ウ",
+     "expl": [
+      "TLS1.3：Client Hello"
+     ],
+     "comment": null,
+     "options": [
+      "ア",
+      "イ",
+      "ウ",
+      "エ",
+      "オ",
+      "カ",
+      "キ",
+      "ク",
+      "ケ",
+      "コ"
+     ]
+    },
+    {
+     "k": "d",
+     "label": "d",
+     "type": "select",
+     "pts": 1,
+     "accept": [
+      "コ"
+     ],
+     "model": "コ",
+     "expl": [
+      "Server Hello"
+     ],
+     "comment": null,
+     "options": [
+      "ア",
+      "イ",
+      "ウ",
+      "エ",
+      "オ",
+      "カ",
+      "キ",
+      "ク",
+      "ケ",
+      "コ"
+     ]
+    },
+    {
+     "k": "e",
+     "label": "e",
+     "type": "select",
+     "pts": 1,
+     "accept": [
+      "ア"
+     ],
+     "model": "ア",
+     "expl": [
+      "Encrypted Extensionsの後にCertificate"
+     ],
+     "comment": null,
+     "options": [
+      "ア",
+      "イ",
+      "ウ",
+      "エ",
+      "オ",
+      "カ",
+      "キ",
+      "ク",
+      "ケ",
+      "コ"
+     ]
+    },
+    {
+     "k": "f",
+     "label": "f",
+     "type": "select",
+     "pts": 1,
+     "accept": [
+      "イ"
+     ],
+     "model": "イ",
+     "expl": [
+      "Certificate Verify"
+     ],
+     "comment": null,
+     "options": [
+      "ア",
+      "イ",
+      "ウ",
+      "エ",
+      "オ",
+      "カ",
+      "キ",
+      "ク",
+      "ケ",
+      "コ"
+     ]
+    },
+    {
+     "k": "g",
+     "label": "g",
+     "type": "select",
+     "pts": 1,
+     "accept": [
+      "カ"
+     ],
+     "model": "カ",
+     "expl": [
+      "双方がFinished"
+     ],
+     "comment": null,
+     "options": [
+      "ア",
+      "イ",
+      "ウ",
+      "エ",
+      "オ",
+      "カ",
+      "キ",
+      "ク",
+      "ケ",
+      "コ"
+     ]
+    },
+    {
+     "k": "h",
+     "label": "h",
+     "type": "select",
+     "pts": 1,
+     "accept": [
+      "キ"
+     ],
+     "model": "キ",
+     "expl": [
+      "暗号化後にHTTPのGET"
+     ],
+     "comment": null,
+     "options": [
+      "ア",
+      "イ",
+      "ウ",
+      "エ",
+      "オ",
+      "カ",
+      "キ",
+      "ク",
+      "ケ",
+      "コ"
+     ]
+    }
+   ]
+  },
+  {
+   "head": "(3)",
+   "prompt": "本文中の下線⑥について，設定の内容を，具体的に答えよ。",
+   "items": [
+    {
+     "k": "q2_3",
+     "label": "(3)",
+     "type": "long",
+     "pts": 5,
+     "accept": [],
+     "model": "通信解析ツールのプライベート認証局のルート証明書をインストールし，信頼設定を行う。",
+     "expl": [
+      "ツールの作る証明書はプライベート認証局が発行",
+      "そのルート証明書を信頼させれば検証エラーにならない"
+     ],
+     "comment": "設問2(3)は正答率が低かった。TLSインスペクション機能でも使われる方法なので理解してほしい（講評）"
+    }
+   ]
+  },
+  {
+   "head": "設問3",
+   "prompt": "本文中の<span class=\"bk\">i</span>に入れる記号を，図4中の(あ)～(お)から選び，答えよ。",
+   "items": [
+    {
+     "k": "i",
+     "label": "i",
+     "type": "select",
+     "pts": 5,
+     "accept": [
+      "(い)"
+     ],
+     "model": "(い)",
+     "expl": [
+      "署名にはアクセスキーが要る→サーバ側で作る",
+      "注文番号（ファイル名）が決まった後＝(い)",
+      "アプリ側で作ると、またキーをアプリに持たせることになる"
+     ],
+     "comment": "設問3は正答率が平均的。解析が容易なスマホアプリ上という解答が散見された。秘密情報の処理はサーバ上で完結させる（講評）",
+     "options": [
+      "(あ)",
+      "(い)",
+      "(う)",
+      "(え)",
+      "(お)"
+     ]
+    }
+   ]
+  },
+  {
+   "head": "設問4",
+   "prompt": "〔脆弱性3〕について答えよ。",
+   "items": []
+  },
+  {
+   "head": "(1)",
+   "prompt": "本文中の下線⑦について，問題点を，20字以内で答えよ。",
+   "items": [
+    {
+     "k": "q4_1",
+     "label": "(1)",
+     "type": "long",
+     "pts": 4,
+     "accept": [],
+     "model": "URLを確認する手段がない。",
+     "expl": [
+      "WebViewにはアドレスバーがない",
+      "今どのサイトを見ているか利用者に分からない"
+     ],
+     "comment": null
+    }
+   ]
+  },
+  {
+   "head": "(2)",
+   "prompt": "本文中の下線⑧について，実装する機能を，具体的に答えよ。",
+   "items": [
+    {
+     "k": "q4_2",
+     "label": "(2)",
+     "type": "long",
+     "pts": 5,
+     "accept": [],
+     "model": "WebViewを呼び出す前に，URLの先頭がhttps://www.a-sha.co.jp/であるかを検証する。",
+     "expl": [
+      "末尾の“/”まで含めて確認すれば、細工したURLを弾ける"
+     ],
+     "comment": null
+    }
+   ]
+  }
+ ],
+ "exp": {
+  "intro": [
+   "出題趣旨：JVNには国内企業のスマホアプリの脆弱性が公表されている。スマホアプリの脆弱性と、それを悪用した攻撃、対策の能力を問う（IPA）",
+   "総評：全体の正答率はやや低い（講評）",
+   "この問題の全体像：脆弱性は3つ。①証明書を検証しない（盗聴できる）②アクセスキーがアプリの中にある（解析で取れる）③F-URLのURL確認が甘い（攻撃者サイトを開かせられる）。それぞれ“どう悪用されるか”と“どう直すか”を考える"
+  ],
+  "groups": [
+   {
+    "title": "設問1　脆弱性の悪用方法",
+    "keys": [
+     "q1_1",
+     "q1_2",
+     "q1_3",
+     "q1_4"
+    ],
+    "review": [
+     "(3)は正答率が低い",
+     "問われたのは、アクセスキーを悪用して全利用者の写真をダウンロードする“具体的な方法”",
+     "多かった誤答：抽象的なもの",
+     "IPAが求めていたこと：設問文をよく読んで答えること"
+    ]
+   },
+   {
+    "title": "設問2　証明書の検証と通信解析",
+    "keys": [
+     "q2_1",
+     "a",
+     "b",
+     "c",
+     "d",
+     "e",
+     "f",
+     "g",
+     "h",
+     "q2_3"
+    ],
+    "review": [
+     "(3)は正答率が低い",
+     "問われたのは、プライベート認証局のルート証明書を端末に入れて、証明書の検証エラーをなくす方法",
+     "IPAの指摘：同じ方法はネットワーク機器のTLSインスペクションでも使われる"
+    ]
+   },
+   {
+    "title": "設問3　署名付きURLを作る場所",
+    "keys": [
+     "i"
+    ],
+    "review": [
+     "正答率は平均的",
+     "多かった誤答：解析が容易なスマホアプリ上で作る",
+     "IPAの指摘：秘密情報の処理をサーバ上で完結させるのは、クライアントサーバ型でも使う基本的な方法"
+    ]
+   },
+   {
+    "title": "設問4　フィッシングサイト対策",
+    "keys": [
+     "q4_1",
+     "q4_2"
+    ],
+    "review": [
+     "講評で個別の言及なし"
+    ]
+   }
+  ],
+  "items": {
+   "q1_1": {
+    "reason": [
+     "表1脆弱性1：証明書の検証エラーを無視するので、HTTPS通信を盗聴される",
+     "図5方式a：アクセスキーをAuthorizationヘッダーに入れて送る"
+    ],
+    "think": [
+     "盗聴できれば、Cサービスへのリクエストがそのまま見える",
+     "アクセスキーはAuthorizationヘッダー、ストレージ名はパスにある"
+    ],
+    "must": [
+     "“Cサービス”へのHTTPリクエストの",
+     "“Authorizationヘッダー”から取り出す"
+    ],
+    "wrong": [
+     "“通信を解読する”：何のどこから取るかまで書く"
+    ],
+    "terms": [
+     [
+      "Authorizationヘッダー",
+      "HTTPで認証情報（トークンや鍵）を送るためのヘッダー"
+     ]
+    ]
+   },
+   "q1_2": {
+    "reason": [
+     "本文：アクセスキーはAES-CBCで暗号化してアプリ内に保存",
+     "本文：共通鍵と初期ベクトルはアプリのコード中に定数で定義"
+    ],
+    "think": [
+     "暗号化したキーと、復号に使う鍵・IVが同じアプリの中にそろっている",
+     "アプリを解析（逆コンパイル）すれば全部取り出せ、復号できる"
+    ],
+    "must": [
+     "Fアプリを“解析”",
+     "暗号化されたアクセスキーと“共通鍵・初期ベクトル”を入手",
+     "AES-CBCで“復号”する"
+    ],
+    "wrong": [
+     "“総当たりで解読”：鍵がアプリ内にあるので不要"
+    ],
+    "terms": [
+     [
+      "初期ベクトル（IV）",
+      "CBCモードで最初のブロックに混ぜる値。秘密ではないが、鍵と一緒に取られれば復号できる"
+     ],
+     [
+      "リバースエンジニアリング",
+      "配布されたアプリを解析して中身を調べること"
+     ]
+    ]
+   },
+   "q1_3": {
+    "reason": [
+     "図4：写真のファイル名は“nnnnnnnn.zip”",
+     "注記：nnnnnnnnは00000001から始まる注文番号の連番",
+     "方式a：アクセスキーがあれば全ファイルを操作できる"
+    ],
+    "think": [
+     "ファイル名が連番なので推測できる",
+     "00000001から順に試せば全員分を取得できる"
+    ],
+    "must": [
+     "“注文番号を00000001から順に増やして”",
+     "ダウンロードを試行する（ファイル名＝注文番号.zip）"
+    ],
+    "wrong": [
+     "“アクセスキーでストレージにアクセスする”：抽象的（講評の誤答）。どうやって全ファイルを特定するかを書く"
+    ],
+    "terms": []
+   },
+   "q1_4": {
+    "reason": [
+     "図7：呼出し元のURLの“先頭がhttps://www.a-sha.co.jp”かだけを確認",
+     "攻撃者のドメイン：k-sha.co.jp"
+    ],
+    "think": [
+     "先頭の文字列が一致すれば通るので、後ろに続ける形を作る",
+     "①サブドメイン：www.a-sha.co.jp.k-sha.co.jp ②userinfo：www.a-sha.co.jp@k-sha.co.jp"
+    ],
+    "must": [
+     "“https://www.a-sha.co.jp”で始まり",
+     "実際の接続先がk-sha.co.jpになるURL"
+    ],
+    "wrong": [
+     "“https://k-sha.co.jp/”：攻撃者サイトの表示はできるが、認証トークンは取れない（解答例では可）"
+    ],
+    "terms": [
+     [
+      "userinfo",
+      "URLの“@”より前の部分。https://A@B/ はBに接続する"
+     ]
+    ]
+   },
+   "q2_1": {
+    "reason": [
+     "図9下線⑤：通信解析ツールがサーバ証明書を生成",
+     "スマホは“https://www.a-sha.co.jp/…”にアクセス"
+    ],
+    "think": [
+     "ツールは接続先のふりをするので、接続先のFQDNで証明書を作る"
+    ],
+    "must": [
+     "“www.a-sha.co.jp”"
+    ],
+    "wrong": [
+     "“○○○.○○○.○○○.○○○”：ツールのIPで、接続先名ではない"
+    ],
+    "terms": [
+     [
+      "SAN（Subject Alternative Name）",
+      "証明書が有効なホスト名を並べる欄。ブラウザはここと接続先を照合する"
+     ]
+    ]
+   },
+   "a": {
+    "reason": [
+     "図9：スマホ→ツールへ最初に送るもの"
+    ],
+    "think": [
+     "プロキシにHTTPSを中継させるには、CONNECTで接続先“ホスト名:ポート”を指定する"
+    ],
+    "must": [
+     "オ（CONNECT www.a-sha.co.jp:443）"
+    ],
+    "wrong": [
+     "エ：ツール自身のIPを指定しても接続先が伝わらない"
+    ],
+    "terms": [
+     [
+      "CONNECTメソッド",
+      "プロキシにTCPのトンネルを作らせる命令"
+     ]
+    ]
+   },
+   "b": {
+    "reason": [
+     "CONNECTへの応答、GETへの応答"
+    ],
+    "think": [
+     "成功の応答はどちらも200 OK"
+    ],
+    "must": [
+     "ケ（200）"
+    ],
+    "wrong": [
+     "ク（101）：WebSocketなどプロトコル切替えの応答"
+    ],
+    "terms": []
+   },
+   "c": {
+    "reason": [
+     "TLSハンドシェイクの最初"
+    ],
+    "think": [
+     "クライアントが最初に送るのはClient Hello"
+    ],
+    "must": [
+     "ウ"
+    ],
+    "wrong": [],
+    "terms": []
+   },
+   "d": {
+    "reason": [
+     "サーバがまとめて返す(1)"
+    ],
+    "think": [
+     "TLS1.3：Server Hello → Encrypted Extensions → Certificate → Certificate Verify → Finished"
+    ],
+    "must": [
+     "コ（Server Hello）"
+    ],
+    "wrong": [],
+    "terms": [
+     [
+      "TLS1.3",
+      "Server Hello以降はすぐ暗号化される。往復が1回で済む"
+     ]
+    ]
+   },
+   "e": {
+    "reason": [
+     "(3)"
+    ],
+    "think": [
+     "Encrypted Extensionsの次はCertificate"
+    ],
+    "must": [
+     "ア"
+    ],
+    "wrong": [],
+    "terms": []
+   },
+   "f": {
+    "reason": [
+     "(4)"
+    ],
+    "think": [
+     "証明書の秘密鍵を持っていることを示す署名＝Certificate Verify"
+    ],
+    "must": [
+     "イ"
+    ],
+    "wrong": [],
+    "terms": []
+   },
+   "g": {
+    "reason": [
+     "(5)、そしてクライアントからも送る"
+    ],
+    "think": [
+     "ハンドシェイクの終わりを示すFinishedは双方が送る"
+    ],
+    "must": [
+     "カ"
+    ],
+    "wrong": [],
+    "terms": []
+   },
+   "h": {
+    "reason": [
+     "暗号化後にスマホ→ツール、ツール→サーバへ送るもの"
+    ],
+    "think": [
+     "ページを取りに行くHTTPのGET"
+    ],
+    "must": [
+     "キ（GET /campaign/□□□）"
+    ],
+    "wrong": [],
+    "terms": []
+   },
+   "q2_3": {
+    "reason": [
+     "注：ツールはプライベート認証局で証明書を作る",
+     "OS-αではテスト時だけ設定を有効にする"
+    ],
+    "think": [
+     "スマホがプライベート認証局を信頼していないので検証エラーになる",
+     "そのルート証明書をスマホに入れて信頼させれば、エラーにならない"
+    ],
+    "must": [
+     "通信解析ツールの“プライベート認証局のルート証明書”を",
+     "スマホに“インストールして信頼設定”する"
+    ],
+    "wrong": [
+     "“検証エラーを無視する設定”：それが脆弱性1そのもの"
+    ],
+    "terms": [
+     [
+      "TLSインスペクション",
+      "社内の機器がHTTPSを一度復号して検査する仕組み。社内PCに機器のルート証明書を入れて実現する"
+     ]
+    ]
+   },
+   "i": {
+    "reason": [
+     "方式b：署名の生成にはアクセスキー（秘密鍵）が要る",
+     "図4(い)：A社Webサーバで注文番号を採番した直後"
+    ],
+    "think": [
+     "アクセスキーをアプリに持たせないためには、署名はサーバで作る",
+     "ファイル名（注文番号）が決まった後でないと署名付きURLを作れない",
+     "→(い)でサーバが作ってアプリに返す"
+    ],
+    "must": [
+     "“(い)”"
+    ],
+    "wrong": [
+     "(う)(え)：スマホアプリ上。講評どおり、アプリでは解析されてキーが漏れる"
+    ],
+    "terms": [
+     [
+      "署名付きURL",
+      "期限と署名を付けたURL。そのURLを知る人だけが、期限内にそのファイルを操作できる"
+     ]
+    ]
+   },
+   "q4_1": {
+    "reason": [
+     "WebViewはアプリ画面の一部にWebページを表示する"
+    ],
+    "think": [
+     "WebViewにはアドレスバーが無い",
+     "今どのサイトを見ているか、利用者には確かめようがない"
+    ],
+    "must": [
+     "“URLを確認する手段がない”"
+    ],
+    "wrong": [
+     "“証明書を確認できない”：近いが、まずURLが見えないことが本質"
+    ],
+    "terms": [
+     [
+      "WebView",
+      "アプリの中にWebページを表示する部品。ブラウザのような安全表示が無い"
+     ]
+    ]
+   },
+   "q4_2": {
+    "reason": [
+     "F-URLのurlパラメータで任意のURLを開けてしまう"
+    ],
+    "think": [
+     "WebViewで開く前にURLを確認し、A社のサイト以外は開かない",
+     "確認は末尾の“/”まで含めて行う（設問1(4)の手口を防ぐ）"
+    ],
+    "must": [
+     "“WebViewを呼び出す前”に",
+     "URLの先頭が“https://www.a-sha.co.jp/”か検証する"
+    ],
+    "wrong": [
+     "“https://www.a-sha.co.jp”まで（/なし）で検証：設問1(4)と同じ穴が残る"
+    ],
+    "terms": []
+   }
+  }
+ }
+}
