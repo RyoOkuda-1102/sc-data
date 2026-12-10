@@ -50,6 +50,20 @@ description: /sc-data と送られたとき、または支援士（SC）の過�
   - body（問題文。図はSVG）、questions（設問・配点・accept・model）、exp（intro・groups・items）、shushi、overall、pointNote
   - exp.items は解答欄ごとに reason（根拠）・think（考え方）・must（外せない要素）・wrong（よくある誤答）・terms（用語）
   - 既存の `data/b/b-r7a-1.json` の書き方に合わせる
+  - terms に出した用語は `data/cards.json` にもカードとして追加する（同じ語・表記ゆれがあれば追加しない）
+    - 分野（c）は次の9つから選ぶ（新しい分野は作らない）
+      - 暗号：暗号方式・ハッシュ・署名・証明書・PKI・TLS
+      - 認証・アクセス管理：パスワード・多要素・SSO・OAuth・権限
+      - Web：XSS・CSRF・cookie・CSP・HTTPの仕組み
+      - ネットワーク：通信の基礎・メール・DNS・ファイアウォール・無線LAN
+      - 攻撃・マルウェア：攻撃手法・マルウェア・ソーシャルエンジニアリング
+      - 検知・運用：IDS/IPS・EDR・SIEM・脆弱性管理・CSIRT・フォレンジック
+      - マネジメント・法規：ISMS・リスク管理・監査・規格・制度・法律
+      - 開発・テスト：開発手法・テスト・セキュアプログラミング
+      - 基礎・その他：DB・OS・クラウド・数学・情報セキュリティの要素
+    - 追加したら `cards.json` を分野の順（上の順）→語の五十音順（Intl.Collator('ja')）に並べ直す
+    - m・p・rel は A-Ⅱのカードと同じくらい書く。s は `R8秋 午後問1` の形（カードから問題へリンクされる）
+    - 問題の中だけの言葉（登場する仕組みの名前など）はカードにしない
 - 編集はスクリプト（Python など）で読み込み→書き換え→書き出しにしてよい
 
 ### 4. 点検
@@ -57,6 +71,7 @@ description: /sc-data と送られたとき、または支援士（SC）の過�
 - 各問の answer・model が解答例のPDFと一致するか
 - A-Ⅱ：全問に hint と body があり、選択肢がそろっているか
 - B：questions の全キーに exp.items があり、余分なキーが無いか
+- B：terms の用語が `cards.json` に入っているか（既存の語で代わりになるものは除く）
 - 全JSONが読めるか（`node -e` や `python3 -m json.tool` で確かめる）
 
 ### 5. ビルドと確認

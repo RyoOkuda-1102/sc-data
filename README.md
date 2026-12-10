@@ -8,7 +8,7 @@
 | --- | --- |
 | `data/a2/*.json` | 科目A-Ⅱ。試験回ごと（`hin.json` は頻出問題） |
 | `data/b/*.json` | 科目B。1問1ファイル（問題文・設問・解答例・詳しい解説） |
-| `data/cards.json` | フラッシュカード |
+| `data/cards.json` | フラッシュカード（分野の順→語の五十音順に並べる。分野は9つ。一覧は sc-data skill に書いてある） |
 | `src/` | 画面（React）。`A2View.jsx`・`BView.jsx`・`CardsView.jsx` |
 | `src/legacy.css` | 見た目（旧版のCSSをそのまま移したもの） |
 | `セキスペ過去問.html` | ビルドの入口（ひな形）。ブラウザで直接開いても何も出ない |

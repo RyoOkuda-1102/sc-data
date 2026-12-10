@@ -1,6 +1,6 @@
 // フラッシュカード：表で用語、裏で意味。分野と習得状況で絞り込める。一覧は分野ごとに開閉する
 import { useEffect, useMemo, useState } from 'react';
-import { A2, CARDS } from './data.js';
+import { A2, B, CARDS } from './data.js';
 import { load, save } from './util.js';
 
 const KNOWN_KEY = 'sc-known'; // 習得済にした語
@@ -150,8 +150,10 @@ function List({ a }) {
   ) : null;
 }
 
-// 出典がA-Ⅱの問題なら、その解説へのリンクにする
+// 出典がA-Ⅱの問題ならその解説へ、科目B（「R7秋 午後問1」の形）ならその問題へのリンクにする
 function SrcLink({ s }) {
+  const b = B.find((p) => p.exam + ' 午後問' + p.no === s);
+  if (b) return <a href={'#' + b.id}>問題：{s}</a>;
   const q = A2.find((e) => e.k + ' 問' + e.no === s);
   return q ? <a href={'#' + q.id}>解説：{s}</a> : <>{s || ''}</>;
 }
@@ -166,8 +168,12 @@ function Back({ x }) {
       {x.r && <div className="sub">{x.r}</div>}
       <h3>意味</h3>
       <List a={x.m} />
-      <h3>試験のポイント</h3>
-      <List a={x.p} />
+      {x.p && x.p.length > 0 && (
+        <>
+          <h3>試験のポイント</h3>
+          <List a={x.p} />
+        </>
+      )}
       {x.rel && x.rel.length > 0 && (
         <>
           <h3>関連</h3>

@@ -21,8 +21,8 @@ export function ykey(k) {
 // A-Ⅱの全問を「新しい試験回→問番号」の順に並べたもの
 export const A2_ORDER = A2.slice().sort((a, b) => ykey(b.k) - ykey(a.k) || a.no - b.no);
 
-// 科目Bの試験回の並び順
-export const B_EXAMS = ['R7秋', 'R7春', 'R6秋', 'R6春', 'R5秋'];
+// 科目Bの試験回（データにある回を新しい順に。手で足さなくてよい）
+export const B_EXAMS = [...new Set(B.map((p) => p.exam))].sort((a, b) => ykey(b) - ykey(a));
 export const B_ORDER = B.slice().sort(
   (a, b) => B_EXAMS.indexOf(a.exam) - B_EXAMS.indexOf(b.exam) || a.no - b.no,
 );
