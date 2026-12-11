@@ -1,16 +1,17 @@
-// 正答率の表示とリセット
-export default function ScoreBar({ result, onReset }: { result: Record<string, 0 | 1>; onReset: () => void }) {
-  const vals = Object.values(result);
-  const n = vals.length;
-  const c = vals.filter((x) => x === 1).length;
+// 全体の正解率と全てリセット（答えも、間違えた問題のまとまりも消す）
+//   review：間違えた問題のまとまりの名前（区分に無ければ渡さない）
+import { rate } from '../lib/records';
+
+export default function ScoreBar({ correct, answered, review, onReset }: { correct: number; answered: number; review?: string; onReset: () => void }) {
+  const message = review ? `全ての答えと「${review}」のまとまりを消します。よろしいですか？` : '全ての答えを消します。よろしいですか？';
   return (
     <div className="scorebar">
       <span className="ascore">
         <span className="ascoreT">
-          正解数 {c} / {n} 問中　正答率 {n ? ((c / n) * 100).toFixed(1) + '%' : '-'}
+          トータル正解率 {rate(correct, answered)}（{correct}／{answered}）
         </span>
-        <button className="areset" onClick={onReset}>
-          リセット
+        <button className="areset" onClick={() => confirm(message) && onReset()}>
+          全てリセット
         </button>
       </span>
     </div>

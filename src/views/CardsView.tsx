@@ -2,6 +2,8 @@
 //   スペースで裏返す、← →で前後（data-key。lib/keys.ts）
 import { useState } from 'react';
 import { CARDS, fill, PROBLEM_BY_ID, PROBLEM_SECTIONS, SETS } from '../lib/notebook';
+import Kbd from '../components/Kbd';
+import { asButton } from '../lib/dom';
 import { useStored } from '../lib/storage';
 import type { Card, CardSection } from '../lib/types';
 
@@ -77,7 +79,7 @@ export default function CardsView({ section, active }: { section: CardSection; a
     <div className="view v-cards" hidden={!active}>
       <div className="bar">
         <button id="idx" onClick={() => setIxOn(!ixOn)}>
-          {ixOn ? '← カードへ' : '一覧'}
+          {ixOn ? 'カードに戻る' : '一覧'}
         </button>
         <select id="cat" value={cat} onChange={(e) => rebuild(e.target.value, mode)}>
           {[ALL, ...section.groups].map((c) => (
@@ -96,22 +98,31 @@ export default function CardsView({ section, active }: { section: CardSection; a
           {(n ? i + 1 + ' / ' + n : '0枚') + '（習得済 ' + total + ' / ' + CARDS.length + '）'}
         </span>
       </div>
-      <div className="card" id="card" data-key=" " hidden={ixOn} onClick={(e) => !(e.target as HTMLElement).closest('a') && setFlip(!flip)}>
+      <div
+        className="card"
+        id="card"
+        data-key=" "
+        hidden={ixOn}
+        {...asButton(() => setFlip(!flip))}
+      >
         {!x ? <div className="sub">該当するカードなし</div> : flip ? <Back x={x} /> : <Front x={x} known={!!known[x.term]} />}
+      </div>
+      <div className="khint" hidden={ixOn}>
+        カードを裏返す<Kbd k="Space" />
       </div>
       {ixOn && <Index cards={pick()} known={known} onOpen={openFromIndex} />}
       <div className="nav" hidden={ixOn}>
         <button id="prev" data-key="ArrowLeft" onClick={() => step(-1)}>
-          前へ
+          前へ<Kbd k="←" />
         </button>
-        <button id="ng" onClick={() => mark(false)}>
-          未習得
+        <button id="ng" data-key="x" onClick={() => mark(false)}>
+          未習得<Kbd k="X" />
         </button>
-        <button id="ok" onClick={() => mark(true)}>
-          習得済
+        <button id="ok" data-key="o" onClick={() => mark(true)}>
+          習得済<Kbd k="O" />
         </button>
         <button id="next" data-key="ArrowRight" onClick={() => step(1)}>
-          次へ
+          次へ<Kbd k="→" />
         </button>
       </div>
     </div>

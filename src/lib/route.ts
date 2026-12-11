@@ -1,10 +1,12 @@
 // URL の # で開く画面を決める
 //   #<区分>        → その区分の一覧
 //   #<問題 id>     → その問題（id は「区分-まとまり-番号」）
+//   #<区分>-wrong-<まとまり>-<番号> → 間違えた問題のまとまりから開いたその問題（答える前の状態で開く）
 //   #<カードの区分> → 単語帳
 // # はブラウザの「戻る」「進む」やアドレス欄でも変わるので、React の外の値として読む（useSyncExternalStore）
 import { useSyncExternalStore } from 'react';
 import { NOTEBOOK, PROBLEM_BY_ID, SECTIONS } from './notebook';
+import type { Problem } from './types';
 
 /** 古い形の # を新しい形に直す（notebook.json の redirects） */
 export function redirect(hash: string): string {
@@ -16,6 +18,13 @@ export function redirect(hash: string): string {
 }
 
 const currentHash = () => redirect(location.hash.slice(1));
+
+const REVIEW = '-wrong-';
+
+/** 間違えた問題のまとまりから開くときの # */
+export function reviewHash(p: Problem): string {
+  return `${p.section}${REVIEW}${p.set}-${p.no}`;
+}
 
 export function go(hash: string): void {
   location.hash = hash;
@@ -48,10 +57,16 @@ function subscribe(onChange: () => void) {
   return () => removeEventListener('hashchange', onChange);
 }
 
-/** 今の # と、それが指す区分・問題 */
+/** 今の # と、それが指す区分・問題。review は間違えた問題のまとまりから開いたか */
 export function useRoute() {
   const hash = useSyncExternalStore(subscribe, currentHash);
-  const problem = PROBLEM_BY_ID[hash];
+  let problem: Problem | undefined = PROBLEM_BY_ID[hash];
+  let review = false;
+  const i = hash.indexOf(REVIEW);
+  if (!problem && i > 0) {
+    problem = PROBLEM_BY_ID[hash.slice(0, i) + '-' + hash.slice(i + REVIEW.length)];
+    review = !!problem;
+  }
   const section = problem?.section ?? SECTIONS.find((s) => s.id === hash)?.id ?? SECTIONS[0].id;
-  return { hash, section, problem };
+  return { hash, section, problem, review };
 }

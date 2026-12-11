@@ -1,4 +1,4 @@
-// ブラウザへの保存。キーは「<storage>:<区分>:<名前>」。古いキーからの引き継ぎもここで行う
+// ブラウザへの保存。キーは「<storage>:<区分>:<名前>」。古いキーからの引き継ぎと、使わないキーの片付けもここで行う
 import { useState } from 'react';
 import { NOTEBOOK, SETS } from './notebook';
 import { redirect } from './route';
@@ -45,6 +45,17 @@ export function migrateLegacyStorage(): void {
       save(m.to, Object.fromEntries(Object.entries(data).map(([k, v]) => [fix(k), v])));
     } catch {
       /* 読めない記録は引き継がない */
+    }
+  }
+}
+
+/** もう使わない保存キーを消す（notebook.json の removedStorage） */
+export function removeObsoleteStorage(): void {
+  for (const k of NOTEBOOK.removedStorage ?? []) {
+    try {
+      localStorage.removeItem(k);
+    } catch {
+      /* 消せなくても画面は動かす */
     }
   }
 }

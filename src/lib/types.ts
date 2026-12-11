@@ -10,10 +10,12 @@ export interface Notebook {
   output: string; // 出来上がりのファイル名（dist/ の下）
   exportTo?: string; // npm run export のコピー先（~ はホームフォルダ）
   storage: string; // ブラウザへの保存のキーの頭
+  choiceKeys?: Record<string, string>; // 選択肢の名前と、それを選ぶキー（例：ア → a）
   sets: QuestionSet[]; // 問題のまとまり（試験回など）
   sections: Section[]; // 上のタブの並び
   redirects?: [pattern: string, replacement: string][]; // 古いURLの # を新しい形へ移す（正規表現）
   legacyStorage?: LegacyStorage[]; // 古い保存キーからの引き継ぎ
+  removedStorage?: string[]; // もう使わない保存キー（ブラウザから消す。storage の頭も含めた名前で書く）
 }
 
 /** 問題のまとまり。order が大きいほど一覧の上に来る */
@@ -32,7 +34,7 @@ export interface ProblemSection {
   kind: 'problems';
   layout: Layout;
   listLabel: string; // 一覧の1行の書き方（{no}・{title}）
-  toc: 'remember' | 'open'; // 一覧の開閉：remember＝開いたものを覚える、open＝いつも全部開く
+  review?: string; // 間違えた問題のまとまりの名前（instant の区分だけ）。一覧のいちばん上に出す
   cardSource?: { label: string; link: string }; // カードの出典の書き方（{set}・{no}・{label}）
 }
 
@@ -131,6 +133,13 @@ export interface Input {
   options?: string[];
   accept: string[]; // 自動で〇にする答え
   model: string; // 解答例
+}
+
+/** まとめて採点する問題の、採点の結果（ブラウザに問題ごとに保存する） */
+export interface GradedResult {
+  checked: Record<string, boolean>; // 「要点を満たした」のチェック
+  score: number;
+  total: number;
 }
 
 /** 読み込んだあとの問題（id・区分が付く） */

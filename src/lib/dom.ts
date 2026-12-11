@@ -19,6 +19,31 @@ export function trackTabHeight(el: HTMLElement | null): (() => void) | void {
   return observeSize(el, () => document.documentElement.style.setProperty('--tabh', el.offsetHeight + 'px'));
 }
 
+/**
+ * ボタンでない要素（選択肢の行・カードなど）を、ボタンと同じように Tab で選べて Enter／スペースで押せるようにする props
+ *   例：<li {...asButton(() => choose('ア'))}>
+ *   中のリンクやボタンを押したとき（クリックでもキーでも）は何もしない。リンクはそのまま開く
+ */
+export function asButton(onPress: () => void) {
+  type Ev = { target: EventTarget; currentTarget: EventTarget };
+  const fromInner = (e: Ev) => {
+    const hit = (e.target as Element).closest('a, button, input, select, textarea, label');
+    return !!hit && hit !== e.currentTarget && (e.currentTarget as Element).contains(hit);
+  };
+  return {
+    role: 'button',
+    tabIndex: 0,
+    onClick: (e: Ev) => {
+      if (!fromInner(e)) onPress();
+    },
+    onKeyDown: (e: Ev & { key: string; preventDefault: () => void }) => {
+      if ((e.key !== 'Enter' && e.key !== ' ') || fromInner(e)) return;
+      e.preventDefault(); // lib/keys.ts の同じキーの操作や、スペースでのスクロールを止める
+      onPress();
+    },
+  };
+}
+
 /** キー操作を受け付けてよいか（修飾キーや入力欄の中では受け付けない） */
 export function plainKey(e: KeyboardEvent): boolean {
   const tag = (e.target as HTMLElement).tagName;
@@ -38,12 +63,17 @@ export function styleOf(s: string): Record<string, string> {
   return o;
 }
 
-/** 採点で比べるときに、全角半角・空白・句読点・引用符の違いをそろえる */
+/**
+ * 採点で比べるときに、全角半角・空白・句読点・引用符の違いをそろえる
+ * 「.」「,」は句読点として使われたもの（英数字に挟まれていないもの）だけ無視する。
+ * 「1.1」「example.com」「1,000」のように英数字に挟まれたものは答えの一部として残す
+ */
 export function normalizeAnswer(s: string): string {
   return String(s || '')
     .normalize('NFKC')
     .replace(/[“”″]/g, '"')
     .replace(/[‘’]/g, "'")
-    .replace(/[\s。．.、，,]/g, '')
+    .replace(/[\s。、]/g, '')
+    .replace(/(?<![0-9a-z])[.,]|[.,](?![0-9a-z])/gi, '')
     .toLowerCase();
 }

@@ -32,6 +32,8 @@ function read(f, fallback = null) {
 const nbRead = read(join(DIR, 'notebook.json'));
 const nb = isObj(nbRead) ? nbRead : (ng.push('notebook.json: 中身がオブジェクトでない'), {});
 for (const k of ['title', 'output', 'storage']) need(isStr(nb[k]), `notebook.json: ${k} がない`);
+if (nb.choiceKeys !== undefined) need(isObj(nb.choiceKeys) && Object.values(nb.choiceKeys).every((k) => isStr(k) && k.length === 1), 'notebook.json: choiceKeys は「選択肢の名前: 1文字のキー」');
+if (nb.removedStorage !== undefined) need(Array.isArray(nb.removedStorage) && nb.removedStorage.every(isStr), 'notebook.json: removedStorage は文字の配列');
 const sets = new Map();
 for (const s of list(nb.sets, 'notebook.json: sets が配列でない')) {
   if (!need(isObj(s), `notebook.json: sets の書き方が違う ${JSON.stringify(s)}`)) continue;
@@ -47,7 +49,7 @@ for (const s of list(nb.sections, 'notebook.json: sections が配列でない'))
   if (s.kind === 'problems') {
     need(['instant', 'graded'].includes(s.layout), `notebook.json: ${s.id} の layout は instant か graded`);
     need(isStr(s.listLabel), `notebook.json: ${s.id} に listLabel がない`);
-    need(['remember', 'open'].includes(s.toc), `notebook.json: ${s.id} の toc は remember か open`);
+    if (s.review !== undefined) need(isStr(s.review) && s.layout === 'instant', `notebook.json: ${s.id} の review は instant の区分に文字で書く`);
   } else need(s.kind === 'cards' && Array.isArray(s.groups), `notebook.json: ${s.id} の kind が違う`);
 }
 const cardSection = [...sections.values()].find((s) => s.kind === 'cards');

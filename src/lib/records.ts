@@ -1,0 +1,102 @@
+// 解いた記録（ブラウザに保存する）と、正解率の書き方
+//   すぐ正誤が出る区分（instant）
+//   - 答え（<区分>:answers）：問題ごとに選んだ選択肢。開き直すと答えた状態で出る
+//   - 間違えた問題（<区分>:wrong）：間違えた順の id。正解したとき、そのまとまりのリセット、全てリセットで外れる
+//   - 外す予定の問題（<区分>:solved）：間違えた問題の並びから開いて正解した id。一覧に戻ったときにまとめて外す
+//     （並びをたどっている間は並びを動かさず、前後に行き来できるようにする）
+//   - 解説を閉じた問題（<区分>:closed）：答えを消すまで閉じたままにする
+//   まとめて採点する区分（graded）
+//   - 採点の結果（<区分>:graded）：問題ごとの「要点を満たした」のチェックと点数
+import { PROBLEM_BY_ID } from './notebook';
+import { load, useStored } from './storage';
+import type { GradedResult } from './types';
+
+/** 選んだ答えが正解か */
+export function isCorrect(id: string, label: string): boolean {
+  const p = PROBLEM_BY_ID[id];
+  return p?.layout === 'instant' && p.choice.answer === label;
+}
+
+/** 正解率の書き方（答えが無ければ「-」） */
+export function rate(correct: number, answered: number): string {
+  return answered ? ((correct / answered) * 100).toFixed(1) + '%' : '-';
+}
+
+/** すぐ正誤が出る区分の記録と、その変え方 */
+export function useInstantRecords(section: string) {
+  const [answers, setAnswers] = useStored<Record<string, string>>(`${section}:answers`, {});
+  const [wrongAll, setWrong] = useStored<string[]>(`${section}:wrong`, []);
+  const [closed, setClosed] = useStored<Record<string, 1>>(`${section}:closed`, {});
+  const [solved, setSolved] = useStored<string[]>(`${section}:solved`, []);
+
+  // 答えを消す（もう一度解く・リセット）。解説を閉じたことも忘れる。間違えた問題の並びは変えない
+  const clear = (ids: string[]) => {
+    const next = { ...answers };
+    const nextClosed = { ...closed };
+    for (const id of ids) {
+      delete next[id];
+      delete nextClosed[id];
+    }
+    setAnswers(next);
+    setClosed(nextClosed);
+  };
+
+  return {
+    answers,
+    wrong: wrongAll.filter((id) => PROBLEM_BY_ID[id]), // 問題が消えていれば出さない
+    closed,
+    /** ids のうち、答えた数と正解の数 */
+    score(ids: string[]) {
+      const answered = ids.filter((id) => id in answers && PROBLEM_BY_ID[id]);
+      return { answered: answered.length, correct: answered.filter((id) => isCorrect(id, answers[id])).length };
+    },
+    /**
+     * 答えたとき
+     *   ふつうの画面：答えを残す。正解なら間違えた問題の並びからすぐ外し、不正解なら（まだ無ければ）並びの最後に足す
+     *   並びから開いた画面：答えは残さない（元の問題は変えない）。正解なら外す予定にし、不正解なら外す予定を取り消す
+     */
+    answer(id: string, label: string, fromReview: boolean) {
+      const ok = isCorrect(id, label);
+      const notSolved = solved.filter((x) => x !== id);
+      if (fromReview) {
+        setSolved(ok ? [...notSolved, id] : notSolved);
+        return;
+      }
+      setAnswers({ ...answers, [id]: label });
+      if (ok) {
+        setWrong(wrongAll.filter((x) => x !== id));
+        setSolved(notSolved);
+      } else if (!wrongAll.includes(id)) setWrong([...wrongAll, id]);
+    },
+    /** 一覧に戻ったとき：外す予定の問題を、間違えた問題の並びからまとめて外す */
+    removeSolved() {
+      if (!solved.length) return;
+      setWrong(wrongAll.filter((x) => !solved.includes(x)));
+      setSolved([]);
+    },
+    clear,
+    clearWrong() {
+      setWrong([]);
+      setSolved([]);
+    },
+    /** 全てリセット：答えも、間違えた問題の並びも消す */
+    resetAll() {
+      clear(Object.keys(answers));
+      setWrong([]);
+      setSolved([]);
+    },
+    toggleExplanation(id: string, open: boolean) {
+      const next = { ...closed };
+      if (open) delete next[id];
+      else next[id] = 1;
+      setClosed(next);
+    },
+  };
+}
+
+/** まとめて採点する区分の、採点の結果 */
+export const gradedKey = (section: string) => `${section}:graded`;
+
+export function loadGraded(section: string): Record<string, GradedResult> {
+  return load<Record<string, GradedResult>>(gradedKey(section), {});
+}

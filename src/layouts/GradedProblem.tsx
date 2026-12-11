@@ -2,11 +2,13 @@
 //   採点すると、解答例・自己採点のチェック・まとめが出て、左は「問題文／解説」を切り替えられる
 import { useCallback, useRef, useState } from 'react';
 import AnswerInput from '../components/AnswerInput';
+import Kbd from '../components/Kbd';
 import NavButtons from '../components/NavButtons';
 import { blocksHtml, escape, html } from '../lib/blocks';
 import { narrow, normalizeAnswer, observeSize } from '../lib/dom';
 import { neighbors } from '../lib/notebook';
 import { go } from '../lib/route';
+import { gradedKey, loadGraded } from '../lib/records';
 import { load, save } from '../lib/storage';
 import type { GradedProblem as G, Problem, ProblemSection } from '../lib/types';
 
@@ -19,11 +21,12 @@ export default function GradedProblem({ p, section }: Props) {
   const ANSWERS = `${section.id}:answers`; // 解答欄に書いた内容（問題ごと）
   const inputs = p.questions.flatMap((g) => g.inputs);
   const total = inputs.reduce((s, it) => s + it.points, 0);
+  const [saved] = useState(() => loadGraded(section.id)[p.id]); // 採点の結果（あれば採点後の画面で開く）
   const [ans, setAns] = useState<Record<string, string>>(() => load<Record<string, Record<string, string>>>(ANSWERS, {})[p.id] ?? {});
-  const [graded, setGraded] = useState(false);
-  const [checked, setChecked] = useState<Record<string, boolean>>({}); // 「要点を満たした」のチェック
+  const [graded, setGraded] = useState(!!saved);
+  const [checked, setChecked] = useState<Record<string, boolean>>(saved?.checked ?? {}); // 「要点を満たした」のチェック
   const [open, setOpen] = useState(false); // 狭い画面で解答欄を開いているか
-  const [tab, setTab] = useState<'q' | 'e'>('q'); // q：問題文、e：解説
+  const [tab, setTab] = useState<'q' | 'e'>(saved && p.explanation ? 'e' : 'q'); // q：問題文、e：解説
   const [flash, setFlash] = useState<string | null>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
   const flashTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -34,6 +37,18 @@ export default function GradedProblem({ p, section }: Props) {
   const storeAnswers = (value: Record<string, string>) => {
     const all = load<Record<string, Record<string, string>>>(ANSWERS, {});
     save(ANSWERS, { ...all, [p.id]: value });
+  };
+  // 採点の結果を保存する（null なら消す）
+  const storeResult = (value: Record<string, boolean> | null) => {
+    const all = { ...loadGraded(section.id) };
+    if (value) all[p.id] = { checked: value, score: inputs.reduce((s, it) => s + (value[it.key] ? it.points : 0), 0), total };
+    else delete all[p.id];
+    save(gradedKey(section.id), all);
+  };
+  const check = (k: string, v: boolean) => {
+    const nextChecked = { ...checked, [k]: v };
+    setChecked(nextChecked);
+    storeResult(nextChecked);
   };
   const write = (k: string, v: string) => {
     const nextAns = { ...ans, [k]: v };
@@ -47,7 +62,9 @@ export default function GradedProblem({ p, section }: Props) {
   };
   // 採点：答えが accept のどれかと一致すれば自動で〇。記述は解答例と見比べて自分でチェックする
   const grade = () => {
-    setChecked(Object.fromEntries(inputs.map((it) => [it.key, isAccepted(ans[it.key] ?? '', it.accept)])));
+    const auto = Object.fromEntries(inputs.map((it) => [it.key, isAccepted(ans[it.key] ?? '', it.accept)]));
+    setChecked(auto);
+    storeResult(auto);
     setGraded(true);
     setOpen(true);
     showTab(p.explanation ? 'e' : 'q');
@@ -58,6 +75,7 @@ export default function GradedProblem({ p, section }: Props) {
   };
   const retry = () => {
     storeAnswers({});
+    storeResult(null);
     setAns({});
     setGraded(false);
     setChecked({});
@@ -91,14 +109,17 @@ export default function GradedProblem({ p, section }: Props) {
   return (
     <section className="bq" id={p.id}>
       <div className="bhd">
-        <button className="bback" onClick={() => go(section.id)}>
-          ← 一覧
+        <button className="bback" data-key="Escape" onClick={() => go(section.id)}>
+          一覧<Kbd k="Esc" />
         </button>
         <div className="bht">
           <h1 className="bh1" {...html(p.source)} />
         </div>
         <span className="bnav">
-          <NavButtons prev={prev} next={next} prevClass="bprev" nextClass="bnext" short />
+          <button className="retry" data-key="r" disabled={!graded} onClick={() => confirm('書いた答えと採点を消します。よろしいですか？') && retry()}>
+            もう一度解く<Kbd k="R" />
+          </button>
+          <NavButtons prev={prev} next={next} prevClass="bprev" nextClass="bnext" />
         </span>
       </div>
       <div className="bgrid">
@@ -134,9 +155,6 @@ export default function GradedProblem({ p, section }: Props) {
             <div className="bsum" hidden={!graded}>
               <div className="bscore">{graded ? `自己採点　${score}／${total}点` : ''}</div>
               <div style={{ display: 'contents' }} {...html(blocksHtml(p.summary))} />
-              <button className="bretry" onClick={retry}>
-                もう一度解く
-              </button>
             </div>
             {p.questions.map((g, gi) => (
               <div key={gi} className={'bg' + (g.level === 1 ? ' btop' : '')}>
@@ -151,7 +169,7 @@ export default function GradedProblem({ p, section }: Props) {
                     onInput={(v) => write(it.key, v)}
                     graded={graded}
                     checked={!!checked[it.key]}
-                    onCheck={(v) => setChecked({ ...checked, [it.key]: v })}
+                    onCheck={(v) => check(it.key, v)}
                     onGoExp={p.explanation ? () => goExp(it.key) : undefined}
                   />
                 ))}

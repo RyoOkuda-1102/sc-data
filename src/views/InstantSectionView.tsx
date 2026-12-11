@@ -1,0 +1,72 @@
+// すぐ正誤が出る区分：問題を開いていなければ全体の正解率と一覧、開いていればその問題
+//   記録（答え・間違えた問題・閉じた解説）の決まりは lib/records.ts
+import ScoreBar from '../components/ScoreBar';
+import Toc, { ResetButton, type Mark } from '../components/Toc';
+import InstantProblem from '../layouts/InstantProblem';
+import { neighbors, PROBLEM_BY_ID } from '../lib/notebook';
+import { isCorrect, rate, useInstantRecords } from '../lib/records';
+import { reviewHash } from '../lib/route';
+import type { Problem, ProblemSection, QuestionSet } from '../lib/types';
+
+interface Props {
+  section: ProblemSection;
+  active: boolean; // この区分のタブを見ているか
+  problem?: Extract<Problem, { layout: 'instant' }>;
+  review: boolean; // 間違えた問題のまとまりから開いたか
+}
+
+export default function InstantSectionView({ section, active, problem: p, review }: Props) {
+  const rec = useInstantRecords(section.id);
+
+  if (!p) {
+    // 一覧を見たときに、「不正解」から解き直して正解した問題を並びから外す
+    //   （描く途中で記録を直す形。直したあと React がすぐ描き直す。外すものが無ければ何もしない）
+    if (active) rec.removeSolved();
+    const total = rec.score(Object.keys(rec.answers));
+    const mark = (x: Problem): Mark =>
+      !(x.id in rec.answers) ? null : isCorrect(x.id, rec.answers[x.id]) ? { text: '✓', cls: 'ok' } : { text: '✗', cls: 'ng' };
+    // まとまりの見出しの右：正解率とリセット
+    const progress = (set: QuestionSet, problems: Problem[]) => {
+      const s = rec.score(problems.map((x) => x.id));
+      return (
+        <span className="prog">
+          正解率 {rate(s.correct, s.answered)}（{s.correct}／{s.answered}）
+          <ResetButton message={`${set.label}の答えを消します。よろしいですか？`} onReset={() => rec.clear(problems.map((x) => x.id))} />
+        </span>
+      );
+    };
+    return (
+      <>
+        <ScoreBar correct={total.correct} answered={total.answered} review={section.review} onReset={rec.resetAll} />
+        <Toc
+          section={section}
+          mark={mark}
+          progress={progress}
+          review={section.review ? { label: section.review, problems: rec.wrong.map((id) => PROBLEM_BY_ID[id]), onReset: rec.clearWrong } : undefined}
+        />
+      </>
+    );
+  }
+
+  // 間違えた問題の並びから開いたときは、前後もその並びで移る
+  const nav = () => {
+    if (!review) return neighbors(p);
+    const i = rec.wrong.indexOf(p.id);
+    const at = (j: number) => (i >= 0 && rec.wrong[j] ? reviewHash(PROBLEM_BY_ID[rec.wrong[j]]) : '');
+    return { prev: at(i - 1), next: at(i + 1) };
+  };
+
+  return (
+    <InstantProblem
+      key={(review ? 'review:' : '') + p.id}
+      p={p}
+      section={section}
+      saved={review ? undefined : rec.answers[p.id]}
+      savedClosed={!review && p.id in rec.closed}
+      nav={nav()}
+      onAnswer={(label) => rec.answer(p.id, label, review)}
+      onRetry={() => !review && rec.clear([p.id])}
+      onExplanationToggle={(open) => !review && rec.toggleExplanation(p.id, open)}
+    />
+  );
+}

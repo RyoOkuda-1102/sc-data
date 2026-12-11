@@ -20,6 +20,7 @@
   --grn: light-dark(#1f7a3a,#6fd08c);
   --okbg: light-dark(#e8f5ec,#16301f);
   --ngbg: light-dark(#fdeced,#3a1c20);
+  --danger: light-dark(#b3402f,#f08a7a); /* 消す操作のボタン（全てリセット） */
 }
 
 :root[data-theme=light] {
@@ -65,7 +66,7 @@ button, select {
   cursor: pointer;
 }
 
-button:focus-visible, select:focus-visible, li:focus-visible {
+button:focus-visible, select:focus-visible, li:focus-visible, tr:focus-visible, [role=button]:focus-visible {
   outline: 2px solid var(--ac);
   outline-offset: 2px;
 }
@@ -119,12 +120,21 @@ code {
   font-weight: 600;
 }
 
+/* 狭い画面：タブの幅を名前の長さに合わせて分け合う（同じ幅にすると長い名前がはみ出す）。
+   それでも入らなければ文字を少し小さくし、最後は「…」で切る */
 @media (max-width:520px) {
   .tabs button {
     min-width: 0;
-    flex: 1;
+    flex: 1 1 auto;
     padding: 6px 4px;
     white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+@media (max-width:360px) {
+  .tabs button {
+    font-size: 14px;
   }
 }
 
@@ -161,6 +171,59 @@ code {
 
 .toc details ul {
   margin-bottom: 8px;
+  margin-left: 18px; /* 問題の行は、まとまりの見出しより一段下げる */
+}
+
+.toc details li {
+  font-size: 15px;
+}
+
+/* 一覧の進み具合：まとまりの見出しの右に解答数など、問題の行の右に ✓／✗ や点数 */
+.toc summary .prog {
+  margin-left: 12px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--mu);
+}
+
+.toc .mark {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.toc .treset {
+  margin-left: 8px;
+  padding: 2px 8px;
+  font-size: 12px;
+  border-color: var(--ac);
+  color: var(--ac);
+}
+
+/* 間違えた問題のまとまり */
+.toc details.review summary {
+  color: var(--red);
+}
+
+.toc li.empty {
+  cursor: default;
+  color: var(--mu);
+}
+
+/* 「もう一度解く」：前後のボタンの左に、少し間を空けて置く。選ぶまでは押せない */
+.qnav .retry, .bnav .retry {
+  margin-right: 12px;
+}
+
+.toc .mark.ok {
+  color: var(--grn);
+}
+
+.toc .mark.ng {
+  color: var(--red);
+}
+
+.toc .mark.done {
+  color: var(--ink);
 }
 
 .toc ul, .ix ul {
@@ -261,11 +324,6 @@ code {
   gap: 8px;
 }
 
-.exbot {
-  justify-content: flex-end;
-  margin-top: 40px;
-}
-
 html {
   scroll-padding-top: 72px;
 }
@@ -281,15 +339,6 @@ html {
   display: flex;
   align-items: center;
   min-height: 45px;
-}
-
-body:has(section.ex) .scorebar {
-  margin-top: 0;
-  flex: none;
-}
-
-body:not(:has(section.ex)) .v-instant>.exbar:not(.exbot) {
-  display: none!important;
 }
 
 .v-instant .toc, .v-cards {
@@ -335,7 +384,7 @@ body:not(:has(section.ex)) .v-instant>.exbar:not(.exbot) {
   align-items: flex-start;
 }
 
-li[data-c]>.cb {
+li[data-c] .cb {
   flex: none;
   width: 26px;
   height: 26px;
@@ -357,13 +406,13 @@ li[data-c]>.ct {
   min-width: 0;
 }
 
-li.ok>.cb {
+li.ok .cb {
   background: var(--grn);
   color: #fff;
   border-color: var(--grn);
 }
 
-li.ng>.cb {
+li.ng .cb {
   background: var(--red);
   color: #fff;
   border-color: var(--red);
@@ -442,9 +491,18 @@ li.ng>.cb {
   color: var(--red);
 }
 
-.expanel ul {
+.pbody ul {
   margin: 4px 0;
   padding-left: 1.3em;
+}
+
+/* 結果と解説：左の列の問題文の下（狭い画面では選択肢の下）、ヒントの上 */
+.pbody {
+  margin-top: 20px;
+}
+
+details.explanation {
+  margin-top: 8px;
 }
 
 .ptop {
@@ -452,11 +510,6 @@ li.ng>.cb {
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-}
-
-.ph {
-  color: var(--mu);
-  font-size: 14px;
 }
 
 .ascore {
@@ -474,8 +527,8 @@ li.ng>.cb {
   min-height: 32px;
   padding: 2px 12px;
   font-size: 13px;
-  border-color: var(--ac);
-  color: var(--ac);
+  border-color: var(--danger);
+  color: var(--danger);
 }
 
 @media (max-width:600px) {
@@ -544,10 +597,6 @@ body:has(section.ex) .v-instant>.exbar {
   margin: 6px 0;
 }
 
-body:has(section.ex) .exbot {
-  display: none!important;
-}
-
 body:has(section.ex) section.ex {
   flex: 1;
   min-height: 0;
@@ -596,19 +645,6 @@ body:has(section.ex) .exmain {
   }
 }
 
-#reopen {
-  position: fixed;
-  left: 50%;
-  transform: translateX(-50%);
-  bottom: 16px;
-  z-index: 4;
-  border-radius: 999px;
-  background: var(--ac);
-  color: #fff;
-  border: 0;
-  padding: 10px 20px;
-}
-
 @media (min-width:1100px) {
   main {
     max-width: 1240px;
@@ -629,32 +665,6 @@ body:has(section.ex) .exmain {
 }
 
 @media (max-width:1099px) {
-  .expanel {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 5;
-    background: var(--bg);
-    border-top: 1px solid var(--bd);
-    border-radius: 14px 14px 0 0;
-    box-shadow: 0 -8px 24px rgba(0,0,0,.25);
-    max-height: 45vh;
-    overflow: auto;
-    padding: 10px 14px 14px;
-  }
-  .expanel.open {
-    max-height: 80vh;
-  }
-  .expanel:not(.open) .pbody {
-    display: none;
-  }
-  .expanel .pq h2 {
-    font-size: 14px;
-    margin: 0 0 6px;
-    padding: 0;
-    border: 0;
-  }
   .expanel .pframe {
     padding: 8px 10px;
   }
@@ -663,21 +673,10 @@ body:has(section.ex) .exmain {
     margin: 4px 0;
     font-size: 14px;
   }
-  .popen {
-    width: 100%;
-    margin-top: 8px;
-    background: var(--ac);
-    color: #fff;
-    border: 0;
-  }
 }
 
 body:has(section.ex) .exmain>.q {
   margin-top: 12px;
-}
-
-.expanel .pq h2 {
-  display: none;
 }
 
 body:has(section.ex) .expanel {
@@ -699,29 +698,12 @@ body:has(section.ex) .expanel {
     order: 1;
     margin-top: 8px;
   }
-  body:has(section.ex) .expanel, body:has(section.ex) .expanel.open {
+  body:has(section.ex) .expanel {
     order: 2;
-    position: static;
-    max-height: none;
-    overflow: visible;
-    box-shadow: none;
-    border: 0;
-    border-radius: 0;
     padding: 12px 0 0;
-    z-index: auto;
-    background: transparent;
   }
   body:has(section.ex) .exmain>:not(.q) {
     order: 3;
-  }
-  body:has(section.ex) .expanel .pq h2 {
-    display: none;
-  }
-  body:has(section.ex) .expanel:not(.open) .pbody {
-    display: block;
-  }
-  body:has(section.ex) .expanel .pbody[hidden] {
-    display: none;
   }
 }
 
@@ -1130,10 +1112,6 @@ textarea.bin {
   color: var(--mu);
 }
 
-.bretry {
-  margin-top: 8px;
-}
-
 .bpanel.graded .bgrade {
   display: none;
 }
@@ -1463,9 +1441,6 @@ body:has(section.bq) .bbody {
 }
 
 @media (max-width:600px) {
-  .bnav .lg {
-    display: none;
-  }
   .bhd {
     gap: 8px;
   }
@@ -1505,5 +1480,75 @@ body:has(section.bq) .bbody {
   }
   .bpanel.open .bcont {
     padding-right: 10px;
+  }
+}
+
+/* ボタンに対応するキーの表示（例：次［→］）。キーボードが無い画面（スマホ・タブレット）では出さない */
+.kbd {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  min-width: 1.6em;
+  border: 1px solid var(--bd);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  font: 600 15px/1.4 ui-monospace, Menlo, Consolas, monospace;
+  color: var(--mu);
+  text-align: center;
+  vertical-align: 1px;
+}
+
+/* 選択肢の名前と、その下に選ぶキー */
+.clabel {
+  flex: none;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.clabel .kbd {
+  margin-left: 0;
+}
+
+.khint {
+  margin: 6px 0 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--mu);
+}
+
+@media (hover:none), (pointer:coarse) {
+  .kbd, .khint {
+    display: none;
+  }
+}
+
+html[data-keys-off] .kbd, html[data-keys-off] .khint {
+  display: none;
+}
+
+/* キー操作のオン・オフ：タブの並びの右端。キーボードのある、ある程度広い画面だけに出す */
+.tabs .keysw {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  min-width: 0;
+  padding: 2px 10px;
+  border: 1px solid var(--bd);
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--mu);
+}
+
+.tabs .keysw[aria-pressed=true] {
+  border-color: var(--ac);
+  color: var(--ac);
+}
+
+@media (hover:none), (pointer:coarse), (max-width:760px) {
+  .tabs .keysw {
+    display: none;
   }
 }

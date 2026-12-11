@@ -3,12 +3,17 @@
  "output": "セキスペ過去問.html",
  "exportTo": "~/Desktop/SC/セキスペ過去問.html",
  "storage": "sc",
+ "choiceKeys": {
+  "ア": "a",
+  "イ": "i",
+  "ウ": "u",
+  "エ": "e"
+ },
  "sets": [
   {
    "id": "hin",
    "label": "頻出",
-   "order": 99999,
-   "listLabel": "{no}. {title}"
+   "order": 99999
   },
   {
    "id": "r7a",
@@ -77,8 +82,8 @@
    "label": "A-Ⅱ",
    "kind": "problems",
    "layout": "instant",
-   "listLabel": "問{no}　{title}",
-   "toc": "remember",
+   "listLabel": "{no}. {title}",
+   "review": "不正解",
    "cardSource": {
     "label": "{set} 問{no}",
     "link": "解説：{label}"
@@ -89,8 +94,7 @@
    "label": "B",
    "kind": "problems",
    "layout": "graded",
-   "listLabel": "問{no}　{title}",
-   "toc": "open",
+   "listLabel": "{no}. {title}",
    "cardSource": {
     "label": "{set} 午後問{no}",
     "link": "問題：{label}"
@@ -133,11 +137,6 @@
  ],
  "legacyStorage": [
   {
-   "from": "sc-a-rec",
-   "to": "a2:result",
-   "keys": "id"
-  },
-  {
    "from": "sc-toc-open",
    "to": "a2:toc",
    "keys": "setLabel"
@@ -152,5 +151,9 @@
    "to": "cards:known",
    "keys": "same"
   }
+ ],
+ "removedStorage": [
+  "sc-a-rec",
+  "sc:a2:result"
  ]
 }
