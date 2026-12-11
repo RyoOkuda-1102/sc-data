@@ -24,6 +24,7 @@ interface Props {
 
 export default function InstantProblem({ p, section, saved, savedClosed, nav, onAnswer, onRetry, onExplanationToggle }: Props) {
   const [sel, setSel] = useState<string | null>(saved ?? null); // 選んだ選択肢
+  const [struck, setStruck] = useState<Record<string, 1>>({}); // 取消線を付けた選択肢（保存しない）
   const [explanationOpen, setExplanationOpen] = useState(!savedClosed);
   // 前後は開いたときのまま（間違えた問題の並びから開いて正解すると、その並びから外れるため）
   const [{ prev, next }] = useState(nav);
@@ -41,7 +42,15 @@ export default function InstantProblem({ p, section, saved, savedClosed, nav, on
     // 結果が画面の外に出たら、見えるところまで送る
     requestAnimationFrame(() => resultRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }));
   };
+  const strike = (c: string) =>
+    setStruck((s) => {
+      const next = { ...s };
+      if (next[c]) delete next[c];
+      else next[c] = 1;
+      return next;
+    });
   const retry = () => {
+    setStruck({});
     setSel(null);
     onRetry();
     if (hintRef.current) hintRef.current.open = false;
@@ -95,7 +104,7 @@ export default function InstantProblem({ p, section, saved, savedClosed, nav, on
           <aside className="expanel">
             <div className="pq">
               <div className="pframe">
-                <ChoiceOptions choice={p.choice} mark={mark} onChoose={choose} />
+                <ChoiceOptions choice={p.choice} mark={mark} struck={struck} done={done} onChoose={choose} onStrike={strike} />
               </div>
             </div>
           </aside>

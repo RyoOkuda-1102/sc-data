@@ -21,6 +21,7 @@ export function installKeys(): void {
   addEventListener('keydown', (e) => {
     if (e.defaultPrevented || !plainKey(e)) return; // 選んでいる要素がもう受け取ったキーは、ここでは扱わない
     if (!load(KEYS_SETTING, true)) return;
+    if (document.querySelector('dialog[open]')) return; // 使い方の窓を開いている間は、後ろの画面のボタンを押さない
     const key = e.key.length === 1 ? e.key.toLowerCase() : e.key; // 英字は CapsLock があっても小文字の data-key で探す
     const el = [...document.querySelectorAll<HTMLElement>(`[data-key="${CSS.escape(key)}"]`)].find(visible);
     if (!el) return;

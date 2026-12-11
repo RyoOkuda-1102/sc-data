@@ -209,6 +209,22 @@ code {
   color: var(--mu);
 }
 
+/* 間違えた問題のまとまりの中：まとまり（試験回など）ごとの小さい見出し。問題の行はさらに一段下げる */
+.toc .rvset {
+  margin-left: 18px;
+}
+
+.toc .rvhead {
+  padding: 6px 4px 2px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--mu);
+}
+
+.toc .rvset ul {
+  margin-top: 0;
+}
+
 /* 「もう一度解く」：前後のボタンの左に、少し間を空けて置く。選ぶまでは押せない */
 .qnav .retry, .bnav .retry {
   margin-right: 12px;
@@ -294,6 +310,13 @@ code {
   border-radius: 8px;
   padding: 14px 18px;
   font-size: 16px;
+}
+
+/* 選択肢の枠：背景は付けず、線は紫を背景に寄せて控えめにする */
+.pframe {
+  background: none;
+  border-color: color-mix(in srgb, var(--qbd) 50%, var(--bg));
+  border-left-color: color-mix(in srgb, var(--ac) 40%, var(--bg));
 }
 
 .q ol {
@@ -503,6 +526,7 @@ li.ng .cb {
 
 details.explanation {
   margin-top: 8px;
+  font-size: 16px; /* 解説は読むところなので、問題文と同じ大きさ（ヒントは小さいまま） */
 }
 
 .ptop {
@@ -649,9 +673,13 @@ body:has(section.ex) .exmain {
   main {
     max-width: 1240px;
   }
+  /* A-Ⅱ の問題：左右半分ずつなので全体を広めに使う（とても横長の画面で1行が長くなりすぎない上限） */
+  body:has(section.ex) main {
+    max-width: 1600px;
+  }
   .exgrid {
     display: grid;
-    grid-template-columns: minmax(0,1fr) 360px;
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr); /* 左半分を問題文、右半分を選択肢 */
     gap: 32px;
     align-items: start;
   }
@@ -1511,6 +1539,90 @@ body:has(section.bq) .bbody {
   margin-left: 0;
 }
 
+/* 選択肢の答える場所（左端の名前）：行の左端の帯全体を押せるようにする（スマホで押しやすく） */
+/* ふつうの選択肢：左のア〜エは四角いボタン（押すと答える）、右の文章は地の上にそのまま置く（押すと取消線） */
+.pq ol li[data-c]:has(>.ct) {
+  padding: 0;
+  margin: 32px 0;
+  border: none!important;
+  background: none!important;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: default;
+}
+
+.pq ol li[data-c] .canswer {
+  cursor: pointer;
+}
+
+.pq ol li[data-c] .canswer .cb {
+  width: 50px;
+  height: 40px;
+  margin: 0;
+  border-radius: 6px;
+  border: 2px solid var(--ac); /* ほかのボタンと同じく、背景は地の色、枠と文字は同じ色 */
+  background: none;
+  color: var(--ac);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.pq ol li[data-c] .canswer:not([aria-disabled]):hover .cb {
+  background: color-mix(in srgb, var(--ac) 36%, var(--bg));
+}
+
+/* 答えたあとの答える場所：押せる形に見せない */
+.pq [aria-disabled=true], .pq [aria-disabled=true] * {
+  cursor: default!important;
+}
+
+.pq li[data-c][aria-disabled=true]:hover, .pq tr[data-c]:has([aria-disabled=true]):hover td {
+  border-color: var(--bd);
+}
+
+.pq ol li[data-c]>.ct {
+  padding: 8px 10px;
+  border: 1px solid transparent; /* 答えたときに縁を付けても位置がずれないよう、いつも線の分を取っておく */
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.pq ol li[data-c].ok .canswer .cb,
+.pq ol li[data-c].ok>.ct {
+  background: var(--okbg);
+  border-color: var(--grn);
+}
+
+.pq ol li[data-c].ok .canswer .cb {
+  color: var(--ink); /* 答えたあとの文字は元の色のまま */
+}
+
+.pq ol li[data-c].ng .canswer .cb,
+.pq ol li[data-c].ng>.ct {
+  background: var(--ngbg);
+  border-color: var(--red);
+}
+
+.pq ol li[data-c].ng .canswer .cb {
+  color: var(--ink); /* 答えたあとの文字は元の色のまま */
+}
+
+@media (max-width:1099px) {
+  .expanel .pq ol li[data-c]:has(>.ct) {
+    padding: 0;
+    margin: 26px 0;
+  }
+  .expanel .pq ol li[data-c]>.ct {
+    padding: 8px 10px;
+  }
+}
+
+/* 取消線（消去法）：文章を押すと付け外しする */
+.pq .struck .ct, .pq tr.struck .ctext {
+  text-decoration: line-through;
+  opacity: .45;
+}
+
 .khint {
   margin: 6px 0 0;
   text-align: center;
@@ -1528,12 +1640,17 @@ html[data-keys-off] .kbd, html[data-keys-off] .khint {
   display: none;
 }
 
-/* キー操作のオン・オフ：タブの並びの右端。キーボードのある、ある程度広い画面だけに出す */
-.tabs .keysw {
+/* タブの並びの右端：使い方と、キー操作のオン・オフ */
+.tabs .tabtools {
   position: absolute;
   right: 12px;
   top: 50%;
   transform: translateY(-50%);
+  display: flex;
+  gap: 6px;
+}
+
+.tabs .tabtools button {
   min-width: 0;
   padding: 2px 10px;
   border: 1px solid var(--bd);
@@ -1547,8 +1664,523 @@ html[data-keys-off] .kbd, html[data-keys-off] .khint {
   color: var(--ac);
 }
 
-@media (hover:none), (pointer:coarse), (max-width:760px) {
+.tabs .helpbtn .short {
+  display: none;
+}
+
+/* キー操作のオン・オフは、キーボードのある、ある程度広い画面だけに出す */
+@media (hover:none), (pointer:coarse), (max-width:900px) {
   .tabs .keysw {
     display: none;
   }
+}
+
+/* 狭い画面：使い方は「?」の丸いボタンにして、タブの並びの最後に置く */
+@media (max-width:900px) {
+  .tabs .tabtools {
+    position: static;
+    transform: none;
+    flex: none;
+    align-items: center;
+  }
+  .tabs .tabtools .helpbtn {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    flex: none;
+  }
+  .tabs .helpbtn .long {
+    display: none;
+  }
+  .tabs .helpbtn .short {
+    display: inline;
+  }
+}
+
+/* 使い方の窓 */
+dialog.help {
+  width: min(1040px, calc(100vw - 24px));
+  max-height: calc(100dvh - 48px);
+  padding: 0;
+  border: 1px solid var(--bd);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: 0 12px 40px rgba(0,0,0,.3);
+}
+
+dialog.help::backdrop {
+  background: rgba(0,0,0,.45);
+}
+
+.helpbody {
+  padding: 0 24px 24px;
+}
+
+.helphead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0 10px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--bd);
+}
+
+.helphead h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.m-note {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: var(--mu);
+}
+
+/* 画面ごと：見出し、左に小さく再現した図、右に番号付きの説明（狭い画面では縦に並べる） */
+.m-section {
+  margin-top: 28px;
+}
+
+.m-section h3 {
+  margin: 0 0 10px;
+  font-size: 16px;
+  color: var(--ac);
+}
+
+.m-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width:760px) {
+  .m-wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.m-legend {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.m-legend li {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--bd);
+}
+
+.m-legend .m-no {
+  margin: 2px 0 0;
+}
+
+/* 図：押せない。文字は小さめ */
+.m-screen {
+  border: 2px solid color-mix(in srgb, var(--ac) 55%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--ac) 7%, var(--bg));
+  padding: 10px;
+  font-size: 12px;
+  line-height: 1.5;
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+}
+
+.m-no {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  margin: 0 4px;
+  border-radius: 50%;
+  background: var(--ac);
+  color: #fff;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+.m-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border: 1px solid var(--bd);
+  border-radius: 6px;
+  background: var(--soft);
+  white-space: nowrap;
+}
+
+.m-btn.round {
+  border-radius: 999px;
+  color: var(--mu);
+}
+
+.m-btn.on {
+  border-color: var(--ac);
+  color: var(--ac);
+}
+
+.m-btn.small {
+  margin-left: 6px;
+  padding: 0 6px;
+  font-size: 11px;
+  border-color: var(--ac);
+  color: var(--ac);
+}
+
+.m-btn.danger {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.m-btn.primary {
+  margin-top: 8px;
+  background: var(--ac);
+  border-color: var(--ac);
+  color: #fff;
+}
+
+.m-key {
+  display: inline-block;
+  padding: 0 4px;
+  min-width: 1.4em;
+  border: 1px solid var(--bd);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  font: 600 10px/1.4 ui-monospace, Menlo, Consolas, monospace;
+  color: var(--mu);
+  text-align: center;
+}
+
+.m-sub {
+  margin-left: 6px;
+  color: var(--mu);
+  font-weight: 400;
+}
+
+.m-ok {
+  margin-left: auto;
+  color: var(--grn);
+  font-weight: 700;
+}
+
+.m-ng {
+  margin-left: auto;
+  color: var(--red);
+  font-weight: 700;
+}
+
+/* 上のタブ */
+.m-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  border-bottom: 1px solid var(--bd);
+  padding-bottom: 6px;
+}
+
+.m-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 4px;
+  border-bottom: 2px solid transparent;
+}
+
+.m-tab.on {
+  border-bottom-color: var(--ac);
+  color: var(--ac);
+  font-weight: 600;
+}
+
+.m-tools {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* 一覧 */
+.m-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--bd);
+}
+
+.m-group {
+  margin-top: 6px;
+}
+
+.m-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 4px 0;
+  font-weight: 600;
+  color: var(--ac);
+}
+
+.m-head.review {
+  color: var(--red);
+}
+
+.m-row {
+  display: flex;
+  align-items: center;
+  margin-left: 14px;
+  padding: 3px 0;
+  border-bottom: 1px solid var(--bd);
+}
+
+.m-subhead {
+  margin-left: 14px;
+  padding: 2px 0;
+  color: var(--mu);
+  font-weight: 600;
+}
+
+.m-row.deep {
+  margin-left: 28px;
+}
+
+/* 問題の画面 */
+.m-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--bd);
+}
+
+.m-space {
+  flex: 1;
+}
+
+.m-title {
+  flex: 1;
+  text-align: center;
+  font-weight: 600;
+}
+
+.m-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 10px;
+  margin-top: 8px;
+}
+
+/* A-Ⅱ の問題：左右半分ずつ */
+.m-cols.half {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+/* 選択肢の枠（控えめな紫） */
+.m-pframe {
+  padding: 4px 8px;
+  border: 1px solid color-mix(in srgb, var(--qbd) 50%, var(--bg));
+  border-left: 3px solid color-mix(in srgb, var(--ac) 40%, var(--bg));
+  border-radius: 6px;
+}
+
+.m-text {
+  color: var(--mu);
+}
+
+.m-res {
+  margin: 8px 0 4px;
+  font-weight: 700;
+  color: var(--red);
+}
+
+.m-box {
+  margin-top: 6px;
+  padding: 4px 6px;
+  border: 1px solid var(--bd);
+  border-radius: 6px;
+  color: var(--ac);
+  font-weight: 600;
+}
+
+.m-box .m-text {
+  font-weight: 400;
+}
+
+.m-choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 10px 0;
+}
+
+.m-ctext {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 2px 6px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+}
+
+.m-ctext s {
+  opacity: .45;
+}
+
+.m-choice.ok .m-circle, .m-choice.ok .m-ctext {
+  background: var(--okbg);
+  border-color: var(--grn);
+}
+
+.m-choice.ok .m-circle, .m-choice.ng .m-circle {
+  color: var(--ink);
+}
+
+.m-choice.ng .m-circle, .m-choice.ng .m-ctext {
+  background: var(--ngbg);
+  border-color: var(--red);
+}
+
+.m-cb {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.m-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 24px;
+  border: 2px solid var(--ac);
+  border-radius: 4px;
+  color: var(--ac);
+  background: none;
+  font-weight: 600;
+}
+
+.m-tabsmall {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+
+.m-tabsmall span:not(.m-no) {
+  padding: 1px 8px;
+  border: 1px solid var(--bd);
+  border-radius: 999px;
+}
+
+.m-tabsmall .on {
+  border-color: var(--ac);
+  color: var(--ac);
+}
+
+.m-panel {
+  padding: 6px;
+  border: 1px solid var(--bd);
+  border-radius: 6px;
+}
+
+.m-panelhead {
+  font-weight: 600;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--bd);
+}
+
+.m-score {
+  margin: 6px 0;
+  font-weight: 700;
+}
+
+.m-input {
+  padding: 6px 0;
+  border-top: 1px solid var(--bd);
+}
+
+.m-field {
+  display: inline-block;
+  min-width: 70px;
+  padding: 0 4px;
+  border: 1px solid var(--bd);
+  border-radius: 4px;
+}
+
+/* 単語帳 */
+.m-card {
+  margin-top: 10px;
+  padding: 26px 0;
+  border: 1px solid var(--bd);
+  border-radius: 10px;
+  background: var(--card);
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.m-center {
+  margin-top: 4px;
+  text-align: center;
+}
+
+.m-nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+/* その場で確かめる（ブラウザの確認の窓の代わり）：「消しますか？［消す］［やめる］」 */
+.confirm {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.confirm .cfq {
+  color: var(--ink);
+}
+
+.confirm button {
+  min-width: 0;
+  padding: 2px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.confirm .cfyes {
+  border: 1px solid var(--danger);
+  background: none;
+  color: var(--danger);
+}
+
+.confirm .cfno {
+  border: 1px solid var(--bd);
+  background: var(--bg);
+  color: var(--ink);
 }

@@ -1,20 +1,30 @@
-// 選択肢：ふつうの一覧／表／図や式の3種類。選択肢の名前に対応するキー（notebook.json の choiceKeys。例：ア → a）で押せる（data-key）
-//   Tab で選んで Enter／スペースでも押せる（asButton）
+// 選択肢：ふつうの一覧／表／図や式の3種類
+//   ふつうの一覧と表：左端の名前（ア〜エ）を押すと答える。文章を押すと取消線を付け外しする（消去法用。答えたあとも使える）
+//   図や式：中身をそのまま出すので、どこを押しても答える（取消線は無し）
+//   答えるのは、選択肢の名前に対応するキー（notebook.json の choiceKeys。例：ア → a）でもできる（data-key）
+//   Tab で名前に移って Enter／スペースでも答えられる（asButton）
 import { html } from '../lib/blocks';
 import { asButton, styleOf } from '../lib/dom';
 import { NOTEBOOK } from '../lib/notebook';
-import Kbd from './Kbd';
 import type { Choice } from '../lib/types';
+import Kbd from './Kbd';
 
 interface Props {
   choice: Choice;
   mark: (label: string) => string; // 正誤の印（ok／ng／なし）
+  struck: Record<string, 1>; // 取消線を付けた選択肢
+  done: boolean; // 答えたあとか（答えたあとは、答える場所を押せない形にする）
   onChoose: (label: string) => void;
+  onStrike: (label: string) => void;
 }
 
 const keyOf = (label: string) => NOTEBOOK.choiceKeys?.[label];
 
-export default function ChoiceOptions({ choice, mark, onChoose }: Props) {
+export default function ChoiceOptions({ choice, mark, struck, done, onChoose, onStrike }: Props) {
+  const cls = (label: string) => [mark(label), struck[label] ? 'struck' : ''].filter(Boolean).join(' ');
+  // 答える場所（左端の名前）。答えたあとは、押せる形（カーソル・Tab・キー）にしない
+  const answerProps = (label: string) => (done ? { 'aria-disabled': true } : { 'data-key': keyOf(label), ...asButton(() => onChoose(label)) });
+
   if (choice.layout === 'table') {
     return (
       <div className="pc" style={{ overflowX: 'auto' }}>
@@ -27,15 +37,15 @@ export default function ChoiceOptions({ choice, mark, onChoose }: Props) {
               ))}
             </tr>
             {choice.options.map((r) => (
-              <tr key={r.label} data-c={r.label} data-key={keyOf(r.label)} className={mark(r.label)} {...asButton(() => onChoose(r.label))}>
-                <td>
+              <tr key={r.label} data-c={r.label} className={cls(r.label)}>
+                <td className="canswer" {...answerProps(r.label)}>
                   <span className="clabel">
                     {r.label}
                     <KeyOf label={r.label} />
                   </span>
                 </td>
                 {r.cells.map((t, i) => (
-                  <td key={i} {...html(t)} />
+                  <td key={i} className="ctext" onClick={() => onStrike(r.label)} {...html(t)} />
                 ))}
               </tr>
             ))}
@@ -48,7 +58,7 @@ export default function ChoiceOptions({ choice, mark, onChoose }: Props) {
     return (
       <ol className="pc">
         {choice.options.map((x) => (
-          <li key={x.label} data-c={x.label} data-key={keyOf(x.label)} className={mark(x.label)} style={styleOf(x.style)} {...asButton(() => onChoose(x.label))} {...html(x.html)} />
+          <li key={x.label} data-c={x.label} className={mark(x.label)} style={styleOf(x.style)} {...answerProps(x.label)} {...html(x.html)} />
         ))}
       </ol>
     );
@@ -56,12 +66,12 @@ export default function ChoiceOptions({ choice, mark, onChoose }: Props) {
   return (
     <ol className="pc">
       {choice.options.map((x) => (
-        <li key={x.label} data-c={x.label} data-key={keyOf(x.label)} className={mark(x.label)} {...asButton(() => onChoose(x.label))}>
-          <span className="clabel">
+        <li key={x.label} data-c={x.label} className={cls(x.label)}>
+          <span className="clabel canswer" {...answerProps(x.label)}>
             <span className="cb">{x.label}</span>
             <KeyOf label={x.label} />
           </span>
-          <span className="ct" {...html(x.html)} />
+          <span className="ct ctext" onClick={() => onStrike(x.label)} {...html(x.html)} />
         </li>
       ))}
     </ol>

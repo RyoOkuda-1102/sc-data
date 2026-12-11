@@ -1,13 +1,13 @@
 // 解いた記録（ブラウザに保存する）と、正解率の書き方
 //   すぐ正誤が出る区分（instant）
 //   - 答え（<区分>:answers）：問題ごとに選んだ選択肢。開き直すと答えた状態で出る
-//   - 間違えた問題（<区分>:wrong）：間違えた順の id。正解したとき、そのまとまりのリセット、全てリセットで外れる
+//   - 間違えた問題（<区分>:wrong）：間違えた順の id（出すときは一覧と同じ並び）。正解したとき、そのまとまりのリセット、全てリセットで外れる
 //   - 外す予定の問題（<区分>:solved）：間違えた問題の並びから開いて正解した id。一覧に戻ったときにまとめて外す
 //     （並びをたどっている間は並びを動かさず、前後に行き来できるようにする）
 //   - 解説を閉じた問題（<区分>:closed）：答えを消すまで閉じたままにする
 //   まとめて採点する区分（graded）
 //   - 採点の結果（<区分>:graded）：問題ごとの「要点を満たした」のチェックと点数
-import { PROBLEM_BY_ID } from './notebook';
+import { PROBLEM_BY_ID, PROBLEMS } from './notebook';
 import { load, useStored } from './storage';
 import type { GradedResult } from './types';
 
@@ -43,7 +43,7 @@ export function useInstantRecords(section: string) {
 
   return {
     answers,
-    wrong: wrongAll.filter((id) => PROBLEM_BY_ID[id]), // 問題が消えていれば出さない
+    wrong: PROBLEMS.filter((p) => wrongAll.includes(p.id)).map((p) => p.id), // 一覧と同じ並び（まとまり順、その中は番号順）。問題が消えていれば出さない
     closed,
     /** ids のうち、答えた数と正解の数 */
     score(ids: string[]) {

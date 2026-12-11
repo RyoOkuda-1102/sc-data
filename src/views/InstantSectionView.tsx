@@ -26,18 +26,18 @@ export default function InstantSectionView({ section, active, problem: p, review
     const mark = (x: Problem): Mark =>
       !(x.id in rec.answers) ? null : isCorrect(x.id, rec.answers[x.id]) ? { text: '✓', cls: 'ok' } : { text: '✗', cls: 'ng' };
     // まとまりの見出しの右：正解率とリセット
-    const progress = (set: QuestionSet, problems: Problem[]) => {
+    const progress = (_set: QuestionSet, problems: Problem[]) => {
       const s = rec.score(problems.map((x) => x.id));
       return (
         <span className="prog">
           正解率 {rate(s.correct, s.answered)}（{s.correct}／{s.answered}）
-          <ResetButton message={`${set.label}の答えを消します。よろしいですか？`} onReset={() => rec.clear(problems.map((x) => x.id))} />
+          <ResetButton onReset={() => rec.clear(problems.map((x) => x.id))} />
         </span>
       );
     };
     return (
       <>
-        <ScoreBar correct={total.correct} answered={total.answered} review={section.review} onReset={rec.resetAll} />
+        <ScoreBar correct={total.correct} answered={total.answered} onReset={rec.resetAll} />
         <Toc
           section={section}
           mark={mark}

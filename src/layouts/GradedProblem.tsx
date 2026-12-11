@@ -2,6 +2,7 @@
 //   採点すると、解答例・自己採点のチェック・まとめが出て、左は「問題文／解説」を切り替えられる
 import { useCallback, useRef, useState } from 'react';
 import AnswerInput from '../components/AnswerInput';
+import ConfirmButton from '../components/ConfirmButton';
 import Kbd from '../components/Kbd';
 import NavButtons from '../components/NavButtons';
 import { blocksHtml, escape, html } from '../lib/blocks';
@@ -116,9 +117,9 @@ export default function GradedProblem({ p, section }: Props) {
           <h1 className="bh1" {...html(p.source)} />
         </div>
         <span className="bnav">
-          <button className="retry" data-key="r" disabled={!graded} onClick={() => confirm('書いた答えと採点を消します。よろしいですか？') && retry()}>
+          <ConfirmButton className="retry" dataKey="r" disabled={!graded} onConfirm={retry}>
             もう一度解く<Kbd k="R" />
-          </button>
+          </ConfirmButton>
           <NavButtons prev={prev} next={next} prevClass="bprev" nextClass="bnext" />
         </span>
       </div>

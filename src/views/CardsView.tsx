@@ -1,5 +1,5 @@
 // 単語帳：表で用語、裏で意味。分野と習得状況で絞り込める。一覧は分野ごとに開閉する
-//   スペースで裏返す、← →で前後（data-key。lib/keys.ts）
+//   スペースで裏返す、← →で前後、Esc で一覧の出し入れ、S でシャッフル（data-key。lib/keys.ts）
 import { useState } from 'react';
 import { CARDS, fill, PROBLEM_BY_ID, PROBLEM_SECTIONS, SETS } from '../lib/notebook';
 import Kbd from '../components/Kbd';
@@ -78,8 +78,9 @@ export default function CardsView({ section, active }: { section: CardSection; a
   return (
     <div className="view v-cards" hidden={!active}>
       <div className="bar">
-        <button id="idx" onClick={() => setIxOn(!ixOn)}>
+        <button id="idx" data-key="Escape" onClick={() => setIxOn(!ixOn)}>
           {ixOn ? 'カードに戻る' : '一覧'}
+          <Kbd k="Esc" />
         </button>
         <select id="cat" value={cat} onChange={(e) => rebuild(e.target.value, mode)}>
           {[ALL, ...section.groups].map((c) => (
@@ -91,8 +92,9 @@ export default function CardsView({ section, active }: { section: CardSection; a
           <option value="todo">未習得</option>
           <option value="done">習得済</option>
         </select>
-        <button id="shuf" hidden={ixOn} onClick={shuffle}>
+        <button id="shuf" data-key="s" hidden={ixOn} onClick={shuffle}>
           シャッフル
+          <Kbd k="S" />
         </button>
         <span className="cnt" id="cnt" hidden={ixOn}>
           {(n ? i + 1 + ' / ' + n : '0枚') + '（習得済 ' + total + ' / ' + CARDS.length + '）'}
@@ -186,7 +188,7 @@ function Index({ cards, known, onOpen }: { cards: Card[]; known: Record<string, 
             </summary>
             <ul>
               {groups[c].map((x, n) => (
-                <li key={n} onClick={() => onOpen(x)}>
+                <li key={n} {...asButton(() => onOpen(x))}>
                   <span>
                     {(known[x.term] ? '✓ ' : '') + x.term}
                   </span>

@@ -1,11 +1,12 @@
 // 一覧：まとまり（試験回など）ごとに開閉できる。はじめは閉じていて、開いたものを覚える
 //   問題ごとの印と、まとまりの見出しの右に出すもの（進み具合など）は、区分の形ごとに呼ぶ側が決める
-//   review を渡すと、いちばん上に間違えた問題のまとまりを出す（ここから開くと答える前の状態で開く）
+//   review を渡すと、いちばん上に間違えた問題のまとまりを出す。中はまとまり（試験回など）ごとの小さい見出しで分ける（ここから開くと答える前の状態で開く）
 import type { ReactNode, SyntheticEvent } from 'react';
 import { asButton } from '../lib/dom';
 import { fill, groupBySet, SETS } from '../lib/notebook';
 import { go, reviewHash } from '../lib/route';
 import { useStored } from '../lib/storage';
+import ConfirmButton from './ConfirmButton';
 import type { Problem, ProblemSection, QuestionSet } from '../lib/types';
 
 /** 問題の行の右に出す印（✓・点数など）。null なら出さない */
@@ -41,13 +42,25 @@ export default function Toc({ section, mark, progress, review }: Props) {
           <summary>
             {review.label}（{review.problems.length}問）
             <span className="prog">
-              <ResetButton message={`「${review.label}」のまとまりを空にします。よろしいですか？`} onReset={review.onReset} />
+              <ResetButton onReset={review.onReset} />
             </span>
           </summary>
-          <ul>
-            {review.problems.length === 0 && <li className="empty">間違えた問題がここに入ります。正解したら消えます。</li>}
-            {review.problems.map((p) => row(p, reviewHash(p), `［${SETS[p.set].label}］${label(p)}`, null))}
-          </ul>
+          {review.problems.length === 0 && (
+            <ul>
+              <li className="empty">間違えた問題がここに入ります。正解したら消えます。</li>
+            </ul>
+          )}
+          {groups
+            .map(([set]) => [set, review.problems.filter((p) => p.set === set.id)] as const)
+            .filter(([, ps]) => ps.length)
+            .map(([set, ps]) => (
+              <div key={set.id} className="rvset">
+                <div className="rvhead">
+                  {set.label}（{ps.length}問）
+                </div>
+                <ul>{ps.map((p) => row(p, reviewHash(p), label(p), null))}</ul>
+              </div>
+            ))}
         </details>
       )}
       {groups.map(([set, problems]) => (
@@ -63,18 +76,11 @@ export default function Toc({ section, mark, progress, review }: Props) {
   );
 }
 
-/** まとまりの見出しの中のリセット。確認してから消す。押しても見出しの開閉はしない */
-export function ResetButton({ message, onReset }: { message: string; onReset: () => void }) {
+/** まとまりの見出しの中のリセット。その場で確かめてから消す。押しても見出しの開閉はしない */
+export function ResetButton({ onReset }: { onReset: () => void }) {
   return (
-    <button
-      className="treset"
-      onClick={(e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        if (confirm(message)) onReset();
-      }}
-    >
+    <ConfirmButton className="treset" onConfirm={onReset}>
       リセット
-    </button>
+    </ConfirmButton>
   );
 }
