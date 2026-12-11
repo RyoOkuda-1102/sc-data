@@ -447,7 +447,7 @@ li.ng .cb {
 
 .hint {
   color: var(--mu);
-  font-size: 13px;
+  font-size: 16px; /* ヒント・解説は読むところなので、問題文と同じ大きさ */
   margin-top: 6px;
 }
 
@@ -526,7 +526,6 @@ li.ng .cb {
 
 details.explanation {
   margin-top: 8px;
-  font-size: 16px; /* 解説は読むところなので、問題文と同じ大きさ（ヒントは小さいまま） */
 }
 
 .ptop {
@@ -733,13 +732,6 @@ body:has(section.ex) .expanel {
   body:has(section.ex) .exmain>:not(.q) {
     order: 3;
   }
-}
-
-.exnavb {
-  justify-content: flex-end;
-  margin: 28px 0 8px;
-  padding-top: 14px;
-  border-top: 1px solid var(--bd);
 }
 
 .bar {

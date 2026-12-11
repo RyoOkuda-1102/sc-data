@@ -94,9 +94,6 @@ export default function InstantProblem({ p, section, saved, savedClosed, nav, on
                   </summary>
                   <div {...html(blocksHtml(p.explanation))} />
                 </details>
-                <div className="exbar qnav exnavb">
-                  <NavButtons prev={prev} next={next} />
-                </div>
               </div>
             )}
             {p.hint && <details className="hint" ref={hintRef} {...html(`<summary data-key="h">${p.hint.title}<kbd class="kbd" aria-hidden="true">H</kbd></summary>` + blocksHtml(p.hint.blocks))} />}
