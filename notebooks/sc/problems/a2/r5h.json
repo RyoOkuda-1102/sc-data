@@ -33,7 +33,7 @@
    "answer": "ウ"
   },
   "hint": {
-   "title": "ヒント（問題の要点・図・用語の解説）",
+   "title": "ヒント（問題の要点・用語の解説）",
    "blocks": [
     {
      "type": "section",
@@ -44,16 +44,6 @@
        "items": [
         "3つのリストの定義の入れ替えに注意"
        ]
-      }
-     ]
-    },
-    {
-     "type": "section",
-     "title": "図",
-     "blocks": [
-      {
-       "type": "figure",
-       "html": "<div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:14px;min-width:100%\"><thead><tr><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\">リスト</th><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\">中身</th></tr></thead><tbody><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">電子政府推奨暗号リスト</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">利用を推奨</td></tr><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">推奨候補暗号リスト</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">今後推奨されうる</td></tr><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">運用監視暗号リスト</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">互換性維持のため利用を容認</td></tr></tbody></table></div>"
       }
      ]
     },
@@ -133,7 +123,25 @@
    {
     "type": "list",
     "items": [
-     "推奨候補暗号リスト＝将来の推奨候補"
+     "推奨候補暗号リストは、安全性と実装性能が確認され、今後、電子政府推奨暗号リストに載る可能性がある暗号技術のリスト。"
+    ]
+   },
+   {
+    "type": "section",
+    "title": "図：CRYPTREC暗号リストの3つのリストと、その関係",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "上：3つのリストと、それぞれの位置づけ（緑が正解）。",
+       "矢印：リストの間の移り方。",
+       "下：ほかの選択肢が違うところ。"
+      ]
+     },
+     {
+      "type": "figure",
+      "html": "<svg viewBox=\"0 0 640 326\" width=\"100%\" role=\"img\" aria-label=\"CRYPTREC暗号リストは、推奨する電子政府推奨暗号リスト、今後推奨に載る可能性がある推奨候補暗号リスト、互換性のために利用を容認する運用監視暗号リストの3つ\" style=\"max-width:640px;display:block\"><defs><marker id=\"r5h1-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.6\"/></marker></defs><text x=\"10\" y=\"22\" text-anchor=\"start\" font-size=\"13\" fill=\"var(--ink)\" font-weight=\"600\">CRYPTREC暗号リストの3つのリスト</text><rect x=\"10\" y=\"40\" width=\"200\" height=\"120\" rx=\"6\" fill=\"var(--bg)\" stroke=\"var(--blue)\" stroke-width=\"1.5\"/><text x=\"110.0\" y=\"62\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\" font-weight=\"600\">電子政府推奨暗号リスト</text><text x=\"110.0\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">安全性・実装性能を確認</text><text x=\"110.0\" y=\"100\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">利用実績が十分（見込み）</text><text x=\"110.0\" y=\"118\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--blue)\">→ 利用を推奨</text><rect x=\"220\" y=\"40\" width=\"200\" height=\"120\" rx=\"6\" fill=\"var(--okbg)\" stroke=\"var(--grn)\" stroke-width=\"2\"/><text x=\"320.0\" y=\"62\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\" font-weight=\"600\">推奨候補暗号リスト</text><text x=\"320.0\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">安全性・実装性能を確認</text><text x=\"320.0\" y=\"100\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">推奨リストに載る</text><text x=\"320.0\" y=\"118\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--grn)\">可能性がある（ウ）</text><rect x=\"430\" y=\"40\" width=\"200\" height=\"120\" rx=\"6\" fill=\"var(--ngbg)\" stroke=\"var(--red)\" stroke-width=\"1.5\"/><text x=\"530.0\" y=\"62\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\" font-weight=\"600\">運用監視暗号リスト</text><text x=\"530.0\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">危殆化のリスクが高まった</text><text x=\"530.0\" y=\"100\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">推奨はしない</text><text x=\"530.0\" y=\"118\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--red)\">互換性のためだけ容認</text><path d=\"M320 162 V184 H110 V164\" fill=\"none\" stroke=\"var(--grn)\" stroke-width=\"1.5\" marker-end=\"url(#r5h1-a)\"/><text x=\"215\" y=\"200\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--grn)\">載る可能性</text><path d=\"M110 162 V222 H530 V164\" fill=\"none\" stroke=\"var(--red)\" stroke-width=\"1.5\" marker-end=\"url(#r5h1-a)\"/><text x=\"320\" y=\"240\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--red)\">安全性が下がったら移る</text><rect x=\"10\" y=\"256\" width=\"620\" height=\"60\" rx=\"6\" fill=\"var(--bg)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"24\" y=\"278\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--ink)\">・ア：運用監視暗号リストは「推奨」ではない／エ：互換性維持は運用監視暗号リスト</text><text x=\"24\" y=\"300\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--ink)\">・イ：証明書失効リストは、認証局が失効した証明書を公開するもの（暗号リストではない）</text></svg>"
+     }
     ]
    },
    {
@@ -143,8 +151,16 @@
      {
       "type": "list",
       "items": [
-       "安全性・実装性能が確認済み",
-       "今後推奨リストに載る可能性がある"
+       "CRYPTREC（<b>Crypt</b>ography <b>R</b>esearch and <b>E</b>valuation <b>C</b>ommittees）暗号リストは、電子政府で使う暗号を選ぶための一覧。",
+       {
+        "html": "3つのリストからなる（図）。",
+        "children": [
+         "電子政府推奨暗号リスト：利用を推奨する。",
+         "推奨候補暗号リスト：推奨リストに載る可能性がある。",
+         "運用監視暗号リスト：互換性を保つためだけに使い続けてよい。"
+        ]
+       },
+       "推奨候補暗号リストは、安全性と実装性能は確認されたが、利用実績がまだ十分でないもの。"
       ]
      }
     ]
@@ -159,20 +175,34 @@
        {
         "html": "ア",
         "children": [
-         "運用監視＝互換性維持のための継続利用"
+         {
+          "html": "運用監視暗号リストは、利用を推奨するリストではない。",
+          "children": [
+           "危殆化（安全性の低下）のリスクが高まり、互換性のためだけに使い続けを認める。"
+          ]
+         }
         ]
        },
        {
         "html": "イ",
         "children": [
-         "CRLは証明書の失効リスト",
-         "CRYPTRECのリストではない"
+         {
+          "html": "証明書失効リスト（CRL）は、認証局が失効させた証明書の一覧。",
+          "children": [
+           "CRYPTREC暗号リストの一部ではない。"
+          ]
+         }
         ]
        },
        {
         "html": "エ",
         "children": [
-         "これは運用監視暗号リストの説明"
+         {
+          "html": "互換性の維持に限って使い続けを認めるのは、運用監視暗号リスト。",
+          "children": [
+           "電子政府推奨暗号リストは、利用を推奨するリスト。"
+          ]
+         }
         ]
        }
       ]
@@ -186,7 +216,12 @@
      {
       "type": "list",
       "items": [
-       "推奨／推奨候補／運用監視の3つ"
+       {
+        "html": "CRYPTREC暗号リストの3つ。",
+        "children": [
+         "電子政府推奨：推奨、推奨候補：将来の推奨、運用監視：互換性のためだけ。"
+        ]
+       }
       ]
      }
     ]
@@ -227,7 +262,7 @@
    "answer": "イ"
   },
   "hint": {
-   "title": "ヒント（問題の要点・図・用語の解説）",
+   "title": "ヒント（問題の要点・用語の解説）",
    "blocks": [
     {
      "type": "section",
@@ -238,16 +273,6 @@
        "items": [
         "Pass＝渡す"
        ]
-      }
-     ]
-    },
-    {
-     "type": "section",
-     "title": "図",
-     "blocks": [
-      {
-       "type": "figure",
-       "html": "<svg viewBox=\"0 0 640 258\" width=\"100%\" role=\"img\" aria-label=\"侵入したPCからハッシュ値を盗む、① ハッシュ値で認証、② ログイン成功\" style=\"max-width:640px;display:block\"><defs><marker id=\"r5s2-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.6\"/></marker></defs><rect x=\"65\" y=\"10\" width=\"190\" height=\"40\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"160\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">攻撃者</text><line x1=\"160\" y1=\"50\" x2=\"160\" y2=\"248\" stroke=\"var(--bd)\" stroke-dasharray=\"4 4\"/><rect x=\"385\" y=\"10\" width=\"190\" height=\"40\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"480\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">サーバ</text><line x1=\"480\" y1=\"50\" x2=\"480\" y2=\"248\" stroke=\"var(--bd)\" stroke-dasharray=\"4 4\"/><text x=\"160\" y=\"90\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--red)\">侵入したPCからハッシュ値を盗む</text><text x=\"320\" y=\"140\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\">① ハッシュ値で認証</text><line x1=\"162\" y1=\"152\" x2=\"476\" y2=\"152\" stroke=\"var(--red)\" stroke-width=\"2.2\" marker-end=\"url(#r5s2-a)\"/><text x=\"320\" y=\"196\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\">② ログイン成功</text><line x1=\"478\" y1=\"208\" x2=\"164\" y2=\"208\" stroke=\"var(--red)\" stroke-width=\"2.2\" marker-end=\"url(#r5s2-a)\"/></svg>"
       }
      ]
     },
@@ -311,8 +336,25 @@
    {
     "type": "list",
     "items": [
-     "ハッシュ値そのものを渡して認証させる",
-     "平文パスワードは不要"
+     "Pass the Hash攻撃は、パスワードのハッシュ値だけでログインできる仕組みを悪用して、ログインする攻撃。"
+    ]
+   },
+   {
+    "type": "section",
+    "title": "図：盗んだハッシュ値で、そのままログインする流れ",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "左：ハッシュ値を盗まれるPC。",
+       "右：ハッシュ値で認証するサーバ。",
+       "下：この攻撃の要点と、アとの違い。"
+      ]
+     },
+     {
+      "type": "figure",
+      "html": "<svg viewBox=\"0 0 640 230\" width=\"100%\" role=\"img\" aria-label=\"侵入したPCからパスワードのハッシュ値を盗み、ハッシュ値だけで認証する仕組みのサーバに、そのハッシュ値を送ってログインする\" style=\"max-width:640px;display:block\"><defs><marker id=\"r5h2-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.6\"/></marker></defs><rect x=\"10\" y=\"40\" width=\"180\" height=\"90\" rx=\"6\" fill=\"var(--ngbg)\" stroke=\"var(--red)\" stroke-width=\"1\"/><text x=\"100.0\" y=\"62\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\" font-weight=\"600\">侵入したPC</text><text x=\"100.0\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">メモリから</text><text x=\"100.0\" y=\"100\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--red)\">パスワードのハッシュ値</text><text x=\"100.0\" y=\"118\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">を盗む</text><rect x=\"240\" y=\"40\" width=\"160\" height=\"90\" rx=\"6\" fill=\"var(--bg)\" stroke=\"var(--red)\" stroke-width=\"1\"/><text x=\"320.0\" y=\"62\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\" font-weight=\"600\">攻撃者</text><text x=\"320.0\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">平文のパスワードは</text><text x=\"320.0\" y=\"100\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mu)\">知らない</text><rect x=\"450\" y=\"40\" width=\"180\" height=\"90\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"540.0\" y=\"62\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\" font-weight=\"600\">ファイルサーバなど</text><text x=\"540.0\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">ハッシュ値で</text><text x=\"540.0\" y=\"100\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">認証する仕組み</text><text x=\"540.0\" y=\"118\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">（NTLM認証など）</text><line x1=\"192\" y1=\"85\" x2=\"236\" y2=\"85\" stroke=\"var(--red)\" stroke-width=\"2.2\" marker-end=\"url(#r5h2-a)\"/><line x1=\"402\" y1=\"75\" x2=\"446\" y2=\"75\" stroke=\"var(--red)\" stroke-width=\"2.2\" marker-end=\"url(#r5h2-a)\"/><text x=\"424\" y=\"64\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--red)\">ハッシュ値</text><line x1=\"446\" y1=\"105\" x2=\"402\" y2=\"105\" stroke=\"var(--grn)\" stroke-width=\"2.2\" marker-end=\"url(#r5h2-a)\"/><text x=\"424\" y=\"124\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--red)\">ログイン成功</text><rect x=\"10\" y=\"150\" width=\"620\" height=\"70\" rx=\"6\" fill=\"var(--bg)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"24\" y=\"172\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--ink)\">・パスワードを解読しなくても、ハッシュ値そのものが「合言葉」として通ってしまう（イ）</text><text x=\"24\" y=\"194\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--ink)\">・ア：ハッシュ値から平文を求める → パスワードクラック（解読してから使う）</text></svg>"
+     }
     ]
    },
    {
@@ -322,8 +364,19 @@
      {
       "type": "list",
       "items": [
-       "一部の認証方式はハッシュ値で照合する",
-       "ハッシュ値を盗めば平文を知らなくても通る"
+       {
+        "html": "Windowsの認証（NTLM認証など）では、パスワードそのものではなく、ハッシュ値を使って認証する。",
+        "children": [
+         "そのため、ハッシュ値を持っていれば本人になりすませる。"
+        ]
+       },
+       "攻撃者は、侵入したPCのメモリなどからハッシュ値を盗む（図の左）。",
+       {
+        "html": "平文のパスワードに戻さないまま、ハッシュ値を他のサーバに送ってログインする（図の右）。",
+        "children": [
+         "「ハッシュ値をそのまま渡す（pass）」ので、この名前。"
+        ]
+       }
       ]
      }
     ]
@@ -338,19 +391,34 @@
        {
         "html": "ア",
         "children": [
-         "ハッシュ値を解読する攻撃（Pass the Hashではない）"
+         {
+          "html": "ハッシュ値から平文のパスワードを求めて使うのは、パスワードの解読（クラック）。",
+          "children": [
+           "Pass the Hashは、平文に戻さずにハッシュ値のまま使う。"
+          ]
+         }
         ]
        },
        {
         "html": "ウ",
         "children": [
-         "逆総当たりに近い攻撃"
+         {
+          "html": "パスワードを固定して利用者IDを変えながら試すのは、リバースブルートフォース攻撃に近い手口。",
+          "children": [
+           "ハッシュ値をそのまま使う攻撃ではない。"
+          ]
+         }
         ]
        },
        {
         "html": "エ",
         "children": [
-         "平文保存の不備を突く攻撃"
+         {
+          "html": "平文で保存されたパスワードを盗んで使う攻撃。",
+          "children": [
+           "ハッシュ値は使っていない。"
+          ]
+         }
         ]
        }
       ]
@@ -364,7 +432,12 @@
      {
       "type": "list",
       "items": [
-       "Pass the Hash＝ハッシュ値でそのままログイン"
+       {
+        "html": "Pass the Hash＝ハッシュ値を平文に戻さず、そのまま使ってログインする。",
+        "children": [
+         "対策：管理者権限の使い回しを避ける、NTLMを止めてKerberosに移る。"
+        ]
+       }
       ]
      }
     ]
@@ -405,7 +478,7 @@
    "answer": "ア"
   },
   "hint": {
-   "title": "ヒント（問題の要点・図・用語の解説）",
+   "title": "ヒント（問題の要点・用語の解説）",
    "blocks": [
     {
      "type": "section",
@@ -416,16 +489,6 @@
        "items": [
         "SSOの方式ごとの流れ"
        ]
-      }
-     ]
-    },
-    {
-     "type": "section",
-     "title": "図",
-     "blocks": [
-      {
-       "type": "figure",
-       "html": "<svg viewBox=\"0 0 640 370\" width=\"100%\" role=\"img\" aria-label=\"① アクセス、② IdPへ誘導、③ ログイン、④ アサーション、⑤ アサーションを提示→検証\" style=\"max-width:640px;display:block\"><defs><marker id=\"r5s3-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.6\"/></marker></defs><rect x=\"12\" y=\"10\" width=\"190\" height=\"40\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"107\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">利用者</text><line x1=\"107\" y1=\"50\" x2=\"107\" y2=\"360\" stroke=\"var(--bd)\" stroke-dasharray=\"4 4\"/><rect x=\"225\" y=\"10\" width=\"190\" height=\"40\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"320\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">IdP</text><line x1=\"320\" y1=\"50\" x2=\"320\" y2=\"360\" stroke=\"var(--bd)\" stroke-dasharray=\"4 4\"/><rect x=\"438\" y=\"10\" width=\"190\" height=\"40\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"533\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">SP</text><line x1=\"533\" y1=\"50\" x2=\"533\" y2=\"360\" stroke=\"var(--bd)\" stroke-dasharray=\"4 4\"/><text x=\"320\" y=\"84\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\">① アクセス</text><line x1=\"109\" y1=\"96\" x2=\"529\" y2=\"96\" stroke=\"var(--blue)\" stroke-width=\"2.2\" marker-end=\"url(#r5s3-a)\"/><text x=\"320\" y=\"140\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\">② IdPへ誘導</text><line x1=\"531\" y1=\"152\" x2=\"111\" y2=\"152\" stroke=\"var(--blue)\" stroke-width=\"2.2\" marker-end=\"url(#r5s3-a)\"/><text x=\"213\" y=\"196\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\">③ ログイン</text><line x1=\"109\" y1=\"208\" x2=\"316\" y2=\"208\" stroke=\"var(--blue)\" stroke-width=\"2.2\" marker-end=\"url(#r5s3-a)\"/><text x=\"213\" y=\"252\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\">④ アサーション</text><line x1=\"318\" y1=\"264\" x2=\"111\" y2=\"264\" stroke=\"var(--blue)\" stroke-width=\"2.2\" marker-end=\"url(#r5s3-a)\"/><text x=\"320\" y=\"308\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\">⑤ アサーションを提示→検証</text><line x1=\"109\" y1=\"320\" x2=\"529\" y2=\"320\" stroke=\"var(--blue)\" stroke-width=\"2.2\" marker-end=\"url(#r5s3-a)\"/></svg>"
       }
      ]
     },
@@ -541,8 +604,25 @@
    {
     "type": "list",
     "items": [
-     "IdPが認証しアサーションを発行",
-     "SPが検証してアクセスを許す"
+     "SAML認証では、IdPが利用者を認証してアサーションを発行し、SPがそれを検証してから利用を許す。"
+    ]
+   },
+   {
+    "type": "section",
+    "title": "図：SAML認証で、アサーションを受け渡す流れ",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "左から、ブラウザ・SP・IdP。",
+       "上から順に、①〜⑥の流れ。",
+       "緑：アサーションの発行と検証。"
+      ]
+     },
+     {
+      "type": "figure",
+      "html": "<svg viewBox=\"0 0 640 380\" width=\"100%\" role=\"img\" aria-label=\"SAML認証。SPはブラウザをIdPに転送し、利用者はIdPでログインする。IdPが発行した署名つきのアサーションをSPが検証して、利用を許可する\" style=\"max-width:640px;display:block\"><defs><marker id=\"r5h3-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.6\"/></marker></defs><rect x=\"10.0\" y=\"10\" width=\"170\" height=\"40\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"95\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\" font-weight=\"600\">ブラウザ（利用者）</text><rect x=\"235.0\" y=\"10\" width=\"170\" height=\"40\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"320\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\" font-weight=\"600\">SP（サービス）</text><rect x=\"460.0\" y=\"10\" width=\"170\" height=\"40\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"545\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\" font-weight=\"600\">IdP</text><line x1=\"95\" y1=\"50\" x2=\"95\" y2=\"370\" stroke=\"var(--bd)\" stroke-width=\"1\" stroke-dasharray=\"4 4\"/><line x1=\"320\" y1=\"50\" x2=\"320\" y2=\"370\" stroke=\"var(--bd)\" stroke-width=\"1\" stroke-dasharray=\"4 4\"/><line x1=\"545\" y1=\"50\" x2=\"545\" y2=\"370\" stroke=\"var(--bd)\" stroke-width=\"1\" stroke-dasharray=\"4 4\"/><text x=\"207.5\" y=\"80\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\">① サービスにアクセス</text><line x1=\"97\" y1=\"90\" x2=\"316\" y2=\"90\" stroke=\"var(--blue)\" stroke-width=\"2.2\" marker-end=\"url(#r5h3-a)\"/><text x=\"207.5\" y=\"124\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\">② IdPへ行くよう指示（転送）</text><line x1=\"318\" y1=\"134\" x2=\"99\" y2=\"134\" stroke=\"var(--blue)\" stroke-width=\"2.2\" marker-end=\"url(#r5h3-a)\"/><text x=\"320.0\" y=\"170\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\">③ IdPでログイン（利用者認証）</text><line x1=\"97\" y1=\"180\" x2=\"541\" y2=\"180\" stroke=\"var(--blue)\" stroke-width=\"2.2\" marker-end=\"url(#r5h3-a)\"/><text x=\"320.0\" y=\"216\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\">④ アサーション（認証結果）を発行</text><line x1=\"543\" y1=\"226\" x2=\"99\" y2=\"226\" stroke=\"var(--grn)\" stroke-width=\"2.2\" marker-end=\"url(#r5h3-a)\"/><text x=\"320.0\" y=\"244\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mu)\">IdPの電子署名つきのXML文書</text><text x=\"207.5\" y=\"280\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\">⑤ アサーションをSPに渡す</text><line x1=\"97\" y1=\"290\" x2=\"316\" y2=\"290\" stroke=\"var(--grn)\" stroke-width=\"2.2\" marker-end=\"url(#r5h3-a)\"/><rect x=\"220\" y=\"306\" width=\"200\" height=\"50\" rx=\"6\" fill=\"var(--okbg)\" stroke=\"var(--grn)\" stroke-width=\"2\"/><text x=\"320.0\" y=\"327.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--grn)\">⑥ SPが署名を検証</text><text x=\"320.0\" y=\"345.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--grn)\">→ 問題なければ利用できる</text></svg>"
+     }
     ]
    },
    {
@@ -552,8 +632,20 @@
      {
       "type": "list",
       "items": [
-       "認証はIdPに任せる",
-       "SPはアサーションの署名を検証する"
+       "SAML（<b>S</b>ecurity <b>A</b>ssertion <b>M</b>arkup <b>L</b>anguage）は、認証の結果をXMLの文書で受け渡す仕組み。",
+       "登場するのは、IdP（認証する側：<b>I</b>dentity <b>P</b>rovider）とSP（サービスを提供する側：<b>S</b>ervice <b>P</b>rovider）（図）。",
+       {
+        "html": "IdPは、利用者を認証したら、アサーション（認証結果の証明書）を発行する（図の④）。",
+        "children": [
+         "アサーションには、IdPの電子署名が付く。"
+        ]
+       },
+       {
+        "html": "SPは、アサーションの署名を検証し、問題がなければ利用を許す（図の⑥）。",
+        "children": [
+         "SPは利用者のパスワードを知らない。"
+        ]
+       }
       ]
      }
     ]
@@ -568,19 +660,29 @@
        {
         "html": "イ",
         "children": [
-         "エージェント方式"
+         {
+          "html": "Webサーバに組み込んだエージェントが認証サーバと連携するのは、エージェント方式。",
+          "children": [
+           "cookieで認証状態を持ち回る。"
+          ]
+         }
         ]
        },
        {
         "html": "ウ",
         "children": [
-         "Kerberos方式"
+         {
+          "html": "チケットを使うのは、Kerberos（ケルベロス）認証。",
+          "children": [
+           "社内のWindowsネットワークなどで使う。"
+          ]
+         }
         ]
        },
        {
         "html": "エ",
         "children": [
-         "リバースプロキシ方式"
+         "リバースプロキシで認証し、経由してアクセスするのは、リバースプロキシ方式。"
         ]
        }
       ]
@@ -594,7 +696,18 @@
      {
       "type": "list",
       "items": [
-       "SAML：IdP→アサーション→SP"
+       {
+        "html": "SAML＝IdPがアサーションを発行し、SPが検証する。",
+        "children": [
+         "アサーションはXMLで、IdPの署名つき。"
+        ]
+       },
+       {
+        "html": "SSOの方式の目印。",
+        "children": [
+         "SAML：アサーション、Kerberos：チケット、エージェント：cookie、リバースプロキシ：中継。"
+        ]
+       }
       ]
      }
     ]
@@ -635,7 +748,7 @@
    "answer": "エ"
   },
   "hint": {
-   "title": "ヒント（問題の要点・図・用語の解説）",
+   "title": "ヒント（問題の要点・用語の解説）",
    "blocks": [
     {
      "type": "section",
@@ -646,16 +759,6 @@
        "items": [
         "衝突と原像の区別"
        ]
-      }
-     ]
-    },
-    {
-     "type": "section",
-     "title": "図",
-     "blocks": [
-      {
-       "type": "figure",
-       "html": "<div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:14px;min-width:100%\"><thead><tr><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\">性質</th><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\">探すもの</th><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\">SHA-256の目安</th></tr></thead><tbody><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">衝突発見困難性</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">同じ値になる2つの元</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">約2の128乗</td></tr><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">原像計算困難性</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">値から元の1つ</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">約2の256乗</td></tr></tbody></table></div>"
       }
      ]
     },
@@ -726,8 +829,25 @@
    {
     "type": "list",
     "items": [
-     "衝突＝同じハッシュ値の2つのメッセージ",
-     "見つけるのが難しい性質"
+     "衝突発見困難性は、ハッシュ値が一致する2つのメッセージを見つけるのが、計算量が大きくて難しいという性質。"
+    ]
+   },
+   {
+    "type": "section",
+    "title": "図：ハッシュ関数の3つの性質と、必要な計算量",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "左から、原像・第2原像・衝突の3つの性質。",
+       "枠の下の行：SHA-256で必要な計算量（緑が正解）。",
+       "下：衝突が見つけやすい理由。"
+      ]
+     },
+     {
+      "type": "figure",
+      "html": "<svg viewBox=\"0 0 640 280\" width=\"100%\" role=\"img\" aria-label=\"ハッシュ関数の3つの性質。原像計算困難性と第2原像計算困難性はSHA-256で2の256乗、衝突発見困難性は2つを自由に選べるので2の128乗\" style=\"max-width:640px;display:block\"><defs><marker id=\"r5h4-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.6\"/></marker></defs><text x=\"10\" y=\"22\" text-anchor=\"start\" font-size=\"13\" fill=\"var(--ink)\" font-weight=\"600\">ハッシュ関数の3つの性質（SHA-256の場合）</text><rect x=\"10\" y=\"40\" width=\"200\" height=\"130\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"110.0\" y=\"62\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\" font-weight=\"600\">原像計算困難性</text><text x=\"110.0\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">ハッシュ値から</text><text x=\"110.0\" y=\"100\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">元のメッセージを</text><text x=\"110.0\" y=\"118\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">見つけにくい</text><text x=\"110.0\" y=\"136\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mu)\">計算量：2の256乗</text><rect x=\"220\" y=\"40\" width=\"200\" height=\"130\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"320.0\" y=\"62\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\" font-weight=\"600\">第2原像計算困難性</text><text x=\"320.0\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">あるメッセージと</text><text x=\"320.0\" y=\"100\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">同じハッシュ値の</text><text x=\"320.0\" y=\"118\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">別のメッセージを見つけにくい</text><text x=\"320.0\" y=\"136\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mu)\">計算量：2の256乗</text><rect x=\"430\" y=\"40\" width=\"200\" height=\"130\" rx=\"6\" fill=\"var(--okbg)\" stroke=\"var(--grn)\" stroke-width=\"2\"/><text x=\"530.0\" y=\"62\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\" font-weight=\"600\">衝突発見困難性</text><text x=\"530.0\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">ハッシュ値が一致する</text><text x=\"530.0\" y=\"100\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--grn)\">2つのメッセージ</text><text x=\"530.0\" y=\"118\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">を見つけにくい（エ）</text><text x=\"530.0\" y=\"136\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--grn)\">計算量：2の128乗</text><rect x=\"10\" y=\"186\" width=\"620\" height=\"84\" rx=\"6\" fill=\"var(--bg)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"24\" y=\"208\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--ink)\">・衝突は、2つとも自由に選べるので見つけやすい（誕生日のパラドックス）</text><text x=\"24\" y=\"230\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--ink)\">　→ 256ビットのハッシュでも、およそ2の128乗回で見つかる</text><text x=\"24\" y=\"252\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--red)\">・イ・ウの「元のメッセージの発見」は、原像計算困難性の説明</text></svg>"
+     }
     ]
    },
    {
@@ -737,8 +857,26 @@
      {
       "type": "list",
       "items": [
-       "2つの元が衝突する＝同じ値になる",
-       "それを見つけにくい性質"
+       {
+        "html": "ハッシュ関数に求められる性質は、3つある（図）。",
+        "children": [
+         "原像計算困難性：ハッシュ値から元のメッセージを見つけにくい。",
+         "第2原像計算困難性：あるメッセージと同じハッシュ値の、別のメッセージを見つけにくい。",
+         "衝突発見困難性：ハッシュ値が同じになる2つのメッセージを見つけにくい。"
+        ]
+       },
+       {
+        "html": "衝突（collision）は、異なるメッセージのハッシュ値が一致すること。",
+        "children": [
+         "2つとも自由に選べるので、ほかの2つの性質より見つけやすい。"
+        ]
+       },
+       {
+        "html": "SHA-256の場合、衝突はおよそ2の128乗回の計算で見つかる。",
+        "children": [
+         "誕生日のパラドックス（23人いれば同じ誕生日の組が5割の確率でいる）と同じ考え方。"
+        ]
+       }
       ]
      }
     ]
@@ -753,19 +891,29 @@
        {
         "html": "ア",
         "children": [
-         "256の2乗ではない（約2の128乗）"
+         {
+          "html": "衝突の発見に要する計算量は、2の128乗（256÷2乗）。",
+          "children": [
+           "256の2乗ではない。"
+          ]
+         }
         ]
        },
        {
         "html": "イ",
         "children": [
-         "元を探すのは原像の話"
+         {
+          "html": "元のメッセージの発見は、原像計算困難性の話。",
+          "children": [
+           "衝突発見困難性ではない。"
+          ]
+         }
         ]
        },
        {
         "html": "ウ",
         "children": [
-         "これは原像計算困難性の定義"
+         "ハッシュ値から元のメッセージを見つけにくい性質は、原像計算困難性。"
         ]
        }
       ]
@@ -779,7 +927,13 @@
      {
       "type": "list",
       "items": [
-       "衝突＝2つ、原像＝1つの値から元"
+       {
+        "html": "衝突発見困難性＝同じハッシュ値の2つのメッセージを見つけにくい。",
+        "children": [
+         "nビットのハッシュなら、計算量はおよそ2のn/2乗。"
+        ]
+       },
+       "原像計算困難性＝ハッシュ値から元を見つけにくい（2のn乗）。"
       ]
      }
     ]
@@ -820,7 +974,7 @@
    "answer": "ウ"
   },
   "hint": {
-   "title": "ヒント（問題の要点・図・用語の解説）",
+   "title": "ヒント（問題の要点・用語の解説）",
    "blocks": [
     {
      "type": "section",
@@ -831,16 +985,6 @@
        "items": [
         "攻撃の仕組みから対策を考える"
        ]
-      }
-     ]
-    },
-    {
-     "type": "section",
-     "title": "図",
-     "blocks": [
-      {
-       "type": "figure",
-       "html": "<svg viewBox=\"0 0 640 314\" width=\"100%\" role=\"img\" aria-label=\"① 存在しない名前を大量に問合せ、② 問合せ（ID・ポート番号つき）、③ 偽の応答を大量に送る、IDとポートが合えば偽情報を保存\" style=\"max-width:640px;display:block\"><defs><marker id=\"r5s5-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.6\"/></marker></defs><rect x=\"12\" y=\"10\" width=\"190\" height=\"40\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"107\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">攻撃者</text><line x1=\"107\" y1=\"50\" x2=\"107\" y2=\"304\" stroke=\"var(--bd)\" stroke-dasharray=\"4 4\"/><rect x=\"225\" y=\"10\" width=\"190\" height=\"40\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"320\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">キャッシュDNSサーバ</text><line x1=\"320\" y1=\"50\" x2=\"320\" y2=\"304\" stroke=\"var(--bd)\" stroke-dasharray=\"4 4\"/><rect x=\"438\" y=\"10\" width=\"190\" height=\"40\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"533\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">権威DNSサーバ</text><line x1=\"533\" y1=\"50\" x2=\"533\" y2=\"304\" stroke=\"var(--bd)\" stroke-dasharray=\"4 4\"/><text x=\"213\" y=\"84\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\">① 存在しない名前を大量に問合せ</text><line x1=\"109\" y1=\"96\" x2=\"316\" y2=\"96\" stroke=\"var(--red)\" stroke-width=\"2.2\" marker-end=\"url(#r5s5-a)\"/><text x=\"427\" y=\"140\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\">② 問合せ（ID・ポート番号つき）</text><line x1=\"322\" y1=\"152\" x2=\"529\" y2=\"152\" stroke=\"var(--blue)\" stroke-width=\"2.2\" marker-end=\"url(#r5s5-a)\"/><text x=\"213\" y=\"196\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\">③ 偽の応答を大量に送る</text><line x1=\"109\" y1=\"208\" x2=\"316\" y2=\"208\" stroke=\"var(--red)\" stroke-width=\"2.2\" marker-end=\"url(#r5s5-a)\"/><text x=\"320\" y=\"258\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--red)\">IDとポートが合えば偽情報を保存</text></svg>"
       }
      ]
     },
@@ -958,8 +1102,30 @@
    {
     "type": "list",
     "items": [
-     "送信元ポートをランダムにすると",
-     "偽応答が当たりにくくなる"
+     {
+      "html": "カミンスキー攻撃への対策は、問い合わせの送信元ポート番号をランダムにすること。",
+      "children": [
+       "偽の情報がキャッシュされる確率が、大きく下がる。"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "図：カミンスキー攻撃の流れと、ポート番号のランダム化の効果",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "左から、攻撃者・DNSキャッシュサーバ・権威DNSサーバ。",
+       "上から順に、①〜④の流れ。",
+       "下の枠：対策とその効果。"
+      ]
+     },
+     {
+      "type": "figure",
+      "html": "<svg viewBox=\"0 0 640 360\" width=\"100%\" role=\"img\" aria-label=\"カミンスキー攻撃。存在しない名前を問い合わせさせ、権威DNSサーバより先に偽の応答を大量に送る。送信元ポート番号をランダムにすれば当たりにくい\" style=\"max-width:640px;display:block\"><defs><marker id=\"r5h5-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.6\"/></marker></defs><rect x=\"15.0\" y=\"10\" width=\"160\" height=\"40\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"95\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\" font-weight=\"600\">攻撃者</text><rect x=\"225.0\" y=\"10\" width=\"190\" height=\"40\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"320\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\" font-weight=\"600\">DNSキャッシュサーバ</text><rect x=\"460.0\" y=\"10\" width=\"170\" height=\"40\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"545\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\" font-weight=\"600\">権威DNSサーバ</text><line x1=\"95\" y1=\"50\" x2=\"95\" y2=\"330\" stroke=\"var(--bd)\" stroke-width=\"1\" stroke-dasharray=\"4 4\"/><line x1=\"320\" y1=\"50\" x2=\"320\" y2=\"330\" stroke=\"var(--bd)\" stroke-width=\"1\" stroke-dasharray=\"4 4\"/><line x1=\"545\" y1=\"50\" x2=\"545\" y2=\"330\" stroke=\"var(--bd)\" stroke-width=\"1\" stroke-dasharray=\"4 4\"/><text x=\"207.5\" y=\"80\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--red)\">① 存在しない名前を問い合わせる</text><line x1=\"97\" y1=\"90\" x2=\"316\" y2=\"90\" stroke=\"var(--red)\" stroke-width=\"2.2\" marker-end=\"url(#r5h5-a)\"/><text x=\"207.5\" y=\"108\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--red)\">例：abc123.example.com（毎回変える）</text><text x=\"432.5\" y=\"140\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\">② 問い合わせ（ID・送信元ポート番号つき）</text><line x1=\"322\" y1=\"150\" x2=\"541\" y2=\"150\" stroke=\"var(--blue)\" stroke-width=\"2.2\" marker-end=\"url(#r5h5-a)\"/><text x=\"207.5\" y=\"196\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--red)\">③ 偽の応答を大量に送る</text><line x1=\"97\" y1=\"206\" x2=\"316\" y2=\"206\" stroke=\"var(--red)\" stroke-width=\"2.2\" marker-end=\"url(#r5h5-a)\"/><text x=\"207.5\" y=\"224\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--red)\">IDとポート番号を当てずっぽうで変える</text><rect x=\"170\" y=\"236\" width=\"300\" height=\"50\" rx=\"6\" fill=\"var(--ngbg)\" stroke=\"var(--red)\" stroke-width=\"1\"/><text x=\"320.0\" y=\"257.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--red)\">④ 合ってしまうと、偽の情報を保存</text><text x=\"320.0\" y=\"275.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">（キャッシュポイズニング）</text><rect x=\"10\" y=\"296\" width=\"620\" height=\"54\" rx=\"6\" fill=\"var(--okbg)\" stroke=\"var(--grn)\" stroke-width=\"1.5\"/><text x=\"24\" y=\"318\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--grn)\" font-weight=\"600\">対策：送信元ポート番号をランダムにする（ウ）</text><text x=\"24\" y=\"338\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--ink)\">→ 当てる組合せが ID 約6万5千通り × ポート 約6万5千通り に増え、成功しにくい</text></svg>"
+     }
     ]
    },
    {
@@ -969,8 +1135,25 @@
      {
       "type": "list",
       "items": [
-       "偽応答はIDとポート番号の一致が必要",
-       "ポートもランダムなら当てる組合せが激増"
+       "カミンスキー攻撃は、DNSキャッシュサーバに偽の情報を覚えさせる（キャッシュポイズニング）攻撃の手口。",
+       {
+        "html": "攻撃者は、存在しない名前を何度も問い合わせさせる（図の①）。",
+        "children": [
+         "名前を毎回変えるので、キャッシュに無く、そのたびに権威DNSサーバへ問い合わせが出る。"
+        ]
+       },
+       {
+        "html": "本物の応答より先に、偽の応答を大量に送る（図の③）。",
+        "children": [
+         "問い合わせのIDと送信元ポート番号が合えば、偽の情報が保存される。"
+        ]
+       },
+       {
+        "html": "送信元ポート番号をランダムにすると、当てる組合せが大幅に増える（図の下）。",
+        "children": [
+         "IDだけ（約6万5千通り）より、はるかに当たりにくい。"
+        ]
+       }
       ]
      }
     ]
@@ -985,19 +1168,34 @@
        {
         "html": "ア",
         "children": [
-         "冗長化は過負荷対策"
+         {
+          "html": "冗長構成は、サーバが落ちることへの対策。",
+          "children": [
+           "偽の情報をキャッシュさせる攻撃は防げない。"
+          ]
+         }
         ]
        },
        {
         "html": "イ",
         "children": [
-         "SPFはメールの送信元確認"
+         {
+          "html": "SPF（<b>S</b>ender <b>P</b>olicy <b>F</b>ramework）は、メールの送信元が詐称されていないかを確かめる仕組み。",
+          "children": [
+           "DNSのキャッシュを守るものではない。"
+          ]
+         }
         ]
        },
        {
         "html": "エ",
         "children": [
-         "SQLインジェクション対策"
+         {
+          "html": "プレースホルダは、SQLインジェクションの対策。",
+          "children": [
+           "DNSのキャッシュポイズニングとは関係ない。"
+          ]
+         }
         ]
        }
       ]
@@ -1011,7 +1209,12 @@
      {
       "type": "list",
       "items": [
-       "カミンスキー攻撃対策：ポートのランダム化、DNSSEC"
+       {
+        "html": "カミンスキー攻撃の対策。",
+        "children": [
+         "送信元ポート番号のランダム化、DNSSECで応答に署名する。"
+        ]
+       }
       ]
      }
     ]
@@ -1052,7 +1255,7 @@
    "answer": "イ"
   },
   "hint": {
-   "title": "ヒント（問題の要点・図・用語の解説）",
+   "title": "ヒント（問題の要点・用語の解説）",
    "blocks": [
     {
      "type": "section",
@@ -1063,16 +1266,6 @@
        "items": [
         "鍵と規格の取り違えに注意"
        ]
-      }
-     ]
-    },
-    {
-     "type": "section",
-     "title": "図",
-     "blocks": [
-      {
-       "type": "figure",
-       "html": "<svg viewBox=\"0 0 640 76\" width=\"100%\" role=\"img\" aria-label=\"ルート認証局 自分の秘密鍵で署名 中間認証局の証明書  サーバ証明書 サーバの公開鍵入り\" style=\"max-width:640px;display:block\"><defs><marker id=\"r5s6-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.6\"/></marker></defs><rect x=\"10\" y=\"10\" width=\"180\" height=\"56\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"100\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">ルート認証局</text><text x=\"100\" y=\"54\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mu)\">自分の秘密鍵で署名</text><rect x=\"230\" y=\"10\" width=\"180\" height=\"56\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"320\" y=\"43\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">中間認証局の証明書</text><rect x=\"450\" y=\"10\" width=\"180\" height=\"56\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"540\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">サーバ証明書</text><text x=\"540\" y=\"54\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mu)\">サーバの公開鍵入り</text><line x1=\"192\" y1=\"38.0\" x2=\"226\" y2=\"38.0\" stroke=\"var(--blue)\" stroke-width=\"2\" marker-end=\"url(#r5s6-a)\"/><line x1=\"412\" y1=\"38.0\" x2=\"446\" y2=\"38.0\" stroke=\"var(--blue)\" stroke-width=\"2\" marker-end=\"url(#r5s6-a)\"/></svg>"
       }
      ]
     },
@@ -1190,8 +1383,25 @@
    {
     "type": "list",
     "items": [
-     "TLSで証明書は",
-     "鍵交換と相手の認証に使う"
+     "TLSでは、デジタル証明書を、通信相手の認証と、暗号化のための鍵交換に使う。"
+    ]
+   },
+   {
+    "type": "section",
+    "title": "図：認証局がつなぐ証明書のつながりと、TLSでの使い道",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "上：ルート認証局からサーバ証明書までのつながり。",
+       "真ん中：TLSでの使い道（正解）。",
+       "下：ほかの選択肢が違うところ。"
+      ]
+     },
+     {
+      "type": "figure",
+      "html": "<svg viewBox=\"0 0 640 308\" width=\"100%\" role=\"img\" aria-label=\"ルート認証局は自分の秘密鍵で中間認証局の公開鍵に署名し、中間認証局はサーバの公開鍵に署名する。TLSでは証明書を相手の認証と鍵交換に使う\" style=\"max-width:640px;display:block\"><defs><marker id=\"r5h6-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.6\"/></marker></defs><rect x=\"10\" y=\"30\" width=\"190\" height=\"100\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"105.0\" y=\"52\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\" font-weight=\"600\">ルート認証局</text><text x=\"105.0\" y=\"72\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">自分の秘密鍵で</text><text x=\"105.0\" y=\"90\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">下位の認証局の</text><text x=\"105.0\" y=\"108\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">公開鍵に署名</text><rect x=\"225\" y=\"30\" width=\"190\" height=\"100\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"320.0\" y=\"52\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\" font-weight=\"600\">中間認証局の証明書</text><text x=\"320.0\" y=\"72\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">中間認証局の公開鍵</text><text x=\"320.0\" y=\"90\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">＋ルート認証局の署名</text><rect x=\"440\" y=\"30\" width=\"190\" height=\"100\" rx=\"6\" fill=\"var(--bg)\" stroke=\"var(--blue)\" stroke-width=\"1.5\"/><text x=\"535.0\" y=\"52\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\" font-weight=\"600\">サーバ証明書</text><text x=\"535.0\" y=\"72\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">サーバの公開鍵</text><text x=\"535.0\" y=\"90\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">＋中間認証局の署名</text><text x=\"535.0\" y=\"108\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">（規格：X.509）</text><line x1=\"202\" y1=\"80\" x2=\"221\" y2=\"80\" stroke=\"var(--blue)\" stroke-width=\"2.2\" marker-end=\"url(#r5h6-a)\"/><line x1=\"417\" y1=\"80\" x2=\"436\" y2=\"80\" stroke=\"var(--blue)\" stroke-width=\"2.2\" marker-end=\"url(#r5h6-a)\"/><rect x=\"10\" y=\"146\" width=\"620\" height=\"64\" rx=\"6\" fill=\"var(--okbg)\" stroke=\"var(--grn)\" stroke-width=\"1.5\"/><text x=\"24\" y=\"168\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--ink)\" font-weight=\"600\">TLSでの使い道（イ）</text><text x=\"24\" y=\"190\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--ink)\">・通信相手（サーバ）が本物かの確認　・暗号化の鍵を交換するときの署名・暗号化</text><rect x=\"10\" y=\"222\" width=\"620\" height=\"76\" rx=\"6\" fill=\"var(--bg)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"24\" y=\"244\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--ink)\">・ア：証明書の規格はX.509（X.400はメールの規格）</text><text x=\"24\" y=\"266\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--ink)\">・ウ：署名する対象は申請者の「公開鍵」（秘密鍵は渡さない）</text><text x=\"24\" y=\"288\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--ink)\">・エ：署名に使うのはルート認証局の「秘密鍵」</text></svg>"
+     }
     ]
    },
    {
@@ -1201,8 +1411,13 @@
      {
       "type": "list",
       "items": [
-       "証明書には相手の公開鍵が入っている",
-       "その公開鍵で鍵交換・認証を行う"
+       "デジタル証明書は、公開鍵と持ち主の情報に、認証局が電子署名したもの（図）。",
+       {
+        "html": "TLSでは、サーバが証明書を送り、クライアントが本物のサーバかを確かめる。",
+        "children": [
+         "証明書の公開鍵は、暗号化の鍵を交換するときの署名や暗号化にも使う。"
+        ]
+       }
       ]
      }
     ]
@@ -1217,21 +1432,34 @@
        {
         "html": "ア",
         "children": [
-         "証明書の規格はX.509",
-         "X.400はメッセージ通信"
+         {
+          "html": "デジタル証明書の規格は、ITU-TのX.509。",
+          "children": [
+           "X.400は、メッセージ通信（電子メール）の規格。"
+          ]
+         }
         ]
        },
        {
         "html": "ウ",
         "children": [
-         "署名するのは申請者の公開鍵",
-         "秘密鍵は渡さない"
+         {
+          "html": "認証局が署名するのは、申請者の公開鍵。",
+          "children": [
+           "秘密鍵は本人だけが持ち、認証局にも渡さない。"
+          ]
+         }
         ]
        },
        {
         "html": "エ",
         "children": [
-         "署名は秘密鍵で行う"
+         {
+          "html": "ルート認証局は、自分の秘密鍵で署名する。",
+          "children": [
+           "公開鍵で署名はできない（公開鍵は署名の検証に使う）。"
+          ]
+         }
         ]
        }
       ]
@@ -1245,7 +1473,13 @@
      {
       "type": "list",
       "items": [
-       "証明書＝公開鍵＋CAの署名（CAの秘密鍵で）"
+       {
+        "html": "証明書＝公開鍵＋持ち主の情報＋認証局の署名。",
+        "children": [
+         "署名は認証局の秘密鍵で作り、公開鍵で検証する。"
+        ]
+       },
+       "証明書の規格はX.509。"
       ]
      }
     ]
@@ -1286,7 +1520,7 @@
    "answer": "ア"
   },
   "hint": {
-   "title": "ヒント（問題の要点・図・用語の解説）",
+   "title": "ヒント（問題の要点・用語の解説）",
    "blocks": [
     {
      "type": "section",
@@ -1297,16 +1531,6 @@
        "items": [
         "CTRとCBCの特徴の区別"
        ]
-      }
-     ]
-    },
-    {
-     "type": "section",
-     "title": "図",
-     "blocks": [
-      {
-       "type": "figure",
-       "html": "<svg viewBox=\"0 0 640 76\" width=\"100%\" role=\"img\" aria-label=\"カウンタ値 1,2,3… ブロック暗号で暗号化 鍵ストリーム 平文とXOR 暗号文\" style=\"max-width:640px;display:block\"><defs><marker id=\"r5s7-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.6\"/></marker></defs><rect x=\"10\" y=\"10\" width=\"180\" height=\"56\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"100\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">カウンタ値</text><text x=\"100\" y=\"54\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mu)\">1,2,3…</text><rect x=\"230\" y=\"10\" width=\"180\" height=\"56\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"320\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">ブロック暗号で暗号化</text><text x=\"320\" y=\"54\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mu)\">鍵ストリーム</text><rect x=\"450\" y=\"10\" width=\"180\" height=\"56\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"540\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">平文とXOR</text><text x=\"540\" y=\"54\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mu)\">暗号文</text><line x1=\"192\" y1=\"38.0\" x2=\"226\" y2=\"38.0\" stroke=\"var(--blue)\" stroke-width=\"2\" marker-end=\"url(#r5s7-a)\"/><line x1=\"412\" y1=\"38.0\" x2=\"446\" y2=\"38.0\" stroke=\"var(--blue)\" stroke-width=\"2\" marker-end=\"url(#r5s7-a)\"/></svg>"
       }
      ]
     },
@@ -1416,8 +1640,24 @@
    {
     "type": "list",
     "items": [
-     "出力＝入力 XOR 鍵ストリーム",
-     "暗号化も復号も同じ処理"
+     "CTRモードでは、暗号化も復号も、出力は入力されたブロックと鍵ストリームの排他的論理和（XOR）。"
+    ]
+   },
+   {
+    "type": "section",
+    "title": "図：CTRモードの暗号化の仕組みと、その性質",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "上：カウンタから鍵ストリームを作り、平文とXORする流れ。",
+       "下の表：CTRモードの性質（緑が正解）。"
+      ]
+     },
+     {
+      "type": "figure",
+      "html": "<svg viewBox=\"0 0 640 408\" width=\"100%\" role=\"img\" aria-label=\"CTRモード。カウンタを暗号化して鍵ストリームを作り、平文とXORして暗号文にする。パディング不要、誤りはそのビットだけ、暗号化も復号も並列にできる\" style=\"max-width:640px;display:block\"><defs><marker id=\"r5h7-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.6\"/></marker></defs><rect x=\"30\" y=\"10\" width=\"160\" height=\"34\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"110.0\" y=\"32.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">カウンタ 1</text><line x1=\"110\" y1=\"46\" x2=\"110\" y2=\"62\" stroke=\"var(--mu)\" stroke-width=\"1.5\" marker-end=\"url(#r5h7-a)\"/><rect x=\"30\" y=\"64\" width=\"160\" height=\"40\" rx=\"6\" fill=\"var(--bg)\" stroke=\"var(--ac)\" stroke-width=\"1.5\"/><text x=\"110.0\" y=\"89.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">ブロック暗号（鍵K）</text><line x1=\"110\" y1=\"106\" x2=\"110\" y2=\"124\" stroke=\"var(--mu)\" stroke-width=\"1.5\" marker-end=\"url(#r5h7-a)\"/><text x=\"110\" y=\"140\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ac)\">鍵ストリーム 1</text><circle cx=\"110\" cy=\"168\" r=\"11\" fill=\"none\" stroke=\"var(--grn)\" stroke-width=\"2\"/><line x1=\"99\" y1=\"168\" x2=\"121\" y2=\"168\" stroke=\"var(--grn)\" stroke-width=\"2\"/><line x1=\"110\" y1=\"157\" x2=\"110\" y2=\"179\" stroke=\"var(--grn)\" stroke-width=\"2\"/><line x1=\"110\" y1=\"146\" x2=\"110\" y2=\"155\" stroke=\"var(--mu)\" stroke-width=\"1.5\" marker-end=\"url(#r5h7-a)\"/><text x=\"32\" y=\"172\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--ink)\">平文 1</text><line x1=\"72\" y1=\"168\" x2=\"97\" y2=\"168\" stroke=\"var(--mu)\" stroke-width=\"1.5\" marker-end=\"url(#r5h7-a)\"/><line x1=\"110\" y1=\"181\" x2=\"110\" y2=\"198\" stroke=\"var(--mu)\" stroke-width=\"1.5\" marker-end=\"url(#r5h7-a)\"/><text x=\"110\" y=\"214\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\" font-weight=\"600\">暗号文 1</text><rect x=\"240\" y=\"10\" width=\"160\" height=\"34\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"320.0\" y=\"32.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">カウンタ 2</text><line x1=\"320\" y1=\"46\" x2=\"320\" y2=\"62\" stroke=\"var(--mu)\" stroke-width=\"1.5\" marker-end=\"url(#r5h7-a)\"/><rect x=\"240\" y=\"64\" width=\"160\" height=\"40\" rx=\"6\" fill=\"var(--bg)\" stroke=\"var(--ac)\" stroke-width=\"1.5\"/><text x=\"320.0\" y=\"89.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">ブロック暗号（鍵K）</text><line x1=\"320\" y1=\"106\" x2=\"320\" y2=\"124\" stroke=\"var(--mu)\" stroke-width=\"1.5\" marker-end=\"url(#r5h7-a)\"/><text x=\"320\" y=\"140\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ac)\">鍵ストリーム 2</text><circle cx=\"320\" cy=\"168\" r=\"11\" fill=\"none\" stroke=\"var(--grn)\" stroke-width=\"2\"/><line x1=\"309\" y1=\"168\" x2=\"331\" y2=\"168\" stroke=\"var(--grn)\" stroke-width=\"2\"/><line x1=\"320\" y1=\"157\" x2=\"320\" y2=\"179\" stroke=\"var(--grn)\" stroke-width=\"2\"/><line x1=\"320\" y1=\"146\" x2=\"320\" y2=\"155\" stroke=\"var(--mu)\" stroke-width=\"1.5\" marker-end=\"url(#r5h7-a)\"/><text x=\"242\" y=\"172\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--ink)\">平文 2</text><line x1=\"282\" y1=\"168\" x2=\"307\" y2=\"168\" stroke=\"var(--mu)\" stroke-width=\"1.5\" marker-end=\"url(#r5h7-a)\"/><line x1=\"320\" y1=\"181\" x2=\"320\" y2=\"198\" stroke=\"var(--mu)\" stroke-width=\"1.5\" marker-end=\"url(#r5h7-a)\"/><text x=\"320\" y=\"214\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\" font-weight=\"600\">暗号文 2</text><rect x=\"450\" y=\"10\" width=\"160\" height=\"34\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"530.0\" y=\"32.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">カウンタ 3</text><line x1=\"530\" y1=\"46\" x2=\"530\" y2=\"62\" stroke=\"var(--mu)\" stroke-width=\"1.5\" marker-end=\"url(#r5h7-a)\"/><rect x=\"450\" y=\"64\" width=\"160\" height=\"40\" rx=\"6\" fill=\"var(--bg)\" stroke=\"var(--ac)\" stroke-width=\"1.5\"/><text x=\"530.0\" y=\"89.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">ブロック暗号（鍵K）</text><line x1=\"530\" y1=\"106\" x2=\"530\" y2=\"124\" stroke=\"var(--mu)\" stroke-width=\"1.5\" marker-end=\"url(#r5h7-a)\"/><text x=\"530\" y=\"140\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ac)\">鍵ストリーム 3</text><circle cx=\"530\" cy=\"168\" r=\"11\" fill=\"none\" stroke=\"var(--grn)\" stroke-width=\"2\"/><line x1=\"519\" y1=\"168\" x2=\"541\" y2=\"168\" stroke=\"var(--grn)\" stroke-width=\"2\"/><line x1=\"530\" y1=\"157\" x2=\"530\" y2=\"179\" stroke=\"var(--grn)\" stroke-width=\"2\"/><line x1=\"530\" y1=\"146\" x2=\"530\" y2=\"155\" stroke=\"var(--mu)\" stroke-width=\"1.5\" marker-end=\"url(#r5h7-a)\"/><text x=\"452\" y=\"172\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--ink)\">平文 3</text><line x1=\"492\" y1=\"168\" x2=\"517\" y2=\"168\" stroke=\"var(--mu)\" stroke-width=\"1.5\" marker-end=\"url(#r5h7-a)\"/><line x1=\"530\" y1=\"181\" x2=\"530\" y2=\"198\" stroke=\"var(--mu)\" stroke-width=\"1.5\" marker-end=\"url(#r5h7-a)\"/><text x=\"530\" y=\"214\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\" font-weight=\"600\">暗号文 3</text><text x=\"320\" y=\"236\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--mu)\">⊕：排他的論理和（XOR）。復号も同じ形で、暗号文と鍵ストリームのXORで平文に戻る</text><rect x=\"10\" y=\"250\" width=\"210\" height=\"30\" rx=\"0\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"115.0\" y=\"270.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mu)\" font-weight=\"600\">性質</text><rect x=\"220\" y=\"250\" width=\"410\" height=\"30\" rx=\"0\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"425.0\" y=\"270.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mu)\" font-weight=\"600\">CTRモード</text><rect x=\"10\" y=\"280\" width=\"210\" height=\"30\" rx=\"0\" fill=\"var(--okbg)\" stroke=\"var(--grn)\" stroke-width=\"2\"/><text x=\"115.0\" y=\"300.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\" font-weight=\"600\">出力の作り方（ア）</text><rect x=\"220\" y=\"280\" width=\"410\" height=\"30\" rx=\"0\" fill=\"var(--okbg)\" stroke=\"var(--grn)\" stroke-width=\"2\"/><text x=\"425.0\" y=\"300.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--grn)\" font-weight=\"600\">入力と鍵ストリームのXOR</text><rect x=\"10\" y=\"310\" width=\"210\" height=\"30\" rx=\"0\" fill=\"var(--bg)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"115.0\" y=\"330.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">パディング（イ）</text><rect x=\"220\" y=\"310\" width=\"410\" height=\"30\" rx=\"0\" fill=\"var(--bg)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"425.0\" y=\"330.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">要らない（鍵ストリームを切って使う）</text><rect x=\"10\" y=\"340\" width=\"210\" height=\"30\" rx=\"0\" fill=\"var(--bg)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"115.0\" y=\"360.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">ビット誤り（ウ）</text><rect x=\"220\" y=\"340\" width=\"410\" height=\"30\" rx=\"0\" fill=\"var(--bg)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"425.0\" y=\"360.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">その1ビットだけが誤る</text><rect x=\"10\" y=\"370\" width=\"210\" height=\"30\" rx=\"0\" fill=\"var(--bg)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"115.0\" y=\"390.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">並列処理（エ）</text><rect x=\"220\" y=\"370\" width=\"410\" height=\"30\" rx=\"0\" fill=\"var(--bg)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"425.0\" y=\"390.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">暗号化も復号も並列にできる</text></svg>"
+     }
     ]
    },
    {
@@ -1427,8 +1667,19 @@
      {
       "type": "list",
       "items": [
-       "カウンタを暗号化して鍵ストリームを作る",
-       "平文とXORで暗号化、もう一度XORで復号"
+       {
+        "html": "CTR（Counter）モードは、カウンタの値をブロック暗号で暗号化して、鍵ストリームを作る（図の上）。",
+        "children": [
+         "カウンタは、ブロックごとに1ずつ増やす。"
+        ]
+       },
+       {
+        "html": "平文と鍵ストリームのXORが、暗号文になる。",
+        "children": [
+         "同じ値で2回XORすると元に戻るので、復号も暗号文と鍵ストリームのXORで行う。"
+        ]
+       },
+       "鍵ストリームはカウンタだけから作れるので、ブロックごとに独立して計算できる。"
       ]
      }
     ]
@@ -1443,20 +1694,34 @@
        {
         "html": "イ",
         "children": [
-         "CTRはパディング不要"
+         {
+          "html": "CTRモードは、パディングが要らない。",
+          "children": [
+           "鍵ストリームを平文の長さに切って使えばよい。"
+          ]
+         }
         ]
        },
        {
         "html": "ウ",
         "children": [
-         "これはCBCの誤り伝搬",
-         "CTRは該当ビットだけ"
+         {
+          "html": "暗号文の1ビットの誤りは、平文の同じ1ビットだけを誤らせる。",
+          "children": [
+           "ブロック全体と次のブロックに広がるのは、CBCモード。"
+          ]
+         }
         ]
        },
        {
         "html": "エ",
         "children": [
-         "CTRは暗号化も並列にできる"
+         {
+          "html": "CTRモードは、暗号化も復号も並列に実行できる。",
+          "children": [
+           "暗号化だけ並列にできないのは、CBCモード。"
+          ]
+         }
         ]
        }
       ]
@@ -1470,7 +1735,18 @@
      {
       "type": "list",
       "items": [
-       "CTR：XOR、パディング不要、並列OK、誤りは1ビットだけ"
+       {
+        "html": "CTRモードの特徴。",
+        "children": [
+         "鍵ストリームとのXOR、パディング不要、誤りが広がらない、暗号化も復号も並列にできる。"
+        ]
+       },
+       {
+        "html": "CBCモードとの違い。",
+        "children": [
+         "CBC：パディング必要、誤りが次のブロックに広がる、暗号化は並列にできない。"
+        ]
+       }
       ]
      }
     ]
@@ -1511,7 +1787,7 @@
    "answer": "エ"
   },
   "hint": {
-   "title": "ヒント（問題の要点・図・用語の解説）",
+   "title": "ヒント（問題の要点・用語の解説）",
    "blocks": [
     {
      "type": "section",
@@ -1522,16 +1798,6 @@
        "items": [
         "ISMAPの成り立ち"
        ]
-      }
-     ]
-    },
-    {
-     "type": "section",
-     "title": "図",
-     "blocks": [
-      {
-       "type": "figure",
-       "html": "<svg viewBox=\"0 0 500 101\" width=\"100%\" role=\"img\" aria-label=\"JIS Q 2700127002・27017 → クラウド情報セキュリティ管理基準（JASA） → ISMAP管理基準\" style=\"max-width:500px;display:block\"><defs><marker id=\"r5s8fx\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.6\"/></marker></defs><rect x=\"10\" y=\"10\" width=\"122\" height=\"81\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" /><text x=\"71\" y=\"46\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"normal\" fill=\"var(--ink)\">JIS Q 27001</text><text x=\"71\" y=\"64\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"normal\" fill=\"var(--ink)\">27002・27017</text><line x1=\"134\" y1=\"50\" x2=\"164\" y2=\"50\" stroke=\"var(--blue)\" stroke-width=\"2\" marker-end=\"url(#r5s8fx)\"/><rect x=\"168\" y=\"10\" width=\"164\" height=\"81\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" /><text x=\"250\" y=\"36\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"normal\" fill=\"var(--ink)\">クラウド情報</text><text x=\"250\" y=\"55\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"normal\" fill=\"var(--ink)\">セキュリティ管理基準</text><text x=\"250\" y=\"74\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"normal\" fill=\"var(--mu)\">JASA</text><line x1=\"334\" y1=\"50\" x2=\"364\" y2=\"50\" stroke=\"var(--blue)\" stroke-width=\"2\" marker-end=\"url(#r5s8fx)\"/><rect x=\"368\" y=\"10\" width=\"122\" height=\"81\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" /><text x=\"429\" y=\"55\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"normal\" fill=\"var(--ink)\">ISMAP管理基準</text></svg>"
       }
      ]
     },
@@ -1604,8 +1870,25 @@
    {
     "type": "list",
     "items": [
-     "JASAのクラウド情報セキュリティ管理基準",
-     "を基礎にしている"
+     "ISMAP管理基準は、日本セキュリティ監査協会（JASA）の「クラウド情報セキュリティ管理基準」を基礎にしている。"
+    ]
+   },
+   {
+    "type": "section",
+    "title": "図：ISMAP管理基準のもとになった規格のつながり",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "上：左から右へ、もとになった順。",
+       "緑：ISMAP管理基準が直接の基礎にしているもの（正解）。",
+       "下：ほかの選択肢の規格の中身。"
+      ]
+     },
+     {
+      "type": "figure",
+      "html": "<svg viewBox=\"0 0 640 254\" width=\"100%\" role=\"img\" aria-label=\"ISMAP管理基準は、日本セキュリティ監査協会のクラウド情報セキュリティ管理基準を基礎にしている。その管理基準はJIS Q 27001・27002をもとにしている\" style=\"max-width:640px;display:block\"><defs><marker id=\"r5h8-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.6\"/></marker></defs><rect x=\"10\" y=\"40\" width=\"180\" height=\"80\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"100.0\" y=\"62\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\" font-weight=\"600\">JIS Q 27001・27002</text><text x=\"100.0\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">情報セキュリティの</text><text x=\"100.0\" y=\"100\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">管理の規格</text><rect x=\"230\" y=\"40\" width=\"180\" height=\"80\" rx=\"6\" fill=\"var(--okbg)\" stroke=\"var(--grn)\" stroke-width=\"2\"/><text x=\"320.0\" y=\"62\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\" font-weight=\"600\">クラウド情報セキュリティ</text><text x=\"320.0\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">管理基準（JASA）（エ）</text><text x=\"320.0\" y=\"100\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">クラウド向けに整理</text><rect x=\"450\" y=\"40\" width=\"180\" height=\"80\" rx=\"6\" fill=\"var(--bg)\" stroke=\"var(--blue)\" stroke-width=\"1.5\"/><text x=\"540.0\" y=\"62\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\" font-weight=\"600\">ISMAP管理基準</text><text x=\"540.0\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">政府がクラウドを</text><text x=\"540.0\" y=\"100\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">評価するときの基準</text><line x1=\"192\" y1=\"80\" x2=\"226\" y2=\"80\" stroke=\"var(--mu)\" stroke-width=\"1.5\" marker-end=\"url(#r5h8-a)\"/><line x1=\"412\" y1=\"80\" x2=\"446\" y2=\"80\" stroke=\"var(--grn)\" stroke-width=\"2.2\" marker-end=\"url(#r5h8-a)\"/><text x=\"430\" y=\"140\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--grn)\" font-weight=\"600\">基礎にしている</text><rect x=\"10\" y=\"160\" width=\"620\" height=\"84\" rx=\"6\" fill=\"var(--bg)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"24\" y=\"182\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--ink)\">・ア：FIPS 140-3 → 暗号モジュールの要求事項</text><text x=\"24\" y=\"204\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--ink)\">・イ：ISO/IEC 27018 → クラウドでの個人情報の保護</text><text x=\"24\" y=\"226\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--ink)\">・ウ：JIS Q 15001 → 個人情報保護の仕組み（プライバシーマークの基準）</text></svg>"
+     }
     ]
    },
    {
@@ -1615,8 +1898,14 @@
      {
       "type": "list",
       "items": [
-       "クラウド向けの管理基準を基にした",
-       "さらに政府統一基準の内容を加えた"
+       "ISMAP（イスマップ：<b>I</b>nformation system <b>S</b>ecurity <b>M</b>anagement and <b>A</b>ssessment <b>P</b>rogram）は、政府が使うクラウドサービスを評価・登録する制度。",
+       {
+        "html": "評価に使う基準が、ISMAP管理基準（図の右）。",
+        "children": [
+         "JASAのクラウド情報セキュリティ管理基準をもとに作られた。"
+        ]
+       },
+       "その管理基準は、JIS Q 27001・27002（ISMSの規格）をクラウド向けに整理したもの（図の左）。"
       ]
      }
     ]
@@ -1631,19 +1920,34 @@
        {
         "html": "ア",
         "children": [
-         "暗号モジュールの規格"
+         {
+          "html": "FIPS 140-3は、暗号モジュールの安全性の要求事項。",
+          "children": [
+           "米国の規格で、ISMAP管理基準の基礎ではない。"
+          ]
+         }
         ]
        },
        {
         "html": "イ",
         "children": [
-         "クラウドの個人情報保護の規格"
+         {
+          "html": "ISO/IEC 27018は、パブリッククラウドでの個人情報の保護の実施基準。",
+          "children": [
+           "ISMAP管理基準の基礎ではない。"
+          ]
+         }
         ]
        },
        {
         "html": "ウ",
         "children": [
-         "プライバシーマークの基準"
+         {
+          "html": "JIS Q 15001は、個人情報保護マネジメントシステムの規格。",
+          "children": [
+           "プライバシーマーク制度の基準に使う。"
+          ]
+         }
         ]
        }
       ]
@@ -1657,7 +1961,12 @@
      {
       "type": "list",
       "items": [
-       "ISMAP管理基準の基礎＝クラウド情報セキュリティ管理基準"
+       {
+        "html": "ISMAP管理基準の元をたどる順。",
+        "children": [
+         "JIS Q 27001・27002 → クラウド情報セキュリティ管理基準（JASA） → ISMAP管理基準。"
+        ]
+       }
       ]
      }
     ]
@@ -1698,7 +2007,7 @@
    "answer": "イ"
   },
   "hint": {
-   "title": "ヒント（問題の要点・図・用語の解説）",
+   "title": "ヒント（問題の要点・用語の解説）",
    "blocks": [
     {
      "type": "section",
@@ -1709,16 +2018,6 @@
        "items": [
         "似た並びの区別"
        ]
-      }
-     ]
-    },
-    {
-     "type": "section",
-     "title": "図",
-     "blocks": [
-      {
-       "type": "figure",
-       "html": "<svg viewBox=\"0 0 640 76\" width=\"100%\" role=\"img\" aria-label=\"識別  防御  検知  対応  復旧 \" style=\"max-width:640px;display:block\"><defs><marker id=\"r5s9-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.6\"/></marker></defs><rect x=\"10\" y=\"10\" width=\"92\" height=\"56\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"56\" y=\"43\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">識別</text><rect x=\"142\" y=\"10\" width=\"92\" height=\"56\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"188\" y=\"43\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">防御</text><rect x=\"274\" y=\"10\" width=\"92\" height=\"56\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"320\" y=\"43\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">検知</text><rect x=\"406\" y=\"10\" width=\"92\" height=\"56\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"452\" y=\"43\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">対応</text><rect x=\"538\" y=\"10\" width=\"92\" height=\"56\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"584\" y=\"43\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">復旧</text><line x1=\"104\" y1=\"38.0\" x2=\"138\" y2=\"38.0\" stroke=\"var(--blue)\" stroke-width=\"2\" marker-end=\"url(#r5s9-a)\"/><line x1=\"236\" y1=\"38.0\" x2=\"270\" y2=\"38.0\" stroke=\"var(--blue)\" stroke-width=\"2\" marker-end=\"url(#r5s9-a)\"/><line x1=\"368\" y1=\"38.0\" x2=\"402\" y2=\"38.0\" stroke=\"var(--blue)\" stroke-width=\"2\" marker-end=\"url(#r5s9-a)\"/><line x1=\"500\" y1=\"38.0\" x2=\"534\" y2=\"38.0\" stroke=\"var(--blue)\" stroke-width=\"2\" marker-end=\"url(#r5s9-a)\"/></svg>"
       }
      ]
     },
@@ -1780,7 +2079,24 @@
    {
     "type": "list",
     "items": [
-     "識別・防御・検知・対応・復旧"
+     "フレームワークコアを構成する機能は、識別・防御・検知・対応・復旧の5つ。"
+    ]
+   },
+   {
+    "type": "section",
+    "title": "図：NIST CSF 1.1のフレームワークコアの5つの機能",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "上：5つの機能（左ほど事故が起きる前、右ほど起きた後）。",
+       "下：ほかの選択肢が説明しているもの。"
+      ]
+     },
+     {
+      "type": "figure",
+      "html": "<svg viewBox=\"0 0 640 272\" width=\"100%\" role=\"img\" aria-label=\"NIST CSF 1.1のフレームワークコアは、識別・防御・検知・対応・復旧の5つの機能。アはOODAループ、ウはインシデント対応の流れ、エはITガバナンスの原則\" style=\"max-width:640px;display:block\"><defs><marker id=\"r5h9-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.6\"/></marker></defs><text x=\"10\" y=\"22\" text-anchor=\"start\" font-size=\"13\" fill=\"var(--ink)\" font-weight=\"600\">NIST CSF 1.1 のフレームワークコア：5つの機能（イ）</text><rect x=\"10\" y=\"40\" width=\"116\" height=\"96\" rx=\"6\" fill=\"var(--okbg)\" stroke=\"var(--grn)\" stroke-width=\"1.5\"/><text x=\"68.0\" y=\"62\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\" font-weight=\"600\">識別</text><text x=\"68.0\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mu)\">Identify</text><text x=\"68.0\" y=\"100\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">守るものと</text><text x=\"68.0\" y=\"118\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">リスクを把握</text><line x1=\"127\" y1=\"88\" x2=\"135\" y2=\"88\" stroke=\"var(--mu)\" stroke-width=\"1.2\" marker-end=\"url(#r5h9-a)\"/><rect x=\"136\" y=\"40\" width=\"116\" height=\"96\" rx=\"6\" fill=\"var(--okbg)\" stroke=\"var(--grn)\" stroke-width=\"1.5\"/><text x=\"194.0\" y=\"62\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\" font-weight=\"600\">防御</text><text x=\"194.0\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mu)\">Protect</text><text x=\"194.0\" y=\"100\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">攻撃を</text><text x=\"194.0\" y=\"118\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">防ぐ対策</text><line x1=\"253\" y1=\"88\" x2=\"261\" y2=\"88\" stroke=\"var(--mu)\" stroke-width=\"1.2\" marker-end=\"url(#r5h9-a)\"/><rect x=\"262\" y=\"40\" width=\"116\" height=\"96\" rx=\"6\" fill=\"var(--okbg)\" stroke=\"var(--grn)\" stroke-width=\"1.5\"/><text x=\"320.0\" y=\"62\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\" font-weight=\"600\">検知</text><text x=\"320.0\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mu)\">Detect</text><text x=\"320.0\" y=\"100\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">異常を</text><text x=\"320.0\" y=\"118\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">見つける</text><line x1=\"379\" y1=\"88\" x2=\"387\" y2=\"88\" stroke=\"var(--mu)\" stroke-width=\"1.2\" marker-end=\"url(#r5h9-a)\"/><rect x=\"388\" y=\"40\" width=\"116\" height=\"96\" rx=\"6\" fill=\"var(--okbg)\" stroke=\"var(--grn)\" stroke-width=\"1.5\"/><text x=\"446.0\" y=\"62\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\" font-weight=\"600\">対応</text><text x=\"446.0\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mu)\">Respond</text><text x=\"446.0\" y=\"100\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">見つけた</text><text x=\"446.0\" y=\"118\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">事故に対処</text><line x1=\"505\" y1=\"88\" x2=\"513\" y2=\"88\" stroke=\"var(--mu)\" stroke-width=\"1.2\" marker-end=\"url(#r5h9-a)\"/><rect x=\"514\" y=\"40\" width=\"116\" height=\"96\" rx=\"6\" fill=\"var(--okbg)\" stroke=\"var(--grn)\" stroke-width=\"1.5\"/><text x=\"572.0\" y=\"62\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\" font-weight=\"600\">復旧</text><text x=\"572.0\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mu)\">Recover</text><text x=\"572.0\" y=\"100\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">元の状態に</text><text x=\"572.0\" y=\"118\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">戻す</text><text x=\"132\" y=\"156\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mu)\">起きる前</text><text x=\"510\" y=\"156\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mu)\">起きた後</text><line x1=\"20\" y1=\"164\" x2=\"620\" y2=\"164\" stroke=\"var(--bd)\" stroke-width=\"1\"/><rect x=\"10\" y=\"178\" width=\"620\" height=\"84\" rx=\"6\" fill=\"var(--bg)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"24\" y=\"200\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--ink)\">・ア：OODAループ（観察・状況判断・意思決定・行動）</text><text x=\"24\" y=\"222\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--ink)\">・ウ：NIST SP 800-61 のインシデント対応の流れ</text><text x=\"24\" y=\"244\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--ink)\">・エ：ITガバナンスの原則（ISO/IEC 38500）</text></svg>"
+     }
     ]
    },
    {
@@ -1790,8 +2106,17 @@
      {
       "type": "list",
       "items": [
-       "CSF 1.1のコアは5つの機能",
-       "2.0では「統治」が加わり6つ"
+       "NIST CSF（サイバーセキュリティフレームワーク：<b>C</b>yber<b>s</b>ecurity <b>F</b>ramework）は、米国NISTが作った、組織のセキュリティ対策の枠組み。",
+       {
+        "html": "フレームワークコアは、対策を5つの機能に分けて整理する（図）。",
+        "children": [
+         "識別（Identify）：守るものとリスクを把握する。",
+         "防御（Protect）：攻撃を防ぐ。",
+         "検知（Detect）：異常を見つける。",
+         "対応（Respond）：見つけた事故に対処する。",
+         "復旧（Recover）：元の状態に戻す。"
+        ]
+       }
       ]
      }
     ]
@@ -1806,19 +2131,24 @@
        {
         "html": "ア",
         "children": [
-         "OODAループ"
+         {
+          "html": "観察・状況判断・意思決定・行動は、OODA（ウーダ）ループ。",
+          "children": [
+           "状況に合わせて素早く判断するための考え方。"
+          ]
+         }
         ]
        },
        {
         "html": "ウ",
         "children": [
-         "インシデント対応の段階（NIST SP 800-61）"
+         "準備・検知と分析・封じ込め／根絶／復旧・事件後の対応は、NIST SP 800-61のインシデント対応の流れ。"
         ]
        },
        {
         "html": "エ",
         "children": [
-         "ITガバナンスの原則（JIS Q 38500）"
+         "責任・戦略・パフォーマンス・適合・人間行動は、ITガバナンスの原則（ISO/IEC 38500）の一部。"
         ]
        }
       ]
@@ -1832,7 +2162,12 @@
      {
       "type": "list",
       "items": [
-       "CSF＝識別・防御・検知・対応・復旧"
+       {
+        "html": "NIST CSF 1.1のコア＝識別・防御・検知・対応・復旧。",
+        "children": [
+         "2.0版では、これに「統治（Govern）」が加わり6つになった。"
+        ]
+       }
       ]
      }
     ]
@@ -1873,7 +2208,7 @@
    "answer": "ア"
   },
   "hint": {
-   "title": "ヒント（問題の要点・図・用語の解説）",
+   "title": "ヒント（問題の要点・用語の解説）",
    "blocks": [
     {
      "type": "section",
@@ -1884,16 +2219,6 @@
        "items": [
         "正常/攻撃 × 遮断/通過の4通り"
        ]
-      }
-     ]
-    },
-    {
-     "type": "section",
-     "title": "図",
-     "blocks": [
-      {
-       "type": "figure",
-       "html": "<div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:14px;min-width:100%\"><thead><tr><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\"></th><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\">遮断した</th><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\">通過させた</th></tr></thead><tbody><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">正常な通信</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">フォールスポジティブ（誤検知）</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">正しい</td></tr><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">攻撃の通信</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">正しい</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">フォールスネガティブ（見逃し）</td></tr></tbody></table></div>"
       }
      ]
     },
@@ -1975,8 +2300,30 @@
    {
     "type": "list",
     "items": [
-     "正常な数式の「&lt;」を攻撃と判定",
-     "＝誤検知（フォールスポジティブ）"
+     {
+      "html": "フォールスポジティブは、正当な通信を攻撃と誤って判定し、遮断すること（誤検知）。",
+      "children": [
+       "数式を含む正当なリクエストを遮断するアが当たる。"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "図：WAFの判定の4つの場合",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "縦：実際の通信が正当か攻撃か。",
+       "横：WAFが遮断したか通したか。",
+       "各マス：当てはまる選択肢と、その呼び名（緑が正解）。"
+      ]
+     },
+     {
+      "type": "figure",
+      "html": "<svg viewBox=\"0 0 640 232\" width=\"100%\" role=\"img\" aria-label=\"WAFの判定の4つの場合。正当な通信を遮断するのがフォールスポジティブ（ア）、攻撃を通すのがフォールスネガティブ（イ・エ）、攻撃を遮断するのは正しい動作（ウ）\" style=\"max-width:640px;display:block\"><defs><marker id=\"r5h10-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.6\"/></marker></defs><rect x=\"150\" y=\"10\" width=\"240\" height=\"34\" rx=\"0\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"270.0\" y=\"32\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\" font-weight=\"600\">WAFが遮断した</text><rect x=\"390\" y=\"10\" width=\"240\" height=\"34\" rx=\"0\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"510.0\" y=\"32\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\" font-weight=\"600\">WAFが通した</text><rect x=\"10\" y=\"44\" width=\"140\" height=\"76\" rx=\"0\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"80.0\" y=\"87.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\" font-weight=\"600\">正当な通信</text><rect x=\"150\" y=\"44\" width=\"240\" height=\"76\" rx=\"0\" fill=\"var(--okbg)\" stroke=\"var(--grn)\" stroke-width=\"2\"/><text x=\"270.0\" y=\"68\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--grn)\" font-weight=\"600\">ア：数式の「&lt;」を遮断</text><text x=\"270.0\" y=\"88\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">フォールスポジティブ</text><text x=\"270.0\" y=\"105\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--mu)\">正当を攻撃と誤検知</text><rect x=\"390\" y=\"44\" width=\"240\" height=\"76\" rx=\"0\" fill=\"var(--bg)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"510.0\" y=\"68\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\" font-weight=\"600\">（正しい）</text><text x=\"510.0\" y=\"88\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">正当を通す</text><rect x=\"10\" y=\"120\" width=\"140\" height=\"76\" rx=\"0\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"80.0\" y=\"163.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\" font-weight=\"600\">攻撃の通信</text><rect x=\"150\" y=\"120\" width=\"240\" height=\"76\" rx=\"0\" fill=\"var(--bg)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"270.0\" y=\"144\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\" font-weight=\"600\">ウ：不正な文字列を遮断</text><text x=\"270.0\" y=\"164\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">（正しい）</text><text x=\"270.0\" y=\"181\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--mu)\">攻撃を止めた</text><rect x=\"390\" y=\"120\" width=\"240\" height=\"76\" rx=\"0\" fill=\"var(--bg)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"510.0\" y=\"144\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\" font-weight=\"600\">イ・エ：攻撃を通した</text><text x=\"510.0\" y=\"164\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">フォールスネガティブ</text><text x=\"510.0\" y=\"181\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--mu)\">攻撃の見逃し</text><text x=\"10\" y=\"220\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--mu)\">ポジティブ＝「攻撃だ」と判定、フォールス＝その判定が誤り</text></svg>"
+     }
     ]
    },
    {
@@ -1986,8 +2333,19 @@
      {
       "type": "list",
       "items": [
-       "数式の「&lt;」は正常な入力",
-       "それを遮断＝正常を攻撃扱い"
+       "WAF（Webアプリケーションファイアウォール：<b>W</b>eb <b>A</b>pplication <b>F</b>irewall）は、Webアプリへの攻撃の通信を検知して遮断する。",
+       {
+        "html": "ポジティブは「攻撃だ」という判定、フォールスは「その判定が誤り」という意味。",
+        "children": [
+         "フォールスポジティブ＝攻撃ではないのに、攻撃と判定した。"
+        ]
+       },
+       {
+        "html": "数式の「&lt;」を含むリクエストは正当な通信（図の左上）。",
+        "children": [
+         "それを攻撃と判定して遮断するのは、誤検知。"
+        ]
+       }
       ]
      }
     ]
@@ -2002,21 +2360,29 @@
        {
         "html": "イ",
         "children": [
-         "攻撃を通した＝見逃し",
-         "フォールスネガティブ"
+         {
+          "html": "攻撃の通信を遮断しなかった、見逃しの例。",
+          "children": [
+           "フォールスネガティブに当たる。"
+          ]
+         }
         ]
        },
        {
         "html": "ウ",
         "children": [
-         "攻撃を遮断＝正しい動作"
+         "不正な通信を攻撃と判定して遮断した、正しい動作。"
         ]
        },
        {
         "html": "エ",
         "children": [
-         "分割された攻撃を通した",
-         "フォールスネガティブ"
+         {
+          "html": "分割して送られた攻撃を遮断しなかった、見逃しの例。",
+          "children": [
+           "フォールスネガティブに当たる。"
+          ]
+         }
         ]
        }
       ]
@@ -2030,9 +2396,12 @@
      {
       "type": "list",
       "items": [
-       "ポジティブ＝攻撃と判定",
-       "フォールス＝判定が誤り",
-       "R6秋 問12とほぼ同じ問題"
+       {
+        "html": "フォールスポジティブ＝誤検知（正当を止める）。",
+        "children": [
+         "フォールスネガティブ＝見逃し（攻撃を通す）。"
+        ]
+       }
       ]
      }
     ]
@@ -2073,7 +2442,7 @@
    "answer": "ア"
   },
   "hint": {
-   "title": "ヒント（問題の要点・図・用語の解説）",
+   "title": "ヒント（問題の要点・用語の解説）",
    "blocks": [
     {
      "type": "section",
@@ -2084,16 +2453,6 @@
        "items": [
         "攻撃の手がかりと対策の対応"
        ]
-      }
-     ]
-    },
-    {
-     "type": "section",
-     "title": "図",
-     "blocks": [
-      {
-       "type": "figure",
-       "html": "<div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:14px;min-width:100%\"><thead><tr><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\">攻撃</th><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\">手がかり</th><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\">対策</th></tr></thead><tbody><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">タイミング攻撃</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">処理時間</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">時間を一定に</td></tr><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">電力解析</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">消費電力</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">電力を均一に</td></tr><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">故障利用攻撃</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">誤動作</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">故障検出で秘密を消去</td></tr></tbody></table></div>"
       }
      ]
     },
@@ -2142,8 +2501,24 @@
    {
     "type": "list",
     "items": [
-     "処理時間から秘密を推測される",
-     "→ 時間に差が出ないようにする"
+     "タイミング攻撃の対策は、秘密情報の違いで処理時間に差が出ないように、演算に処理を加えること。"
+    ]
+   },
+   {
+    "type": "section",
+    "title": "図：4つの対策が、それぞれ防ぐ攻撃",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "左：選択肢の対策の要点。",
+       "右：その対策が防ぐ攻撃（緑が正解）。"
+      ]
+     },
+     {
+      "type": "figure",
+      "html": "<svg viewBox=\"0 0 640 302\" width=\"100%\" role=\"img\" aria-label=\"アは処理時間を一定にしてタイミング攻撃を防ぐ。イは故障利用攻撃、ウは電力解析攻撃、エは内部への直接の攻撃への対策\" style=\"max-width:640px;display:block\"><defs><marker id=\"r5h11-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.6\"/></marker></defs><text x=\"135.0\" y=\"22\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mu)\">選択肢の対策</text><text x=\"465.0\" y=\"22\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mu)\">防ぐ攻撃</text><rect x=\"10\" y=\"32\" width=\"250\" height=\"58\" rx=\"6\" fill=\"var(--okbg)\" stroke=\"var(--grn)\" stroke-width=\"2\"/><text x=\"26\" y=\"66.0\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\" font-weight=\"600\">ア</text><text x=\"42\" y=\"66.0\" text-anchor=\"start\" font-size=\"13\" fill=\"var(--ink)\" font-weight=\"600\">処理時間に差が出ないようにする</text><line x1=\"264\" y1=\"61.0\" x2=\"294\" y2=\"61.0\" stroke=\"var(--grn)\" stroke-width=\"2\" marker-end=\"url(#r5h11-a)\"/><rect x=\"300\" y=\"32\" width=\"330\" height=\"58\" rx=\"6\" fill=\"var(--okbg)\" stroke=\"var(--grn)\" stroke-width=\"2\"/><text x=\"312\" y=\"57.0\" text-anchor=\"start\" font-size=\"13\" fill=\"var(--ink)\">タイミング攻撃</text><text x=\"312\" y=\"75.0\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--mu)\">処理時間の違いから秘密情報を推測する</text><rect x=\"10\" y=\"98\" width=\"250\" height=\"58\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"26\" y=\"132.0\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\" font-weight=\"600\">イ</text><text x=\"42\" y=\"132.0\" text-anchor=\"start\" font-size=\"13\" fill=\"var(--ink)\">故障を検出したら秘密情報を消す</text><line x1=\"264\" y1=\"127.0\" x2=\"294\" y2=\"127.0\" stroke=\"var(--mu)\" stroke-width=\"2\" marker-end=\"url(#r5h11-a)\"/><rect x=\"300\" y=\"98\" width=\"330\" height=\"58\" rx=\"6\" fill=\"var(--bg)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"312\" y=\"123.0\" text-anchor=\"start\" font-size=\"13\" fill=\"var(--ink)\">故障利用攻撃</text><text x=\"312\" y=\"141.0\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--mu)\">わざと誤動作させ、誤った出力から推測する</text><rect x=\"10\" y=\"164\" width=\"250\" height=\"58\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"26\" y=\"198.0\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\" font-weight=\"600\">ウ</text><text x=\"42\" y=\"198.0\" text-anchor=\"start\" font-size=\"13\" fill=\"var(--ink)\">電力消費量を均一にする</text><line x1=\"264\" y1=\"193.0\" x2=\"294\" y2=\"193.0\" stroke=\"var(--mu)\" stroke-width=\"2\" marker-end=\"url(#r5h11-a)\"/><rect x=\"300\" y=\"164\" width=\"330\" height=\"58\" rx=\"6\" fill=\"var(--bg)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"312\" y=\"189.0\" text-anchor=\"start\" font-size=\"13\" fill=\"var(--ink)\">電力解析攻撃</text><text x=\"312\" y=\"207.0\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--mu)\">消費電力の変化から秘密情報を推測する</text><rect x=\"10\" y=\"230\" width=\"250\" height=\"58\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"26\" y=\"264.0\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\" font-weight=\"600\">エ</text><text x=\"42\" y=\"264.0\" text-anchor=\"start\" font-size=\"13\" fill=\"var(--ink)\">保護層で書き換えを防ぐ</text><line x1=\"264\" y1=\"259.0\" x2=\"294\" y2=\"259.0\" stroke=\"var(--mu)\" stroke-width=\"2\" marker-end=\"url(#r5h11-a)\"/><rect x=\"300\" y=\"230\" width=\"330\" height=\"58\" rx=\"6\" fill=\"var(--bg)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"312\" y=\"255.0\" text-anchor=\"start\" font-size=\"13\" fill=\"var(--ink)\">プロービング・改ざん</text><text x=\"312\" y=\"273.0\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--mu)\">内部の回路に直接触れて読み書きする</text></svg>"
+     }
     ]
    },
    {
@@ -2153,8 +2528,19 @@
      {
       "type": "list",
       "items": [
-       "秘密情報で処理時間が変わると推測される",
-       "処理を追加して時間をそろえる"
+       "サイドチャネル攻撃は、処理時間・消費電力・電磁波など、本来の出力以外の情報から秘密を推測する攻撃。",
+       {
+        "html": "タイミング攻撃は、処理時間の違いを手がかりにする。",
+        "children": [
+         "例：鍵のビットが1のときだけ計算が増えると、時間を測れば鍵が分かる。"
+        ]
+       },
+       {
+        "html": "秘密情報によらず、処理時間を一定にすれば、手がかりが無くなる（図のア）。",
+        "children": [
+         "例：ビットが0のときもダミーの計算をする。"
+        ]
+       }
       ]
      }
     ]
@@ -2169,19 +2555,29 @@
        {
         "html": "イ",
         "children": [
-         "故障利用攻撃への対策"
+         {
+          "html": "故障を検出して秘密情報を消すのは、故障利用攻撃の対策。",
+          "children": [
+           "わざと誤動作させて、誤った出力から鍵を推測する攻撃。"
+          ]
+         }
         ]
        },
        {
         "html": "ウ",
         "children": [
-         "電力解析への対策"
+         {
+          "html": "電力消費量を均一にするのは、電力解析攻撃の対策。",
+          "children": [
+           "消費電力の変化から秘密を推測する攻撃。"
+          ]
+         }
         ]
        },
        {
         "html": "エ",
         "children": [
-         "改ざんへの対策"
+         "保護層で内部の書き換えを防ぐのは、内部の回路に直接触れる攻撃（プロービングなど）の対策。"
         ]
        }
       ]
@@ -2195,7 +2591,12 @@
      {
       "type": "list",
       "items": [
-       "タイミング攻撃→処理時間を一定に"
+       {
+        "html": "サイドチャネル攻撃と対策の組合せ。",
+        "children": [
+         "タイミング：処理時間を一定に、電力解析：消費電力を均一に、故障利用：故障を検出して消す。"
+        ]
+       }
       ]
      }
     ]
@@ -2236,7 +2637,7 @@
    "answer": "エ"
   },
   "hint": {
-   "title": "ヒント（問題の要点・図・用語の解説）",
+   "title": "ヒント（問題の要点・用語の解説）",
    "blocks": [
     {
      "type": "section",
@@ -2247,16 +2648,6 @@
        "items": [
         "設置方法2種×検知方式2種"
        ]
-      }
-     ]
-    },
-    {
-     "type": "section",
-     "title": "図",
-     "blocks": [
-      {
-       "type": "figure",
-       "html": "<div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:14px;min-width:100%\"><thead><tr><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\"></th><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\">通常から外れる（アノマリ型）</th><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\">異常と一致（シグネチャ型）</th></tr></thead><tbody><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">ミラーポート接続</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">ア</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">イ</td></tr><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">経路上（インライン）</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">ウ</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">エ ← 正解</td></tr></tbody></table></div>"
       }
      ]
     },
@@ -2329,8 +2720,25 @@
    {
     "type": "list",
     "items": [
-     "インライン＝経路上",
-     "シグネチャ型＝定義した異常と一致を検知"
+     "インラインモードのシグネチャ型IPSは、通信経路の上に置き、定義した異常な通信と合致する通信を不正と判断して遮断する。"
+    ]
+   },
+   {
+    "type": "section",
+    "title": "図：IPSの置き方と検知方式の組合せ",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "縦：IPSの置き方。",
+       "横：検知方式。",
+       "各マス：当てはまる選択肢と、その中身（緑が正解）。"
+      ]
+     },
+     {
+      "type": "figure",
+      "html": "<svg viewBox=\"0 0 640 232\" width=\"100%\" role=\"img\" aria-label=\"IPSの置き方（インラインかミラーポートか）と検知方式（シグネチャ型かアノマリ型か）の組合せ。インラインでシグネチャ型なのはエ\" style=\"max-width:640px;display:block\"><defs><marker id=\"r5h12-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.6\"/></marker></defs><rect x=\"150\" y=\"10\" width=\"240\" height=\"34\" rx=\"0\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"270.0\" y=\"32\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\" font-weight=\"600\">シグネチャ型</text><rect x=\"390\" y=\"10\" width=\"240\" height=\"34\" rx=\"0\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"510.0\" y=\"32\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\" font-weight=\"600\">アノマリ型</text><rect x=\"10\" y=\"44\" width=\"140\" height=\"76\" rx=\"0\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"80.0\" y=\"78.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\" font-weight=\"600\">インライン</text><text x=\"80.0\" y=\"96.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">通信経路の上に置く</text><rect x=\"150\" y=\"44\" width=\"240\" height=\"76\" rx=\"0\" fill=\"var(--okbg)\" stroke=\"var(--grn)\" stroke-width=\"2\"/><text x=\"270.0\" y=\"68\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--grn)\" font-weight=\"600\">エ</text><text x=\"270.0\" y=\"88\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">異常な通信を定義</text><text x=\"270.0\" y=\"105\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--mu)\">合致したら不正</text><rect x=\"390\" y=\"44\" width=\"240\" height=\"76\" rx=\"0\" fill=\"var(--bg)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"510.0\" y=\"68\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\" font-weight=\"600\">ウ</text><text x=\"510.0\" y=\"88\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">通常の通信を定義</text><text x=\"510.0\" y=\"105\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--mu)\">外れたら不正</text><rect x=\"10\" y=\"120\" width=\"140\" height=\"76\" rx=\"0\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"80.0\" y=\"154.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\" font-weight=\"600\">ミラーポート接続</text><text x=\"80.0\" y=\"172.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">経路の外でコピーを見る</text><rect x=\"150\" y=\"120\" width=\"240\" height=\"76\" rx=\"0\" fill=\"var(--bg)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"270.0\" y=\"144\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\" font-weight=\"600\">イ</text><text x=\"270.0\" y=\"164\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">異常な通信を定義</text><text x=\"270.0\" y=\"181\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--mu)\">合致したら不正</text><rect x=\"390\" y=\"120\" width=\"240\" height=\"76\" rx=\"0\" fill=\"var(--bg)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"510.0\" y=\"144\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\" font-weight=\"600\">ア</text><text x=\"510.0\" y=\"164\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">通常の通信を定義</text><text x=\"510.0\" y=\"181\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--mu)\">外れたら不正</text><text x=\"10\" y=\"220\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--grn)\" font-weight=\"600\">問われているのは「インライン」かつ「シグネチャ型」→ 左上のエ</text></svg>"
+     }
     ]
    },
    {
@@ -2340,8 +2748,25 @@
      {
       "type": "list",
       "items": [
-       "経路上にあるので遮断できる",
-       "既知の攻撃パターンと照合"
+       {
+        "html": "IPS（侵入防止システム：<b>I</b>ntrusion <b>P</b>revention <b>S</b>ystem）の選択肢は、2つの違いで4つに分かれる（図）。",
+        "children": [
+         "置き方：インラインか、ミラーポート接続か。",
+         "検知方式：シグネチャ型か、アノマリ型か。"
+        ]
+       },
+       {
+        "html": "インラインモードは、IPSを通信経路の上に置き、通信を通過させる置き方。",
+        "children": [
+         "通信を自分で通すので、その場で遮断できる。"
+        ]
+       },
+       {
+        "html": "シグネチャ型は、攻撃の特徴（シグネチャ）を定義し、それと合致する通信を不正と判断する方式。",
+        "children": [
+         "知られた攻撃は正確に見つけられるが、未知の攻撃は見逃しやすい。"
+        ]
+       }
       ]
      }
     ]
@@ -2356,19 +2781,29 @@
        {
         "html": "ア",
         "children": [
-         "ミラーポート接続かつアノマリ型"
+         {
+          "html": "ミラーポート接続で、アノマリ型の説明。",
+          "children": [
+           "通常から外れた通信を不正とするのは、アノマリ型。"
+          ]
+         }
         ]
        },
        {
         "html": "イ",
         "children": [
-         "シグネチャ型だがミラーポート接続"
+         {
+          "html": "シグネチャ型だが、ミラーポート接続の説明。",
+          "children": [
+           "ミラーポートでは通信のコピーを見るだけで、インラインではない。"
+          ]
+         }
         ]
        },
        {
         "html": "ウ",
         "children": [
-         "インラインだがアノマリ型"
+         "インラインだが、アノマリ型の説明。"
         ]
        }
       ]
@@ -2382,7 +2817,18 @@
      {
       "type": "list",
       "items": [
-       "R6秋 問13（アノマリ型）と対になる問題"
+       {
+        "html": "置き方の区別。",
+        "children": [
+         "インライン：経路の上に置き、その場で遮断できる、ミラーポート：コピーを見るだけ。"
+        ]
+       },
+       {
+        "html": "検知方式の区別。",
+        "children": [
+         "シグネチャ型：異常の定義と合致、アノマリ型：通常の定義から外れる。"
+        ]
+       }
       ]
      }
     ]
@@ -2423,7 +2869,7 @@
    "answer": "ア"
   },
   "hint": {
-   "title": "ヒント（問題の要点・図・用語の解説）",
+   "title": "ヒント（問題の要点・用語の解説）",
    "blocks": [
     {
      "type": "section",
@@ -2434,16 +2880,6 @@
        "items": [
         "揮発性の高い順"
        ]
-      }
-     ]
-    },
-    {
-     "type": "section",
-     "title": "図",
-     "blocks": [
-      {
-       "type": "figure",
-       "html": "<svg viewBox=\"0 0 560 101\" width=\"100%\" role=\"img\" aria-label=\"メモリ上の情報（ARP・経路表） → 一時ファイル → ディスク上のファイル（ログ・文書） → 外部のログ\" style=\"max-width:560px;display:block\"><defs><marker id=\"r5s13fx\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.6\"/></marker></defs><rect x=\"10\" y=\"10\" width=\"122\" height=\"81\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" /><text x=\"71\" y=\"46\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"normal\" fill=\"var(--ink)\">メモリ上の情報</text><text x=\"71\" y=\"64\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"normal\" fill=\"var(--mu)\">ARP・経路表</text><line x1=\"134\" y1=\"50\" x2=\"164\" y2=\"50\" stroke=\"var(--blue)\" stroke-width=\"2\" marker-end=\"url(#r5s13fx)\"/><rect x=\"168\" y=\"10\" width=\"108\" height=\"81\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" /><text x=\"222\" y=\"55\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"normal\" fill=\"var(--ink)\">一時ファイル</text><line x1=\"278\" y1=\"50\" x2=\"308\" y2=\"50\" stroke=\"var(--blue)\" stroke-width=\"2\" marker-end=\"url(#r5s13fx)\"/><rect x=\"312\" y=\"10\" width=\"108\" height=\"81\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" /><text x=\"366\" y=\"36\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"normal\" fill=\"var(--ink)\">ディスク上の</text><text x=\"366\" y=\"55\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"normal\" fill=\"var(--ink)\">ファイル</text><text x=\"366\" y=\"74\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"normal\" fill=\"var(--mu)\">ログ・文書</text><line x1=\"422\" y1=\"50\" x2=\"452\" y2=\"50\" stroke=\"var(--blue)\" stroke-width=\"2\" marker-end=\"url(#r5s13fx)\"/><rect x=\"456\" y=\"10\" width=\"94\" height=\"81\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" /><text x=\"503\" y=\"55\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"normal\" fill=\"var(--ink)\">外部のログ</text></svg>"
       }
      ]
     },
@@ -2523,8 +2959,29 @@
    {
     "type": "list",
     "items": [
-     "消えやすい順に保全",
-     "ARPキャッシュと同じくメモリ上の経路表"
+     {
+      "html": "ARPキャッシュの次に保全すべきなのは、動的に追加されたルーティングテーブル。",
+      "children": [
+       "どちらもメモリ上にあり、電源を切ると消える。"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "図：証拠を保全する順番（消えやすい順）",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "上ほど消えやすく、先に保全する。",
+       "各段の2行目：その段に入る選択肢（緑が正解）。"
+      ]
+     },
+     {
+      "type": "figure",
+      "html": "<svg viewBox=\"0 0 640 294\" width=\"100%\" role=\"img\" aria-label=\"証拠は消えやすい順に保全する。メモリ上のARPキャッシュとルーティングテーブル、一時ファイル、ディスク上のファイル、PCの外の記録の順\" style=\"max-width:640px;display:block\"><defs><marker id=\"r5h13-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.6\"/></marker></defs><text x=\"10\" y=\"22\" text-anchor=\"start\" font-size=\"13\" fill=\"var(--ink)\" font-weight=\"600\">証拠を保全する順番：消えやすい（揮発性が高い）ものから</text><rect x=\"10\" y=\"40\" width=\"470\" height=\"50\" rx=\"6\" fill=\"var(--okbg)\" stroke=\"var(--grn)\" stroke-width=\"2\"/><text x=\"26\" y=\"62\" text-anchor=\"start\" font-size=\"13\" fill=\"var(--ink)\" font-weight=\"600\">1. メモリ上の情報</text><text x=\"26\" y=\"81\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--grn)\">ARPキャッシュ → ルーティングテーブル（ア）</text><rect x=\"40\" y=\"102\" width=\"440\" height=\"50\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"56\" y=\"124\" text-anchor=\"start\" font-size=\"13\" fill=\"var(--ink)\" font-weight=\"600\">2. 一時ファイル</text><text x=\"56\" y=\"143\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--mu)\">スワップ・一時フォルダ</text><rect x=\"70\" y=\"164\" width=\"410\" height=\"50\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"86\" y=\"186\" text-anchor=\"start\" font-size=\"13\" fill=\"var(--ink)\" font-weight=\"600\">3. PCのディスク上のファイル</text><text x=\"86\" y=\"205\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--mu)\">システムログ（エ）・増設HDDの文書（イ）</text><rect x=\"100\" y=\"226\" width=\"380\" height=\"50\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"116\" y=\"248\" text-anchor=\"start\" font-size=\"13\" fill=\"var(--ink)\" font-weight=\"600\">4. PCの外にある記録</text><text x=\"116\" y=\"267\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--mu)\">VPNサーバのログ（ウ）</text><path d=\"M560 48 V280\" fill=\"none\" stroke=\"var(--red)\" stroke-width=\"2.2\" marker-end=\"url(#r5h13-a)\"/><text x=\"575\" y=\"60\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--red)\">消え</text><text x=\"575\" y=\"78\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--red)\">やすい</text><text x=\"575\" y=\"260\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--mu)\">残り</text><text x=\"575\" y=\"278\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--mu)\">やすい</text></svg>"
+     }
     ]
    },
    {
@@ -2534,8 +2991,24 @@
      {
       "type": "list",
       "items": [
-       "動的な経路表はメモリ上",
-       "電源を切ると消える"
+       {
+        "html": "証拠は、消えやすい（揮発性が高い）ものから順に保全する（図）。",
+        "children": [
+         "メモリ上の情報 → 一時ファイル → ディスク上のファイル → 外部の記録、の順。"
+        ]
+       },
+       {
+        "html": "ARPキャッシュとルーティングテーブルは、どちらもメモリ上の情報。",
+        "children": [
+         "時間がたつと書き換わり、電源を切ると消える。"
+        ]
+       },
+       {
+        "html": "動的に追加された経路は、マルウェアが通信先を変えた跡かもしれない。",
+        "children": [
+         "ARPキャッシュと同じくらい早く保全する。"
+        ]
+       }
       ]
      }
     ]
@@ -2550,19 +3023,34 @@
        {
         "html": "イ",
         "children": [
-         "ディスク上のファイルは電源を切っても残る"
+         {
+          "html": "増設HDDのファイルは、ディスク上にあり、電源を切っても消えない。",
+          "children": [
+           "急いで保全する必要は低い。"
+          ]
+         }
         ]
        },
        {
         "html": "ウ",
         "children": [
-         "VPNサーバのログはPCの電源と無関係"
+         {
+          "html": "VPNサーバのログは、調査対象のPCの外にある。",
+          "children": [
+           "PCの電源を切っても消えない。"
+          ]
+         }
         ]
        },
        {
         "html": "エ",
         "children": [
-         "ログファイルはディスクに残る"
+         {
+          "html": "システムログは、ディスク上のファイル。",
+          "children": [
+           "メモリ上の情報より後でよい。"
+          ]
+         }
         ]
        }
       ]
@@ -2576,7 +3064,12 @@
      {
       "type": "list",
       "items": [
-       "保全は揮発性の高い順"
+       {
+        "html": "証拠保全は、揮発性が高い順。",
+        "children": [
+         "メモリ（ARP・経路・プロセス）→ 一時ファイル → ディスク → 外部のログ。"
+        ]
+       }
       ]
      }
     ]
@@ -2617,7 +3110,7 @@
    "answer": "エ"
   },
   "hint": {
-   "title": "ヒント（問題の要点・図・用語の解説）",
+   "title": "ヒント（問題の要点・用語の解説）",
    "blocks": [
     {
      "type": "section",
@@ -2628,16 +3121,6 @@
        "items": [
         "名前と役割の取り違え"
        ]
-      }
-     ]
-    },
-    {
-     "type": "section",
-     "title": "図",
-     "blocks": [
-      {
-       "type": "figure",
-       "html": "<svg viewBox=\"0 0 640 182\" width=\"100%\" role=\"img\" aria-label=\"PC サプリカント AP オーセンティケータ RADIUSサーバ 認証 →  認証後に鍵を動的配布 \" style=\"max-width:640px;display:block\"><defs><marker id=\"r5s14-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.6\"/></marker></defs><rect x=\"10\" y=\"10\" width=\"180\" height=\"56\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"100\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">PC</text><text x=\"100\" y=\"54\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mu)\">サプリカント</text><rect x=\"230\" y=\"10\" width=\"180\" height=\"56\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"320\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">AP</text><text x=\"320\" y=\"54\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mu)\">オーセンティケータ</text><rect x=\"450\" y=\"10\" width=\"180\" height=\"56\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"540\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">RADIUSサーバ</text><text x=\"540\" y=\"54\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mu)\">認証</text><line x1=\"192\" y1=\"38.0\" x2=\"226\" y2=\"38.0\" stroke=\"var(--blue)\" stroke-width=\"2\" marker-end=\"url(#r5s14-a)\"/><line x1=\"412\" y1=\"38.0\" x2=\"446\" y2=\"38.0\" stroke=\"var(--blue)\" stroke-width=\"2\" marker-end=\"url(#r5s14-a)\"/><rect x=\"230\" y=\"116\" width=\"180\" height=\"56\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"320\" y=\"149\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">認証後に鍵を動的配布</text><line x1=\"320\" y1=\"68\" x2=\"320\" y2=\"112\" stroke=\"var(--blue)\" stroke-width=\"2\" marker-end=\"url(#r5s14-a)\"/></svg>"
       }
      ]
     },
@@ -2730,8 +3213,25 @@
    {
     "type": "list",
     "items": [
-     "802.1Xで利用者を認証",
-     "動的に配る鍵で暗号化"
+     "WPA3-Enterpriseは、IEEE 802.1Xによる利用者認証と、動的に配る暗号化の鍵で、暗号化通信をする方式。"
+    ]
+   },
+   {
+    "type": "section",
+    "title": "図：WPA3-Enterpriseで、認証して鍵を配る流れ",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "上：PC・アクセスポイント・RADIUSサーバと、それぞれの役割。",
+       "①・②：認証と、鍵の配布。",
+       "下：ほかの選択肢が違うところ。"
+      ]
+     },
+     {
+      "type": "figure",
+      "html": "<svg viewBox=\"0 0 640 290\" width=\"100%\" role=\"img\" aria-label=\"WPA3-Enterpriseでは、IEEE 802.1XでPCの利用者をRADIUSサーバが認証し、認証できたら暗号化の鍵を利用者ごとに配る\" style=\"max-width:640px;display:block\"><defs><marker id=\"r5h14-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.6\"/></marker></defs><text x=\"10\" y=\"22\" text-anchor=\"start\" font-size=\"13\" fill=\"var(--ink)\" font-weight=\"600\">WPA3-Enterprise：IEEE 802.1Xで利用者を認証し、鍵を動的に配る</text><rect x=\"10\" y=\"40\" width=\"160\" height=\"70\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"90.0\" y=\"62\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\" font-weight=\"600\">PC</text><text x=\"90.0\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">サプリカント</text><rect x=\"240\" y=\"40\" width=\"160\" height=\"70\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"320.0\" y=\"62\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\" font-weight=\"600\">アクセスポイント</text><text x=\"320.0\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">オーセンティケータ</text><rect x=\"470\" y=\"40\" width=\"160\" height=\"70\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"550.0\" y=\"62\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\" font-weight=\"600\">RADIUSサーバ</text><text x=\"550.0\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">認証サーバ</text><line x1=\"172\" y1=\"66\" x2=\"236\" y2=\"66\" stroke=\"var(--blue)\" stroke-width=\"2.2\" marker-end=\"url(#r5h14-a)\"/><line x1=\"402\" y1=\"66\" x2=\"466\" y2=\"66\" stroke=\"var(--blue)\" stroke-width=\"2.2\" marker-end=\"url(#r5h14-a)\"/><text x=\"204\" y=\"56\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--mu)\">EAP</text><text x=\"434\" y=\"56\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--mu)\">RADIUS</text><text x=\"320\" y=\"132\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">① 利用者を認証（ID・パスワードや証明書）</text><path d=\"M550 112 V150 H90 V112\" fill=\"none\" stroke=\"var(--grn)\" stroke-width=\"2.2\" marker-end=\"url(#r5h14-a)\"/><text x=\"320\" y=\"170\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--grn)\" font-weight=\"600\">② 認証できたら、暗号化の鍵を利用者ごとに配る（動的に配布）</text><rect x=\"10\" y=\"188\" width=\"620\" height=\"92\" rx=\"6\" fill=\"var(--bg)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"24\" y=\"210\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--ink)\">・ア：EAPは認証の手順（あらかじめ登録した共通鍵で暗号化する規格ではない）</text><text x=\"24\" y=\"232\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--ink)\">・イ：RADIUSはAPと認証サーバの間の認証の規格（PCとの暗号化ではない）</text><text x=\"24\" y=\"254\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--ink)\">・ウ：SSIDは無線LANの名前（秘密鍵ではない）</text></svg>"
+     }
     ]
    },
    {
@@ -2741,8 +3241,24 @@
      {
       "type": "list",
       "items": [
-       "企業向けは利用者ごとに認証",
-       "鍵も接続ごとに配られる"
+       {
+        "html": "WPA3（Wi-Fi Protected Access 3）は、無線LANの暗号化の規格。",
+        "children": [
+         "家庭向けのPersonalと、企業向けのEnterpriseがある。"
+        ]
+       },
+       {
+        "html": "Enterpriseでは、IEEE 802.1Xで利用者を1人ずつ認証する（図の①）。",
+        "children": [
+         "認証するのは、RADIUS（<b>R</b>emote <b>A</b>uthentication <b>D</b>ial <b>I</b>n <b>U</b>ser <b>S</b>ervice）サーバ。"
+        ]
+       },
+       {
+        "html": "認証できたら、暗号化の鍵を利用者ごとに配る（図の②）。",
+        "children": [
+         "全員で同じパスワードを使うPersonalより、鍵が漏れたときの影響が小さい。"
+        ]
+       }
       ]
      }
     ]
@@ -2757,20 +3273,34 @@
        {
         "html": "ア",
         "children": [
-         "EAPは認証の手順",
-         "暗号化の規格ではない"
+         {
+          "html": "EAP（<b>E</b>xtensible <b>A</b>uthentication <b>P</b>rotocol）は、認証情報をやり取りする手順。",
+          "children": [
+           "あらかじめ登録した共通鍵で暗号化する規格ではない。"
+          ]
+         }
         ]
        },
        {
         "html": "イ",
         "children": [
-         "RADIUSは認証サーバのプロトコル"
+         {
+          "html": "RADIUSは、アクセスポイントと認証サーバの間で、認証をやり取りする規格。",
+          "children": [
+           "PCとアクセスポイントの間を、公開鍵暗号で暗号化する規格ではない。"
+          ]
+         }
         ]
        },
        {
         "html": "ウ",
         "children": [
-         "SSIDはネットワーク名"
+         {
+          "html": "SSID（<b>S</b>ervice <b>S</b>et <b>Id</b>entifier）は、無線LANのネットワークの名前。",
+          "children": [
+           "秘密鍵ではない。"
+          ]
+         }
         ]
        }
       ]
@@ -2784,7 +3314,12 @@
      {
       "type": "list",
       "items": [
-       "WPA3-Enterprise＝802.1X＋動的な鍵"
+       {
+        "html": "WPA3の2つの方式。",
+        "children": [
+         "Personal：共通のパスワード（SAE）、Enterprise：802.1Xで利用者ごとに認証。"
+        ]
+       }
       ]
      }
     ]
@@ -2825,7 +3360,7 @@
    "answer": "ア"
   },
   "hint": {
-   "title": "ヒント（問題の要点・図・用語の解説）",
+   "title": "ヒント（問題の要点・用語の解説）",
    "blocks": [
     {
      "type": "section",
@@ -2836,16 +3371,6 @@
        "items": [
         "メール関連の仕組みの区別"
        ]
-      }
-     ]
-    },
-    {
-     "type": "section",
-     "title": "図",
-     "blocks": [
-      {
-       "type": "figure",
-       "html": "<svg viewBox=\"0 0 640 258\" width=\"100%\" role=\"img\" aria-label=\"① 署名付きメール、② 公開鍵を取得、署名を検証\" style=\"max-width:640px;display:block\"><defs><marker id=\"r5s15-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.6\"/></marker></defs><rect x=\"12\" y=\"10\" width=\"190\" height=\"40\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"107\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">送信側サーバ</text><line x1=\"107\" y1=\"50\" x2=\"107\" y2=\"248\" stroke=\"var(--bd)\" stroke-dasharray=\"4 4\"/><rect x=\"225\" y=\"10\" width=\"190\" height=\"40\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"320\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">DNS</text><line x1=\"320\" y1=\"50\" x2=\"320\" y2=\"248\" stroke=\"var(--bd)\" stroke-dasharray=\"4 4\"/><rect x=\"438\" y=\"10\" width=\"190\" height=\"40\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"533\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">受信側サーバ</text><line x1=\"533\" y1=\"50\" x2=\"533\" y2=\"248\" stroke=\"var(--bd)\" stroke-dasharray=\"4 4\"/><text x=\"320\" y=\"84\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\">① 署名付きメール</text><line x1=\"109\" y1=\"96\" x2=\"529\" y2=\"96\" stroke=\"var(--blue)\" stroke-width=\"2.2\" marker-end=\"url(#r5s15-a)\"/><text x=\"427\" y=\"140\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\">② 公開鍵を取得</text><line x1=\"531\" y1=\"152\" x2=\"324\" y2=\"152\" stroke=\"var(--blue)\" stroke-width=\"2.2\" marker-end=\"url(#r5s15-a)\"/><text x=\"510\" y=\"202\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--blue)\">署名を検証</text></svg>"
       }
      ]
     },
@@ -2938,8 +3463,25 @@
    {
     "type": "list",
     "items": [
-     "送信側が署名を付け",
-     "受信側が公開鍵で検証"
+     "DKIM（<b>D</b>omain<b>K</b>eys <b>I</b>dentified <b>M</b>ail）は、送信側のサーバがメールのヘッダーに電子署名を付け、受信側のサーバが公開鍵で検証する仕組み。"
+    ]
+   },
+   {
+    "type": "section",
+    "title": "図：DKIMで、署名を付けて検証する流れ",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "左から、送信側のサーバ・受信側のサーバ・送信側のDNS。",
+       "上から順に、①〜⑤の流れ。",
+       "下：ほかの選択肢が説明している仕組み。"
+      ]
+     },
+     {
+      "type": "figure",
+      "html": "<svg viewBox=\"0 0 640 412\" width=\"100%\" role=\"img\" aria-label=\"DKIM。送信側のサーバが秘密鍵で署名してヘッダーに付け、受信側のサーバがDNSから公開鍵を取り出して署名を検証する\" style=\"max-width:640px;display:block\"><defs><marker id=\"r5h15-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.6\"/></marker></defs><rect x=\"10.0\" y=\"10\" width=\"170\" height=\"40\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"95\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\" font-weight=\"600\">送信側のサーバ</text><rect x=\"235.0\" y=\"10\" width=\"170\" height=\"40\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"320\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\" font-weight=\"600\">受信側のサーバ</text><rect x=\"460.0\" y=\"10\" width=\"170\" height=\"40\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"545\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\" font-weight=\"600\">送信側のDNS</text><line x1=\"95\" y1=\"50\" x2=\"95\" y2=\"310\" stroke=\"var(--bd)\" stroke-width=\"1\" stroke-dasharray=\"4 4\"/><line x1=\"320\" y1=\"50\" x2=\"320\" y2=\"310\" stroke=\"var(--bd)\" stroke-width=\"1\" stroke-dasharray=\"4 4\"/><line x1=\"545\" y1=\"50\" x2=\"545\" y2=\"310\" stroke=\"var(--bd)\" stroke-width=\"1\" stroke-dasharray=\"4 4\"/><rect x=\"10\" y=\"64\" width=\"170\" height=\"50\" rx=\"6\" fill=\"var(--okbg)\" stroke=\"var(--grn)\" stroke-width=\"1.5\"/><text x=\"95.0\" y=\"85.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">① 秘密鍵で署名し</text><text x=\"95.0\" y=\"103.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">ヘッダーに付ける</text><text x=\"207.5\" y=\"136\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\">② 署名つきのメールを送る</text><line x1=\"97\" y1=\"146\" x2=\"316\" y2=\"146\" stroke=\"var(--grn)\" stroke-width=\"2.2\" marker-end=\"url(#r5h15-a)\"/><text x=\"432.5\" y=\"186\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\">③ 公開鍵を問い合わせる</text><line x1=\"322\" y1=\"196\" x2=\"541\" y2=\"196\" stroke=\"var(--blue)\" stroke-width=\"2.2\" marker-end=\"url(#r5h15-a)\"/><text x=\"432.5\" y=\"230\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\">④ 公開鍵を返す</text><line x1=\"543\" y1=\"240\" x2=\"324\" y2=\"240\" stroke=\"var(--blue)\" stroke-width=\"2.2\" marker-end=\"url(#r5h15-a)\"/><text x=\"432.5\" y=\"258\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--blue)\">DNSに公開しておいた鍵</text><rect x=\"200\" y=\"266\" width=\"240\" height=\"44\" rx=\"6\" fill=\"var(--okbg)\" stroke=\"var(--grn)\" stroke-width=\"1.5\"/><text x=\"320.0\" y=\"293.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--grn)\">⑤ 公開鍵で署名を検証</text><rect x=\"10\" y=\"326\" width=\"620\" height=\"76\" rx=\"6\" fill=\"var(--bg)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"24\" y=\"348\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--ink)\">・イ：送信時に利用者を認証する → SMTP-AUTH</text><text x=\"24\" y=\"370\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--ink)\">・ウ：送信元のIPアドレスを検証する → SPF</text><text x=\"24\" y=\"392\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--ink)\">・エ：外部の25番への直接の通信を禁止する → OP25B</text></svg>"
+     }
     ]
    },
    {
@@ -2949,8 +3491,14 @@
      {
       "type": "list",
       "items": [
-       "公開鍵はDNSで公開",
-       "改ざんとなりすましを検知"
+       "送信側のサーバは、秘密鍵でメールに署名し、ヘッダーに付ける（図の①）。",
+       "署名を検証するための公開鍵は、送信側のドメインのDNSに公開しておく。",
+       {
+        "html": "受信側のサーバは、DNSから公開鍵を取り出して署名を検証する（図の⑤）。",
+        "children": [
+         "検証できれば、そのドメインから送られ、途中で改ざんされていないと分かる。"
+        ]
+       }
       ]
      }
     ]
@@ -2965,19 +3513,19 @@
        {
         "html": "イ",
         "children": [
-         "SMTP-AUTH"
+         "送信するときに利用者を認証する仕組みは、SMTP-AUTH。"
         ]
        },
        {
         "html": "ウ",
         "children": [
-         "SPF"
+         "送信元のIPアドレスを検証する仕組みは、SPF（<b>S</b>ender <b>P</b>olicy <b>F</b>ramework）。"
         ]
        },
        {
         "html": "エ",
         "children": [
-         "OP25B"
+         "外部のメールサーバの25番への直接の通信を禁止する仕組みは、OP25B（<b>O</b>utbound <b>P</b>ort <b>25</b> <b>B</b>locking）。"
         ]
        }
       ]
@@ -2991,7 +3539,12 @@
      {
       "type": "list",
       "items": [
-       "DKIM＝署名、SPF＝IP"
+       {
+        "html": "送信ドメイン認証の区別。",
+        "children": [
+         "SPF：IPアドレスで確かめる、DKIM：電子署名で確かめる、DMARC：失敗したときの方針。"
+        ]
+       }
       ]
      }
     ]
@@ -3032,7 +3585,7 @@
    "answer": "イ"
   },
   "hint": {
-   "title": "ヒント（問題の要点・図・用語の解説）",
+   "title": "ヒント（問題の要点・用語の解説）",
    "blocks": [
     {
      "type": "section",
@@ -3043,16 +3596,6 @@
        "items": [
         "Outbound＝内から外"
        ]
-      }
-     ]
-    },
-    {
-     "type": "section",
-     "title": "図",
-     "blocks": [
-      {
-       "type": "figure",
-       "html": "<svg viewBox=\"0 0 640 76\" width=\"100%\" role=\"img\" aria-label=\"ISPの利用者PC  ISP 外向き25番を遮断 外部のメールサーバ \" style=\"max-width:640px;display:block\"><defs><marker id=\"r5s16-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.6\"/></marker></defs><rect x=\"10\" y=\"10\" width=\"180\" height=\"56\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"100\" y=\"43\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">ISPの利用者PC</text><rect x=\"230\" y=\"10\" width=\"180\" height=\"56\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"320\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">ISP</text><text x=\"320\" y=\"54\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mu)\">外向き25番を遮断</text><rect x=\"450\" y=\"10\" width=\"180\" height=\"56\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"540\" y=\"43\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">外部のメールサーバ</text><line x1=\"192\" y1=\"38.0\" x2=\"226\" y2=\"38.0\" stroke=\"var(--blue)\" stroke-width=\"2\" marker-end=\"url(#r5s16-a)\"/><line x1=\"412\" y1=\"38.0\" x2=\"446\" y2=\"38.0\" stroke=\"var(--blue)\" stroke-width=\"2\" marker-end=\"url(#r5s16-a)\"/></svg>"
       }
      ]
     },
@@ -3131,7 +3674,25 @@
    {
     "type": "list",
     "items": [
-     "自社の利用者が外へ出すスパムを止める"
+     "OP25Bを導入する目的は、ISPの管理下から外部へ送られる迷惑メールを制限すること。"
+    ]
+   },
+   {
+    "type": "section",
+    "title": "図：OP25Bで止める通信と、正規のメールの経路",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "左の枠：ISPが管理するネットワーク。",
+       "赤：PCから外部へ直接送る25番の通信（遮断する）。",
+       "緑：ISPのメールサーバを経由する正規の経路。"
+      ]
+     },
+     {
+      "type": "figure",
+      "html": "<svg viewBox=\"0 0 640 296\" width=\"100%\" role=\"img\" aria-label=\"OP25Bは、ISPのネットワークから外部のメールサーバの25番への直接の通信を遮断する。正規のメールはISPのメールサーバを経由して届く\" style=\"max-width:640px;display:block\"><defs><marker id=\"r5h16-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.6\"/></marker></defs><rect x=\"10\" y=\"30\" width=\"330\" height=\"230\" rx=\"6\" fill=\"var(--bg)\" stroke=\"var(--blue)\" stroke-width=\"1.5\"/><text x=\"24\" y=\"52\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--blue)\" font-weight=\"600\">ISPが管理するネットワーク</text><rect x=\"30\" y=\"70\" width=\"150\" height=\"54\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"105.0\" y=\"92\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\" font-weight=\"600\">利用者のPC</text><text x=\"105.0\" y=\"112\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--red)\">迷惑メール業者も</text><rect x=\"30\" y=\"180\" width=\"150\" height=\"54\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"105.0\" y=\"202\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\" font-weight=\"600\">ISPのメールサーバ</text><text x=\"105.0\" y=\"222\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--ink)\">587番＋認証で受付</text><line x1=\"105\" y1=\"126\" x2=\"105\" y2=\"176\" stroke=\"var(--grn)\" stroke-width=\"2.2\" marker-end=\"url(#r5h16-a)\"/><text x=\"115\" y=\"156\" text-anchor=\"start\" font-size=\"11\" fill=\"var(--grn)\">587番</text><rect x=\"470\" y=\"70\" width=\"160\" height=\"54\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"550.0\" y=\"92\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\" font-weight=\"600\">外部の</text><text x=\"550.0\" y=\"112\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\">メールサーバ</text><line x1=\"182\" y1=\"97\" x2=\"466\" y2=\"97\" stroke=\"var(--red)\" stroke-width=\"2\" stroke-dasharray=\"5 4\" marker-end=\"url(#r5h16-a)\"/><rect x=\"318\" y=\"80\" width=\"44\" height=\"34\" rx=\"4\" fill=\"var(--ngbg)\" stroke=\"var(--red)\" stroke-width=\"2\"/><text x=\"340\" y=\"102\" text-anchor=\"middle\" font-size=\"18\" fill=\"var(--red)\" font-weight=\"600\">×</text><text x=\"400\" y=\"140\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--red)\" font-weight=\"600\">外向きの25番を遮断（イ）</text><path d=\"M182 207 H550 V128\" fill=\"none\" stroke=\"var(--grn)\" stroke-width=\"2.2\" marker-end=\"url(#r5h16-a)\"/><text x=\"366\" y=\"198\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--grn)\">25番で届ける（正規の経路）</text><text x=\"10\" y=\"284\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--mu)\">外から入ってくるメール（エ）や、ICMPのDDoS攻撃（ア・ウ）はOP25Bの対象ではない</text></svg>"
+     }
     ]
    },
    {
@@ -3141,8 +3702,24 @@
      {
       "type": "list",
       "items": [
-       "感染PCからの直接送信を止める",
-       "正規の送信は587番＋認証で行う"
+       {
+        "html": "OP25B（<b>O</b>utbound <b>P</b>ort <b>25</b> <b>B</b>locking）は、ISPの管理下から外へ向かう25番の通信を遮断する仕組み（図）。",
+        "children": [
+         "Outboundは「外向き」という意味。"
+        ]
+       },
+       {
+        "html": "迷惑メール業者は、PCから外部のメールサーバへ直接メールを送る。",
+        "children": [
+         "OP25Bで、その経路を止める。"
+        ]
+       },
+       {
+        "html": "正規の利用者は、ISPのメールサーバを経由して送る。",
+        "children": [
+         "PCからISPのメールサーバへは、587番（サブミッションポート）と認証を使う。"
+        ]
+       }
       ]
      }
     ]
@@ -3157,19 +3734,29 @@
        {
         "html": "ア",
         "children": [
-         "ICMPのDDoSとは無関係"
+         {
+          "html": "ICMPによるDDoS攻撃は、OP25Bの対象ではない。",
+          "children": [
+           "OP25Bが止めるのは、メールの25番の通信。"
+          ]
+         }
         ]
        },
        {
         "html": "ウ",
         "children": [
-         "外から内への攻撃対策ではない"
+         "外から入ってくるICMPの攻撃も、OP25Bの対象ではない。"
         ]
        },
        {
         "html": "エ",
         "children": [
-         "外から入ってくるスパムは対象外"
+         {
+          "html": "OP25Bは、外へ出ていく通信を止める仕組み。",
+          "children": [
+           "外から入ってくる迷惑メールは制限しない。"
+          ]
+         }
         ]
        }
       ]
@@ -3183,7 +3770,12 @@
      {
       "type": "list",
       "items": [
-       "OP25B＝外向き25番を遮断、内→外のスパム対策"
+       {
+        "html": "OP25B＝ISPの外へ向かう25番を止めて、迷惑メールの送信を防ぐ。",
+        "children": [
+         "正規の利用者は587番（サブミッションポート）とSMTP-AUTHで送る。"
+        ]
+       }
       ]
      }
     ]
@@ -3224,7 +3816,7 @@
    "answer": "エ"
   },
   "hint": {
-   "title": "ヒント（問題の要点・図・用語の解説）",
+   "title": "ヒント（問題の要点・用語の解説）",
    "blocks": [
     {
      "type": "section",
@@ -3235,16 +3827,6 @@
        "items": [
         "どの攻撃への対策か"
        ]
-      }
-     ]
-    },
-    {
-     "type": "section",
-     "title": "図",
-     "blocks": [
-      {
-       "type": "figure",
-       "html": "<div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:14px;min-width:100%\"><thead><tr><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\">選択肢</th><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\">対象の攻撃</th></tr></thead><tbody><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">ア</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">OSコマンドインジェクション</td></tr><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">イ</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">セッションハイジャック</td></tr><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">ウ</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">ディレクトリトラバーサル</td></tr><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">エ</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">SQLインジェクション</td></tr></tbody></table></div>"
       }
      ]
     },
@@ -3351,7 +3933,24 @@
    {
     "type": "list",
     "items": [
-     "プレースホルダ＋DB権限の最小化"
+     "SQLインジェクションの対策は、実装ではプレースホルダを使い、実装以外ではDBアカウントの権限を最小限にすること。"
+    ]
+   },
+   {
+    "type": "section",
+    "title": "図：各選択肢の対策と、それが防ぐ攻撃",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "表の行：選択肢ごとの、実装での対策と実装以外の対策。",
+       "右の列：その対策が防ぐ攻撃（緑が正解）。"
+      ]
+     },
+     {
+      "type": "figure",
+      "html": "<svg viewBox=\"0 0 640 218\" width=\"100%\" role=\"img\" aria-label=\"各選択肢の対策が防ぐ攻撃。アはOSコマンドインジェクション、イはセッションハイジャック、ウはディレクトリトラバーサル、エがSQLインジェクションの対策\" style=\"max-width:640px;display:block\"><defs><marker id=\"r5h17-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.6\"/></marker></defs><rect x=\"10\" y=\"10\" width=\"50\" height=\"40\" rx=\"0\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"35.0\" y=\"35.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mu)\" font-weight=\"600\"></text><rect x=\"60\" y=\"10\" width=\"190\" height=\"40\" rx=\"0\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"155.0\" y=\"35.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mu)\" font-weight=\"600\">実装での対策</text><rect x=\"250\" y=\"10\" width=\"190\" height=\"40\" rx=\"0\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"345.0\" y=\"35.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mu)\" font-weight=\"600\">実装以外の対策</text><rect x=\"440\" y=\"10\" width=\"190\" height=\"40\" rx=\"0\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"535.0\" y=\"35.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mu)\" font-weight=\"600\">防ぐ攻撃</text><rect x=\"10\" y=\"50\" width=\"50\" height=\"40\" rx=\"0\" fill=\"var(--bg)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"35.0\" y=\"75.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">ア</text><rect x=\"60\" y=\"50\" width=\"190\" height=\"40\" rx=\"0\" fill=\"var(--bg)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"155.0\" y=\"75.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">シェルを起動しない</text><rect x=\"250\" y=\"50\" width=\"190\" height=\"40\" rx=\"0\" fill=\"var(--bg)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"345.0\" y=\"75.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">chroot環境で動かす</text><rect x=\"440\" y=\"50\" width=\"190\" height=\"40\" rx=\"0\" fill=\"var(--bg)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"535.0\" y=\"75.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">OSコマンドインジェクション</text><rect x=\"10\" y=\"90\" width=\"50\" height=\"40\" rx=\"0\" fill=\"var(--bg)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"35.0\" y=\"115.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">イ</text><rect x=\"60\" y=\"90\" width=\"190\" height=\"40\" rx=\"0\" fill=\"var(--bg)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"155.0\" y=\"115.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">セッションIDを乱数に</text><rect x=\"250\" y=\"90\" width=\"190\" height=\"40\" rx=\"0\" fill=\"var(--bg)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"345.0\" y=\"115.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">TLSで通信を秘匿</text><rect x=\"440\" y=\"90\" width=\"190\" height=\"40\" rx=\"0\" fill=\"var(--bg)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"535.0\" y=\"115.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">セッションハイジャック</text><rect x=\"10\" y=\"130\" width=\"50\" height=\"40\" rx=\"0\" fill=\"var(--bg)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"35.0\" y=\"155.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">ウ</text><rect x=\"60\" y=\"130\" width=\"190\" height=\"40\" rx=\"0\" fill=\"var(--bg)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"155.0\" y=\"155.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">パス名を受け取らない</text><rect x=\"250\" y=\"130\" width=\"190\" height=\"40\" rx=\"0\" fill=\"var(--bg)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"345.0\" y=\"155.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">重要ファイルを公開しない</text><rect x=\"440\" y=\"130\" width=\"190\" height=\"40\" rx=\"0\" fill=\"var(--bg)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"535.0\" y=\"155.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">ディレクトリトラバーサル</text><rect x=\"10\" y=\"170\" width=\"50\" height=\"40\" rx=\"0\" fill=\"var(--okbg)\" stroke=\"var(--grn)\" stroke-width=\"2\"/><text x=\"35.0\" y=\"195.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\" font-weight=\"600\">エ</text><rect x=\"60\" y=\"170\" width=\"190\" height=\"40\" rx=\"0\" fill=\"var(--okbg)\" stroke=\"var(--grn)\" stroke-width=\"2\"/><text x=\"155.0\" y=\"195.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\" font-weight=\"600\">プレースホルダを使う</text><rect x=\"250\" y=\"170\" width=\"190\" height=\"40\" rx=\"0\" fill=\"var(--okbg)\" stroke=\"var(--grn)\" stroke-width=\"2\"/><text x=\"345.0\" y=\"195.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\" font-weight=\"600\">DBの権限を最小限に</text><rect x=\"440\" y=\"170\" width=\"190\" height=\"40\" rx=\"0\" fill=\"var(--okbg)\" stroke=\"var(--grn)\" stroke-width=\"2\"/><text x=\"535.0\" y=\"195.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--grn)\" font-weight=\"600\">SQLインジェクション</text></svg>"
+     }
     ]
    },
    {
@@ -3361,8 +3960,19 @@
      {
       "type": "list",
       "items": [
-       "プレースホルダで入力をSQLとして扱わない",
-       "権限最小化で被害を抑える"
+       "SQLインジェクションは、入力欄にSQLの一部を書き込み、データベースを不正に操作する攻撃。",
+       {
+        "html": "実装での対策は、プレースホルダ（SQLの中の値を入れる場所）を使うこと。",
+        "children": [
+         "入力が値として扱われ、SQLの命令として解釈されない。"
+        ]
+       },
+       {
+        "html": "実装以外の対策は、アプリが使うDBアカウントの権限を最小限にすること。",
+        "children": [
+         "攻撃が成功しても、できることが限られ、被害が小さくなる。"
+        ]
+       }
       ]
      }
     ]
@@ -3377,19 +3987,35 @@
        {
         "html": "ア",
         "children": [
-         "OSコマンドインジェクション対策"
+         {
+          "html": "OSコマンドインジェクションの対策。",
+          "children": [
+           "シェルを起動しなければ、OSのコマンドを実行されない。",
+           "chrootは、プログラムから見えるファイルの範囲を限る仕組み。"
+          ]
+         }
         ]
        },
        {
         "html": "イ",
         "children": [
-         "セッションハイジャック対策"
+         {
+          "html": "セッションハイジャックの対策。",
+          "children": [
+           "セッションIDを推測されにくくし、通信の盗聴を防ぐ。"
+          ]
+         }
         ]
        },
        {
         "html": "ウ",
         "children": [
-         "ディレクトリトラバーサル対策"
+         {
+          "html": "ディレクトリトラバーサルの対策。",
+          "children": [
+           "ファイル名を受け取らなければ、想定外のファイルを開かれない。"
+          ]
+         }
         ]
        }
       ]
@@ -3403,7 +4029,12 @@
      {
       "type": "list",
       "items": [
-       "SQLインジェクション＝プレースホルダ"
+       {
+        "html": "SQLインジェクション対策の基本。",
+        "children": [
+         "実装：プレースホルダ、実装以外：DBの権限を最小限に、WAFの導入。"
+        ]
+       }
       ]
      }
     ]
@@ -3444,7 +4075,7 @@
    "answer": "イ"
   },
   "hint": {
-   "title": "ヒント（問題の要点・図・用語の解説）",
+   "title": "ヒント（問題の要点・用語の解説）",
    "blocks": [
     {
      "type": "section",
@@ -3455,16 +4086,6 @@
        "items": [
         "ビットとバイト、分と秒をそろえる"
        ]
-      }
-     ]
-    },
-    {
-     "type": "section",
-     "title": "図",
-     "blocks": [
-      {
-       "type": "figure",
-       "html": "<div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:14px;min-width:100%\"><thead><tr><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\">手順</th><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\">計算</th><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\">結果</th></tr></thead><tbody><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">実効速度</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">1G×50%</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">500Mビット/秒</td></tr><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">バイトに</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">500÷8</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">62.5Mバイト/秒</td></tr><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">1台あたり</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">6Mバイト÷60秒</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">0.1Mバイト/秒</td></tr><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">台数</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">62.5÷0.1</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">625台</td></tr></tbody></table></div>"
       }
      ]
     },
@@ -3494,8 +4115,29 @@
    {
     "type": "list",
     "items": [
-     "実効500Mビット/秒＝62.5Mバイト/秒",
-     "1台0.1Mバイト/秒 → 625台"
+     {
+      "html": "滞りなく使えるクライアントは、625台まで。",
+      "children": [
+       "LANが運べる量を、1台が使う量で割って求める。"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "図：使えるクライアントの台数を求める計算の手順",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "左から、①〜④の順に計算する。",
+       "下：まちがえたときに出る値と、その原因。"
+      ]
+     },
+     {
+      "type": "figure",
+      "html": "<svg viewBox=\"0 0 640 244\" width=\"100%\" role=\"img\" aria-label=\"LANの実効速度500Mビット毎秒を62.5Mバイト毎秒に直し、1台あたり0.1Mバイト毎秒で割ると625台\" style=\"max-width:640px;display:block\"><defs><marker id=\"r5h18-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.6\"/></marker></defs><rect x=\"10\" y=\"30\" width=\"148\" height=\"100\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"84.0\" y=\"52\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\" font-weight=\"600\">① LANの実効速度</text><text x=\"84.0\" y=\"72\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">1Gビット/秒 × 50%</text><text x=\"84.0\" y=\"90\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">＝ 500Mビット/秒</text><line x1=\"159\" y1=\"80\" x2=\"167\" y2=\"80\" stroke=\"var(--mu)\" stroke-width=\"1.2\" marker-end=\"url(#r5h18-a)\"/><rect x=\"168\" y=\"30\" width=\"148\" height=\"100\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"242.0\" y=\"52\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\" font-weight=\"600\">② バイトに直す</text><text x=\"242.0\" y=\"72\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">500Mビット/秒 ÷ 8</text><text x=\"242.0\" y=\"90\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">＝ 62.5Mバイト/秒</text><line x1=\"317\" y1=\"80\" x2=\"325\" y2=\"80\" stroke=\"var(--mu)\" stroke-width=\"1.2\" marker-end=\"url(#r5h18-a)\"/><rect x=\"326\" y=\"30\" width=\"148\" height=\"100\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"400.0\" y=\"52\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\" font-weight=\"600\">③ 1台が使う量</text><text x=\"400.0\" y=\"72\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">6Mバイト ÷ 60秒</text><text x=\"400.0\" y=\"90\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">＝ 0.1Mバイト/秒</text><line x1=\"475\" y1=\"80\" x2=\"483\" y2=\"80\" stroke=\"var(--mu)\" stroke-width=\"1.2\" marker-end=\"url(#r5h18-a)\"/><rect x=\"484\" y=\"30\" width=\"148\" height=\"100\" rx=\"6\" fill=\"var(--okbg)\" stroke=\"var(--grn)\" stroke-width=\"2\"/><text x=\"558.0\" y=\"52\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\" font-weight=\"600\">④ 台数</text><text x=\"558.0\" y=\"72\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">62.5 ÷ 0.1</text><text x=\"558.0\" y=\"90\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--grn)\">＝ 625台</text><rect x=\"10\" y=\"150\" width=\"620\" height=\"84\" rx=\"6\" fill=\"var(--bg)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"24\" y=\"172\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--ink)\" font-weight=\"600\">まちがえやすい所</text><text x=\"24\" y=\"194\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--ink)\">・伝送効率50%を掛け忘れる → 1,250台（ウ）</text><text x=\"24\" y=\"216\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--ink)\">・ビットとバイトを取り違える（8で割らない）→ 5,000台（エ）</text></svg>"
+     }
     ]
    },
    {
@@ -3505,7 +4147,15 @@
      {
       "type": "list",
       "items": [
-       "単位をそろえて割り算する"
+       "LANが実際に運べる量は、1Gビット/秒の50%で、500Mビット/秒（図の①）。",
+       {
+        "html": "単位をバイトにそろえると、500Mビット/秒 ÷ 8 ＝ 62.5Mバイト/秒（図の②）。",
+        "children": [
+         "1バイト＝8ビット。"
+        ]
+       },
+       "1台が使う量は、6Mバイト ÷ 60秒 ＝ 0.1Mバイト/秒（図の③）。",
+       "62.5 ÷ 0.1 ＝ 625で、625台まで使える（図の④）。"
       ]
      }
     ]
@@ -3520,19 +4170,29 @@
        {
         "html": "ア",
         "children": [
-         "桁が大きく違う"
+         {
+          "html": "10台は、計算の単位を取り違えた値。",
+          "children": [
+           "例：1分あたりの6Mバイトを、1秒あたりとして割ると約10台になる。"
+          ]
+         }
         ]
        },
        {
         "html": "ウ",
         "children": [
-         "伝送効率50%を考えていない"
+         "1,250台は、伝送効率50%を掛け忘れた値。"
         ]
        },
        {
         "html": "エ",
         "children": [
-         "ビットとバイトの換算ミス"
+         {
+          "html": "5,000台は、ビットとバイトを取り違えた値。",
+          "children": [
+           "8で割らずに計算すると、8倍になる。"
+          ]
+         }
         ]
        }
       ]
@@ -3546,8 +4206,12 @@
      {
       "type": "list",
       "items": [
-       "1バイト＝8ビット",
-       "伝送効率を掛ける"
+       {
+        "html": "回線の計算は、単位をそろえてから割る。",
+        "children": [
+         "伝送効率を掛ける、1バイト＝8ビット、1分＝60秒。"
+        ]
+       }
       ]
      }
     ]
@@ -3588,7 +4252,7 @@
    "answer": "イ"
   },
   "hint": {
-   "title": "ヒント（問題の要点・図・用語の解説）",
+   "title": "ヒント（問題の要点・用語の解説）",
    "blocks": [
     {
      "type": "section",
@@ -3599,16 +4263,6 @@
        "items": [
         "リンクごとか、ブリッジごとか"
        ]
-      }
-     ]
-    },
-    {
-     "type": "section",
-     "title": "図",
-     "blocks": [
-      {
-       "type": "figure",
-       "html": "<div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:14px;min-width:100%\"><thead><tr><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\">ポート</th><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\">決まる単位</th><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\">意味</th></tr></thead><tbody><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">ルートポート</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">ブリッジごと</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">ルートへ向かう出口</td></tr><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">代表ポート</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">リンクごと</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">ルートに近い側</td></tr></tbody></table></div>"
       }
      ]
     },
@@ -3696,8 +4350,25 @@
    {
     "type": "list",
     "items": [
-     "リンクごとにルートに近い側",
-     "＝代表ポート"
+     "リンクの両端のうち、ルートブリッジまでの経路コストが小さいブリッジの側のポートは、代表ポート（Designated Port）。"
+    ]
+   },
+   {
+    "type": "section",
+    "title": "図：スパニングツリーで決まる、ポートの役割",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "上：ルートブリッジ、下：ブリッジB1とB2。",
+       "線の横の数：リンクのコスト。",
+       "ポートの記号：DP（代表）・RP（ルート）・BP（ブロッキング）。"
+      ]
+     },
+     {
+      "type": "figure",
+      "html": "<svg viewBox=\"0 0 640 366\" width=\"100%\" role=\"img\" aria-label=\"スパニングツリー。各リンクで、ルートブリッジまでのコストが小さい側のポートが代表ポート。各ブリッジでルートに一番近いポートがルートポート。残りはブロッキング\" style=\"max-width:640px;display:block\"><defs><marker id=\"r5h19-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.6\"/></marker></defs><rect x=\"240\" y=\"20\" width=\"160\" height=\"54\" rx=\"6\" fill=\"var(--bg)\" stroke=\"var(--ac)\" stroke-width=\"2\"/><text x=\"320.0\" y=\"42\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\" font-weight=\"600\">ルートブリッジ</text><text x=\"320.0\" y=\"62\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">ID：最小</text><rect x=\"40\" y=\"190\" width=\"160\" height=\"54\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"120.0\" y=\"212\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\" font-weight=\"600\">ブリッジB1</text><text x=\"120.0\" y=\"232\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--ink)\">ルートまで：19</text><rect x=\"440\" y=\"190\" width=\"160\" height=\"54\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"520.0\" y=\"212\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\" font-weight=\"600\">ブリッジB2</text><text x=\"520.0\" y=\"232\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--ink)\">ルートまで：19</text><line x1=\"260\" y1=\"74\" x2=\"150\" y2=\"188\" stroke=\"var(--ink)\" stroke-width=\"2\"/><line x1=\"380\" y1=\"74\" x2=\"490\" y2=\"188\" stroke=\"var(--ink)\" stroke-width=\"2\"/><line x1=\"202\" y1=\"222\" x2=\"438\" y2=\"222\" stroke=\"var(--ink)\" stroke-width=\"2\"/><text x=\"190\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--mu)\">コスト19</text><text x=\"450\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--mu)\">コスト19</text><text x=\"320\" y=\"212\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--mu)\">コスト19</text><rect x=\"228\" y=\"81\" width=\"36\" height=\"22\" rx=\"4\" fill=\"var(--bg)\" stroke=\"var(--grn)\" stroke-width=\"2\"/><text x=\"246\" y=\"97\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--grn)\" font-weight=\"600\">DP</text><rect x=\"376\" y=\"81\" width=\"36\" height=\"22\" rx=\"4\" fill=\"var(--bg)\" stroke=\"var(--grn)\" stroke-width=\"2\"/><text x=\"394\" y=\"97\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--grn)\" font-weight=\"600\">DP</text><rect x=\"142\" y=\"159\" width=\"36\" height=\"22\" rx=\"4\" fill=\"var(--bg)\" stroke=\"var(--blue)\" stroke-width=\"2\"/><text x=\"160\" y=\"175\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--blue)\" font-weight=\"600\">RP</text><rect x=\"462\" y=\"159\" width=\"36\" height=\"22\" rx=\"4\" fill=\"var(--bg)\" stroke=\"var(--blue)\" stroke-width=\"2\"/><text x=\"480\" y=\"175\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--blue)\" font-weight=\"600\">RP</text><rect x=\"206\" y=\"211\" width=\"36\" height=\"22\" rx=\"4\" fill=\"var(--bg)\" stroke=\"var(--grn)\" stroke-width=\"2\"/><text x=\"224\" y=\"227\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--grn)\" font-weight=\"600\">DP</text><rect x=\"398\" y=\"211\" width=\"36\" height=\"22\" rx=\"4\" fill=\"var(--bg)\" stroke=\"var(--red)\" stroke-width=\"2\"/><text x=\"416\" y=\"227\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--red)\" font-weight=\"600\">BP</text><rect x=\"10\" y=\"262\" width=\"620\" height=\"96\" rx=\"6\" fill=\"var(--bg)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"24\" y=\"284\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--grn)\" font-weight=\"600\">DP：代表ポート（Designated Port）＝ リンクの両端のうち、ルートまでのコストが小さい側（イ）</text><text x=\"24\" y=\"306\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--blue)\">RP：ルートポート（Root Port）＝ 各ブリッジで、ルートへ一番近いポート（エ）</text><text x=\"24\" y=\"328\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--red)\">BP：ブロッキングポート ＝ ループを防ぐために止めるポート</text><text x=\"24\" y=\"348\" text-anchor=\"start\" font-size=\"11\" fill=\"var(--mu)\">B1とB2の間はコストが同じ → IDが小さいB1の側をDPにする</text></svg>"
+     }
     ]
    },
    {
@@ -3707,8 +4378,20 @@
      {
       "type": "list",
       "items": [
-       "各リンクの代表となるポート",
-       "ルートまでのコストが小さい側"
+       {
+        "html": "STP（スパニングツリープロトコル：<b>S</b>panning <b>T</b>ree <b>P</b>rotocol）は、ブリッジの経路のループを防ぐ仕組み。",
+        "children": [
+         "ループの一部のポートを止めて、木の形（ツリー）にする。"
+        ]
+       },
+       "まず、IDが最小のブリッジをルートブリッジに決める（図の上）。",
+       {
+        "html": "リンクごとに、ルートまでのコストが小さい側のポートを、代表ポート（DP）にする（図の緑）。",
+        "children": [
+         "そのリンクに流れるフレームを、ルート側から送り出す役。"
+        ]
+       },
+       "どこの役にもならないポートは、ブロッキングにして止める（図の赤）。"
       ]
      }
     ]
@@ -3723,19 +4406,34 @@
        {
         "html": "ア",
         "children": [
-         "VLANで1つのVLANに属するポート"
+         {
+          "html": "アクセスポートは、VLANで1つのVLANだけを通すポート。",
+          "children": [
+           "STPのポートの役割ではない。"
+          ]
+         }
         ]
        },
        {
         "html": "ウ",
         "children": [
-         "VLANで複数VLANを運ぶポート"
+         {
+          "html": "トランクポートは、VLANで複数のVLANを通すポート。",
+          "children": [
+           "STPのポートの役割ではない。"
+          ]
+         }
         ]
        },
        {
         "html": "エ",
         "children": [
-         "ブリッジごとのルートへの出口"
+         {
+          "html": "ルートポートは、各ブリッジで、ルートブリッジへ一番近いポート（図の青）。",
+          "children": [
+           "リンクの両端で比べて決めるのは、代表ポート。"
+          ]
+         }
         ]
        }
       ]
@@ -3749,7 +4447,14 @@
      {
       "type": "list",
       "items": [
-       "リンクごと＝代表ポート、ブリッジごと＝ルートポート"
+       {
+        "html": "STPのポートの役割。",
+        "children": [
+         "ルートポート：各ブリッジでルートに一番近い。",
+         "代表ポート：各リンクでルートに近い側。",
+         "それ以外：ブロッキング。"
+        ]
+       }
       ]
      }
     ]
@@ -3790,7 +4495,7 @@
    "answer": "ア"
   },
   "hint": {
-   "title": "ヒント（問題の要点・図・用語の解説）",
+   "title": "ヒント（問題の要点・用語の解説）",
    "blocks": [
     {
      "type": "section",
@@ -3801,16 +4506,6 @@
        "items": [
         "2種類の違い"
        ]
-      }
-     ]
-    },
-    {
-     "type": "section",
-     "title": "図",
-     "blocks": [
-      {
-       "type": "figure",
-       "html": "<div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:14px;min-width:100%\"><thead><tr><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\">アドレス</th><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\">種類</th><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\">届く範囲</th></tr></thead><tbody><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">192.168.10.255</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">ディレクテッド</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">そのサブネット（外からも指定可）</td></tr><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">255.255.255.255</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">リミテッド</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">自分のサブネットだけ</td></tr></tbody></table></div>"
       }
      ]
     },
@@ -3880,7 +4575,25 @@
    {
     "type": "list",
     "items": [
-     "どちらもサブネット内の一斉送信に使える"
+     "192.168.10.255と255.255.255.255は、どちらもサブネットの中のブロードキャストに使える。"
+    ]
+   },
+   {
+    "type": "section",
+    "title": "図：2つのブロードキャストアドレスが届く範囲",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "左の枠：サブネット192.168.10.0/24の中。",
+       "右：ルータは255.255.255.255を外へ転送しない。",
+       "下の表：2つのアドレスの呼び名と使える場所。"
+      ]
+     },
+     {
+      "type": "figure",
+      "html": "<svg viewBox=\"0 0 640 350\" width=\"100%\" role=\"img\" aria-label=\"サブネットの中では、255.255.255.255も192.168.10.255も全端末に届く。255.255.255.255はルータが外へ転送しない\" style=\"max-width:640px;display:block\"><defs><marker id=\"r5h20-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.6\"/></marker></defs><rect x=\"10\" y=\"30\" width=\"360\" height=\"200\" rx=\"6\" fill=\"var(--bg)\" stroke=\"var(--blue)\" stroke-width=\"1.5\"/><text x=\"24\" y=\"52\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--blue)\" font-weight=\"600\">サブネット 192.168.10.0/24</text><rect x=\"30\" y=\"66\" width=\"120\" height=\"40\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"90.0\" y=\"91.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">送信する端末</text><rect x=\"210\" y=\"66\" width=\"140\" height=\"40\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"280.0\" y=\"91.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">端末</text><rect x=\"210\" y=\"118\" width=\"140\" height=\"40\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"280.0\" y=\"143.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">端末</text><rect x=\"210\" y=\"170\" width=\"140\" height=\"40\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"280.0\" y=\"195.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">端末</text><path d=\"M152 86 L206 86\" fill=\"none\" stroke=\"var(--grn)\" stroke-width=\"1.5\" marker-end=\"url(#r5h20-a)\"/><path d=\"M152 86 L206 138\" fill=\"none\" stroke=\"var(--grn)\" stroke-width=\"1.5\" marker-end=\"url(#r5h20-a)\"/><path d=\"M152 86 L206 190\" fill=\"none\" stroke=\"var(--grn)\" stroke-width=\"1.5\" marker-end=\"url(#r5h20-a)\"/><text x=\"90\" y=\"150\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--grn)\" font-weight=\"600\">255.255.255.255</text><text x=\"90\" y=\"170\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">も</text><text x=\"90\" y=\"190\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--grn)\" font-weight=\"600\">192.168.10.255</text><text x=\"90\" y=\"210\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">も、全端末に届く</text><rect x=\"440\" y=\"66\" width=\"190\" height=\"64\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"535.0\" y=\"88\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\" font-weight=\"600\">ルータ</text><text x=\"535.0\" y=\"108\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--ink)\">255.255.255.255は</text><text x=\"535.0\" y=\"126\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--ink)\">外へ転送しない</text><line x1=\"372\" y1=\"98\" x2=\"436\" y2=\"98\" stroke=\"var(--mu)\" stroke-width=\"1.5\" marker-end=\"url(#r5h20-a)\"/><rect x=\"10\" y=\"246\" width=\"170\" height=\"32\" rx=\"0\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"95.0\" y=\"267.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mu)\" font-weight=\"600\">アドレス</text><rect x=\"180\" y=\"246\" width=\"220\" height=\"32\" rx=\"0\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"290.0\" y=\"267.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mu)\" font-weight=\"600\">呼び名</text><rect x=\"400\" y=\"246\" width=\"230\" height=\"32\" rx=\"0\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"515.0\" y=\"267.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mu)\" font-weight=\"600\">使える場所</text><rect x=\"10\" y=\"278\" width=\"170\" height=\"32\" rx=\"0\" fill=\"var(--bg)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"95.0\" y=\"299.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">255.255.255.255</text><rect x=\"180\" y=\"278\" width=\"220\" height=\"32\" rx=\"0\" fill=\"var(--bg)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"290.0\" y=\"299.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">限定ブロードキャスト</text><rect x=\"400\" y=\"278\" width=\"230\" height=\"32\" rx=\"0\" fill=\"var(--bg)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"515.0\" y=\"299.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">自分のサブネットの中だけ</text><rect x=\"10\" y=\"310\" width=\"170\" height=\"32\" rx=\"0\" fill=\"var(--bg)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"95.0\" y=\"331.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">192.168.10.255</text><rect x=\"180\" y=\"310\" width=\"220\" height=\"32\" rx=\"0\" fill=\"var(--bg)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"290.0\" y=\"331.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">指定ブロードキャスト</text><rect x=\"400\" y=\"310\" width=\"230\" height=\"32\" rx=\"0\" fill=\"var(--bg)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"515.0\" y=\"331.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">サブネットの中、外から指定も可</text></svg>"
+     }
     ]
    },
    {
@@ -3890,8 +4603,21 @@
      {
       "type": "list",
       "items": [
-       "255.255.255.255は自分のサブネット内",
-       "192.168.10.255もサブネット内で使える"
+       "ブロードキャストは、同じネットワークの全端末に一度に送ること。",
+       {
+        "html": "255.255.255.255は、限定ブロードキャストアドレス。",
+        "children": [
+         "自分のいるサブネットの全端末に届く。",
+         "ルータは外へ転送しない。"
+        ]
+       },
+       {
+        "html": "192.168.10.255は、そのサブネットの指定ブロードキャストアドレス（ホスト部が全て1）。",
+        "children": [
+         "サブネットの中から使えば、全端末に届く（図の左）。",
+         "外から、そのサブネット宛てに送るときにも使える。"
+        ]
+       }
       ]
      }
     ]
@@ -3906,19 +4632,34 @@
        {
         "html": "イ",
         "children": [
-         "サブネット内でも使える"
+         {
+          "html": "192.168.10.255は、サブネットの中のブロードキャストにも使える。",
+          "children": [
+           "外からだけに限られない。"
+          ]
+         }
         ]
        },
        {
         "html": "ウ",
         "children": [
-         "互換性のためという規定はない"
+         {
+          "html": "255.255.255.255は、互換性のためだけに残されたものではない。",
+          "children": [
+           "例：IPアドレスをまだ持たない端末が、DHCPでアドレスを求めるときに使う。"
+          ]
+         }
         ]
        },
        {
         "html": "エ",
         "children": [
-         "外へは出ない（内だけ）"
+         {
+          "html": "255.255.255.255は、サブネットの外へは届かない。",
+          "children": [
+           "ルータが転送しないので、サブネットの中だけで使う。"
+          ]
+         }
         ]
        }
       ]
@@ -3932,7 +4673,13 @@
      {
       "type": "list",
       "items": [
-       "255.255.255.255＝ルータを越えない"
+       {
+        "html": "2つのブロードキャストアドレス。",
+        "children": [
+         "255.255.255.255：自分のサブネットの中だけ。",
+         "ホスト部が全て1：そのサブネットの全端末（外から指定もできる）。"
+        ]
+       }
       ]
      }
     ]
@@ -3973,7 +4720,7 @@
    "answer": "ア"
   },
   "hint": {
-   "title": "ヒント（問題の要点・図・用語の解説）",
+   "title": "ヒント（問題の要点・用語の解説）",
    "blocks": [
     {
      "type": "section",
@@ -3984,16 +4731,6 @@
        "items": [
         "2つのキーワードの意味"
        ]
-      }
-     ]
-    },
-    {
-     "type": "section",
-     "title": "図",
-     "blocks": [
-      {
-       "type": "figure",
-       "html": "<svg viewBox=\"0 0 640 76\" width=\"100%\" role=\"img\" aria-label=\"A表の所有者  利用者B 全権限＋付与権 利用者C Bが権限を与えられる\" style=\"max-width:640px;display:block\"><defs><marker id=\"r5s21-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.6\"/></marker></defs><rect x=\"10\" y=\"10\" width=\"180\" height=\"56\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"100\" y=\"43\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">A表の所有者</text><rect x=\"230\" y=\"10\" width=\"180\" height=\"56\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"320\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">利用者B</text><text x=\"320\" y=\"54\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mu)\">全権限＋付与権</text><rect x=\"450\" y=\"10\" width=\"180\" height=\"56\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"540\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">利用者C</text><text x=\"540\" y=\"54\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mu)\">Bが権限を与えられる</text><line x1=\"192\" y1=\"38.0\" x2=\"226\" y2=\"38.0\" stroke=\"var(--blue)\" stroke-width=\"2\" marker-end=\"url(#r5s21-a)\"/><line x1=\"412\" y1=\"38.0\" x2=\"446\" y2=\"38.0\" stroke=\"var(--blue)\" stroke-width=\"2\" marker-end=\"url(#r5s21-a)\"/></svg>"
       }
      ]
     },
@@ -4044,8 +4781,24 @@
    {
     "type": "list",
     "items": [
-     "ALL PRIVILEGES＝全ての権限",
-     "WITH GRANT OPTION＝付与権も"
+     "このGRANT文は、利用者Bに、A表の全ての権限と、それらを他人に与える権限（付与権）を与える。"
+    ]
+   },
+   {
+    "type": "section",
+    "title": "図：GRANT文で渡る権限と、その先",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "上：所有者からBへ、BからCへの権限の流れ。",
+       "下の表：SQL文の部分ごとの意味。"
+      ]
+     },
+     {
+      "type": "figure",
+      "html": "<svg viewBox=\"0 0 640 286\" width=\"100%\" role=\"img\" aria-label=\"A表の所有者がGRANT文で、利用者BにA表の全ての権限と付与権を与える。付与権があるので、Bは他の利用者Cに権限を与えられる\" style=\"max-width:640px;display:block\"><defs><marker id=\"r5h21-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.6\"/></marker></defs><text x=\"10\" y=\"22\" text-anchor=\"start\" font-size=\"13\" fill=\"var(--ink)\" font-weight=\"600\">GRANT ALL PRIVILEGES ON A TO B WITH GRANT OPTION</text><rect x=\"10\" y=\"40\" width=\"170\" height=\"80\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"95.0\" y=\"62\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\" font-weight=\"600\">A表の所有者</text><text x=\"95.0\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">GRANT文を発行</text><rect x=\"235\" y=\"40\" width=\"190\" height=\"80\" rx=\"6\" fill=\"var(--okbg)\" stroke=\"var(--grn)\" stroke-width=\"2\"/><text x=\"330.0\" y=\"62\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\" font-weight=\"600\">利用者B</text><text x=\"330.0\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--grn)\">全ての権限</text><text x=\"330.0\" y=\"100\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--grn)\">＋ 付与権</text><rect x=\"480\" y=\"40\" width=\"150\" height=\"80\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"555.0\" y=\"62\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\" font-weight=\"600\">利用者C</text><text x=\"555.0\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">Bから権限を</text><text x=\"555.0\" y=\"100\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">もらえる</text><line x1=\"182\" y1=\"80\" x2=\"231\" y2=\"80\" stroke=\"var(--blue)\" stroke-width=\"2.2\" marker-end=\"url(#r5h21-a)\"/><line x1=\"427\" y1=\"80\" x2=\"476\" y2=\"80\" stroke=\"var(--grn)\" stroke-width=\"2.2\" marker-end=\"url(#r5h21-a)\"/><text x=\"453\" y=\"136\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--grn)\">Bが付与できる</text><rect x=\"10\" y=\"150\" width=\"230\" height=\"32\" rx=\"0\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"125.0\" y=\"171.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mu)\" font-weight=\"600\">SQL文の部分</text><rect x=\"240\" y=\"150\" width=\"390\" height=\"32\" rx=\"0\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"435.0\" y=\"171.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mu)\" font-weight=\"600\">意味</text><rect x=\"10\" y=\"182\" width=\"230\" height=\"32\" rx=\"0\" fill=\"var(--bg)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"125.0\" y=\"203.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">ALL PRIVILEGES</text><rect x=\"240\" y=\"182\" width=\"390\" height=\"32\" rx=\"0\" fill=\"var(--bg)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"435.0\" y=\"203.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">SELECT・UPDATE・INSERT・DELETEなど全ての権限</text><rect x=\"10\" y=\"214\" width=\"230\" height=\"32\" rx=\"0\" fill=\"var(--bg)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"125.0\" y=\"235.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">ON A TO B</text><rect x=\"240\" y=\"214\" width=\"390\" height=\"32\" rx=\"0\" fill=\"var(--bg)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"435.0\" y=\"235.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">A表について、利用者Bに</text><rect x=\"10\" y=\"246\" width=\"230\" height=\"32\" rx=\"0\" fill=\"var(--bg)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"125.0\" y=\"267.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">WITH GRANT OPTION</text><rect x=\"240\" y=\"246\" width=\"390\" height=\"32\" rx=\"0\" fill=\"var(--bg)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"435.0\" y=\"267.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--grn)\">その権限を、他の利用者に与える権限（付与権）も</text></svg>"
+     }
     ]
    },
    {
@@ -4055,8 +4808,14 @@
      {
       "type": "list",
       "items": [
-       "ALL PRIVILEGESで全操作",
-       "WITH GRANT OPTIONで他人に与える権利も"
+       "GRANTは、表に対する権限を与えるSQL文。",
+       "ALL PRIVILEGESは、SELECT・UPDATE・INSERT・DELETEなどの全ての権限（図の表）。",
+       {
+        "html": "WITH GRANT OPTIONを付けると、受け取った権限を他の利用者に与える権限（付与権）も渡す。",
+        "children": [
+         "そのため、利用者Bは利用者Cに権限を与えられる（図の上）。"
+        ]
+       }
       ]
      }
     ]
@@ -4071,19 +4830,29 @@
        {
         "html": "イ",
         "children": [
-         "付与権も付与される"
+         "付与権を与えないのは、WITH GRANT OPTIONが無いとき。"
         ]
        },
        {
         "html": "ウ",
         "children": [
-         "権限そのものも付与される"
+         {
+          "html": "付与権だけを与えて、権限そのものを与えないことはない。",
+          "children": [
+           "ALL PRIVILEGESで、全ての権限を与えている。"
+          ]
+         }
         ]
        },
        {
         "html": "エ",
         "children": [
-         "SELECTだけではない"
+         {
+          "html": "SELECTだけを与えるのは、GRANT SELECTのとき。",
+          "children": [
+           "ALL PRIVILEGESは全ての権限。"
+          ]
+         }
         ]
        }
       ]
@@ -4097,7 +4866,13 @@
      {
       "type": "list",
       "items": [
-       "WITH GRANT OPTION＝付与権つき"
+       {
+        "html": "GRANT文の読み方。",
+        "children": [
+         "ALL PRIVILEGES：全ての権限、WITH GRANT OPTION：付与権も渡す。",
+         "取り消すのはREVOKE文。"
+        ]
+       }
       ]
      }
     ]
@@ -4138,7 +4913,7 @@
    "answer": "エ"
   },
   "hint": {
-   "title": "ヒント（問題の要点・図・用語の解説）",
+   "title": "ヒント（問題の要点・用語の解説）",
    "blocks": [
     {
      "type": "section",
@@ -4149,16 +4924,6 @@
        "items": [
         "Penetration＝侵入"
        ]
-      }
-     ]
-    },
-    {
-     "type": "section",
-     "title": "図",
-     "blocks": [
-      {
-       "type": "figure",
-       "html": "<svg viewBox=\"0 0 472 82\" width=\"100%\" role=\"img\" aria-label=\"攻撃者の視点で → ネットワーク・バス・デバッグ端子から → 侵入を試す\" style=\"max-width:472px;display:block\"><defs><marker id=\"r5s22fx\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.6\"/></marker></defs><rect x=\"10\" y=\"10\" width=\"122\" height=\"62\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" /><text x=\"71\" y=\"46\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"normal\" fill=\"var(--ink)\">攻撃者の視点で</text><line x1=\"134\" y1=\"41\" x2=\"164\" y2=\"41\" stroke=\"var(--blue)\" stroke-width=\"2\" marker-end=\"url(#r5s22fx)\"/><rect x=\"168\" y=\"10\" width=\"164\" height=\"62\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" /><text x=\"250\" y=\"36\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"normal\" fill=\"var(--ink)\">ネットワーク・バス・</text><text x=\"250\" y=\"55\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"normal\" fill=\"var(--ink)\">デバッグ端子から</text><line x1=\"334\" y1=\"41\" x2=\"364\" y2=\"41\" stroke=\"var(--blue)\" stroke-width=\"2\" marker-end=\"url(#r5s22fx)\"/><rect x=\"368\" y=\"10\" width=\"94\" height=\"62\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" /><text x=\"415\" y=\"46\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"normal\" fill=\"var(--ink)\">侵入を試す</text></svg>"
       }
      ]
     },
@@ -4216,7 +4981,24 @@
    {
     "type": "list",
     "items": [
-     "実際に攻撃・侵入を試みるテスト"
+     "IoT機器のペネトレーションテストは、ネットワーク・バス・デバッグ用の端子などの脆弱性を使って、攻撃と侵入を試みるテスト。"
+    ]
+   },
+   {
+    "type": "section",
+    "title": "図：4つの選択肢が、それぞれ何のテストか",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "左：選択肢の説明の要点。",
+       "右：そのテストの名前（緑が正解）。"
+      ]
+     },
+     {
+      "type": "figure",
+      "html": "<svg viewBox=\"0 0 640 302\" width=\"100%\" role=\"img\" aria-label=\"アはシステムテスト、イはホワイトボックステスト、ウは環境試験、エがペネトレーションテストの説明\" style=\"max-width:640px;display:block\"><defs><marker id=\"r5h22-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.6\"/></marker></defs><text x=\"135.0\" y=\"22\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mu)\">選択肢の説明</text><text x=\"465.0\" y=\"22\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mu)\">そのテストの名前</text><rect x=\"10\" y=\"32\" width=\"250\" height=\"58\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"26\" y=\"66.0\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\" font-weight=\"600\">ア</text><text x=\"42\" y=\"66.0\" text-anchor=\"start\" font-size=\"13\" fill=\"var(--ink)\">全体の動作が仕様どおりか確かめる</text><line x1=\"264\" y1=\"61.0\" x2=\"294\" y2=\"61.0\" stroke=\"var(--mu)\" stroke-width=\"2\" marker-end=\"url(#r5h22-a)\"/><rect x=\"300\" y=\"32\" width=\"330\" height=\"58\" rx=\"6\" fill=\"var(--bg)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"312\" y=\"57.0\" text-anchor=\"start\" font-size=\"13\" fill=\"var(--ink)\">システムテスト（総合テスト）</text><text x=\"312\" y=\"75.0\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--mu)\">開発の最後に、全体を通して確かめる</text><rect x=\"10\" y=\"98\" width=\"250\" height=\"58\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"26\" y=\"132.0\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\" font-weight=\"600\">イ</text><text x=\"42\" y=\"132.0\" text-anchor=\"start\" font-size=\"13\" fill=\"var(--ink)\">内部構造を見て仕様を確かめる</text><line x1=\"264\" y1=\"127.0\" x2=\"294\" y2=\"127.0\" stroke=\"var(--mu)\" stroke-width=\"2\" marker-end=\"url(#r5h22-a)\"/><rect x=\"300\" y=\"98\" width=\"330\" height=\"58\" rx=\"6\" fill=\"var(--bg)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"312\" y=\"123.0\" text-anchor=\"start\" font-size=\"13\" fill=\"var(--ink)\">ホワイトボックステスト</text><text x=\"312\" y=\"141.0\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--mu)\">回路図やソースコードを見ながら確かめる</text><rect x=\"10\" y=\"164\" width=\"250\" height=\"58\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"26\" y=\"198.0\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\" font-weight=\"600\">ウ</text><text x=\"42\" y=\"198.0\" text-anchor=\"start\" font-size=\"13\" fill=\"var(--ink)\">温湿度の条件で動くか確かめる</text><line x1=\"264\" y1=\"193.0\" x2=\"294\" y2=\"193.0\" stroke=\"var(--mu)\" stroke-width=\"2\" marker-end=\"url(#r5h22-a)\"/><rect x=\"300\" y=\"164\" width=\"330\" height=\"58\" rx=\"6\" fill=\"var(--bg)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"312\" y=\"189.0\" text-anchor=\"start\" font-size=\"13\" fill=\"var(--ink)\">環境試験</text><text x=\"312\" y=\"207.0\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--mu)\">恒温恒湿器で、暑さ・湿気への強さを確かめる</text><rect x=\"10\" y=\"230\" width=\"250\" height=\"58\" rx=\"6\" fill=\"var(--okbg)\" stroke=\"var(--grn)\" stroke-width=\"2\"/><text x=\"26\" y=\"264.0\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\" font-weight=\"600\">エ</text><text x=\"42\" y=\"264.0\" text-anchor=\"start\" font-size=\"13\" fill=\"var(--ink)\" font-weight=\"600\">脆弱性を使って侵入を試みる</text><line x1=\"264\" y1=\"259.0\" x2=\"294\" y2=\"259.0\" stroke=\"var(--grn)\" stroke-width=\"2\" marker-end=\"url(#r5h22-a)\"/><rect x=\"300\" y=\"230\" width=\"330\" height=\"58\" rx=\"6\" fill=\"var(--okbg)\" stroke=\"var(--grn)\" stroke-width=\"2\"/><text x=\"312\" y=\"255.0\" text-anchor=\"start\" font-size=\"13\" fill=\"var(--ink)\">ペネトレーションテスト</text><text x=\"312\" y=\"273.0\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--mu)\">攻撃者の立場で、実際に侵入を試す</text></svg>"
+     }
     ]
    },
    {
@@ -4226,8 +5008,19 @@
      {
       "type": "list",
       "items": [
-       "攻撃者と同じ手口で侵入を試す",
-       "IoTでは物理的な端子も対象"
+       {
+        "html": "ペネトレーション（Penetration）は「侵入」という意味。",
+        "children": [
+         "攻撃者の立場で、実際に侵入できるかを試す。"
+        ]
+       },
+       {
+        "html": "IoT機器では、ネットワークだけでなく、機器の中も狙われる。",
+        "children": [
+         "例：基板の上のバス（部品どうしをつなぐ配線）や、開発用のデバッグ端子。"
+        ]
+       },
+       "侵入できた経路が、直すべき脆弱性になる。"
       ]
      }
     ]
@@ -4242,19 +5035,24 @@
        {
         "html": "ア",
         "children": [
-         "システムテスト（総合テスト）"
+         {
+          "html": "全体の動作が仕様どおりかを確かめるのは、システムテスト（総合テスト）。",
+          "children": [
+           "侵入を試すものではない。"
+          ]
+         }
         ]
        },
        {
         "html": "イ",
         "children": [
-         "ホワイトボックステスト"
+         "内部構造を見て仕様を確かめるのは、ホワイトボックステスト。"
         ]
        },
        {
         "html": "ウ",
         "children": [
-         "環境試験"
+         "温度や湿度の条件で動くかを確かめるのは、環境試験。"
         ]
        }
       ]
@@ -4268,7 +5066,7 @@
      {
       "type": "list",
       "items": [
-       "ペネトレーションテスト＝侵入テスト"
+       "ペネトレーションテスト＝攻撃者の立場で、実際に侵入を試みるテスト。"
       ]
      }
     ]
@@ -4309,7 +5107,7 @@
    "answer": "ウ"
   },
   "hint": {
-   "title": "ヒント（問題の要点・図・用語の解説）",
+   "title": "ヒント（問題の要点・用語の解説）",
    "blocks": [
     {
      "type": "section",
@@ -4320,16 +5118,6 @@
        "items": [
         "「不適切」を選ぶ"
        ]
-      }
-     ]
-    },
-    {
-     "type": "section",
-     "title": "図",
-     "blocks": [
-      {
-       "type": "figure",
-       "html": "<div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:14px;min-width:100%\"><thead><tr><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\">行為</th><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\">評価</th></tr></thead><tbody><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">ア：プロトコルに基づき独自開発</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">適切</td></tr><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">イ：許諾の範囲で改変・販売</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">適切</td></tr><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">ウ：プロテクトを外して複製</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">不適切</td></tr><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">エ：試験・研究のための逆コンパイル</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">適切</td></tr></tbody></table></div>"
       }
      ]
     },
@@ -4378,8 +5166,24 @@
    {
     "type": "list",
     "items": [
-     "プロテクトを外して複製",
-     "＝不適切"
+     "不適切なのは、複製の許諾を受けていないのに、プロテクトを外して複製したウ。"
+    ]
+   },
+   {
+    "type": "section",
+    "title": "図：4つの行為の、著作権の上での扱い",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "左：選択肢の行為の要点。",
+       "右：問題ないか（○）、不適切か（×、正解）。"
+      ]
+     },
+     {
+      "type": "figure",
+      "html": "<svg viewBox=\"0 0 640 302\" width=\"100%\" role=\"img\" aria-label=\"不適切なのはウ。複製の許諾を受けていないのに、プロテクトを外して複製している。ア・イ・エは問題ない\" style=\"max-width:640px;display:block\"><defs><marker id=\"r5h23-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.6\"/></marker></defs><text x=\"145.0\" y=\"22\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mu)\">選択肢の行為</text><text x=\"475.0\" y=\"22\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mu)\">著作権の上での扱い</text><rect x=\"10\" y=\"32\" width=\"270\" height=\"58\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"26\" y=\"66.0\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\" font-weight=\"600\">ア</text><text x=\"42\" y=\"66.0\" text-anchor=\"start\" font-size=\"13\" fill=\"var(--ink)\">公開プロトコルで同等品を独自に開発</text><line x1=\"284\" y1=\"61.0\" x2=\"314\" y2=\"61.0\" stroke=\"var(--mu)\" stroke-width=\"2\" marker-end=\"url(#r5h23-a)\"/><rect x=\"320\" y=\"32\" width=\"310\" height=\"58\" rx=\"6\" fill=\"var(--bg)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"332\" y=\"57.0\" text-anchor=\"start\" font-size=\"13\" fill=\"var(--ink)\">○ 問題ない</text><text x=\"332\" y=\"75.0\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--mu)\">プロトコルや機能そのものは著作権で守られない</text><rect x=\"10\" y=\"98\" width=\"270\" height=\"58\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"26\" y=\"132.0\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\" font-weight=\"600\">イ</text><text x=\"42\" y=\"132.0\" text-anchor=\"start\" font-size=\"13\" fill=\"var(--ink)\">許諾契約の範囲で改変・販売</text><line x1=\"284\" y1=\"127.0\" x2=\"314\" y2=\"127.0\" stroke=\"var(--mu)\" stroke-width=\"2\" marker-end=\"url(#r5h23-a)\"/><rect x=\"320\" y=\"98\" width=\"310\" height=\"58\" rx=\"6\" fill=\"var(--bg)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"332\" y=\"123.0\" text-anchor=\"start\" font-size=\"13\" fill=\"var(--ink)\">○ 問題ない</text><text x=\"332\" y=\"141.0\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--mu)\">権利者が契約で認めた範囲の利用</text><rect x=\"10\" y=\"164\" width=\"270\" height=\"58\" rx=\"6\" fill=\"var(--okbg)\" stroke=\"var(--grn)\" stroke-width=\"2\"/><text x=\"26\" y=\"198.0\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\" font-weight=\"600\">ウ</text><text x=\"42\" y=\"198.0\" text-anchor=\"start\" font-size=\"13\" fill=\"var(--ink)\" font-weight=\"600\">プロテクトを外して複製</text><line x1=\"284\" y1=\"193.0\" x2=\"314\" y2=\"193.0\" stroke=\"var(--grn)\" stroke-width=\"2\" marker-end=\"url(#r5h23-a)\"/><rect x=\"320\" y=\"164\" width=\"310\" height=\"58\" rx=\"6\" fill=\"var(--okbg)\" stroke=\"var(--grn)\" stroke-width=\"2\"/><text x=\"332\" y=\"189.0\" text-anchor=\"start\" font-size=\"13\" fill=\"var(--ink)\">× 不適切</text><text x=\"332\" y=\"207.0\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--mu)\">複製は許諾されておらず、保護を外すのも認められない</text><rect x=\"10\" y=\"230\" width=\"270\" height=\"58\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"26\" y=\"264.0\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\" font-weight=\"600\">エ</text><text x=\"42\" y=\"264.0\" text-anchor=\"start\" font-size=\"13\" fill=\"var(--ink)\">正当に入手し、研究で逆コンパイル</text><line x1=\"284\" y1=\"259.0\" x2=\"314\" y2=\"259.0\" stroke=\"var(--mu)\" stroke-width=\"2\" marker-end=\"url(#r5h23-a)\"/><rect x=\"320\" y=\"230\" width=\"310\" height=\"58\" rx=\"6\" fill=\"var(--bg)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"332\" y=\"255.0\" text-anchor=\"start\" font-size=\"13\" fill=\"var(--ink)\">○ 問題ない</text><text x=\"332\" y=\"273.0\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--mu)\">試験・研究のための解析は認められている</text></svg>"
+     }
     ]
    },
    {
@@ -4389,8 +5193,13 @@
      {
       "type": "list",
       "items": [
-       "技術的な保護を回避した複製は認められない",
-       "契約でも複製は許諾されていない"
+       "使用許諾契約で複製を認められていなければ、勝手に複製できない。",
+       {
+        "html": "プロテクト（コピー防止の仕組み）を外して複製することは、著作権法でも認められない。",
+        "children": [
+         "バックアップのためという理由でも、不適切。"
+        ]
+       }
       ]
      }
     ]
@@ -4405,19 +5214,24 @@
        {
         "html": "ア",
         "children": [
-         "プロトコルは著作物ではない"
+         {
+          "html": "公開されたプロトコルに従って、同じ機能のソフトを独自に作ることは問題ない。",
+          "children": [
+           "著作権が守るのはプログラムの表現で、機能やプロトコルは守らない。"
+          ]
+         }
         ]
        },
        {
         "html": "イ",
         "children": [
-         "許諾の範囲内"
+         "改変と販売を認める契約を結び、その範囲で行っているので問題ない。"
         ]
        },
        {
         "html": "エ",
         "children": [
-         "試験・研究目的は認められる"
+         "正当に入手したソフトを、試験や研究のために逆コンパイル（解析）することは認められている。"
         ]
        }
       ]
@@ -4431,7 +5245,13 @@
      {
       "type": "list",
       "items": [
-       "プロテクト解除による複製はNG"
+       {
+        "html": "プログラムの著作権の要点。",
+        "children": [
+         "守るのは表現（ソースコード）、アイデア・機能・プロトコルは守らない。",
+         "プロテクトを外した複製は認められない。"
+        ]
+       }
       ]
      }
     ]
@@ -4472,7 +5292,7 @@
    "answer": "イ"
   },
   "hint": {
-   "title": "ヒント（問題の要点・図・用語の解説）",
+   "title": "ヒント（問題の要点・用語の解説）",
    "blocks": [
     {
      "type": "section",
@@ -4483,16 +5303,6 @@
        "items": [
         "インシデント管理との区別"
        ]
-      }
-     ]
-    },
-    {
-     "type": "section",
-     "title": "図",
-     "blocks": [
-      {
-       "type": "figure",
-       "html": "<svg viewBox=\"0 0 640 76\" width=\"100%\" role=\"img\" aria-label=\"インシデント管理 早く元に戻す 問題管理 根本原因を直す\" style=\"max-width:640px;display:block\"><defs><marker id=\"r5s24-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.6\"/></marker></defs><rect x=\"10\" y=\"10\" width=\"290\" height=\"56\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"155\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">インシデント管理</text><text x=\"155\" y=\"54\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mu)\">早く元に戻す</text><rect x=\"340\" y=\"10\" width=\"290\" height=\"56\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"485\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">問題管理</text><text x=\"485\" y=\"54\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mu)\">根本原因を直す</text><line x1=\"302\" y1=\"38.0\" x2=\"336\" y2=\"38.0\" stroke=\"var(--blue)\" stroke-width=\"2\" marker-end=\"url(#r5s24-a)\"/></svg>"
       }
      ]
     },
@@ -4542,8 +5352,24 @@
    {
     "type": "list",
     "items": [
-     "根本原因を特定し",
-     "恒久的な解決策を作る"
+     "問題管理で行うのは、インシデントの根本原因を特定し、恒久的な解決策を立てること。"
+    ]
+   },
+   {
+    "type": "section",
+    "title": "図：インシデント管理と問題管理の違い",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "左：インシデント管理の目的と活動。",
+       "右：問題管理の目的と活動（緑が正解）。"
+      ]
+     },
+     {
+      "type": "figure",
+      "html": "<svg viewBox=\"0 0 640 222\" width=\"100%\" role=\"img\" aria-label=\"インシデント管理は記録・連絡と暫定的な復旧で早く元に戻す。問題管理は根本原因を特定して恒久的な解決策を立て、再発を防ぐ\" style=\"max-width:640px;display:block\"><defs><marker id=\"r5h24-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.6\"/></marker></defs><rect x=\"10\" y=\"40\" width=\"290\" height=\"150\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"155.0\" y=\"62\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\" font-weight=\"600\">インシデント管理</text><text x=\"155.0\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">目的：早くサービスを元に戻す</text><text x=\"155.0\" y=\"100\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">・発生を記録し、関係部署に連絡（エ）</text><text x=\"155.0\" y=\"118\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">・暫定的に復旧し、業務を続ける（ア）</text><text x=\"155.0\" y=\"136\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mu)\">→ 原因が残ったまま</text><rect x=\"340\" y=\"40\" width=\"290\" height=\"150\" rx=\"6\" fill=\"var(--okbg)\" stroke=\"var(--grn)\" stroke-width=\"2\"/><text x=\"485.0\" y=\"62\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\" font-weight=\"600\">問題管理</text><text x=\"485.0\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">目的：再発を防ぐ</text><text x=\"485.0\" y=\"100\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--grn)\">・未知の根本原因を特定する（イ）</text><text x=\"485.0\" y=\"118\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--grn)\">・恒久的な解決策を立てる</text><text x=\"485.0\" y=\"136\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">→ 同じ事故を起こさない</text><line x1=\"302\" y1=\"115\" x2=\"336\" y2=\"115\" stroke=\"var(--grn)\" stroke-width=\"2.2\" marker-end=\"url(#r5h24-a)\"/><text x=\"320\" y=\"210\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mu)\">ウ：復旧のための設計をするのは、可用性管理・サービス継続管理</text></svg>"
+     }
     ]
    },
    {
@@ -4553,7 +5379,19 @@
      {
       "type": "list",
       "items": [
-       "問題＝インシデントの根本原因"
+       {
+        "html": "インシデント管理と問題管理は、目的が違う（図）。",
+        "children": [
+         "インシデント管理：とにかく早くサービスを元に戻す。",
+         "問題管理：原因を取り除き、再発を防ぐ。"
+        ]
+       },
+       {
+        "html": "問題管理では、インシデントの裏にある、まだ分かっていない根本原因を調べる。",
+        "children": [
+         "原因が分かったら、恒久的な解決策を立てる。"
+        ]
+       }
       ]
      }
     ]
@@ -4568,19 +5406,19 @@
        {
         "html": "ア",
         "children": [
-         "インシデント管理"
+         "暫定的にサービスを復旧させるのは、インシデント管理の活動。"
         ]
        },
        {
         "html": "ウ",
         "children": [
-         "可用性・サービス継続管理"
+         "インシデントに備えて復旧の設計をするのは、可用性管理やサービス継続管理の活動。"
         ]
        },
        {
         "html": "エ",
         "children": [
-         "インシデント管理"
+         "インシデントを記録し、関係部署に連絡するのは、インシデント管理の活動。"
         ]
        }
       ]
@@ -4594,7 +5432,12 @@
      {
       "type": "list",
       "items": [
-       "暫定＝インシデント管理、恒久＝問題管理"
+       {
+        "html": "インシデント管理＝早く元に戻す（暫定的な対処）。",
+        "children": [
+         "問題管理＝根本原因を取り除く（恒久的な対策）。"
+        ]
+       }
       ]
      }
     ]
@@ -4635,7 +5478,7 @@
    "answer": "エ"
   },
   "hint": {
-   "title": "ヒント（問題の要点・図・用語の解説）",
+   "title": "ヒント（問題の要点・用語の解説）",
    "blocks": [
     {
      "type": "section",
@@ -4646,16 +5489,6 @@
        "items": [
         "リスクアプローチの考え方"
        ]
-      }
-     ]
-    },
-    {
-     "type": "section",
-     "title": "図",
-     "blocks": [
-      {
-       "type": "figure",
-       "html": "<svg viewBox=\"0 0 640 76\" width=\"100%\" role=\"img\" aria-label=\"リスクを評価  大きい所に重点配分  変化に応じて見直す \" style=\"max-width:640px;display:block\"><defs><marker id=\"r5s25-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.6\"/></marker></defs><rect x=\"10\" y=\"10\" width=\"180\" height=\"56\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"100\" y=\"43\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">リスクを評価</text><rect x=\"230\" y=\"10\" width=\"180\" height=\"56\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"320\" y=\"43\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">大きい所に重点配分</text><rect x=\"450\" y=\"10\" width=\"180\" height=\"56\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"540\" y=\"43\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">変化に応じて見直す</text><line x1=\"192\" y1=\"38.0\" x2=\"226\" y2=\"38.0\" stroke=\"var(--blue)\" stroke-width=\"2\" marker-end=\"url(#r5s25-a)\"/><line x1=\"412\" y1=\"38.0\" x2=\"446\" y2=\"38.0\" stroke=\"var(--blue)\" stroke-width=\"2\" marker-end=\"url(#r5s25-a)\"/></svg>"
       }
      ]
     },
@@ -4712,8 +5545,25 @@
    {
     "type": "list",
     "items": [
-     "リスクは変化する",
-     "変化とその影響に留意"
+     "リスクアプローチでは、情報システムリスクは常に一定ではないので、その変化と影響に留意する。"
+    ]
+   },
+   {
+    "type": "section",
+    "title": "図：リスクアプローチで監査計画を立てる流れ",
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "上：①〜③の順に進め、青い矢印で①に戻る。",
+       "緑：正解の内容。",
+       "下：ほかの選択肢が違うところ。"
+      ]
+     },
+     {
+      "type": "figure",
+      "html": "<svg viewBox=\"0 0 640 262\" width=\"100%\" role=\"img\" aria-label=\"リスクアプローチ。リスクを評価し、大きい所に監査の資源を重点的に配り、リスクの変化に応じて見直す\" style=\"max-width:640px;display:block\"><defs><marker id=\"r5h25-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.6\"/></marker></defs><text x=\"10\" y=\"22\" text-anchor=\"start\" font-size=\"13\" fill=\"var(--ink)\" font-weight=\"600\">リスクアプローチ：リスクの大きさに応じて、監査の力を配る</text><rect x=\"10\" y=\"40\" width=\"190\" height=\"90\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"105.0\" y=\"62\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\" font-weight=\"600\">① リスクを評価</text><text x=\"105.0\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">どこで何が起き</text><text x=\"105.0\" y=\"100\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">やすいかを見る</text><rect x=\"225\" y=\"40\" width=\"190\" height=\"90\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"320.0\" y=\"62\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\" font-weight=\"600\">② 重点的に配分</text><text x=\"320.0\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">リスクの大きい所に</text><text x=\"320.0\" y=\"100\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--ink)\">監査の資源を多く</text><rect x=\"440\" y=\"40\" width=\"190\" height=\"90\" rx=\"6\" fill=\"var(--okbg)\" stroke=\"var(--grn)\" stroke-width=\"2\"/><text x=\"535.0\" y=\"62\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\" font-weight=\"600\">③ 変化に応じて見直す</text><text x=\"535.0\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--grn)\">リスクは一定でない</text><text x=\"535.0\" y=\"100\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--grn)\">変化と影響に留意（エ）</text><line x1=\"202\" y1=\"85\" x2=\"221\" y2=\"85\" stroke=\"var(--blue)\" stroke-width=\"2.2\" marker-end=\"url(#r5h25-a)\"/><line x1=\"417\" y1=\"85\" x2=\"436\" y2=\"85\" stroke=\"var(--blue)\" stroke-width=\"2.2\" marker-end=\"url(#r5h25-a)\"/><path d=\"M535 132 V158 H105 V132\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"2.2\" marker-end=\"url(#r5h25-a)\"/><rect x=\"10\" y=\"176\" width=\"620\" height=\"76\" rx=\"6\" fill=\"var(--bg)\" stroke=\"var(--bd)\" stroke-width=\"1\"/><text x=\"24\" y=\"198\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--ink)\">・ア：監査リスクは完全には無くせない → 許容できる水準に抑える</text><text x=\"24\" y=\"220\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--ink)\">・イ：一律に配分する → リスクアプローチと逆</text><text x=\"24\" y=\"242\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--ink)\">・ウ：情報システムリスクを2つに大別する、という定めは無い</text></svg>"
+     }
     ]
    },
    {
@@ -4723,8 +5573,19 @@
      {
       "type": "list",
       "items": [
-       "技術や環境でリスクは変わる",
-       "変化を計画に反映する"
+       {
+        "html": "リスクアプローチは、リスクの大きさに応じて監査の重点を決める方法（図）。",
+        "children": [
+         "リスクの大きい所に、監査の時間や人を多く配る。"
+        ]
+       },
+       {
+        "html": "情報システムリスクは、技術・業務・環境の変化で変わる。",
+        "children": [
+         "例：新しい攻撃の手口が出る、クラウドに移る。"
+        ]
+       },
+       "そのため、リスクの変化と、それがもたらす影響に気を配る（図の③）。"
       ]
      }
     ]
@@ -4739,19 +5600,24 @@
        {
         "html": "ア",
         "children": [
-         "監査リスクは完全には回避できない"
+         {
+          "html": "監査リスク（不備を見逃して結論を誤るリスク）は、完全には無くせない。",
+          "children": [
+           "許容できる水準に抑えるように計画する。"
+          ]
+         }
         ]
        },
        {
         "html": "イ",
         "children": [
-         "リスクに応じて配分する"
+         "リスクの大小にかかわらず一律に配るのは、リスクアプローチと逆の考え方。"
         ]
        },
        {
         "html": "ウ",
         "children": [
-         "基準の大別の仕方と異なる（推測）"
+         "情報システムリスクを、この2つに大別するという定めは無い。"
         ]
        }
       ]
@@ -4765,7 +5631,13 @@
      {
       "type": "list",
       "items": [
-       "リスクアプローチ＝重点配分＋変化に留意"
+       {
+        "html": "リスクアプローチ＝リスクの大きい所に重点を置く監査。",
+        "children": [
+         "リスクは変わるので、変化と影響に留意する。"
+        ]
+       },
+       "監査リスクは、ゼロではなく許容できる水準に抑える。"
       ]
      }
     ]

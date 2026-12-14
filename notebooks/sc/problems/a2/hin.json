@@ -33,7 +33,7 @@
    "answer": "エ"
   },
   "hint": {
-   "title": "ヒント（問題の要点・図・用語の解説）",
+   "title": "ヒント（問題の要点・用語の解説）",
    "blocks": [
     {
      "type": "section",
@@ -44,16 +44,6 @@
        "items": [
         "どの攻撃への対策か"
        ]
-      }
-     ]
-    },
-    {
-     "type": "section",
-     "title": "図",
-     "blocks": [
-      {
-       "type": "figure",
-       "html": "<div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:14px;min-width:100%\"><thead><tr><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\">選択肢</th><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\">対象の攻撃</th></tr></thead><tbody><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">ア</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">OSコマンドインジェクション</td></tr><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">イ</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">セッションハイジャック</td></tr><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">ウ</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">ディレクトリトラバーサル</td></tr><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">エ</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">SQLインジェクション</td></tr></tbody></table></div>"
       }
      ]
     },
@@ -160,7 +150,7 @@
    {
     "type": "list",
     "items": [
-     "プレースホルダ＋DB権限の最小化"
+     "SQLインジェクションの対策は、実装ではプレースホルダを使い、実装以外ではDBアカウントの権限を最小限にすること。"
     ]
    },
    {
@@ -170,8 +160,19 @@
      {
       "type": "list",
       "items": [
-       "プレースホルダで入力をSQLとして扱わない",
-       "権限最小化で被害を抑える"
+       "SQLインジェクションは、入力欄にSQLの一部を書き込み、データベースを不正に操作する攻撃。",
+       {
+        "html": "実装での対策は、プレースホルダ（SQLの中の値を入れる場所）を使うこと。",
+        "children": [
+         "入力が値として扱われ、SQLの命令として解釈されない。"
+        ]
+       },
+       {
+        "html": "実装以外の対策は、アプリが使うDBアカウントの権限を最小限にすること。",
+        "children": [
+         "攻撃が成功しても、できることが限られ、被害が小さくなる。"
+        ]
+       }
       ]
      }
     ]
@@ -186,19 +187,35 @@
        {
         "html": "ア",
         "children": [
-         "OSコマンドインジェクション対策"
+         {
+          "html": "OSコマンドインジェクションの対策。",
+          "children": [
+           "シェルを起動しなければ、OSのコマンドを実行されない。",
+           "chrootは、プログラムから見えるファイルの範囲を限る仕組み。"
+          ]
+         }
         ]
        },
        {
         "html": "イ",
         "children": [
-         "セッションハイジャック対策"
+         {
+          "html": "セッションハイジャックの対策。",
+          "children": [
+           "セッションIDを推測されにくくし、通信の盗聴を防ぐ。"
+          ]
+         }
         ]
        },
        {
         "html": "ウ",
         "children": [
-         "ディレクトリトラバーサル対策"
+         {
+          "html": "ディレクトリトラバーサルの対策。",
+          "children": [
+           "ファイル名を受け取らなければ、想定外のファイルを開かれない。"
+          ]
+         }
         ]
        }
       ]
@@ -212,7 +229,12 @@
      {
       "type": "list",
       "items": [
-       "SQLインジェクション＝プレースホルダ"
+       {
+        "html": "SQLインジェクション対策の基本。",
+        "children": [
+         "実装：プレースホルダ、実装以外：DBの権限を最小限に、WAFの導入。"
+        ]
+       }
       ]
      }
     ]
@@ -253,7 +275,7 @@
    "answer": "ア"
   },
   "hint": {
-   "title": "ヒント（問題の要点・図・用語の解説）",
+   "title": "ヒント（問題の要点・用語の解説）",
    "blocks": [
     {
      "type": "section",
@@ -264,16 +286,6 @@
        "items": [
         "メール関連の仕組みの区別"
        ]
-      }
-     ]
-    },
-    {
-     "type": "section",
-     "title": "図",
-     "blocks": [
-      {
-       "type": "figure",
-       "html": "<svg viewBox=\"0 0 640 258\" width=\"100%\" role=\"img\" aria-label=\"① 署名付きメール、② 公開鍵を取得、署名を検証\" style=\"max-width:640px;display:block\"><defs><marker id=\"hin215-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.6\"/></marker></defs><rect x=\"12\" y=\"10\" width=\"190\" height=\"40\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"107\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">送信側サーバ</text><line x1=\"107\" y1=\"50\" x2=\"107\" y2=\"248\" stroke=\"var(--bd)\" stroke-dasharray=\"4 4\"/><rect x=\"225\" y=\"10\" width=\"190\" height=\"40\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"320\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">DNS</text><line x1=\"320\" y1=\"50\" x2=\"320\" y2=\"248\" stroke=\"var(--bd)\" stroke-dasharray=\"4 4\"/><rect x=\"438\" y=\"10\" width=\"190\" height=\"40\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"533\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">受信側サーバ</text><line x1=\"533\" y1=\"50\" x2=\"533\" y2=\"248\" stroke=\"var(--bd)\" stroke-dasharray=\"4 4\"/><text x=\"320\" y=\"84\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\">① 署名付きメール</text><line x1=\"109\" y1=\"96\" x2=\"529\" y2=\"96\" stroke=\"var(--blue)\" stroke-width=\"2.2\" marker-end=\"url(#hin215-a)\"/><text x=\"427\" y=\"140\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\">② 公開鍵を取得</text><line x1=\"531\" y1=\"152\" x2=\"324\" y2=\"152\" stroke=\"var(--blue)\" stroke-width=\"2.2\" marker-end=\"url(#hin215-a)\"/><text x=\"510\" y=\"202\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--blue)\">署名を検証</text></svg>"
       }
      ]
     },
@@ -366,8 +378,7 @@
    {
     "type": "list",
     "items": [
-     "送信側が署名を付け",
-     "受信側が公開鍵で検証"
+     "DKIM（<b>D</b>omain<b>K</b>eys <b>I</b>dentified <b>M</b>ail）は、送信側のサーバがメールのヘッダーに電子署名を付け、受信側のサーバが公開鍵で検証する仕組み。"
     ]
    },
    {
@@ -377,8 +388,14 @@
      {
       "type": "list",
       "items": [
-       "公開鍵はDNSで公開",
-       "改ざんとなりすましを検知"
+       "送信側のサーバは、秘密鍵でメールに署名し、ヘッダーに付ける。",
+       "署名を検証するための公開鍵は、送信側のドメインのDNSに公開しておく。",
+       {
+        "html": "受信側のサーバは、DNSから公開鍵を取り出して署名を検証する。",
+        "children": [
+         "検証できれば、そのドメインから送られ、途中で改ざんされていないと分かる。"
+        ]
+       }
       ]
      }
     ]
@@ -393,19 +410,19 @@
        {
         "html": "イ",
         "children": [
-         "SMTP-AUTH"
+         "送信するときに利用者を認証する仕組みは、SMTP-AUTH。"
         ]
        },
        {
         "html": "ウ",
         "children": [
-         "SPF"
+         "送信元のIPアドレスを検証する仕組みは、SPF（<b>S</b>ender <b>P</b>olicy <b>F</b>ramework）。"
         ]
        },
        {
         "html": "エ",
         "children": [
-         "OP25B"
+         "外部のメールサーバの25番への直接の通信を禁止する仕組みは、OP25B（<b>O</b>utbound <b>P</b>ort <b>25</b> <b>B</b>locking）。"
         ]
        }
       ]
@@ -419,7 +436,12 @@
      {
       "type": "list",
       "items": [
-       "DKIM＝署名、SPF＝IP"
+       {
+        "html": "送信ドメイン認証の区別。",
+        "children": [
+         "SPF：IPアドレスで確かめる、DKIM：電子署名で確かめる、DMARC：失敗したときの方針。"
+        ]
+       }
       ]
      }
     ]
@@ -460,7 +482,7 @@
    "answer": "イ"
   },
   "hint": {
-   "title": "ヒント（問題の要点・図・用語の解説）",
+   "title": "ヒント（問題の要点・用語の解説）",
    "blocks": [
     {
      "type": "section",
@@ -471,16 +493,6 @@
        "items": [
         "4つのDoS攻撃が使う通信の種類で見分ける"
        ]
-      }
-     ]
-    },
-    {
-     "type": "section",
-     "title": "図",
-     "blocks": [
-      {
-       "type": "figure",
-       "html": "<svg viewBox=\"0 0 680 290\" width=\"100%\" role=\"img\" aria-label=\"攻撃者が送信元を攻撃対象に偽装したICMPエコー要求をブロードキャストアドレスあてに1通送ると、中継ネットワークの全端末がエコー応答を攻撃対象に返し、1通が4通に増幅して集中する\" style=\"max-width:680px;display:block\"><defs><marker id=\"hin34sm\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.6\"/></marker></defs><rect x=\"20\" y=\"50\" width=\"130\" height=\"44\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--red)\" /><text x=\"85\" y=\"77\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--ink)\">攻撃者</text><rect x=\"10\" y=\"136\" width=\"160\" height=\"80\" rx=\"6\" fill=\"none\" stroke=\"var(--bd)\" /><text x=\"22\" y=\"158\" text-anchor=\"start\" font-size=\"13\" font-weight=\"normal\" fill=\"var(--ink)\">ICMPエコー要求 1通</text><text x=\"22\" y=\"181\" text-anchor=\"start\" font-size=\"13\" font-weight=\"normal\" fill=\"var(--red)\">送信元：攻撃対象（偽装）</text><text x=\"22\" y=\"204\" text-anchor=\"start\" font-size=\"13\" font-weight=\"normal\" fill=\"var(--ac)\">宛先：ブロードキャスト</text><line x1=\"85\" y1=\"94\" x2=\"85\" y2=\"134\" stroke=\"var(--bd)\" stroke-dasharray=\"3 3\"/><line x1=\"152\" y1=\"72\" x2=\"222\" y2=\"72\" stroke=\"var(--red)\" stroke-width=\"2.2\" marker-end=\"url(#hin34sm)\"/><text x=\"187\" y=\"62\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"normal\" fill=\"var(--ink)\">①</text><rect x=\"228\" y=\"22\" width=\"210\" height=\"256\" rx=\"12\" fill=\"none\" stroke=\"var(--bd)\" stroke-dasharray=\"5 4\"/><text x=\"333\" y=\"44\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"normal\" fill=\"var(--mu)\">中継ネットワーク</text><text x=\"333\" y=\"62\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"normal\" fill=\"var(--mu)\">（全端末に届く）</text><rect x=\"268\" y=\"76\" width=\"130\" height=\"36\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" /><text x=\"333\" y=\"99\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"normal\" fill=\"var(--ink)\">端末1</text><rect x=\"268\" y=\"126\" width=\"130\" height=\"36\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" /><text x=\"333\" y=\"149\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"normal\" fill=\"var(--ink)\">端末2</text><rect x=\"268\" y=\"176\" width=\"130\" height=\"36\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" /><text x=\"333\" y=\"199\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"normal\" fill=\"var(--ink)\">端末3</text><rect x=\"268\" y=\"226\" width=\"130\" height=\"36\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" /><text x=\"333\" y=\"249\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"normal\" fill=\"var(--ink)\">端末4</text><rect x=\"530\" y=\"128\" width=\"130\" height=\"44\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--red)\" /><text x=\"595\" y=\"155\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--ink)\">攻撃対象</text><line x1=\"400\" y1=\"94\" x2=\"526\" y2=\"141\" stroke=\"var(--red)\" stroke-width=\"1.6\" marker-end=\"url(#hin34sm)\"/><line x1=\"400\" y1=\"144\" x2=\"526\" y2=\"147\" stroke=\"var(--red)\" stroke-width=\"1.6\" marker-end=\"url(#hin34sm)\"/><line x1=\"400\" y1=\"194\" x2=\"526\" y2=\"153\" stroke=\"var(--red)\" stroke-width=\"1.6\" marker-end=\"url(#hin34sm)\"/><line x1=\"400\" y1=\"244\" x2=\"526\" y2=\"159\" stroke=\"var(--red)\" stroke-width=\"1.6\" marker-end=\"url(#hin34sm)\"/><text x=\"595\" y=\"200\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"normal\" fill=\"var(--red)\">② エコー応答 4通</text><text x=\"595\" y=\"220\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"normal\" fill=\"var(--ink)\">1通が4通に増幅</text></svg>"
       }
      ]
     },
@@ -597,8 +609,7 @@
    {
     "type": "list",
     "items": [
-     "ICMPの要求を偽装して送る",
-     "応答が攻撃対象に集中する"
+     "Smurf攻撃は、送信元を偽装したICMPの要求を送り、大量の応答が攻撃対象に届くようにする攻撃。"
     ]
    },
    {
@@ -608,18 +619,19 @@
      {
       "type": "list",
       "items": [
+       "攻撃者は、ICMPエコー要求（pingの要求）の送信元を、攻撃対象のIPアドレスに偽装する。",
        {
-        "html": "送信元を攻撃対象に偽装したICMP要求を送る",
+        "html": "宛先を、中継に使うネットワークのブロードキャストアドレスにする。",
         "children": [
-         {
-          "html": "ブロードキャストあてに送る",
-          "children": [
-           "全端末が応答する"
-          ]
-         }
+         "そのネットワークの全ての端末が要求を受け取る。"
         ]
        },
-       "応答が攻撃対象に集まり利用不能に"
+       {
+        "html": "全ての端末が、偽の送信元（攻撃対象）にエコー応答を返す。",
+        "children": [
+         "1通の要求が端末の数だけ増えて、攻撃対象に集まる。"
+        ]
+       }
       ]
      }
     ]
@@ -634,22 +646,19 @@
        {
         "html": "ア",
         "children": [
-         "SYNを大量に送る",
-         "SYN flood攻撃の説明"
+         "SYNパケットを大量に送るのは、SYNフラッド攻撃。"
         ]
        },
        {
         "html": "ウ",
         "children": [
-         "UDPを大量に送る",
-         "UDP flood攻撃の説明"
+         "大きいUDPパケットを大量に送るのは、UDPフラッド攻撃。"
         ]
        },
        {
         "html": "エ",
         "children": [
-         "メールを大量に送る",
-         "メールボムの説明"
+         "大きいメールや大量のメールを送るのは、メールボム（メール爆弾）。"
         ]
        }
       ]
@@ -663,8 +672,12 @@
      {
       "type": "list",
       "items": [
-       "Smurf＝ICMP＋送信元偽装＋ブロードキャスト",
-       "SYN＝SYN flood、UDP＝UDP flood"
+       {
+        "html": "Smurf攻撃＝送信元を偽装したICMPエコー要求を、ブロードキャストで増幅する。",
+        "children": [
+         "対策：ルータで、外からのブロードキャストあての通信を転送しない。"
+        ]
+       }
       ]
      }
     ]
@@ -705,7 +718,7 @@
    "answer": "エ"
   },
   "hint": {
-   "title": "ヒント（問題の要点・図・用語の解説）",
+   "title": "ヒント（問題の要点・用語の解説）",
    "blocks": [
     {
      "type": "section",
@@ -716,16 +729,6 @@
        "items": [
         "CRLに何を載せるか"
        ]
-      }
-     ]
-    },
-    {
-     "type": "section",
-     "title": "図",
-     "blocks": [
-      {
-       "type": "figure",
-       "html": "<svg viewBox=\"0 0 640 76\" width=\"100%\" role=\"img\" aria-label=\"証明書が漏えい等 期限内に失効 認証局 CRLに番号を追加 ブラウザ CRLで失効を確認\" style=\"max-width:640px;display:block\"><defs><marker id=\"hin48-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.6\"/></marker></defs><rect x=\"10\" y=\"10\" width=\"180\" height=\"56\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"100\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">証明書が漏えい等</text><text x=\"100\" y=\"54\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mu)\">期限内に失効</text><rect x=\"230\" y=\"10\" width=\"180\" height=\"56\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"320\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">認証局</text><text x=\"320\" y=\"54\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mu)\">CRLに番号を追加</text><rect x=\"450\" y=\"10\" width=\"180\" height=\"56\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"540\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">ブラウザ</text><text x=\"540\" y=\"54\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mu)\">CRLで失効を確認</text><line x1=\"192\" y1=\"38.0\" x2=\"226\" y2=\"38.0\" stroke=\"var(--blue)\" stroke-width=\"2\" marker-end=\"url(#hin48-a)\"/><line x1=\"412\" y1=\"38.0\" x2=\"446\" y2=\"38.0\" stroke=\"var(--blue)\" stroke-width=\"2\" marker-end=\"url(#hin48-a)\"/></svg>"
       }
      ]
     },
@@ -825,8 +828,7 @@
    {
     "type": "list",
     "items": [
-     "期限内でも失効すればCRLに載る",
-     "載せるのはシリアル番号"
+     "CRL（証明書失効リスト：<b>C</b>ertificate <b>R</b>evocation <b>L</b>ist）には、有効期限内に失効した証明書のシリアル番号を載せる。"
     ]
    },
    {
@@ -836,9 +838,24 @@
      {
       "type": "list",
       "items": [
-       "CRL＝失効した証明書の一覧",
-       "期限内なのに使えなくなった証明書が対象",
-       "シリアル番号で特定する"
+       {
+        "html": "CRLは、有効期限より前に使えなくなった証明書の一覧。",
+        "children": [
+         "例：秘密鍵の漏えい、記載内容の変更。"
+        ]
+       },
+       {
+        "html": "証明書は、シリアル番号で特定して載せる。",
+        "children": [
+         "シリアル番号は、認証局が証明書ごとに付ける番号。"
+        ]
+       },
+       {
+        "html": "CRLを作って公開するのは、証明書を発行した認証局。",
+        "children": [
+         "CRL自体にも認証局のデジタル署名が付く。"
+        ]
+       }
       ]
      }
     ]
@@ -853,20 +870,36 @@
        {
         "html": "ア",
         "children": [
-         "CAの公開鍵があっても失効は確認が必要"
+         {
+          "html": "認証局の公開鍵が組み込まれていても、CRLの確認は必要。",
+          "children": [
+           "公開鍵で分かるのは、証明書が改ざんされていないことだけ。",
+           "その後に失効したかどうかは、CRLを見ないと分からない。"
+          ]
+         }
         ]
        },
        {
         "html": "イ",
         "children": [
-         "「失効後1年間」という義務はない"
+         {
+          "html": "「失効後1年間記載する」という義務は、RFC（インターネットの技術仕様：<b>R</b>equest <b>F</b>or <b>C</b>omments）5280に無い。",
+          "children": [
+           "RFC 5280では、失効した証明書の有効期限を過ぎるまでは、CRLから消さない。"
+          ]
+         }
         ]
        },
        {
         "html": "ウ",
         "children": [
-         "全証明書の有効期限は載せない",
-         "期限は証明書自体に書いてある"
+         {
+          "html": "全ての証明書の有効期限は、CRLに載せない。",
+          "children": [
+           "有効期限は、証明書そのものに書いてある。",
+           "CRLに載せるのは、期限内に失効したものだけ。"
+          ]
+         }
         ]
        }
       ]
@@ -880,7 +913,18 @@
      {
       "type": "list",
       "items": [
-       "CRL＝期限内に失効した証明書のシリアル番号"
+       {
+        "html": "CRL＝有効期限内に失効した証明書のシリアル番号の一覧。",
+        "children": [
+         "認証局が発行し、署名を付ける。"
+        ]
+       },
+       {
+        "html": "証明書の確認は2つ。",
+        "children": [
+         "署名の確認（改ざん）と、失効の確認（CRL・OCSP）。"
+        ]
+       }
       ]
      }
     ]
@@ -921,7 +965,7 @@
    "answer": "ア"
   },
   "hint": {
-   "title": "ヒント（問題の要点・図・用語の解説）",
+   "title": "ヒント（問題の要点・用語の解説）",
    "blocks": [
     {
      "type": "section",
@@ -932,16 +976,6 @@
        "items": [
         "数学的解読やのぞき見と区別"
        ]
-      }
-     ]
-    },
-    {
-     "type": "section",
-     "title": "図",
-     "blocks": [
-      {
-       "type": "figure",
-       "html": "<svg viewBox=\"0 0 680 198\" width=\"100%\" role=\"img\" aria-label=\"暗号化装置が秘密鍵で処理するときに漏れる消費電力・処理時間・電磁波を攻撃者が測定し、測定値を統計処理で秘密鍵を推定\" style=\"max-width:680px;display:block\"><defs><marker id=\"hin55fx\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.6\"/></marker></defs><rect x=\"10\" y=\"40\" width=\"170\" height=\"110\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" /><text x=\"95\" y=\"68\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--ink)\">暗号化装置</text><rect x=\"30\" y=\"85\" width=\"130\" height=\"44\" rx=\"6\" fill=\"none\" stroke=\"var(--bd)\" /><text x=\"95\" y=\"112\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"normal\" fill=\"var(--ink)\">秘密鍵で処理</text><line x1=\"184\" y1=\"62\" x2=\"354\" y2=\"62\" stroke=\"var(--red)\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" marker-end=\"url(#hin55fx)\"/><text x=\"268\" y=\"56\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"normal\" fill=\"var(--red)\">消費電力</text><line x1=\"184\" y1=\"97\" x2=\"354\" y2=\"97\" stroke=\"var(--red)\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" marker-end=\"url(#hin55fx)\"/><text x=\"268\" y=\"91\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"normal\" fill=\"var(--red)\">処理時間</text><line x1=\"184\" y1=\"132\" x2=\"354\" y2=\"132\" stroke=\"var(--red)\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" marker-end=\"url(#hin55fx)\"/><text x=\"268\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"normal\" fill=\"var(--red)\">電磁波</text><rect x=\"360\" y=\"45\" width=\"130\" height=\"100\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\" /><text x=\"425\" y=\"70\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--ink)\">攻撃者</text><text x=\"425\" y=\"90\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"normal\" fill=\"var(--mu)\">測定・記録</text><polyline points=\"375,125 385,125 390,108 397,132 404,112 411,128 418,104 425,130 432,115 440,125 475,125\" fill=\"none\" stroke=\"var(--red)\" stroke-width=\"1.5\"/><line x1=\"492\" y1=\"95\" x2=\"526\" y2=\"95\" stroke=\"var(--blue)\" stroke-width=\"2\" marker-end=\"url(#hin55fx)\"/><rect x=\"530\" y=\"65\" width=\"140\" height=\"60\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--red)\" /><text x=\"600\" y=\"92\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"var(--ink)\">秘密鍵を推定</text><text x=\"600\" y=\"112\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"normal\" fill=\"var(--mu)\">測定値を統計処理</text><text x=\"340\" y=\"185\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"normal\" fill=\"var(--mu)\">処理の中身で漏れ方が変わる → そこから鍵を逆算</text></svg>"
       }
      ]
     },
@@ -1019,8 +1053,7 @@
    {
     "type": "list",
     "items": [
-     "消費電力などの副次情報から",
-     "内部の秘密を推定"
+     "サイドチャネル攻撃は、暗号化装置の消費電力などを測り、統計処理で装置の中の秘密情報を推定する攻撃。"
     ]
    },
    {
@@ -1030,13 +1063,15 @@
      {
       "type": "list",
       "items": [
+       "暗号化装置は、処理する秘密鍵によって、消費電力や処理時間がわずかに変わる。",
        {
-        "html": "暗号の出力以外の物理的な情報を使う",
+        "html": "サイドチャネル攻撃は、その変化を測って、秘密鍵を推定する。",
         "children": [
-         "消費電力・処理時間・電磁波"
+         "サイドチャネルは「横の経路」という意味。",
+         "本来の出力ではなく、横から漏れる情報を使う。"
         ]
        },
-       "統計処理で秘密鍵を推定"
+       "使う情報で、電力解析攻撃・タイミング攻撃・電磁波解析攻撃などに分かれる。"
       ]
      }
     ]
@@ -1051,21 +1086,29 @@
        {
         "html": "イ",
         "children": [
-         "選択平文攻撃",
-         "数学的な解読"
+         {
+          "html": "選んだ平文と、それに対応する暗号文から鍵を推測するのは、選択平文攻撃。",
+          "children": [
+           "数学的な解読で、装置から漏れる情報は使わない。"
+          ]
+         }
         ]
        },
        {
         "html": "ウ",
         "children": [
-         "ショルダーハッキング"
+         {
+          "html": "操作する人の横から入力をのぞき見るのは、ショルダーハッキング。",
+          "children": [
+           "「横」でも、サイドチャネル攻撃ではない。"
+          ]
+         }
         ]
        },
        {
         "html": "エ",
         "children": [
-         "無線の妨害",
-         "秘密情報の推定ではない"
+         "電波を干渉させて無線の通信を妨害するのは、電波妨害（ジャミング）。"
         ]
        }
       ]
@@ -1079,8 +1122,12 @@
      {
       "type": "list",
       "items": [
-       "サイドチャネル＝物理的な副次情報",
-       "選択平文攻撃＝数学的な解読"
+       {
+        "html": "サイドチャネル攻撃＝消費電力・処理時間・電磁波などの漏れから、秘密を推定する。",
+        "children": [
+         "対策：耐タンパ性を高める（処理時間や電力を一定にする）。"
+        ]
+       }
       ]
      }
     ]
@@ -1121,7 +1168,7 @@
    "answer": "エ"
   },
   "hint": {
-   "title": "ヒント（問題の要点・図・用語の解説）",
+   "title": "ヒント（問題の要点・用語の解説）",
    "blocks": [
     {
      "type": "section",
@@ -1132,16 +1179,6 @@
        "items": [
         "衝突と原像の区別"
        ]
-      }
-     ]
-    },
-    {
-     "type": "section",
-     "title": "図",
-     "blocks": [
-      {
-       "type": "figure",
-       "html": "<div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:14px;min-width:100%\"><thead><tr><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\">性質</th><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\">探すもの</th><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\">SHA-256の目安</th></tr></thead><tbody><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">衝突発見困難性</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">同じ値になる2つの元</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">約2の128乗</td></tr><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">原像計算困難性</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">値から元の1つ</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">約2の256乗</td></tr></tbody></table></div>"
       }
      ]
     },
@@ -1212,8 +1249,7 @@
    {
     "type": "list",
     "items": [
-     "衝突＝同じハッシュ値の2つのメッセージ",
-     "見つけるのが難しい性質"
+     "衝突発見困難性は、ハッシュ値が一致する2つのメッセージを見つけるのが、計算量が大きくて難しいという性質。"
     ]
    },
    {
@@ -1223,8 +1259,26 @@
      {
       "type": "list",
       "items": [
-       "2つの元が衝突する＝同じ値になる",
-       "それを見つけにくい性質"
+       {
+        "html": "ハッシュ関数に求められる性質は、3つある。",
+        "children": [
+         "原像計算困難性：ハッシュ値から元のメッセージを見つけにくい。",
+         "第2原像計算困難性：あるメッセージと同じハッシュ値の、別のメッセージを見つけにくい。",
+         "衝突発見困難性：ハッシュ値が同じになる2つのメッセージを見つけにくい。"
+        ]
+       },
+       {
+        "html": "衝突（collision）は、異なるメッセージのハッシュ値が一致すること。",
+        "children": [
+         "2つとも自由に選べるので、ほかの2つの性質より見つけやすい。"
+        ]
+       },
+       {
+        "html": "SHA-256の場合、衝突はおよそ2の128乗回の計算で見つかる。",
+        "children": [
+         "誕生日のパラドックス（23人いれば同じ誕生日の組が5割の確率でいる）と同じ考え方。"
+        ]
+       }
       ]
      }
     ]
@@ -1239,19 +1293,29 @@
        {
         "html": "ア",
         "children": [
-         "256の2乗ではない（約2の128乗）"
+         {
+          "html": "衝突の発見に要する計算量は、2の128乗（256÷2乗）。",
+          "children": [
+           "256の2乗ではない。"
+          ]
+         }
         ]
        },
        {
         "html": "イ",
         "children": [
-         "元を探すのは原像の話"
+         {
+          "html": "元のメッセージの発見は、原像計算困難性の話。",
+          "children": [
+           "衝突発見困難性ではない。"
+          ]
+         }
         ]
        },
        {
         "html": "ウ",
         "children": [
-         "これは原像計算困難性の定義"
+         "ハッシュ値から元のメッセージを見つけにくい性質は、原像計算困難性。"
         ]
        }
       ]
@@ -1265,7 +1329,13 @@
      {
       "type": "list",
       "items": [
-       "衝突＝2つ、原像＝1つの値から元"
+       {
+        "html": "衝突発見困難性＝同じハッシュ値の2つのメッセージを見つけにくい。",
+        "children": [
+         "nビットのハッシュなら、計算量はおよそ2のn/2乗。"
+        ]
+       },
+       "原像計算困難性＝ハッシュ値から元を見つけにくい（2のn乗）。"
       ]
      }
     ]
@@ -1306,7 +1376,7 @@
    "answer": "エ"
   },
   "hint": {
-   "title": "ヒント（問題の要点・図・用語の解説）",
+   "title": "ヒント（問題の要点・用語の解説）",
    "blocks": [
     {
      "type": "section",
@@ -1317,16 +1387,6 @@
        "items": [
         "暗号化か署名か、誰が検証するか"
        ]
-      }
-     ]
-    },
-    {
-     "type": "section",
-     "title": "図",
-     "blocks": [
-      {
-       "type": "figure",
-       "html": "<svg viewBox=\"0 0 640 258\" width=\"100%\" role=\"img\" aria-label=\"① example.comのIPは？、② 答え＋デジタル署名、公開鍵で署名を検証\" style=\"max-width:640px;display:block\"><defs><marker id=\"hin713-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.6\"/></marker></defs><rect x=\"65\" y=\"10\" width=\"190\" height=\"40\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"160\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">リゾルバ</text><line x1=\"160\" y1=\"50\" x2=\"160\" y2=\"248\" stroke=\"var(--bd)\" stroke-dasharray=\"4 4\"/><rect x=\"385\" y=\"10\" width=\"190\" height=\"40\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"480\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">権威DNSサーバ</text><line x1=\"480\" y1=\"50\" x2=\"480\" y2=\"248\" stroke=\"var(--bd)\" stroke-dasharray=\"4 4\"/><text x=\"320\" y=\"84\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\">① example.comのIPは？</text><line x1=\"162\" y1=\"96\" x2=\"476\" y2=\"96\" stroke=\"var(--blue)\" stroke-width=\"2.2\" marker-end=\"url(#hin713-a)\"/><text x=\"320\" y=\"140\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\">② 答え＋デジタル署名</text><line x1=\"478\" y1=\"152\" x2=\"164\" y2=\"152\" stroke=\"var(--blue)\" stroke-width=\"2.2\" marker-end=\"url(#hin713-a)\"/><text x=\"160\" y=\"202\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--red)\">公開鍵で署名を検証</text></svg>"
       }
      ]
     },
@@ -1416,8 +1476,12 @@
    {
     "type": "list",
     "items": [
-     "リゾルバが受信時に署名を検証",
-     "作成元の正当性と完全性を確認"
+     {
+      "html": "DNSSECでは、リゾルバがリソースレコードを受け取ったとき、デジタル署名を検証する。",
+      "children": [
+       "データの作成元が正しいことと、改ざんされていないことを確かめる。"
+      ]
+     }
     ]
    },
    {
@@ -1427,9 +1491,20 @@
      {
       "type": "list",
       "items": [
-       "権威DNSサーバが署名を付ける",
-       "受け取ったリゾルバが検証する",
-       "暗号化はしない（盗聴は防げない）"
+       "DNSSEC（DNS Security Extensions）は、DNSの応答にデジタル署名を付ける仕組み。",
+       "権威DNSサーバは、自分のリソースレコードに、秘密鍵で署名を付けておく。",
+       {
+        "html": "リゾルバは、応答を受け取ったら、公開鍵で署名を検証する。",
+        "children": [
+         "偽の応答（キャッシュポイズニング）を見破れる。"
+        ]
+       },
+       {
+        "html": "DNSSECは、応答を暗号化しない。",
+        "children": [
+         "盗聴は防げない。"
+        ]
+       }
       ]
      }
     ]
@@ -1444,19 +1519,34 @@
        {
         "html": "ア",
         "children": [
-         "DNSSECは暗号化しない"
+         {
+          "html": "DNSSECは、応答を暗号化しない。",
+          "children": [
+           "盗聴を防ぐ仕組みではない。"
+          ]
+         }
         ]
        },
        {
         "html": "イ",
         "children": [
-         "検証するのは受け取る側のリゾルバ"
+         {
+          "html": "権威DNSサーバは、署名を付ける側。",
+          "children": [
+           "受け取ったときに署名を検証するのは、リゾルバ。"
+          ]
+         }
         ]
        },
        {
         "html": "ウ",
         "children": [
-         "暗号化しない"
+         {
+          "html": "リゾルバも、応答を暗号化しない。",
+          "children": [
+           "DNSSECの目的は、作成元と完全性の確認。"
+          ]
+         }
         ]
        }
       ]
@@ -1470,8 +1560,13 @@
      {
       "type": "list",
       "items": [
-       "DNSSEC＝署名（改ざん検知）、暗号化なし",
-       "検証はリゾルバ"
+       {
+        "html": "DNSSEC＝署名で、作成元の正しさと改ざんの無さを確かめる。",
+        "children": [
+         "署名するのは権威DNSサーバ、検証するのはリゾルバ。",
+         "暗号化はしない。"
+        ]
+       }
       ]
      }
     ]
@@ -1512,7 +1607,7 @@
    "answer": "ウ"
   },
   "hint": {
-   "title": "ヒント（問題の要点・図・用語の解説）",
+   "title": "ヒント（問題の要点・用語の解説）",
    "blocks": [
     {
      "type": "section",
@@ -1523,16 +1618,6 @@
        "items": [
         "SCAPの仕様の区別"
        ]
-      }
-     ]
-    },
-    {
-     "type": "section",
-     "title": "図",
-     "blocks": [
-      {
-       "type": "figure",
-       "html": "<div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:14px;min-width:100%\"><thead><tr><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\">仕様</th><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\">識別・評価するもの</th></tr></thead><tbody><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">CVE</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">個々の脆弱性</td></tr><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">CWE</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">脆弱性の種類</td></tr><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">CPE</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">製品</td></tr><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">CCE</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">セキュリティ設定項目</td></tr><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">CVSS</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">脆弱性の深刻度</td></tr></tbody></table></div>"
       }
      ]
     },
@@ -1632,7 +1717,7 @@
    {
     "type": "list",
     "items": [
-     "製品の個々の脆弱性に付ける識別子"
+     "CVE識別子は、製品に含まれる脆弱性を識別するための識別子。"
     ]
    },
    {
@@ -1643,12 +1728,18 @@
       "type": "list",
       "items": [
        {
-        "html": "製品の脆弱性1件ごとに番号を付ける",
+        "html": "CVE（<b>C</b>ommon <b>V</b>ulnerabilities and <b>E</b>xposures）は、脆弱性に付ける共通の番号。",
         "children": [
-         "例：CVE-2021-44228"
+         "米国のMITRE社が中心になって管理する。"
         ]
        },
-       "同じ脆弱性を共通の番号で呼べる"
+       {
+        "html": "同じ脆弱性に、世界で同じ番号を付ける。",
+        "children": [
+         "例：CVE-2021-44228（Log4jの脆弱性）。",
+         "JVNなどのサイトや製品のベンダーが、同じ番号で情報を出せる。"
+        ]
+       }
       ]
      }
     ]
@@ -1663,19 +1754,24 @@
        {
         "html": "ア",
         "children": [
-         "CCEの説明"
+         "セキュリティ設定項目の識別子は、CCE（Common Configuration Enumeration）。"
         ]
        },
        {
         "html": "イ",
         "children": [
-         "そのような識別子はない"
+         "改ざんされたWebサイトの画面を識別する識別子は無い。"
         ]
        },
        {
         "html": "エ",
         "children": [
-         "製品を識別するのはCPE"
+         {
+          "html": "セキュリティ製品を識別する識別子は無い。",
+          "children": [
+           "製品名などを識別するのは、CPE（Common Platform Enumeration）。"
+          ]
+         }
         ]
        }
       ]
@@ -1689,8 +1785,12 @@
      {
       "type": "list",
       "items": [
-       "CVE＝個々の脆弱性",
-       "CWE＝種類、CPE＝製品、CCE＝設定"
+       {
+        "html": "SCAPの仕様の区別。",
+        "children": [
+         "CVE：脆弱性、CCE：設定項目、CPE：製品名、CVSS：深刻度。"
+        ]
+       }
       ]
      }
     ]
@@ -1731,7 +1831,7 @@
    "answer": "ウ"
   },
   "hint": {
-   "title": "ヒント（問題の要点・図・用語の解説）",
+   "title": "ヒント（問題の要点・用語の解説）",
    "blocks": [
     {
      "type": "section",
@@ -1742,16 +1842,6 @@
        "items": [
         "ダイナミック＝ルールを動的に開け閉め"
        ]
-      }
-     ]
-    },
-    {
-     "type": "section",
-     "title": "図",
-     "blocks": [
-      {
-       "type": "figure",
-       "html": "<svg viewBox=\"0 0 640 370\" width=\"100%\" role=\"img\" aria-label=\"① リクエスト、通信を状態表に記録、② 通す、③ 戻りのパケット、④ 状態表と一致→通す\" style=\"max-width:640px;display:block\"><defs><marker id=\"hin95-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.6\"/></marker></defs><rect x=\"12\" y=\"10\" width=\"190\" height=\"40\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"107\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">内部PC</text><line x1=\"107\" y1=\"50\" x2=\"107\" y2=\"360\" stroke=\"var(--bd)\" stroke-dasharray=\"4 4\"/><rect x=\"225\" y=\"10\" width=\"190\" height=\"40\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"320\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">ファイアウォール</text><line x1=\"320\" y1=\"50\" x2=\"320\" y2=\"360\" stroke=\"var(--bd)\" stroke-dasharray=\"4 4\"/><rect x=\"438\" y=\"10\" width=\"190\" height=\"40\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"533\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">外部サーバ</text><line x1=\"533\" y1=\"50\" x2=\"533\" y2=\"360\" stroke=\"var(--bd)\" stroke-dasharray=\"4 4\"/><text x=\"213\" y=\"84\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\">① リクエスト</text><line x1=\"109\" y1=\"96\" x2=\"316\" y2=\"96\" stroke=\"var(--blue)\" stroke-width=\"2.2\" marker-end=\"url(#hin95-a)\"/><text x=\"320\" y=\"146\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--blue)\">通信を状態表に記録</text><text x=\"427\" y=\"196\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\">② 通す</text><line x1=\"322\" y1=\"208\" x2=\"529\" y2=\"208\" stroke=\"var(--blue)\" stroke-width=\"2.2\" marker-end=\"url(#hin95-a)\"/><text x=\"427\" y=\"252\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\">③ 戻りのパケット</text><line x1=\"531\" y1=\"264\" x2=\"324\" y2=\"264\" stroke=\"var(--blue)\" stroke-width=\"2.2\" marker-end=\"url(#hin95-a)\"/><text x=\"213\" y=\"308\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\">④ 状態表と一致→通す</text><line x1=\"318\" y1=\"320\" x2=\"111\" y2=\"320\" stroke=\"var(--blue)\" stroke-width=\"2.2\" marker-end=\"url(#hin95-a)\"/></svg>"
       }
      ]
     },
@@ -1843,8 +1933,7 @@
    {
     "type": "list",
     "items": [
-     "通信の状態を記録",
-     "対応する戻りパケットを通す"
+     "ダイナミックパケットフィルタリングでは、過去に通過したリクエストに対応する戻りのパケットを通過させられる。"
     ]
    },
    {
@@ -1855,12 +1944,18 @@
       "type": "list",
       "items": [
        {
-        "html": "通過した通信を状態表に覚える",
+        "html": "内部から外部へのリクエストが通るとき、ファイアウォールはセッションの情報を表に記録する。",
         "children": [
-         "戻りのパケットだけ自動で許可"
+         "例：送信元と宛先のIPアドレス・ポート番号、状態。"
         ]
        },
-       "戻り用の穴を常に開けなくてよい"
+       {
+        "html": "外部からのパケットは、表に記録したリクエストの戻りかを確かめる。",
+        "children": [
+         "一致すれば通し、一致しなければ遮断する。"
+        ]
+       },
+       "戻りのために、外から内への通信を広く開けておかなくてよい。"
       ]
      }
     ]
@@ -1875,19 +1970,24 @@
        {
         "html": "ア",
         "children": [
-         "NATの特徴"
+         "IPアドレスを変換して内部の構成を隠すのは、NATやNAPTの機能。"
         ]
        },
        {
         "html": "イ",
         "children": [
-         "暗号を復号する機能ではない"
+         {
+          "html": "暗号化されたデータを復号して判断するのは、SSL/TLSの復号（インスペクション）の機能。",
+          "children": [
+           "ダイナミックパケットフィルタリングは、ヘッダーとセッションの状態で判断する。"
+          ]
+         }
         ]
        },
        {
         "html": "エ",
         "children": [
-         "アプリケーションゲートウェイやWAFの特徴"
+         "データ部を見てアプリケーション層の不正を防ぐのは、アプリケーションゲートウェイやWAFの機能。"
         ]
        }
       ]
@@ -1901,7 +2001,8 @@
      {
       "type": "list",
       "items": [
-       "ダイナミック／ステートフル＝戻りを自動で通す"
+       "ダイナミックパケットフィルタリング＝セッションの状態を覚えて、戻りのパケットを通す。",
+       "ステートフルパケットインスペクションも、ほぼ同じ働きをする。"
       ]
      }
     ]
@@ -1942,7 +2043,7 @@
    "answer": "ア"
   },
   "hint": {
-   "title": "ヒント（問題の要点・図・用語の解説）",
+   "title": "ヒント（問題の要点・用語の解説）",
    "blocks": [
     {
      "type": "section",
@@ -1953,16 +2054,6 @@
        "items": [
         "攻撃の手がかりと対策の対応"
        ]
-      }
-     ]
-    },
-    {
-     "type": "section",
-     "title": "図",
-     "blocks": [
-      {
-       "type": "figure",
-       "html": "<div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:14px;min-width:100%\"><thead><tr><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\">攻撃</th><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\">手がかり</th><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\">対策</th></tr></thead><tbody><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">タイミング攻撃</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">処理時間</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">時間を一定に</td></tr><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">電力解析</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">消費電力</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">電力を均一に</td></tr><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">故障利用攻撃</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">誤動作</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">故障検出で秘密を消去</td></tr></tbody></table></div>"
       }
      ]
     },
@@ -2011,8 +2102,7 @@
    {
     "type": "list",
     "items": [
-     "処理時間から秘密を推測される",
-     "→ 時間に差が出ないようにする"
+     "タイミング攻撃の対策は、秘密情報の違いで処理時間に差が出ないように、演算に処理を加えること。"
     ]
    },
    {
@@ -2022,8 +2112,19 @@
      {
       "type": "list",
       "items": [
-       "秘密情報で処理時間が変わると推測される",
-       "処理を追加して時間をそろえる"
+       "サイドチャネル攻撃は、処理時間・消費電力・電磁波など、本来の出力以外の情報から秘密を推測する攻撃。",
+       {
+        "html": "タイミング攻撃は、処理時間の違いを手がかりにする。",
+        "children": [
+         "例：鍵のビットが1のときだけ計算が増えると、時間を測れば鍵が分かる。"
+        ]
+       },
+       {
+        "html": "秘密情報によらず、処理時間を一定にすれば、手がかりが無くなる。",
+        "children": [
+         "例：ビットが0のときもダミーの計算をする。"
+        ]
+       }
       ]
      }
     ]
@@ -2038,19 +2139,29 @@
        {
         "html": "イ",
         "children": [
-         "故障利用攻撃への対策"
+         {
+          "html": "故障を検出して秘密情報を消すのは、故障利用攻撃の対策。",
+          "children": [
+           "わざと誤動作させて、誤った出力から鍵を推測する攻撃。"
+          ]
+         }
         ]
        },
        {
         "html": "ウ",
         "children": [
-         "電力解析への対策"
+         {
+          "html": "電力消費量を均一にするのは、電力解析攻撃の対策。",
+          "children": [
+           "消費電力の変化から秘密を推測する攻撃。"
+          ]
+         }
         ]
        },
        {
         "html": "エ",
         "children": [
-         "改ざんへの対策"
+         "保護層で内部の書き換えを防ぐのは、内部の回路に直接触れる攻撃（プロービングなど）の対策。"
         ]
        }
       ]
@@ -2064,7 +2175,12 @@
      {
       "type": "list",
       "items": [
-       "タイミング攻撃→処理時間を一定に"
+       {
+        "html": "サイドチャネル攻撃と対策の組合せ。",
+        "children": [
+         "タイミング：処理時間を一定に、電力解析：消費電力を均一に、故障利用：故障を検出して消す。"
+        ]
+       }
       ]
      }
     ]
@@ -2105,7 +2221,7 @@
    "answer": "ウ"
   },
   "hint": {
-   "title": "ヒント（問題の要点・図・用語の解説）",
+   "title": "ヒント（問題の要点・用語の解説）",
    "blocks": [
     {
      "type": "section",
@@ -2116,16 +2232,6 @@
        "items": [
         "CRLとの違い：その場で1枚ずつ確認"
        ]
-      }
-     ]
-    },
-    {
-     "type": "section",
-     "title": "図",
-     "blocks": [
-      {
-       "type": "figure",
-       "html": "<svg viewBox=\"0 0 640 202\" width=\"100%\" role=\"img\" aria-label=\"① この証明書は有効？、② 有効／失効／不明\" style=\"max-width:640px;display:block\"><defs><marker id=\"hin112-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.6\"/></marker></defs><rect x=\"65\" y=\"10\" width=\"190\" height=\"40\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"160\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">利用者（OCSPクライアント）</text><line x1=\"160\" y1=\"50\" x2=\"160\" y2=\"192\" stroke=\"var(--bd)\" stroke-dasharray=\"4 4\"/><rect x=\"385\" y=\"10\" width=\"190\" height=\"40\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"480\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">OCSPレスポンダ</text><line x1=\"480\" y1=\"50\" x2=\"480\" y2=\"192\" stroke=\"var(--bd)\" stroke-dasharray=\"4 4\"/><text x=\"320\" y=\"84\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\">① この証明書は有効？</text><line x1=\"162\" y1=\"96\" x2=\"476\" y2=\"96\" stroke=\"var(--blue)\" stroke-width=\"2.2\" marker-end=\"url(#hin112-a)\"/><text x=\"320\" y=\"140\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\">② 有効／失効／不明</text><line x1=\"478\" y1=\"152\" x2=\"164\" y2=\"152\" stroke=\"var(--blue)\" stroke-width=\"2.2\" marker-end=\"url(#hin112-a)\"/></svg>"
       }
      ]
     },
@@ -2207,8 +2313,7 @@
    {
     "type": "list",
     "items": [
-     "証明書が失効していないかを",
-     "その場で問い合わせる"
+     "OCSPを使う目的は、デジタル証明書の失効情報を問い合わせること。"
     ]
    },
    {
@@ -2218,12 +2323,14 @@
      {
       "type": "list",
       "items": [
+       "OCSP（<b>O</b>nline <b>C</b>ertificate <b>S</b>tatus <b>P</b>rotocol）は、証明書が失効しているかをその場で問い合わせるプロトコル。",
        {
-        "html": "証明書の失効状態をリアルタイムに確認",
+        "html": "クライアントは、確かめたい証明書のシリアル番号を、OCSPレスポンダに送る。",
         "children": [
-         "CRL全体をダウンロードしなくてよい"
+         "レスポンダは、有効・失効・不明のどれかを、署名を付けて返す。"
         ]
-       }
+       },
+       "CRL（失効した証明書の一覧）を丸ごと取り寄せなくてよい。"
       ]
      }
     ]
@@ -2238,19 +2345,24 @@
        {
         "html": "ア",
         "children": [
-         "秘密鍵の再発行は扱わない"
+         "秘密鍵の再発行の進み具合を問い合わせる機能は、OCSPに無い。"
         ]
        },
        {
         "html": "イ",
         "children": [
-         "鍵交換の失敗確認ではない"
+         {
+          "html": "OCSPは、鍵情報を交換するプロトコルではない。",
+          "children": [
+           "証明書の失効状態を問い合わせるだけ。"
+          ]
+         }
         ]
        },
        {
         "html": "エ",
         "children": [
-         "更新処理の進捗は扱わない"
+         "証明書の更新の進み具合を確かめる機能は、OCSPに無い。"
         ]
        }
       ]
@@ -2264,8 +2376,13 @@
      {
       "type": "list",
       "items": [
-       "OCSP＝失効をその場で問合せ",
-       "CRL＝失効の一覧"
+       {
+        "html": "失効の確かめ方。",
+        "children": [
+         "CRL：失効した証明書の一覧を取り寄せる。",
+         "OCSP：1枚ずつ、その場で問い合わせる。"
+        ]
+       }
       ]
      }
     ]
@@ -2306,7 +2423,7 @@
    "answer": "ウ"
   },
   "hint": {
-   "title": "ヒント（問題の要点・図・用語の解説）",
+   "title": "ヒント（問題の要点・用語の解説）",
    "blocks": [
     {
      "type": "section",
@@ -2317,16 +2434,6 @@
        "items": [
         "3つのリストの定義の入れ替えに注意"
        ]
-      }
-     ]
-    },
-    {
-     "type": "section",
-     "title": "図",
-     "blocks": [
-      {
-       "type": "figure",
-       "html": "<div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:14px;min-width:100%\"><thead><tr><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\">リスト</th><th style=\"border:1px solid var(--bd);padding:6px 8px;background:var(--soft);text-align:left\">中身</th></tr></thead><tbody><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">電子政府推奨暗号リスト</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">利用を推奨</td></tr><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">推奨候補暗号リスト</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">今後推奨されうる</td></tr><tr><td style=\"border:1px solid var(--bd);padding:6px 8px;font-weight:600\">運用監視暗号リスト</td><td style=\"border:1px solid var(--bd);padding:6px 8px\">互換性維持のため利用を容認</td></tr></tbody></table></div>"
       }
      ]
     },
@@ -2406,7 +2513,7 @@
    {
     "type": "list",
     "items": [
-     "推奨候補暗号リスト＝将来の推奨候補"
+     "推奨候補暗号リストは、安全性と実装性能が確認され、今後、電子政府推奨暗号リストに載る可能性がある暗号技術のリスト。"
     ]
    },
    {
@@ -2416,8 +2523,16 @@
      {
       "type": "list",
       "items": [
-       "安全性・実装性能が確認済み",
-       "今後推奨リストに載る可能性がある"
+       "CRYPTREC（<b>Crypt</b>ography <b>R</b>esearch and <b>E</b>valuation <b>C</b>ommittees）暗号リストは、電子政府で使う暗号を選ぶための一覧。",
+       {
+        "html": "3つのリストからなる。",
+        "children": [
+         "電子政府推奨暗号リスト：利用を推奨する。",
+         "推奨候補暗号リスト：推奨リストに載る可能性がある。",
+         "運用監視暗号リスト：互換性を保つためだけに使い続けてよい。"
+        ]
+       },
+       "推奨候補暗号リストは、安全性と実装性能は確認されたが、利用実績がまだ十分でないもの。"
       ]
      }
     ]
@@ -2432,20 +2547,34 @@
        {
         "html": "ア",
         "children": [
-         "運用監視＝互換性維持のための継続利用"
+         {
+          "html": "運用監視暗号リストは、利用を推奨するリストではない。",
+          "children": [
+           "危殆化（安全性の低下）のリスクが高まり、互換性のためだけに使い続けを認める。"
+          ]
+         }
         ]
        },
        {
         "html": "イ",
         "children": [
-         "CRLは証明書の失効リスト",
-         "CRYPTRECのリストではない"
+         {
+          "html": "証明書失効リスト（CRL）は、認証局が失効させた証明書の一覧。",
+          "children": [
+           "CRYPTREC暗号リストの一部ではない。"
+          ]
+         }
         ]
        },
        {
         "html": "エ",
         "children": [
-         "これは運用監視暗号リストの説明"
+         {
+          "html": "互換性の維持に限って使い続けを認めるのは、運用監視暗号リスト。",
+          "children": [
+           "電子政府推奨暗号リストは、利用を推奨するリスト。"
+          ]
+         }
         ]
        }
       ]
@@ -2459,7 +2588,12 @@
      {
       "type": "list",
       "items": [
-       "推奨／推奨候補／運用監視の3つ"
+       {
+        "html": "CRYPTREC暗号リストの3つ。",
+        "children": [
+         "電子政府推奨：推奨、推奨候補：将来の推奨、運用監視：互換性のためだけ。"
+        ]
+       }
       ]
      }
     ]
@@ -2500,7 +2634,7 @@
    "answer": "ア"
   },
   "hint": {
-   "title": "ヒント（問題の要点・図・用語の解説）",
+   "title": "ヒント（問題の要点・用語の解説）",
    "blocks": [
     {
      "type": "section",
@@ -2511,16 +2645,6 @@
        "items": [
         "DNSSECは署名で、暗号化はしない"
        ]
-      }
-     ]
-    },
-    {
-     "type": "section",
-     "title": "図",
-     "blocks": [
-      {
-       "type": "figure",
-       "html": "<svg viewBox=\"0 0 640 258\" width=\"100%\" role=\"img\" aria-label=\"① 問合せ、② 応答＋デジタル署名、③ 公開鍵で署名を検証\" style=\"max-width:640px;display:block\"><defs><marker id=\"hin1313-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.6\"/></marker></defs><rect x=\"65\" y=\"10\" width=\"190\" height=\"40\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"160\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">キャッシュDNSサーバ</text><line x1=\"160\" y1=\"50\" x2=\"160\" y2=\"248\" stroke=\"var(--bd)\" stroke-dasharray=\"4 4\"/><rect x=\"385\" y=\"10\" width=\"190\" height=\"40\" rx=\"6\" fill=\"var(--soft)\" stroke=\"var(--bd)\"/><text x=\"480\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\">権威DNSサーバ</text><line x1=\"480\" y1=\"50\" x2=\"480\" y2=\"248\" stroke=\"var(--bd)\" stroke-dasharray=\"4 4\"/><text x=\"320\" y=\"84\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\">① 問合せ</text><line x1=\"162\" y1=\"96\" x2=\"476\" y2=\"96\" stroke=\"var(--blue)\" stroke-width=\"2.2\" marker-end=\"url(#hin1313-a)\"/><text x=\"320\" y=\"140\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\">② 応答＋デジタル署名</text><line x1=\"478\" y1=\"152\" x2=\"164\" y2=\"152\" stroke=\"var(--blue)\" stroke-width=\"2.2\" marker-end=\"url(#hin1313-a)\"/><text x=\"160\" y=\"202\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--blue)\">③ 公開鍵で署名を検証</text></svg>"
       }
      ]
     },
@@ -2617,7 +2741,7 @@
    {
     "type": "list",
     "items": [
-     "リソースレコードの出どころと改ざんの有無を検証"
+     "DNSSECで実現できるのは、キャッシュサーバが受け取った応答が、権威DNSサーバのものであり、改ざんされていないことの検証。"
     ]
    },
    {
@@ -2627,13 +2751,15 @@
      {
       "type": "list",
       "items": [
+       "DNSSEC（DNS Security Extensions）は、DNSの応答にデジタル署名を付ける仕組み。",
+       "権威DNSサーバは、リソースレコードに秘密鍵で署名を付けておく。",
        {
-        "html": "権威DNSサーバがリソースレコードに署名",
+        "html": "DNSキャッシュサーバは、受け取った応答の署名を公開鍵で検証する。",
         "children": [
-         "キャッシュDNSサーバが公開鍵で検証"
+         "本物の権威DNSサーバのデータで、改ざんされていないと確かめられる。",
+         "偽の応答を覚えさせる攻撃（キャッシュポイズニング）を防げる。"
         ]
-       },
-       "正しい出どころで改ざんなしと確認できる"
+       }
       ]
      }
     ]
@@ -2648,21 +2774,29 @@
        {
         "html": "イ",
         "children": [
-         "DNSSECは暗号化しない"
+         {
+          "html": "DNSSECは、通信を暗号化しない。",
+          "children": [
+           "盗聴による漏えいは防げない。"
+          ]
+         }
         ]
        },
        {
         "html": "ウ",
         "children": [
-         "IDNホモグラフ攻撃",
-         "名前自体は正しく解決される"
+         {
+          "html": "似た文字を使ったドメイン名（ホモグラフ攻撃）は、DNSSECでは防げない。",
+          "children": [
+           "偽のドメインでも、そのドメインの正しい署名は付けられる。"
+          ]
+         }
         ]
        },
        {
         "html": "エ",
         "children": [
-         "タイポスクワッティング",
-         "DNSSECでは検知できない"
+         "URLの入力ミスを狙う偽サイト（タイポスクワッティング）は、DNSSECでは検知できない。"
         ]
        }
       ]
@@ -2676,8 +2810,12 @@
      {
       "type": "list",
       "items": [
-       "DNSSEC＝署名で改ざん検知",
-       "暗号化はしない"
+       {
+        "html": "DNSSEC＝署名で、応答の作成元と完全性を確かめる。",
+        "children": [
+         "暗号化はしない、偽のドメイン名そのものは防げない。"
+        ]
+       }
       ]
      }
     ]
