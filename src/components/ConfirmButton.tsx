@@ -50,7 +50,7 @@ export default function ConfirmButton({ className, children, onConfirm, disabled
     >
       <span className="cfq">消しますか？</span>
       <button
-        className="cfyes"
+        className="cfyes danger"
         onClick={(e) => {
           stop(e);
           setAsking(false);

@@ -1,6 +1,7 @@
 // キー操作：キーを押すと、そのキーが data-key に書かれた「今見えていて押せる」要素を押す
 //   例：<button data-key="ArrowLeft">前</button>
 //   ← を押すのと「前」を押すのは同じ動きになる。同じキーの要素が複数見えていれば最初の1つだけ
+//   details の見出しをキーで開いたときは、その見出しを一番上までスクロールする（閉じたとき・マウスで押したときは動かさない）
 //   キー操作はオフにできる（設定はブラウザに保存）。オフのときはキーが効かず、ボタンの中のキーの表示も消す
 import { plainKey } from './dom';
 import { load } from './storage';
@@ -27,5 +28,9 @@ export function installKeys(): void {
     if (!el) return;
     e.preventDefault();
     el.click();
+    // 見出し（解説・ヒントなど）をキーで開いたら、その見出しを一番上までスクロールする（画面の外で開いても分かるように）
+    const box = el.tagName === 'SUMMARY' ? el.parentElement : null;
+    if (box instanceof HTMLDetailsElement)
+      requestAnimationFrame(() => box.open && el.scrollIntoView({ block: 'start', behavior: 'smooth' }));
   });
 }

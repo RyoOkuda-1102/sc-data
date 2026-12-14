@@ -17,12 +17,15 @@ interface Props {
   mark: (p: Problem) => Mark;
   progress?: (set: QuestionSet, problems: Problem[]) => ReactNode; // まとまりの見出しの右に出すもの
   review?: { label: string; problems: Problem[]; onReset: () => void };
+  open?: Record<string, 0 | 1>; // まとまりの開閉を固定する（使い方の図用。渡したときは開閉を覚えない）
 }
 
-const REVIEW_KEY = '__review'; // 間違えた問題のまとまりの開閉を覚えるキー
+export const REVIEW_KEY = '__review'; // 間違えた問題のまとまりの開閉を覚えるキー
 
-export default function Toc({ section, mark, progress, review }: Props) {
-  const [open, setOpen] = useStored<Record<string, 0 | 1>>(`${section.id}:toc`, {});
+export default function Toc({ section, mark, progress, review, open: fixedOpen }: Props) {
+  const [stored, setStored] = useStored<Record<string, 0 | 1>>(`${section.id}:toc`, {});
+  const open = fixedOpen ?? stored;
+  const setOpen = (v: Record<string, 0 | 1>) => !fixedOpen && setStored(v);
   const groups = groupBySet(section.id);
   if (!groups.length) return <p className="sub">まだ解説なし</p>;
   const label = (p: Problem) => fill(SETS[p.set].listLabel ?? section.listLabel, { no: p.no, title: p.title });

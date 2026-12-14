@@ -1,9 +1,8 @@
 // 画面全体：上のタブ（notebook.json の sections の順）と、URL の # に応じた画面の切り替え
-//   タブは左から 1〜9 キーでも押せる。タブの並びの右端に、使い方と、キー操作のオン・オフ（キーボードのある画面だけ）
 //   画面が変わったときの先頭へのスクロールは lib/route.ts、キー操作は lib/keys.ts で行う
 import { useRef } from 'react';
 import Help from './components/Help';
-import Kbd from './components/Kbd';
+import Tabs from './components/Tabs';
 import { trackTabHeight } from './lib/dom';
 import { applyKeysSetting, KEYS_SETTING } from './lib/keys';
 import { SECTIONS } from './lib/notebook';
@@ -26,30 +25,14 @@ export default function App() {
 
   return (
     <>
-      <nav className="tabs" ref={trackTabHeight}>
-        {SECTIONS.map((s, i) => (
-          <button
-            key={s.id}
-            id={'tab-' + s.id}
-            data-key={i < 9 ? String(i + 1) : undefined}
-            aria-current={section === s.id}
-            onClick={() => go(section === s.id ? s.id : (last.current[s.id] ?? s.id))}
-          >
-            {s.label}
-            {i < 9 && <Kbd k={String(i + 1)} />}
-          </button>
-        ))}
-        <span className="tabtools">
-          <button className="helpbtn" aria-label="使い方" onClick={() => helpRef.current?.showModal()}>
-            <span className="long">使い方</span>
-            <span className="short">?</span>
-          </button>
-          <button className="keysw" aria-pressed={keysOn} onClick={toggleKeys}>
-            キー操作 {keysOn ? 'ON' : 'OFF'}
-          </button>
-        </span>
-      </nav>
-      <Help dialogRef={helpRef} />
+      <Tabs
+        current={section}
+        onPick={(id) => go(section === id ? id : (last.current[id] ?? id))}
+        keysOn={keysOn}
+        onToggleKeys={toggleKeys}
+        onHelp={() => helpRef.current?.showModal()}
+        navRef={trackTabHeight}
+      />
       <main>
         {SECTIONS.map((s) =>
           s.kind === 'cards' ? (
@@ -59,6 +42,7 @@ export default function App() {
           ),
         )}
       </main>
+      <Help dialogRef={helpRef} />
     </>
   );
 }

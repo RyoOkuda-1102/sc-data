@@ -9,7 +9,7 @@ export default function ScoreBar({ correct, answered, onReset }: { correct: numb
         <span className="ascoreT">
           トータル正解率 {rate(correct, answered)}（{correct}／{answered}）
         </span>
-        <ConfirmButton className="areset" onConfirm={onReset}>
+        <ConfirmButton className="areset danger" onConfirm={onReset}>
           全てリセット
         </ConfirmButton>
       </span>

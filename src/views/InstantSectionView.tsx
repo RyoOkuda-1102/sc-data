@@ -4,7 +4,7 @@ import ScoreBar from '../components/ScoreBar';
 import Toc, { ResetButton, type Mark } from '../components/Toc';
 import InstantProblem from '../layouts/InstantProblem';
 import { neighbors, PROBLEM_BY_ID } from '../lib/notebook';
-import { isCorrect, rate, useInstantRecords } from '../lib/records';
+import { isCorrect, rate, useInstantRecords, type InstantRecords } from '../lib/records';
 import { reviewHash } from '../lib/route';
 import type { Problem, ProblemSection, QuestionSet } from '../lib/types';
 
@@ -22,30 +22,7 @@ export default function InstantSectionView({ section, active, problem: p, review
     // 一覧を見たときに、「不正解」から解き直して正解した問題を並びから外す
     //   （描く途中で記録を直す形。直したあと React がすぐ描き直す。外すものが無ければ何もしない）
     if (active) rec.removeSolved();
-    const total = rec.score(Object.keys(rec.answers));
-    const mark = (x: Problem): Mark =>
-      !(x.id in rec.answers) ? null : isCorrect(x.id, rec.answers[x.id]) ? { text: '✓', cls: 'ok' } : { text: '✗', cls: 'ng' };
-    // まとまりの見出しの右：正解率とリセット
-    const progress = (_set: QuestionSet, problems: Problem[]) => {
-      const s = rec.score(problems.map((x) => x.id));
-      return (
-        <span className="prog">
-          正解率 {rate(s.correct, s.answered)}（{s.correct}／{s.answered}）
-          <ResetButton onReset={() => rec.clear(problems.map((x) => x.id))} />
-        </span>
-      );
-    };
-    return (
-      <>
-        <ScoreBar correct={total.correct} answered={total.answered} onReset={rec.resetAll} />
-        <Toc
-          section={section}
-          mark={mark}
-          progress={progress}
-          review={section.review ? { label: section.review, problems: rec.wrong.map((id) => PROBLEM_BY_ID[id]), onReset: rec.clearWrong } : undefined}
-        />
-      </>
-    );
+    return <InstantList section={section} rec={rec} />;
   }
 
   // 間違えた問題の並びから開いたときは、前後もその並びで移る
@@ -68,5 +45,37 @@ export default function InstantSectionView({ section, active, problem: p, review
       onRetry={() => !review && rec.clear([p.id])}
       onExplanationToggle={(open) => !review && rec.toggleExplanation(p.id, open)}
     />
+  );
+}
+
+/**
+ * 一覧：全体の正解率と、まとまりごとの問題（印・正解率・リセット）
+ *   open を渡すと、まとまりの開閉をその値で固定する（使い方の図用）
+ */
+export function InstantList({ section, rec, open }: { section: ProblemSection; rec: InstantRecords; open?: Record<string, 0 | 1> }) {
+  const total = rec.score(Object.keys(rec.answers));
+  const mark = (x: Problem): Mark =>
+    !(x.id in rec.answers) ? null : isCorrect(x.id, rec.answers[x.id]) ? { text: '✓', cls: 'ok' } : { text: '✗', cls: 'ng' };
+  // まとまりの見出しの右：正解率とリセット
+  const progress = (_set: QuestionSet, problems: Problem[]) => {
+    const s = rec.score(problems.map((x) => x.id));
+    return (
+      <span className="prog">
+        正解率 {rate(s.correct, s.answered)}（{s.correct}／{s.answered}）
+        <ResetButton onReset={() => rec.clear(problems.map((x) => x.id))} />
+      </span>
+    );
+  };
+  return (
+    <>
+      <ScoreBar correct={total.correct} answered={total.answered} onReset={rec.resetAll} />
+      <Toc
+        section={section}
+        mark={mark}
+        progress={progress}
+        open={open}
+        review={section.review ? { label: section.review, problems: rec.wrong.map((id) => PROBLEM_BY_ID[id]), onReset: rec.clearWrong } : undefined}
+      />
+    </>
   );
 }

@@ -22,12 +22,36 @@ export function rate(correct: number, answered: number): string {
   return answered ? ((correct / answered) * 100).toFixed(1) + '%' : '-';
 }
 
-/** すぐ正誤が出る区分の記録と、その変え方 */
+/** すぐ正誤が出る区分の記録（保存してあるもの） */
+export interface InstantState {
+  answers: Record<string, string>;
+  wrong: string[];
+  closed: Record<string, 1>;
+  solved: string[];
+}
+
+type Setters = { [K in keyof InstantState as `set${Capitalize<K>}`]: (v: InstantState[K]) => void };
+
+/** すぐ正誤が出る区分の記録と、その変え方（ブラウザに保存する） */
 export function useInstantRecords(section: string) {
   const [answers, setAnswers] = useStored<Record<string, string>>(`${section}:answers`, {});
-  const [wrongAll, setWrong] = useStored<string[]>(`${section}:wrong`, []);
+  const [wrong, setWrong] = useStored<string[]>(`${section}:wrong`, []);
   const [closed, setClosed] = useStored<Record<string, 1>>(`${section}:closed`, {});
   const [solved, setSolved] = useStored<string[]>(`${section}:solved`, []);
+  return instantRecords({ answers, wrong, closed, solved }, { setAnswers, setWrong, setClosed, setSolved });
+}
+
+/** 見本の記録（使い方の図用）。変えても何も起きない */
+export function sampleInstantRecords(answers: Record<string, string>, wrong: string[]) {
+  const ignore = () => {};
+  return instantRecords({ answers, wrong, closed: {}, solved: [] }, { setAnswers: ignore, setWrong: ignore, setClosed: ignore, setSolved: ignore });
+}
+
+export type InstantRecords = ReturnType<typeof instantRecords>;
+
+/** 記録の決まり（保存のしかたとは切り離してある） */
+function instantRecords(state: InstantState, { setAnswers, setWrong, setClosed, setSolved }: Setters) {
+  const { answers, wrong: wrongAll, closed, solved } = state;
 
   // 答えを消す（もう一度解く・リセット）。解説を閉じたことも忘れる。間違えた問題の並びは変えない
   const clear = (ids: string[]) => {

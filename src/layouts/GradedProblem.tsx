@@ -16,14 +16,16 @@ import type { GradedProblem as G, Problem, ProblemSection } from '../lib/types';
 interface Props {
   p: Extract<Problem, { layout: 'graded' }>;
   section: ProblemSection;
+  // 見本の答えと採点（使い方の図用）。渡したときは保存してある記録を読まず、採点した状態で開く
+  sample?: { answers: Record<string, string>; checked: Record<string, boolean> };
 }
 
-export default function GradedProblem({ p, section }: Props) {
+export default function GradedProblem({ p, section, sample }: Props) {
   const ANSWERS = `${section.id}:answers`; // 解答欄に書いた内容（問題ごと）
   const inputs = p.questions.flatMap((g) => g.inputs);
   const total = inputs.reduce((s, it) => s + it.points, 0);
-  const [saved] = useState(() => loadGraded(section.id)[p.id]); // 採点の結果（あれば採点後の画面で開く）
-  const [ans, setAns] = useState<Record<string, string>>(() => load<Record<string, Record<string, string>>>(ANSWERS, {})[p.id] ?? {});
+  const [saved] = useState(() => (sample ? { checked: sample.checked } : loadGraded(section.id)[p.id])); // 採点の結果（あれば採点後の画面で開く）
+  const [ans, setAns] = useState<Record<string, string>>(() => sample?.answers ?? load<Record<string, Record<string, string>>>(ANSWERS, {})[p.id] ?? {});
   const [graded, setGraded] = useState(!!saved);
   const [checked, setChecked] = useState<Record<string, boolean>>(saved?.checked ?? {}); // 「要点を満たした」のチェック
   const [open, setOpen] = useState(false); // 狭い画面で解答欄を開いているか
@@ -128,10 +130,10 @@ export default function GradedProblem({ p, section }: Props) {
           {p.explanation ? (
             <>
               <div className="btabs" hidden={!graded}>
-                <button className={'btab' + (tab === 'q' ? ' on' : '')} onClick={() => showTab('q')}>
+                <button className={'btab' + (tab === 'q' ? ' on' : '')} aria-pressed={tab === 'q'} onClick={() => showTab('q')}>
                   問題文
                 </button>
-                <button className={'btab' + (tab === 'e' ? ' on' : '')} onClick={() => showTab('e')}>
+                <button className={'btab' + (tab === 'e' ? ' on' : '')} aria-pressed={tab === 'e'} onClick={() => showTab('e')}>
                   解説
                 </button>
               </div>

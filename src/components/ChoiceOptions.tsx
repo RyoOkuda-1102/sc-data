@@ -21,7 +21,8 @@ interface Props {
 const keyOf = (label: string) => NOTEBOOK.choiceKeys?.[label];
 
 export default function ChoiceOptions({ choice, mark, struck, done, onChoose, onStrike }: Props) {
-  const cls = (label: string) => [mark(label), struck[label] ? 'struck' : ''].filter(Boolean).join(' ');
+  // 見た目の名前（style.css の「選択肢」）：形の名前 ＋ 正誤（ok／ng）＋ 取消線（struck）
+  const cls = (base: string, label: string) => [base, mark(label), struck[label] ? 'struck' : ''].filter(Boolean).join(' ');
   // 答える場所（左端の名前）。答えたあとは、押せる形（カーソル・Tab・キー）にしない
   const answerProps = (label: string) => (done ? { 'aria-disabled': true } : { 'data-key': keyOf(label), ...asButton(() => onChoose(label)) });
 
@@ -37,7 +38,7 @@ export default function ChoiceOptions({ choice, mark, struck, done, onChoose, on
               ))}
             </tr>
             {choice.options.map((r) => (
-              <tr key={r.label} data-c={r.label} className={cls(r.label)}>
+              <tr key={r.label} data-c={r.label} className={cls('', r.label)}>
                 <td className="canswer" {...answerProps(r.label)}>
                   <span className="clabel">
                     {r.label}
@@ -58,7 +59,7 @@ export default function ChoiceOptions({ choice, mark, struck, done, onChoose, on
     return (
       <ol className="pc">
         {choice.options.map((x) => (
-          <li key={x.label} data-c={x.label} className={mark(x.label)} style={styleOf(x.style)} {...answerProps(x.label)} {...html(x.html)} />
+          <li key={x.label} data-c={x.label} className={cls('craw', x.label)} style={styleOf(x.style)} {...answerProps(x.label)} {...html(x.html)} />
         ))}
       </ol>
     );
@@ -66,7 +67,7 @@ export default function ChoiceOptions({ choice, mark, struck, done, onChoose, on
   return (
     <ol className="pc">
       {choice.options.map((x) => (
-        <li key={x.label} data-c={x.label} className={cls(x.label)}>
+        <li key={x.label} data-c={x.label} className={cls('copt', x.label)}>
           <span className="clabel canswer" {...answerProps(x.label)}>
             <span className="cb">{x.label}</span>
             <KeyOf label={x.label} />

@@ -3,6 +3,7 @@
    PICTURE: 各問のシーケンス図、カードの表裏
    COLOUR and TYPE: 白地に墨、攻撃＝朱、応答＝藍。ヒラギノ系
    LAYOUT: 上部タブで解説／カード、1カラム */
+/* ===== 土台：色・文字・ボタン ===== */
 :root {
   color-scheme: light dark;
   --bg: light-dark(#ffffff,#14161b);
@@ -14,9 +15,9 @@
   --ac: light-dark(#534AB7,#AFA9EC);
   --soft: light-dark(#f5f6f9,#1c1f26);
   --card: light-dark(#f6f5fb,#22232b);
-  --ok: light-dark(#fdeced,#3a1c20);
   --qbg: light-dark(#EEEDFE,#221d4d);
   --qbd: light-dark(#CECBF6,#3C3489);
+  --qsoft: color-mix(in srgb, var(--qbg) 50%, var(--bg)); /* A の問題文と選択肢の枠の背景（--qbg より薄い） */
   --grn: light-dark(#1f7a3a,#6fd08c);
   --okbg: light-dark(#e8f5ec,#16301f);
   --ngbg: light-dark(#fdeced,#3a1c20);
@@ -54,16 +55,39 @@ main {
   display: none!important;
 }
 
+/* ボタン：背景は地の色、枠と文字は同じ色（枠は文字の色を使う）。色を変えるときは color だけを変える
+   ボタンは紫、消す操作だけ赤系（danger）。選ぶ欄（select）は本文の色。押せないときは全体を薄くする */
 button, select {
   font: inherit;
   font-size: 15px;
   min-height: 40px;
   padding: 6px 12px;
-  border: 1px solid var(--bd);
+  border: 1px solid currentColor;
   border-radius: 8px;
   background: var(--bg);
   color: var(--ink);
   cursor: pointer;
+}
+
+button:disabled {
+  opacity: .35;
+  cursor: default;
+}
+
+/* ボタンの色：名前を付けるだけで決まる（画面ごとに色を書かない）。名前なし：紫／danger：消す操作 */
+button {
+  color: var(--ac);
+}
+
+button.danger {
+  color: var(--danger);
+}
+
+/* ホバーで、背景をボタンの色（紫・赤）でうっすら色づける。押せないボタン・キー操作のスイッチは除く */
+@media (hover:hover) {
+  button:not(:disabled, [aria-disabled=true], .keysw):hover {
+    background: color-mix(in srgb, currentColor 12%, var(--bg));
+  }
 }
 
 button:focus-visible, select:focus-visible, li:focus-visible, tr:focus-visible, [role=button]:focus-visible {
@@ -94,6 +118,7 @@ code {
   }
 }
 
+/* ===== 上のタブ（App.tsx） ===== */
 .tabs {
   position: sticky;
   top: 0;
@@ -106,15 +131,17 @@ code {
   padding: 8px;
 }
 
-.tabs button {
+/* タブ（区分の切り替え）：ボタンではなくタブの見た目。選んでいるタブだけ紫と下線 */
+.tabs>button {
   border: 0;
   border-radius: 0;
   border-bottom: 3px solid transparent;
   background: none;
+  color: var(--ink);
   min-width: 120px;
 }
 
-.tabs button[aria-current=true] {
+.tabs>button[aria-current=true] {
   border-bottom-color: var(--ac);
   color: var(--ac);
   font-weight: 600;
@@ -123,7 +150,7 @@ code {
 /* 狭い画面：タブの幅を名前の長さに合わせて分け合う（同じ幅にすると長い名前がはみ出す）。
    それでも入らなければ文字を少し小さくし、最後は「…」で切る */
 @media (max-width:520px) {
-  .tabs button {
+  .tabs>button {
     min-width: 0;
     flex: 1 1 auto;
     padding: 6px 4px;
@@ -133,17 +160,138 @@ code {
   }
 }
 @media (max-width:360px) {
-  .tabs button {
+  .tabs>button {
     font-size: 14px;
   }
 }
 
-.toc h2 {
-  font-size: 15px;
-  color: var(--ac);
-  margin: 18px 0 4px;
+/* タブの並びの右端：使い方と、キー操作のオン・オフ */
+.tabs .tabtools {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  gap: 6px;
 }
 
+.tabs .tabtools button {
+  min-width: 0;
+  padding: 2px 10px;
+  font-size: 12px;
+}
+
+.tabs .helpbtn .short {
+  display: none;
+}
+
+/* キー操作のスイッチ：ボタンではなく切り替えの部品なので、枠は付けず、スイッチの中を塗って オン（紫・つまみが右）／オフ（灰色・つまみが左）を示す */
+.tabs .keysw {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  background: none;
+}
+
+.keysw .sw {
+  position: relative;
+  width: 36px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--bd);
+  transition: background .15s;
+}
+
+.keysw .sw::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0,0,0,.3);
+  transition: transform .15s;
+}
+
+.keysw[aria-checked=true] .sw {
+  background: var(--ac);
+}
+
+.keysw[aria-checked=true] .sw::after {
+  transform: translateX(16px);
+}
+
+/* キー操作のオン・オフは、キーボードのある、ある程度広い画面だけに出す */
+@media (hover:none), (pointer:coarse), (max-width:900px) {
+  .tabs .keysw {
+    display: none;
+  }
+}
+
+/* 狭い画面：使い方は「?」の丸いボタンにして、タブの並びの最後に置く */
+@media (max-width:900px) {
+  .tabs .tabtools {
+    position: static;
+    transform: none;
+    flex: none;
+    align-items: center;
+  }
+  .tabs .tabtools .helpbtn {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    flex: none;
+  }
+  .tabs .helpbtn .long {
+    display: none;
+  }
+  .tabs .helpbtn .short {
+    display: inline;
+  }
+}
+
+/* ===== キーの表示（components/Kbd.tsx・lib/keys.ts） ===== */
+/* ボタンに対応するキーの表示（例：次［→］）。キーボードが無い画面（スマホ・タブレット）では出さない */
+.kbd {
+  display: inline-block;
+  margin-left: 6px;
+  margin-block: -4px; /* 行の高さに数えない：出し入れしても、ブラウザの拡大率によらずボタンや行の高さが変わらない */
+  padding: 0 6px;
+  min-width: 1.6em;
+  border: 1px solid var(--bd);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  font: 600 15px/1.4 ui-monospace, Menlo, Consolas, monospace;
+  color: var(--mu);
+  text-align: center;
+}
+
+.khint {
+  margin: 6px 0 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--mu);
+}
+
+@media (hover:none), (pointer:coarse) {
+  .kbd, .khint {
+    display: none;
+  }
+}
+
+html[data-keys-off] .kbd {
+  display: none;
+}
+
+/* 単語帳の「カードを裏返す［Space］」は、オフでも場所を残す（下のボタンが上下に動かない） */
+html[data-keys-off] .khint {
+  visibility: hidden;
+}
+
+/* ===== 問題の一覧（components/Toc.tsx・ScoreBar.tsx） ===== */
 .toc details {
   border-bottom: 1px solid var(--bd);
 }
@@ -195,8 +343,6 @@ code {
   margin-left: 8px;
   padding: 2px 8px;
   font-size: 12px;
-  border-color: var(--ac);
-  color: var(--ac);
 }
 
 /* 間違えた問題のまとまり */
@@ -223,11 +369,6 @@ code {
 
 .toc .rvset ul {
   margin-top: 0;
-}
-
-/* 「もう一度解く」：前後のボタンの左に、少し間を空けて置く。選ぶまでは押せない */
-.qnav .retry, .bnav .retry {
-  margin-right: 12px;
 }
 
 .toc .mark.ok {
@@ -257,13 +398,7 @@ code {
   gap: 8px;
 }
 
-.ex h1 {
-  font-size: clamp(22px,4vw,32px);
-  line-height: 1.2;
-  margin: 4px 0 8px;
-  text-wrap: balance;
-}
-
+/* ===== すぐ正誤が出る問題（layouts/InstantProblem.tsx） ===== */
 .ex h2 {
   font-size: 19px;
   margin: 36px 0 8px;
@@ -291,20 +426,9 @@ code {
   font-size: 14px;
 }
 
-.ans {
-  background: var(--ok);
-  border-left: 4px solid var(--red);
-  padding: 14px 18px;
-  margin: 16px 0;
-}
-
-.ans b {
-  color: var(--red);
-  font-size: 20px;
-}
-
-.q, .pframe {
-  background: var(--qbg);
+/* 問題文の枠 */
+.q {
+  background: var(--qsoft);
   border: 1px solid var(--qbd);
   border-left: 5px solid var(--ac);
   border-radius: 8px;
@@ -312,25 +436,9 @@ code {
   font-size: 16px;
 }
 
-/* 選択肢の枠：背景は付けず、線は紫を背景に寄せて控えめにする */
-.pframe {
-  background: none;
-  border-color: color-mix(in srgb, var(--qbd) 50%, var(--bg));
-  border-left-color: color-mix(in srgb, var(--ac) 40%, var(--bg));
-}
-
-.q ol {
-  list-style: none;
-  padding: 0;
-  margin: 8px 0 0;
-}
-
-.q li {
-  padding: 2px 0;
-}
-
-.qc {
-  display: none!important;
+/* 「もう一度解く」：前後のボタンの左に、少し間を空けて置く。選ぶまでは押せない */
+.qnav .retry, .bnav .retry {
+  margin-right: 12px;
 }
 
 .exbar {
@@ -369,137 +477,6 @@ html {
   margin: 0 auto;
 }
 
-.q ol li[data-c], .q tr[data-c], .pq ol li[data-c], .pq tr[data-c] {
-  cursor: pointer;
-}
-
-.pq ol {
-  list-style: none;
-  padding: 0;
-  margin: 6px 0;
-}
-
-.q ol li[data-c], .pq ol li[data-c] {
-  padding: 8px 12px;
-  border: 1px solid var(--bd);
-  border-radius: 8px;
-  margin: 6px 0;
-  background: var(--bg);
-}
-
-.q ol li[data-c]:hover, .q tr[data-c]:hover, .pq [data-c]:hover {
-  border-color: var(--ac);
-}
-
-.q .ok, .pq .ok {
-  border-color: var(--grn)!important;
-  background: var(--okbg)!important;
-}
-
-.q .ng, .pq .ng {
-  border-color: var(--red)!important;
-  background: var(--ngbg)!important;
-}
-
-.q ol li[data-c], .pq ol li[data-c] {
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
-}
-
-li[data-c] .cb {
-  flex: none;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: var(--soft);
-  color: var(--ac);
-  border: 1px solid var(--bd);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 700;
-  font-size: 14px;
-  line-height: 1;
-  margin-top: 1px;
-}
-
-li[data-c]>.ct {
-  flex: 1;
-  min-width: 0;
-}
-
-li.ok .cb {
-  background: var(--grn);
-  color: #fff;
-  border-color: var(--grn);
-}
-
-li.ng .cb {
-  background: var(--red);
-  color: #fff;
-  border-color: var(--red);
-}
-
-.q tr.ok td, .q tr.ng td, .pq tr.ok td, .pq tr.ng td {
-  background: inherit;
-}
-
-.hint {
-  color: var(--mu);
-  font-size: 16px; /* ヒント・解説は読むところなので、問題文と同じ大きさ */
-  margin-top: 6px;
-}
-
-.ctab {
-  border-collapse: separate;
-  border-spacing: 0 6px;
-  width: 100%;
-  font-size: 14px;
-  margin-top: 2px;
-}
-
-.ctab th {
-  font-weight: 600;
-  font-size: 13px;
-  color: var(--mu);
-  text-align: left;
-  padding: 2px 8px;
-  vertical-align: bottom;
-}
-
-.ctab tr[data-c] td {
-  background: var(--bg);
-  border-top: 1px solid var(--bd);
-  border-bottom: 1px solid var(--bd);
-  padding: 8px;
-  word-break: keep-all;
-}
-
-.ctab tr[data-c] td:first-child {
-  border-left: 1px solid var(--bd);
-  border-radius: 8px 0 0 8px;
-}
-
-.ctab tr[data-c] td:last-child {
-  border-right: 1px solid var(--bd);
-  border-radius: 0 8px 8px 0;
-}
-
-.ctab tr[data-c]:hover td {
-  border-color: var(--ac);
-}
-
-.ctab tr.ok td {
-  background: var(--okbg)!important;
-  border-color: var(--grn)!important;
-}
-
-.ctab tr.ng td {
-  background: var(--ngbg)!important;
-  border-color: var(--red)!important;
-}
-
 .res {
   font-size: 20px;
   font-weight: 600;
@@ -528,13 +505,6 @@ details.explanation {
   margin-top: 8px;
 }
 
-.ptop {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-}
-
 .ascore {
   display: inline-flex;
   align-items: center;
@@ -550,8 +520,6 @@ details.explanation {
   min-height: 32px;
   padding: 2px 12px;
   font-size: 13px;
-  border-color: var(--danger);
-  color: var(--danger);
 }
 
 @media (max-width:600px) {
@@ -569,7 +537,10 @@ details.explanation {
   margin-left: .2em;
 }
 
+/* ヒント・解説：開け閉めできる囲み。読むところなので、問題文と同じ大きさ */
 details.hint {
+  color: var(--mu);
+  font-size: 16px;
   margin-top: 28px;
   border: 1px solid var(--bd);
   border-radius: 8px;
@@ -604,136 +575,316 @@ details.hint>h2:first-of-type {
   margin-top: 8px;
 }
 
-body:has(section.ex) main {
+/* 問題を開いているとき：画面の高さいっぱいに並べ、左右それぞれの中でスクロールする
+   指定は問題の画面の中（section.ex）か、タブの中（.v-instant）に閉じる。使い方の窓の中の図には反応させない */
+body:has(main section.ex) main {
   padding-top: 0;
   padding-bottom: 0;
 }
 
-body:has(section.ex) .v-instant {
+.v-instant:has(section.ex) {
   display: flex;
   flex-direction: column;
   height: calc(100dvh - var(--tabh,57px));
 }
 
-body:has(section.ex) .v-instant>.exbar {
+.v-instant:has(section.ex)>.exbar {
   flex: none;
   margin: 6px 0;
 }
 
-body:has(section.ex) section.ex {
+section.ex {
   flex: 1;
   min-height: 0;
   display: flex;
   flex-direction: column;
 }
 
-body:has(section.ex) section.ex>.src {
+section.ex>.src {
   font-size: 12px;
   line-height: 1.4;
   flex: none;
 }
 
-body:has(section.ex) section.ex>h1 {
-  font-size: 18px;
-  line-height: 1.35;
-  margin: 0 0 6px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  flex: none;
-}
-
-body:has(section.ex) .exgrid {
+section.ex .exgrid {
   flex: 1;
   min-height: 0;
   border-top: 1px solid var(--bd);
 }
 
-body:has(section.ex) .exmain {
+section.ex .exmain {
   overflow: auto;
   height: 100%;
   padding: 0 4px 24px;
 }
 
-@media (min-width:1100px) {
-  body:has(section.ex) .exgrid {
-    grid-template-rows: 100%;
-  }
-  body:has(section.ex) .expanel {
-    position: static;
-    height: 100%;
-    max-height: none;
-    overflow: auto;
-    padding-top: 8px;
-  }
-}
-
+/* 広い画面：左半分に問題文・結果・解説・ヒント、右半分に選択肢。左右それぞれの中でスクロールする */
 @media (min-width:1100px) {
   main {
     max-width: 1240px;
   }
-  /* A-Ⅱ の問題：左右半分ずつなので全体を広めに使う（とても横長の画面で1行が長くなりすぎない上限） */
-  body:has(section.ex) main {
+  /* 左右半分ずつなので全体を広めに使う（とても横長の画面で1行が長くなりすぎない上限） */
+  body:has(main section.ex) main {
     max-width: 1600px;
   }
   .exgrid {
     display: grid;
-    grid-template-columns: minmax(0,1fr) minmax(0,1fr); /* 左半分を問題文、右半分を選択肢 */
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+    grid-template-rows: 100%;
     gap: 32px;
     align-items: start;
   }
   .expanel {
-    position: sticky;
-    top: 72px;
-    max-height: calc(100vh - 90px);
+    height: 100%;
     overflow: auto;
     padding: 0 4px 16px;
   }
 }
 
-@media (max-width:1099px) {
-  .expanel .pframe {
-    padding: 8px 10px;
-  }
-  .expanel .pq ol li[data-c] {
-    padding: 6px 10px;
-    margin: 4px 0;
-    font-size: 14px;
-  }
-}
-
-body:has(section.ex) .exmain>.q {
+section.ex .exmain>.q {
   margin-top: 12px;
 }
 
-body:has(section.ex) .expanel {
+section.ex .expanel {
   padding-top: 12px;
 }
 
 @media (max-width:1099px) {
-  body:has(section.ex) .exgrid {
+  section.ex .exgrid {
     display: flex;
     flex-direction: column;
     overflow: auto;
     height: auto;
     padding: 0 4px 24px;
   }
-  body:has(section.ex) .exmain {
+  section.ex .exmain {
     display: contents;
   }
-  body:has(section.ex) .exmain>.q {
+  section.ex .exmain>.q {
     order: 1;
     margin-top: 8px;
   }
-  body:has(section.ex) .expanel {
+  section.ex .expanel {
     order: 2;
     padding: 12px 0 0;
   }
-  body:has(section.ex) .exmain>:not(.q) {
+  section.ex .exmain>:not(.q) {
     order: 3;
   }
 }
 
+/* ===== 選択肢（components/ChoiceOptions.tsx） =====
+   ふつうの一覧（.copt）：左のア〜エは四角いボタン（押すと答える）、右の文章は地の上にそのまま置く（押すと取消線）
+   表（.ctab）：左端のマスが答える場所、ほかのマスで取消線
+   図や式（.craw）：行全体が答える場所
+   答えたあと：正解は緑、選んだ不正解は赤。答える場所は押せる形に見せない（aria-disabled） */
+.pframe {
+  background: var(--qsoft);
+  border: 1px solid color-mix(in srgb, var(--qbd) 50%, var(--bg));
+  border-left: 5px solid color-mix(in srgb, var(--ac) 40%, var(--bg));
+  border-radius: 8px;
+  padding: 14px 18px;
+  font-size: 16px;
+}
+
+.pq ol {
+  list-style: none;
+  padding: 0;
+  margin: 6px 0;
+}
+
+.canswer, .ctext {
+  cursor: pointer;
+}
+
+.canswer[aria-disabled] {
+  cursor: default;
+}
+
+/* 選択肢の名前と、その下に選ぶキー */
+.clabel {
+  flex: none;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.clabel .kbd {
+  margin-left: 0;
+}
+
+/* ふつうの一覧では、キーの表示をボタンの左に置く。場所はキーボードのある画面でいつも取っておく（出し入れしても選択肢が動かない） */
+.copt .clabel {
+  position: relative;
+}
+
+.copt .clabel .kbd {
+  position: absolute;
+  right: calc(100% + 6px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+@media (hover:hover) and (pointer:fine) {
+  .copt {
+    padding-left: 44px;
+  }
+}
+
+/* ふつうの一覧 */
+.copt {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0;
+}
+
+/* 選択肢と選択肢の間だけを空ける（最初の上・最後の下は空けない） */
+.copt + .copt {
+  margin-top: 24px;
+}
+
+.copt .cb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 40px;
+  border: 2px solid var(--ac); /* ほかのボタンと同じく、背景は地の色、枠と文字は同じ色 */
+  border-radius: 6px;
+  background: var(--bg); /* 枠の薄い紫の上で、ボタンは地の色 */
+  color: var(--ac);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.copt .canswer:not([aria-disabled]):hover .cb {
+  background: color-mix(in srgb, var(--ac) 36%, var(--bg));
+}
+
+.copt>.ct {
+  flex: 1;
+  padding: 8px 10px;
+  border: 1px solid transparent; /* 答えたときに縁を付けても位置がずれないよう、いつも線の分を取っておく */
+  border-radius: 6px;
+}
+
+.copt.ok .cb, .copt.ok>.ct {
+  background: var(--okbg);
+  border-color: var(--grn);
+}
+
+.copt.ng .cb, .copt.ng>.ct {
+  background: var(--ngbg);
+  border-color: var(--red);
+}
+
+.copt.ok .cb, .copt.ng .cb {
+  color: var(--ink); /* 答えたあとの文字は元の色のまま */
+}
+
+/* 図や式 */
+.craw {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 6px 0;
+  padding: 8px 12px;
+  border: 1px solid var(--bd);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.craw[aria-disabled] {
+  cursor: default;
+}
+
+.craw:not([aria-disabled]):hover {
+  border-color: var(--ac);
+}
+
+.craw.ok {
+  border-color: var(--grn);
+  background: var(--okbg);
+}
+
+.craw.ng {
+  border-color: var(--red);
+  background: var(--ngbg);
+}
+
+/* 表 */
+.ctab {
+  border-collapse: separate;
+  border-spacing: 0 6px;
+  width: 100%;
+  font-size: 14px;
+  margin-top: 2px;
+}
+
+.ctab th {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--mu);
+  text-align: left;
+  padding: 2px 8px;
+  vertical-align: bottom;
+}
+
+.ctab td {
+  border-top: 1px solid var(--bd);
+  border-bottom: 1px solid var(--bd);
+  padding: 8px;
+  word-break: keep-all;
+}
+
+.ctab td:first-child {
+  border-left: 1px solid var(--bd);
+  border-radius: 8px 0 0 8px;
+}
+
+.ctab td:last-child {
+  border-right: 1px solid var(--bd);
+  border-radius: 0 8px 8px 0;
+}
+
+.ctab tr:has(.canswer:not([aria-disabled])):hover td {
+  border-color: var(--ac);
+}
+
+.ctab tr.ok td {
+  background: var(--okbg);
+  border-color: var(--grn);
+}
+
+.ctab tr.ng td {
+  background: var(--ngbg);
+  border-color: var(--red);
+}
+
+/* 取消線（消去法）：文章を押すと付け外しする */
+.copt.struck>.ct, .ctab tr.struck .ctext {
+  text-decoration: line-through;
+  opacity: .45;
+}
+
+/* 狭い画面（問題文の下に選択肢が並ぶ） */
+@media (max-width:1099px) {
+  .pframe {
+    padding: 8px 10px;
+  }
+  .copt, .craw {
+    font-size: 14px;
+  }
+  .craw {
+    padding: 6px 10px;
+    margin: 4px 0;
+  }
+}
+
+/* ===== 単語帳（views/CardsView.tsx） ===== */
 .bar {
   display: flex;
   flex-wrap: wrap;
@@ -788,12 +939,6 @@ body:has(section.ex) .expanel {
   font-size: 13px;
 }
 
-.ix h2 {
-  font-size: 14px;
-  color: var(--ac);
-  margin: 16px 0 4px;
-}
-
 .ix details {
   border-bottom: 1px solid var(--bd);
 }
@@ -822,10 +967,7 @@ body:has(section.ex) .expanel {
   border-bottom: 0;
 }
 
-.v-graded .bbar {
-  margin: 8px 0;
-}
-
+/* ===== まとめて採点する問題（layouts/GradedProblem.tsx・components/AnswerInput.tsx） ===== */
 .bh1 {
   font-size: clamp(20px,3.4vw,28px);
   line-height: 1.3;
@@ -1081,11 +1223,6 @@ textarea.bin {
   border-left-color: var(--red);
 }
 
-.bex ul {
-  margin: 2px 0;
-  padding-left: 1.3em;
-}
-
 .bcm {
   font-size: 13px;
   color: var(--mu);
@@ -1097,9 +1234,6 @@ textarea.bin {
 .bgrade {
   width: 100%;
   margin: 8px 0 4px;
-  background: var(--ac);
-  color: #fff;
-  border: 0;
   font-weight: 600;
 }
 
@@ -1144,10 +1278,6 @@ textarea.bin {
     align-items: start;
   }
   .bpanel {
-    position: sticky;
-    top: 64px;
-    max-height: calc(100vh - 76px);
-    overflow: auto;
     padding: 0 4px 16px;
   }
   .bhead {
@@ -1199,10 +1329,6 @@ textarea.bin {
   background: var(--bg);
 }
 
-.bht {
-  min-width: 0;
-}
-
 .bht .src {
   font-size: 12px;
   line-height: 1.4;
@@ -1223,46 +1349,45 @@ textarea.bin {
   padding: 4px 10px;
 }
 
-body:has(section.bq) main {
+/* 問題を開いているとき：画面の高さいっぱいに並べる（使い方の窓の中の図には反応させない） */
+body:has(main section.bq) main {
   padding-top: 0;
   padding-bottom: 0;
 }
 
-body:has(section.bq) section.bq {
+section.bq {
   display: flex;
   flex-direction: column;
   height: calc(100dvh - var(--tabh,57px));
 }
 
-body:has(section.bq) .bgrid {
+section.bq .bgrid {
   flex: 1;
   min-height: 0;
 }
 
-body:has(section.bq) .bbody {
+section.bq .bbody {
   overflow: auto;
   padding: 12px 4px 24px;
 }
 
 @media (min-width:1100px) {
-  body:has(section.bq) .bgrid {
+  section.bq .bgrid {
     display: grid;
     grid-template-rows: 100%;
   }
-  body:has(section.bq) .bbody {
+  section.bq .bbody {
     height: 100%;
   }
-  body:has(section.bq) .bpanel {
-    position: static;
+  section.bq .bpanel {
     height: 100%;
-    max-height: none;
     overflow: auto;
     padding-top: 12px;
   }
 }
 
 @media (max-width:1099px) {
-  body:has(section.bq) .bbody {
+  section.bq .bbody {
     height: 100%;
   }
 }
@@ -1308,29 +1433,28 @@ body:has(section.bq) .bbody {
   position: sticky;
   top: -12px;
   margin-top: -12px;
-  padding-top: 12px!important;
   z-index: 2;
   background: var(--bg);
   display: flex;
   gap: 6px;
-  padding: 6px 0 8px;
+  padding: 12px 0 8px;
   border-bottom: 1px solid var(--bd);
   margin-bottom: 10px;
 }
 
+/* 問題文｜解説の切り替え。例外：選んでいる方を紫で塗りつぶし、どちらを見ているか分かるようにする */
 .btab {
-  border: 1px solid var(--bd);
-  background: var(--bg);
-  border-radius: 999px;
+  min-height: 32px;
   padding: 4px 16px;
   font-size: 14px;
-  cursor: pointer;
 }
 
-.btab.on {
+.btab.on, .btab.on:hover {
   background: var(--ac);
-  color: #fff;
   border-color: var(--ac);
+  color: var(--bg);
+  font-weight: 600;
+  cursor: default;
 }
 
 .xintro {
@@ -1455,11 +1579,6 @@ body:has(section.bq) .bbody {
   white-space: nowrap;
 }
 
-.bnav button:disabled, .qnav button:disabled {
-  opacity: .35;
-  cursor: default;
-}
-
 @media (max-width:600px) {
   .bhd {
     gap: 8px;
@@ -1474,28 +1593,25 @@ body:has(section.bq) .bbody {
 
 .bgo {
   margin-top: 6px;
-  border: 1px solid var(--ac);
-  color: var(--ac);
-  background: var(--bg);
-  border-radius: 8px;
+  min-height: 32px;
   padding: 4px 12px;
-  cursor: pointer;
   font-size: 13px;
 }
 
+/* ===== スクロールバーの余白 ===== */
 /* スクロールする枠の右に、スクロールバーの分の余白を取る
    Mac のスクロールバーは中身の上に重ねて出るので、余白が無いと枠線や文字の端に被る。
    マウス・トラックパッドで操作する画面だけ（スマホは幅を詰めない） */
 @media (hover:hover) and (pointer:fine) {
-  body:has(section.ex) .exmain,
-  body:has(section.ex) .expanel,
-  body:has(section.bq) .bbody,
-  body:has(section.bq) .bpanel {
+  section.ex .exmain,
+  section.ex .expanel,
+  section.bq .bbody,
+  section.bq .bpanel {
     padding-right: 14px;
   }
 }
 @media (hover:hover) and (pointer:fine) and (max-width:1099px) {
-  body:has(section.ex) .exgrid {
+  section.ex .exgrid {
     padding-right: 14px;
   }
   .bpanel.open .bcont {
@@ -1503,193 +1619,7 @@ body:has(section.bq) .bbody {
   }
 }
 
-/* ボタンに対応するキーの表示（例：次［→］）。キーボードが無い画面（スマホ・タブレット）では出さない */
-.kbd {
-  display: inline-block;
-  margin-left: 6px;
-  padding: 1px 6px;
-  min-width: 1.6em;
-  border: 1px solid var(--bd);
-  border-bottom-width: 2px;
-  border-radius: 5px;
-  font: 600 15px/1.4 ui-monospace, Menlo, Consolas, monospace;
-  color: var(--mu);
-  text-align: center;
-  vertical-align: 1px;
-}
-
-/* 選択肢の名前と、その下に選ぶキー */
-.clabel {
-  flex: none;
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-}
-
-.clabel .kbd {
-  margin-left: 0;
-}
-
-/* 選択肢の答える場所（左端の名前）：行の左端の帯全体を押せるようにする（スマホで押しやすく） */
-/* ふつうの選択肢：左のア〜エは四角いボタン（押すと答える）、右の文章は地の上にそのまま置く（押すと取消線） */
-.pq ol li[data-c]:has(>.ct) {
-  padding: 0;
-  margin: 32px 0;
-  border: none!important;
-  background: none!important;
-  align-items: flex-start;
-  gap: 12px;
-  cursor: default;
-}
-
-.pq ol li[data-c] .canswer {
-  cursor: pointer;
-}
-
-.pq ol li[data-c] .canswer .cb {
-  width: 50px;
-  height: 40px;
-  margin: 0;
-  border-radius: 6px;
-  border: 2px solid var(--ac); /* ほかのボタンと同じく、背景は地の色、枠と文字は同じ色 */
-  background: none;
-  color: var(--ac);
-  font-size: 18px;
-  font-weight: 600;
-}
-
-.pq ol li[data-c] .canswer:not([aria-disabled]):hover .cb {
-  background: color-mix(in srgb, var(--ac) 36%, var(--bg));
-}
-
-/* 答えたあとの答える場所：押せる形に見せない */
-.pq [aria-disabled=true], .pq [aria-disabled=true] * {
-  cursor: default!important;
-}
-
-.pq li[data-c][aria-disabled=true]:hover, .pq tr[data-c]:has([aria-disabled=true]):hover td {
-  border-color: var(--bd);
-}
-
-.pq ol li[data-c]>.ct {
-  padding: 8px 10px;
-  border: 1px solid transparent; /* 答えたときに縁を付けても位置がずれないよう、いつも線の分を取っておく */
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-.pq ol li[data-c].ok .canswer .cb,
-.pq ol li[data-c].ok>.ct {
-  background: var(--okbg);
-  border-color: var(--grn);
-}
-
-.pq ol li[data-c].ok .canswer .cb {
-  color: var(--ink); /* 答えたあとの文字は元の色のまま */
-}
-
-.pq ol li[data-c].ng .canswer .cb,
-.pq ol li[data-c].ng>.ct {
-  background: var(--ngbg);
-  border-color: var(--red);
-}
-
-.pq ol li[data-c].ng .canswer .cb {
-  color: var(--ink); /* 答えたあとの文字は元の色のまま */
-}
-
-@media (max-width:1099px) {
-  .expanel .pq ol li[data-c]:has(>.ct) {
-    padding: 0;
-    margin: 26px 0;
-  }
-  .expanel .pq ol li[data-c]>.ct {
-    padding: 8px 10px;
-  }
-}
-
-/* 取消線（消去法）：文章を押すと付け外しする */
-.pq .struck .ct, .pq tr.struck .ctext {
-  text-decoration: line-through;
-  opacity: .45;
-}
-
-.khint {
-  margin: 6px 0 0;
-  text-align: center;
-  font-size: 13px;
-  color: var(--mu);
-}
-
-@media (hover:none), (pointer:coarse) {
-  .kbd, .khint {
-    display: none;
-  }
-}
-
-html[data-keys-off] .kbd, html[data-keys-off] .khint {
-  display: none;
-}
-
-/* タブの並びの右端：使い方と、キー操作のオン・オフ */
-.tabs .tabtools {
-  position: absolute;
-  right: 12px;
-  top: 50%;
-  transform: translateY(-50%);
-  display: flex;
-  gap: 6px;
-}
-
-.tabs .tabtools button {
-  min-width: 0;
-  padding: 2px 10px;
-  border: 1px solid var(--bd);
-  border-radius: 999px;
-  font-size: 12px;
-  color: var(--mu);
-}
-
-.tabs .keysw[aria-pressed=true] {
-  border-color: var(--ac);
-  color: var(--ac);
-}
-
-.tabs .helpbtn .short {
-  display: none;
-}
-
-/* キー操作のオン・オフは、キーボードのある、ある程度広い画面だけに出す */
-@media (hover:none), (pointer:coarse), (max-width:900px) {
-  .tabs .keysw {
-    display: none;
-  }
-}
-
-/* 狭い画面：使い方は「?」の丸いボタンにして、タブの並びの最後に置く */
-@media (max-width:900px) {
-  .tabs .tabtools {
-    position: static;
-    transform: none;
-    flex: none;
-    align-items: center;
-  }
-  .tabs .tabtools .helpbtn {
-    width: 28px;
-    height: 28px;
-    padding: 0;
-    flex: none;
-  }
-  .tabs .helpbtn .long {
-    display: none;
-  }
-  .tabs .helpbtn .short {
-    display: inline;
-  }
-}
-
-/* 使い方の窓 */
+/* ===== 使い方の窓（components/Help.tsx） ===== */
 dialog.help {
   width: min(1040px, calc(100vw - 24px));
   max-height: calc(100dvh - 48px);
@@ -1726,424 +1656,126 @@ dialog.help::backdrop {
   font-size: 18px;
 }
 
-.m-note {
+.hnote {
   margin: 12px 0 0;
   font-size: 13px;
   color: var(--mu);
 }
 
-/* 画面ごと：見出し、左に小さく再現した図、右に番号付きの説明（狭い画面では縦に並べる） */
-.m-section {
+/* 画面ごと：見出し、本物の部品を縮めた図、番号ごとの説明 */
+.hsec {
   margin-top: 28px;
 }
 
-.m-section h3 {
+.hsec h3 {
   margin: 0 0 10px;
   font-size: 16px;
   color: var(--ac);
 }
 
-.m-wrap {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: 20px;
-  align-items: start;
+/* 図の枠：窓の背景と区別できるよう紫の線で囲む。中身の縮め方と番号の位置は Help.tsx が決める */
+.hfig {
+  position: relative;
+  z-index: 0; /* 窓の見出し（上に貼り付く）より下に描く */
+  overflow: hidden;
+  border: 2px solid color-mix(in srgb, var(--ac) 55%, transparent);
+  border-radius: 8px;
+  background: var(--bg);
 }
 
-@media (max-width:760px) {
-  .m-wrap {
-    grid-template-columns: minmax(0, 1fr);
+.hfig-inner {
+  padding: 0 16px;
+  user-select: none;
+}
+
+/* 本物の画面では上に貼り付く・画面の高さいっぱいに広がるものを、図の中では図の大きさに収める */
+.hfig .tabs, .hfig .scorebar, .hfig .btabs {
+  position: relative;
+  top: auto;
+}
+
+.hfig .scorebar {
+  margin-top: 0;
+}
+
+.hfig .view {
+  height: 100%;
+}
+
+.hfig .v-instant:has(section.ex) {
+  height: 100%;
+}
+
+.hfig section.bq {
+  position: relative;
+  height: 100%;
+}
+
+@media (max-width:1099px) {
+  .hfig .bpanel {
+    position: absolute; /* 本物では画面の下に重なる。図では図の下に重ねる */
   }
 }
 
-.m-legend {
-  margin: 0;
+/* 一覧の図：開いた試験回は3問だけ見せる */
+.hfig .toc details:not(.review) li:nth-child(n+4) {
+  display: none;
+}
+
+/* 番号の丸 */
+.hno {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--ac);
+  color: #fff;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.hfig .hno {
+  position: absolute;
+  z-index: 1;
+  transform: translate(-40%, -40%);
+  box-shadow: 0 0 0 2px var(--bg);
+}
+
+/* 番号ごとの説明：広い画面では2列 */
+.hlegend {
+  margin: 10px 0 0;
   padding: 0;
   list-style: none;
   font-size: 14px;
   line-height: 1.6;
+  columns: 2;
+  column-gap: 24px;
 }
 
-.m-legend li {
+@media (max-width:760px) {
+  .hlegend {
+    columns: 1;
+  }
+}
+
+.hlegend li {
   display: flex;
   gap: 8px;
   align-items: flex-start;
   padding: 6px 0;
   border-bottom: 1px solid var(--bd);
+  break-inside: avoid;
 }
 
-.m-legend .m-no {
-  margin: 2px 0 0;
+.hlegend .hno {
+  margin-top: 1px;
 }
 
-/* 図：押せない。文字は小さめ */
-.m-screen {
-  border: 2px solid color-mix(in srgb, var(--ac) 55%, transparent);
-  border-radius: 8px;
-  background: color-mix(in srgb, var(--ac) 7%, var(--bg));
-  padding: 10px;
-  font-size: 12px;
-  line-height: 1.5;
-  pointer-events: none;
-  user-select: none;
-  overflow: hidden;
-}
-
-.m-no {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: 18px;
-  height: 18px;
-  margin: 0 4px;
-  border-radius: 50%;
-  background: var(--ac);
-  color: #fff;
-  font-size: 11px;
-  font-style: normal;
-  font-weight: 700;
-  vertical-align: middle;
-}
-
-.m-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 2px 8px;
-  border: 1px solid var(--bd);
-  border-radius: 6px;
-  background: var(--soft);
-  white-space: nowrap;
-}
-
-.m-btn.round {
-  border-radius: 999px;
-  color: var(--mu);
-}
-
-.m-btn.on {
-  border-color: var(--ac);
-  color: var(--ac);
-}
-
-.m-btn.small {
-  margin-left: 6px;
-  padding: 0 6px;
-  font-size: 11px;
-  border-color: var(--ac);
-  color: var(--ac);
-}
-
-.m-btn.danger {
-  border-color: var(--danger);
-  color: var(--danger);
-}
-
-.m-btn.primary {
-  margin-top: 8px;
-  background: var(--ac);
-  border-color: var(--ac);
-  color: #fff;
-}
-
-.m-key {
-  display: inline-block;
-  padding: 0 4px;
-  min-width: 1.4em;
-  border: 1px solid var(--bd);
-  border-bottom-width: 2px;
-  border-radius: 4px;
-  font: 600 10px/1.4 ui-monospace, Menlo, Consolas, monospace;
-  color: var(--mu);
-  text-align: center;
-}
-
-.m-sub {
-  margin-left: 6px;
-  color: var(--mu);
-  font-weight: 400;
-}
-
-.m-ok {
-  margin-left: auto;
-  color: var(--grn);
-  font-weight: 700;
-}
-
-.m-ng {
-  margin-left: auto;
-  color: var(--red);
-  font-weight: 700;
-}
-
-/* 上のタブ */
-.m-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 10px;
-  border-bottom: 1px solid var(--bd);
-  padding-bottom: 6px;
-}
-
-.m-tab {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 2px 4px;
-  border-bottom: 2px solid transparent;
-}
-
-.m-tab.on {
-  border-bottom-color: var(--ac);
-  color: var(--ac);
-  font-weight: 600;
-}
-
-.m-tools {
-  margin-left: auto;
-  display: inline-flex;
-  align-items: center;
-}
-
-/* 一覧 */
-.m-bar {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 4px;
-  padding-bottom: 6px;
-  border-bottom: 1px solid var(--bd);
-}
-
-.m-group {
-  margin-top: 6px;
-}
-
-.m-head {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  padding: 4px 0;
-  font-weight: 600;
-  color: var(--ac);
-}
-
-.m-head.review {
-  color: var(--red);
-}
-
-.m-row {
-  display: flex;
-  align-items: center;
-  margin-left: 14px;
-  padding: 3px 0;
-  border-bottom: 1px solid var(--bd);
-}
-
-.m-subhead {
-  margin-left: 14px;
-  padding: 2px 0;
-  color: var(--mu);
-  font-weight: 600;
-}
-
-.m-row.deep {
-  margin-left: 28px;
-}
-
-/* 問題の画面 */
-.m-top {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 4px;
-  padding-bottom: 6px;
-  border-bottom: 1px solid var(--bd);
-}
-
-.m-space {
-  flex: 1;
-}
-
-.m-title {
-  flex: 1;
-  text-align: center;
-  font-weight: 600;
-}
-
-.m-cols {
-  display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  gap: 10px;
-  margin-top: 8px;
-}
-
-/* A-Ⅱ の問題：左右半分ずつ */
-.m-cols.half {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-}
-
-/* 選択肢の枠（控えめな紫） */
-.m-pframe {
-  padding: 4px 8px;
-  border: 1px solid color-mix(in srgb, var(--qbd) 50%, var(--bg));
-  border-left: 3px solid color-mix(in srgb, var(--ac) 40%, var(--bg));
-  border-radius: 6px;
-}
-
-.m-text {
-  color: var(--mu);
-}
-
-.m-res {
-  margin: 8px 0 4px;
-  font-weight: 700;
-  color: var(--red);
-}
-
-.m-box {
-  margin-top: 6px;
-  padding: 4px 6px;
-  border: 1px solid var(--bd);
-  border-radius: 6px;
-  color: var(--ac);
-  font-weight: 600;
-}
-
-.m-box .m-text {
-  font-weight: 400;
-}
-
-.m-choice {
-  display: flex;
-  align-items: flex-start;
-  gap: 6px;
-  margin: 10px 0;
-}
-
-.m-ctext {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  padding: 2px 6px;
-  border: 1px solid transparent;
-  border-radius: 4px;
-}
-
-.m-ctext s {
-  opacity: .45;
-}
-
-.m-choice.ok .m-circle, .m-choice.ok .m-ctext {
-  background: var(--okbg);
-  border-color: var(--grn);
-}
-
-.m-choice.ok .m-circle, .m-choice.ng .m-circle {
-  color: var(--ink);
-}
-
-.m-choice.ng .m-circle, .m-choice.ng .m-ctext {
-  background: var(--ngbg);
-  border-color: var(--red);
-}
-
-.m-cb {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-}
-
-.m-circle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 30px;
-  height: 24px;
-  border: 2px solid var(--ac);
-  border-radius: 4px;
-  color: var(--ac);
-  background: none;
-  font-weight: 600;
-}
-
-.m-tabsmall {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  margin-bottom: 6px;
-}
-
-.m-tabsmall span:not(.m-no) {
-  padding: 1px 8px;
-  border: 1px solid var(--bd);
-  border-radius: 999px;
-}
-
-.m-tabsmall .on {
-  border-color: var(--ac);
-  color: var(--ac);
-}
-
-.m-panel {
-  padding: 6px;
-  border: 1px solid var(--bd);
-  border-radius: 6px;
-}
-
-.m-panelhead {
-  font-weight: 600;
-  padding-bottom: 4px;
-  border-bottom: 1px solid var(--bd);
-}
-
-.m-score {
-  margin: 6px 0;
-  font-weight: 700;
-}
-
-.m-input {
-  padding: 6px 0;
-  border-top: 1px solid var(--bd);
-}
-
-.m-field {
-  display: inline-block;
-  min-width: 70px;
-  padding: 0 4px;
-  border: 1px solid var(--bd);
-  border-radius: 4px;
-}
-
-/* 単語帳 */
-.m-card {
-  margin-top: 10px;
-  padding: 26px 0;
-  border: 1px solid var(--bd);
-  border-radius: 10px;
-  background: var(--card);
-  text-align: center;
-  font-size: 15px;
-  font-weight: 600;
-}
-
-.m-center {
-  margin-top: 4px;
-  text-align: center;
-}
-
-.m-nav {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 4px;
-  margin-top: 8px;
-}
-
+/* ===== その場で確かめるボタン（components/ConfirmButton.tsx） ===== */
 /* その場で確かめる（ブラウザの確認の窓の代わり）：「消しますか？［消す］［やめる］」 */
 .confirm {
   display: inline-flex;
@@ -2160,19 +1792,7 @@ dialog.help::backdrop {
 
 .confirm button {
   min-width: 0;
+  min-height: 32px;
   padding: 2px 10px;
-  border-radius: 6px;
   font-size: 13px;
-}
-
-.confirm .cfyes {
-  border: 1px solid var(--danger);
-  background: none;
-  color: var(--danger);
-}
-
-.confirm .cfno {
-  border: 1px solid var(--bd);
-  background: var(--bg);
-  color: var(--ink);
 }

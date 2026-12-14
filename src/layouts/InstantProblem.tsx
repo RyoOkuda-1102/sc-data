@@ -20,11 +20,12 @@ interface Props {
   onAnswer: (label: string) => void;
   onRetry: () => void;
   onExplanationToggle: (open: boolean) => void;
+  sampleStruck?: Record<string, 1>; // はじめから取消線を付けておく選択肢（使い方の図用）
 }
 
-export default function InstantProblem({ p, section, saved, savedClosed, nav, onAnswer, onRetry, onExplanationToggle }: Props) {
+export default function InstantProblem({ p, section, saved, savedClosed, nav, onAnswer, onRetry, onExplanationToggle, sampleStruck }: Props) {
   const [sel, setSel] = useState<string | null>(saved ?? null); // 選んだ選択肢
-  const [struck, setStruck] = useState<Record<string, 1>>({}); // 取消線を付けた選択肢（保存しない）
+  const [struck, setStruck] = useState<Record<string, 1>>(sampleStruck ?? {}); // 取消線を付けた選択肢（保存しない）
   const [explanationOpen, setExplanationOpen] = useState(!savedClosed);
   // 前後は開いたときのまま（間違えた問題の並びから開いて正解すると、その並びから外れるため）
   const [{ prev, next }] = useState(nav);
