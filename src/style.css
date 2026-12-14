@@ -345,6 +345,66 @@ html[data-keys-off] .khint {
   font-size: 12px;
 }
 
+/* 検索欄：一覧のいちばん上。入れている間は、右に当たった数と消すボタン */
+.tocsearch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 4px;
+}
+
+/* 欄と虫眼鏡：虫眼鏡は欄の中の左端に重ねる。文字は虫眼鏡の右から始まる */
+.tocfield {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  display: flex;
+}
+
+.tocicon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--mu);
+  pointer-events: none;
+}
+
+.tocsearch input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  font-size: 16px;
+  min-height: 40px;
+  padding: 6px 10px 6px 36px;
+  border: 1px solid var(--bd);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.tocsearch input:focus-visible {
+  outline: 2px solid var(--ac);
+  outline-offset: 1px;
+}
+
+.tocsearch .tocclear {
+  min-width: 40px;
+  padding: 6px 10px;
+}
+
+.tochits {
+  font-size: 14px;
+  color: var(--mu);
+  white-space: nowrap;
+}
+
+.tocnone {
+  color: var(--mu);
+  padding: 12px 4px;
+  margin: 0;
+}
+
 /* 間違えた問題のまとまり */
 .toc details.review summary {
   color: var(--red);

@@ -1,4 +1,5 @@
 // 区分の画面：形（layout）に応じて、すぐ正誤が出る区分か、まとめて採点する区分の画面を出す
+import { useState } from 'react';
 import type { Problem, ProblemSection } from '../lib/types';
 import GradedSectionView from './GradedSectionView';
 import InstantSectionView from './InstantSectionView';
@@ -12,12 +13,15 @@ interface Props {
 
 export default function SectionView({ section, active, problem, review }: Props) {
   const p = active ? problem : undefined;
+  // 一覧の検索欄に入れた文字。この画面は区分ごとに描かれたままなので、問題を開いて戻っても残る
+  const [query, setQuery] = useState('');
+  const search = { query, onChange: setQuery };
   return (
     <div className={'view v-' + section.layout} hidden={!active}>
       {section.layout === 'instant' ? (
-        <InstantSectionView section={section} active={active} problem={p?.layout === 'instant' ? p : undefined} review={review} />
+        <InstantSectionView section={section} active={active} problem={p?.layout === 'instant' ? p : undefined} review={review} search={search} />
       ) : (
-        <GradedSectionView section={section} problem={p?.layout === 'graded' ? p : undefined} />
+        <GradedSectionView section={section} problem={p?.layout === 'graded' ? p : undefined} search={search} />
       )}
     </div>
   );

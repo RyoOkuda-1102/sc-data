@@ -1,7 +1,7 @@
 // すぐ正誤が出る区分：問題を開いていなければ全体の正解率と一覧、開いていればその問題
 //   記録（答え・間違えた問題・閉じた解説）の決まりは lib/records.ts
 import ScoreBar from '../components/ScoreBar';
-import Toc, { ResetButton, type Mark } from '../components/Toc';
+import Toc, { ResetButton, type Mark, type Search } from '../components/Toc';
 import InstantProblem from '../layouts/InstantProblem';
 import { neighbors, PROBLEM_BY_ID } from '../lib/notebook';
 import { isCorrect, rate, useInstantRecords, type InstantRecords } from '../lib/records';
@@ -13,16 +13,17 @@ interface Props {
   active: boolean; // この区分のタブを見ているか
   problem?: Extract<Problem, { layout: 'instant' }>;
   review: boolean; // 間違えた問題のまとまりから開いたか
+  search: Search; // 一覧の検索欄
 }
 
-export default function InstantSectionView({ section, active, problem: p, review }: Props) {
+export default function InstantSectionView({ section, active, problem: p, review, search }: Props) {
   const rec = useInstantRecords(section.id);
 
   if (!p) {
     // 一覧を見たときに、「不正解」から解き直して正解した問題を並びから外す
     //   （描く途中で記録を直す形。直したあと React がすぐ描き直す。外すものが無ければ何もしない）
     if (active) rec.removeSolved();
-    return <InstantList section={section} rec={rec} />;
+    return <InstantList section={section} rec={rec} search={search} />;
   }
 
   // 間違えた問題の並びから開いたときは、前後もその並びで移る
@@ -50,9 +51,19 @@ export default function InstantSectionView({ section, active, problem: p, review
 
 /**
  * 一覧：全体の正解率と、まとまりごとの問題（印・正解率・リセット）
- *   open を渡すと、まとまりの開閉をその値で固定する（使い方の図用）
+ *   open を渡すと、まとまりの開閉をその値で固定する（使い方の図用）。search を渡したときだけ検索欄を出す
  */
-export function InstantList({ section, rec, open }: { section: ProblemSection; rec: InstantRecords; open?: Record<string, 0 | 1> }) {
+export function InstantList({
+  section,
+  rec,
+  open,
+  search,
+}: {
+  section: ProblemSection;
+  rec: InstantRecords;
+  open?: Record<string, 0 | 1>;
+  search?: Search;
+}) {
   const total = rec.score(Object.keys(rec.answers));
   const mark = (x: Problem): Mark =>
     !(x.id in rec.answers) ? null : isCorrect(x.id, rec.answers[x.id]) ? { text: '✓', cls: 'ok' } : { text: '✗', cls: 'ng' };
@@ -74,6 +85,7 @@ export function InstantList({ section, rec, open }: { section: ProblemSection; r
         mark={mark}
         progress={progress}
         open={open}
+        search={search}
         review={section.review ? { label: section.review, problems: rec.wrong.map((id) => PROBLEM_BY_ID[id]), onReset: rec.clearWrong } : undefined}
       />
     </>
