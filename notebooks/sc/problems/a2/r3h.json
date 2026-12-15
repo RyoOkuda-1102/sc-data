@@ -487,7 +487,7 @@
      {
       "type": "list",
       "items": [
-       "OCSP（<b>O</b>nline <b>C</b>ertificate <b>S</b>tatus <b>P</b>rotocol）は、証明書が失効しているかをその場で問い合わせるプロトコル。",
+       "OCSP（オンライン証明書状態プロトコル：<b>O</b>nline <b>C</b>ertificate <b>S</b>tatus <b>P</b>rotocol）は、証明書が失効しているかをその場で問い合わせるプロトコル。",
        {
         "html": "クライアントは、確かめたい証明書のシリアル番号を、OCSPレスポンダに送る（図の①）。",
         "children": [
@@ -1448,7 +1448,7 @@
        {
         "html": "ア",
         "children": [
-         "リバースプロキシとしてWebの通信の中身を検査するのは、WAF（Web Application Firewall）。"
+         "リバースプロキシとしてWebの通信の中身を検査するのは、WAF（Webアプリケーションファイアウォール：Web Application Firewall）。"
         ]
        },
        {
@@ -1620,7 +1620,7 @@
       "type": "list",
       "items": [
        {
-        "html": "AES（<b>A</b>dvanced <b>E</b>ncryption <b>S</b>tandard）は、NISTが定めた共通鍵暗号。",
+        "html": "AES（高度暗号化標準：<b>A</b>dvanced <b>E</b>ncryption <b>S</b>tandard）は、NISTが定めた共通鍵暗号。",
         "children": [
          "DESの後を継ぐ、今の標準の暗号。"
         ]
@@ -1866,7 +1866,7 @@
       "type": "list",
       "items": [
        {
-        "html": "CVE（<b>C</b>ommon <b>V</b>ulnerabilities and <b>E</b>xposures）は、脆弱性に付ける共通の番号。",
+        "html": "CVE（共通脆弱性識別子：<b>C</b>ommon <b>V</b>ulnerabilities and <b>E</b>xposures）は、脆弱性に付ける共通の番号。",
         "children": [
          "米国のMITRE社が中心になって管理する。"
         ]
@@ -1892,7 +1892,7 @@
        {
         "html": "ア",
         "children": [
-         "セキュリティ設定項目の識別子は、CCE（Common Configuration Enumeration）。"
+         "セキュリティ設定項目の識別子は、CCE（共通セキュリティ設定一覧：Common Configuration Enumeration）。"
         ]
        },
        {
@@ -1907,7 +1907,7 @@
          {
           "html": "セキュリティ製品を識別する識別子は無い。",
           "children": [
-           "製品名などを識別するのは、CPE（Common Platform Enumeration）。"
+           "製品名などを識別するのは、CPE（共通プラットフォーム一覧：Common Platform Enumeration）。"
           ]
          }
         ]
@@ -3222,7 +3222,7 @@
       "type": "list",
       "items": [
        {
-        "html": "OP25B（<b>O</b>utbound <b>P</b>ort <b>25</b> <b>B</b>locking）は、ISPの管理下から外へ向かう25番の通信を遮断する仕組み（図）。",
+        "html": "OP25B（外向き25番ポートの遮断：<b>O</b>utbound <b>P</b>ort <b>25</b> <b>B</b>locking）は、ISPの管理下から外へ向かう25番の通信を遮断する仕組み（図）。",
         "children": [
          "Outboundは「外向き」という意味。"
         ]
@@ -3463,7 +3463,7 @@
       "type": "list",
       "items": [
        {
-        "html": "HSTS（HTTP Strict Transport Security）では、Webサイトが応答にStrict-Transport-Securityヘッダーを付ける（図の②）。",
+        "html": "HSTS（HTTP厳格通信保護：HTTP Strict Transport Security）では、Webサイトが応答にStrict-Transport-Securityヘッダーを付ける（図の②）。",
         "children": [
          "max-ageで、覚えておく期間（秒）を指定する。"
         ]
@@ -3905,7 +3905,7 @@
        {
         "html": "Enhanced Openは、接続のたびに端末とアクセスポイントで鍵を自動で作る（図）。",
         "children": [
-         "この方式を、OWE（Opportunistic Wireless Encryption）と呼ぶ。",
+         "この方式を、OWE（日和見無線暗号化：Opportunistic Wireless Encryption）と呼ぶ。",
          "パスワードを入れなくても、通信が暗号化される。"
         ]
        }
@@ -4157,7 +4157,7 @@
         "html": "ア",
         "children": [
          {
-          "html": "SDN（Software-Defined Networking）は、ネットワークの制御をソフトウェアで集中して行う考え方。",
+          "html": "SDN（ソフトウェア定義ネットワーク：Software-Defined Networking）は、ネットワークの制御をソフトウェアで集中して行う考え方。",
           "children": [
            "NFVと組み合わせることはあるが、NFVの前提ではない。"
           ]
@@ -4358,13 +4358,13 @@
        {
         "html": "ア",
         "children": [
-         "MIME（<b>M</b>ultipurpose <b>I</b>nternet <b>M</b>ail <b>E</b>xtensions）は、メールで日本語や画像などを送るための仕組み。"
+         "MIME（多目的インターネットメール拡張：<b>M</b>ultipurpose <b>I</b>nternet <b>M</b>ail <b>E</b>xtensions）は、メールで日本語や画像などを送るための仕組み。"
         ]
        },
        {
         "html": "イ",
         "children": [
-         "MIMO（<b>M</b>ultiple-<b>I</b>nput <b>M</b>ultiple-<b>O</b>utput）は、無線で複数のアンテナを同時に使って速くする技術。"
+         "MIMO（多入力多出力：<b>M</b>ultiple-<b>I</b>nput <b>M</b>ultiple-<b>O</b>utput）は、無線で複数のアンテナを同時に使って速くする技術。"
         ]
        },
        {

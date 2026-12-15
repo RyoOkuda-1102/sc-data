@@ -82,7 +82,7 @@ npm run dev          # 手元で確認しながら直すとき（開くたびに
 
 ### カード（`cards.json`）
 
-`term`・`reading`・`gloss`（正式名や言いかえ）・`group`（分野）・`meaning`・`points`・`related`・`from`（出典の問題 id）。分野の順 → 語の五十音順に並べる。
+`term`・`reading`・`gloss`（正式名や言いかえ）・`group`（分野）・`meaning`・`related`・`from`（出典の問題 id）。分野の順 → 語の五十音順に並べる。
 
 ## ルール
 

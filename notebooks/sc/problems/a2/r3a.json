@@ -876,7 +876,7 @@
      {
       "type": "list",
       "items": [
-       "SAML（<b>S</b>ecurity <b>A</b>ssertion <b>M</b>arkup <b>L</b>anguage）は、認証の結果をXMLの文書で受け渡す仕組み。",
+       "SAML（セキュリティ表明マークアップ言語：<b>S</b>ecurity <b>A</b>ssertion <b>M</b>arkup <b>L</b>anguage）は、認証の結果をXMLの文書で受け渡す仕組み。",
        "登場するのは、IdP（認証する側：<b>I</b>dentity <b>P</b>rovider）とSP（サービスを提供する側：<b>S</b>ervice <b>P</b>rovider）（図）。",
        {
         "html": "IdPは、利用者を認証したら、アサーション（認証結果の証明書）を発行する（図の④）。",
@@ -3321,7 +3321,7 @@
       "type": "list",
       "items": [
        {
-        "html": "WPA3（Wi-Fi Protected Access 3）は、無線LANの暗号化の規格。",
+        "html": "WPA3（Wi-Fi保護アクセス3：Wi-Fi Protected Access 3）は、無線LANの暗号化の規格。",
         "children": [
          "家庭向けのPersonalと、企業向けのEnterpriseがある。"
         ]
@@ -3329,7 +3329,7 @@
        {
         "html": "Enterpriseでは、IEEE 802.1Xで利用者を1人ずつ認証する（図の①）。",
         "children": [
-         "認証するのは、RADIUS（<b>R</b>emote <b>A</b>uthentication <b>D</b>ial <b>I</b>n <b>U</b>ser <b>S</b>ervice）サーバ。"
+         "認証するのは、RADIUS（リモート認証ダイヤルインユーザーサービス：<b>R</b>emote <b>A</b>uthentication <b>D</b>ial <b>I</b>n <b>U</b>ser <b>S</b>ervice）サーバ。"
         ]
        },
        {
@@ -3353,7 +3353,7 @@
         "html": "ア",
         "children": [
          {
-          "html": "EAP（<b>E</b>xtensible <b>A</b>uthentication <b>P</b>rotocol）は、認証情報をやり取りする手順。",
+          "html": "EAP（拡張可能な認証プロトコル：<b>E</b>xtensible <b>A</b>uthentication <b>P</b>rotocol）は、認証情報をやり取りする手順。",
           "children": [
            "あらかじめ登録した共通鍵で暗号化する規格ではない。"
           ]
@@ -3375,7 +3375,7 @@
         "html": "ウ",
         "children": [
          {
-          "html": "SSID（<b>S</b>ervice <b>S</b>et <b>Id</b>entifier）は、無線LANのネットワークの名前。",
+          "html": "SSID（無線LANのネットワーク識別子：<b>S</b>ervice <b>S</b>et <b>Id</b>entifier）は、無線LANのネットワークの名前。",
           "children": [
            "秘密鍵ではない。"
           ]
@@ -3791,7 +3791,7 @@
    {
     "type": "list",
     "items": [
-     "TLS 1.3の暗号スイートは、AEAD（Authenticated Encryption with Associated Data）とハッシュアルゴリズムの組でできている。"
+     "TLS 1.3の暗号スイートは、AEAD（認証付き暗号：Authenticated Encryption with Associated Data）とハッシュアルゴリズムの組でできている。"
     ]
    },
    {
@@ -4083,7 +4083,7 @@
      {
       "type": "list",
       "items": [
-       "VXLAN（<b>V</b>irtual e<b>X</b>tensible <b>LAN</b>）は、L2のフレームを、UDP/IPのパケットの中に包んで運ぶ（図）。",
+       "VXLAN（仮想拡張LAN：<b>V</b>irtual e<b>X</b>tensible <b>LAN</b>）は、L2のフレームを、UDP/IPのパケットの中に包んで運ぶ（図）。",
        {
         "html": "ルータでつながった離れた場所でも、同じL2のネットワークにいるように通信できる。",
         "children": [
@@ -5136,7 +5136,7 @@
    {
     "type": "list",
     "items": [
-     "ブルーレイディスクで使われているコンテンツ保護技術は、AACS（<b>A</b>dvanced <b>A</b>ccess <b>C</b>ontent <b>S</b>ystem）。"
+     "ブルーレイディスクで使われているコンテンツ保護技術は、AACS（高度アクセスコンテンツシステム：<b>A</b>dvanced <b>A</b>ccess <b>C</b>ontent <b>S</b>ystem）。"
     ]
    },
    {
@@ -5196,7 +5196,7 @@
        {
         "html": "エ",
         "children": [
-         "WMRM（Windows Media Rights Manager）は、Windows Mediaの著作権管理の技術。"
+         "WMRM（Windows Media権利管理：Windows Media Rights Manager）は、Windows Mediaの著作権管理の技術。"
         ]
        }
       ]

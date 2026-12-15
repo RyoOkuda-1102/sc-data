@@ -41,7 +41,7 @@ export default function ChoiceOptions({ choice, mark, struck, done, onChoose, on
               <tr key={r.label} data-c={r.label} className={cls('', r.label)}>
                 <td className="canswer" {...answerProps(r.label)}>
                   <span className="clabel">
-                    {r.label}
+                    <span className="cb">{r.label}</span>
                     <KeyOf label={r.label} />
                   </span>
                 </td>

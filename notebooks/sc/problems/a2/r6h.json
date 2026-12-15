@@ -1004,7 +1004,7 @@
        {
         "html": "情報は、SAMLアサーション（Assertion：表明）という形で渡す。",
         "children": [
-         "アサーションは、XML（Extensible Markup Language）で書かれた文書。",
+         "アサーションは、XML（拡張可能なマークアップ言語：Extensible Markup Language）で書かれた文書。",
          "IdPがデジタル署名を付けるので、途中で書き換えられない。"
         ]
        },
@@ -1040,7 +1040,7 @@
         "html": "ウ",
         "children": [
          {
-          "html": "XKMS（XML Key Management Specification）は、公開鍵の登録・検索などを行う仕様。",
+          "html": "XKMS（XML鍵管理仕様：XML Key Management Specification）は、公開鍵の登録・検索などを行う仕様。",
           "children": [
            "鍵の管理の規格で、認証結果の交換ではない。"
           ]
@@ -3308,7 +3308,7 @@
    {
     "type": "list",
     "items": [
-     "HSTS（<b>H</b>TTP <b>S</b>trict <b>T</b>ransport <b>S</b>ecurity）を受け取ったブラウザは、指定された期間、そのサイトに必ずHTTPSで接続する。"
+     "HSTS（HTTP厳格通信保護：<b>H</b>TTP <b>S</b>trict <b>T</b>ransport <b>S</b>ecurity）を受け取ったブラウザは、指定された期間、そのサイトに必ずHTTPSで接続する。"
     ]
    },
    {
@@ -3350,7 +3350,7 @@
        {
         "html": "HTTPSに切り替わる前のHTTPの通信を、攻撃者に横取りされずに済む。",
         "children": [
-         "HTTPS（HTTP over TLS）：HTTPを、TLS（通信を暗号化するプロトコル：<b>T</b>ransport <b>L</b>ayer <b>S</b>ecurity）で暗号化したもの。"
+         "HTTPS（TLS上のHTTP：HTTP over TLS）：HTTPを、TLS（通信を暗号化するプロトコル：<b>T</b>ransport <b>L</b>ayer <b>S</b>ecurity）で暗号化したもの。"
         ]
        }
       ]
@@ -3617,7 +3617,7 @@
          {
           "html": "認証情報を受け取って判定するのは、認証サーバ。",
           "children": [
-           "多くはRADIUS（<b>R</b>emote <b>A</b>uthentication <b>D</b>ial <b>I</b>n <b>U</b>ser <b>S</b>ervice）サーバを使う。"
+           "多くはRADIUS（リモート認証ダイヤルインユーザーサービス：<b>R</b>emote <b>A</b>uthentication <b>D</b>ial <b>I</b>n <b>U</b>ser <b>S</b>ervice）サーバを使う。"
           ]
          }
         ]
@@ -4523,7 +4523,7 @@
       "type": "list",
       "items": [
        {
-        "html": "TCP（Transmission Control Protocol）は、機器の中のどのアプリ宛てかを、ポート番号で区別する。",
+        "html": "TCP（伝送制御プロトコル：Transmission Control Protocol）は、機器の中のどのアプリ宛てかを、ポート番号で区別する。",
         "children": [
          "例：80番はWeb、25番はメール。"
         ]

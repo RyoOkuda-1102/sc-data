@@ -378,7 +378,7 @@
    {
     "type": "list",
     "items": [
-     "DKIM（<b>D</b>omain<b>K</b>eys <b>I</b>dentified <b>M</b>ail）は、送信側のサーバがメールのヘッダーに電子署名を付け、受信側のサーバが公開鍵で検証する仕組み。"
+     "DKIM（ドメイン鍵で識別するメール：<b>D</b>omain<b>K</b>eys <b>I</b>dentified <b>M</b>ail）は、送信側のサーバがメールのヘッダーに電子署名を付け、受信側のサーバが公開鍵で検証する仕組み。"
     ]
    },
    {
@@ -416,13 +416,13 @@
        {
         "html": "ウ",
         "children": [
-         "送信元のIPアドレスを検証する仕組みは、SPF（<b>S</b>ender <b>P</b>olicy <b>F</b>ramework）。"
+         "送信元のIPアドレスを検証する仕組みは、SPF（送信者ポリシーの枠組み：<b>S</b>ender <b>P</b>olicy <b>F</b>ramework）。"
         ]
        },
        {
         "html": "エ",
         "children": [
-         "外部のメールサーバの25番への直接の通信を禁止する仕組みは、OP25B（<b>O</b>utbound <b>P</b>ort <b>25</b> <b>B</b>locking）。"
+         "外部のメールサーバの25番への直接の通信を禁止する仕組みは、OP25B（外向き25番ポートの遮断：<b>O</b>utbound <b>P</b>ort <b>25</b> <b>B</b>locking）。"
         ]
        }
       ]
@@ -1491,7 +1491,7 @@
      {
       "type": "list",
       "items": [
-       "DNSSEC（DNS Security Extensions）は、DNSの応答にデジタル署名を付ける仕組み。",
+       "DNSSEC（DNSセキュリティ拡張：DNS Security Extensions）は、DNSの応答にデジタル署名を付ける仕組み。",
        "権威DNSサーバは、自分のリソースレコードに、秘密鍵で署名を付けておく。",
        {
         "html": "リゾルバは、応答を受け取ったら、公開鍵で署名を検証する。",
@@ -1728,7 +1728,7 @@
       "type": "list",
       "items": [
        {
-        "html": "CVE（<b>C</b>ommon <b>V</b>ulnerabilities and <b>E</b>xposures）は、脆弱性に付ける共通の番号。",
+        "html": "CVE（共通脆弱性識別子：<b>C</b>ommon <b>V</b>ulnerabilities and <b>E</b>xposures）は、脆弱性に付ける共通の番号。",
         "children": [
          "米国のMITRE社が中心になって管理する。"
         ]
@@ -1754,7 +1754,7 @@
        {
         "html": "ア",
         "children": [
-         "セキュリティ設定項目の識別子は、CCE（Common Configuration Enumeration）。"
+         "セキュリティ設定項目の識別子は、CCE（共通セキュリティ設定一覧：Common Configuration Enumeration）。"
         ]
        },
        {
@@ -1769,7 +1769,7 @@
          {
           "html": "セキュリティ製品を識別する識別子は無い。",
           "children": [
-           "製品名などを識別するのは、CPE（Common Platform Enumeration）。"
+           "製品名などを識別するのは、CPE（共通プラットフォーム一覧：Common Platform Enumeration）。"
           ]
          }
         ]
@@ -2323,7 +2323,7 @@
      {
       "type": "list",
       "items": [
-       "OCSP（<b>O</b>nline <b>C</b>ertificate <b>S</b>tatus <b>P</b>rotocol）は、証明書が失効しているかをその場で問い合わせるプロトコル。",
+       "OCSP（オンライン証明書状態プロトコル：<b>O</b>nline <b>C</b>ertificate <b>S</b>tatus <b>P</b>rotocol）は、証明書が失効しているかをその場で問い合わせるプロトコル。",
        {
         "html": "クライアントは、確かめたい証明書のシリアル番号を、OCSPレスポンダに送る。",
         "children": [
@@ -2523,7 +2523,7 @@
      {
       "type": "list",
       "items": [
-       "CRYPTREC（<b>Crypt</b>ography <b>R</b>esearch and <b>E</b>valuation <b>C</b>ommittees）暗号リストは、電子政府で使う暗号を選ぶための一覧。",
+       "CRYPTREC（暗号技術検討会及び関連委員会：<b>Crypt</b>ography <b>R</b>esearch and <b>E</b>valuation <b>C</b>ommittees）暗号リストは、電子政府で使う暗号を選ぶための一覧。",
        {
         "html": "3つのリストからなる。",
         "children": [
@@ -2751,7 +2751,7 @@
      {
       "type": "list",
       "items": [
-       "DNSSEC（DNS Security Extensions）は、DNSの応答にデジタル署名を付ける仕組み。",
+       "DNSSEC（DNSセキュリティ拡張：DNS Security Extensions）は、DNSの応答にデジタル署名を付ける仕組み。",
        "権威DNSサーバは、リソースレコードに秘密鍵で署名を付けておく。",
        {
         "html": "DNSキャッシュサーバは、受け取った応答の署名を公開鍵で検証する。",

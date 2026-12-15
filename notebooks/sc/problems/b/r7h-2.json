@@ -982,7 +982,7 @@
         "tone": "terms",
         "terms": [
          {
-          "term": "AC（Attack Complexity）",
+          "term": "AC（攻撃の複雑さ：Attack Complexity）",
           "desc": "攻撃者がどうにもできない条件がどれだけ必要か。L（低）・H（高）"
          }
         ]

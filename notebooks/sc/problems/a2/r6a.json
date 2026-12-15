@@ -190,7 +190,7 @@
       "type": "list",
       "items": [
        {
-        "html": "RADIUS（<b>R</b>emote <b>A</b>uthentication <b>D</b>ial <b>I</b>n <b>U</b>ser <b>S</b>ervice）とDiameterは、AAAをまとめて提供するプロトコル。",
+        "html": "RADIUS（リモート認証ダイヤルインユーザーサービス：<b>R</b>emote <b>A</b>uthentication <b>D</b>ial <b>I</b>n <b>U</b>ser <b>S</b>ervice）とDiameterは、AAAをまとめて提供するプロトコル。",
         "children": [
          "Diameterは、RADIUSの後継として作られた。"
         ]
@@ -670,9 +670,9 @@
         "html": "ウ",
         "children": [
          {
-          "html": "STIX（<b>S</b>tructured <b>T</b>hreat <b>I</b>nformation e<b>X</b>pression）は、脅威情報を書く形式。",
+          "html": "STIX（脅威情報構造化記述形式：<b>S</b>tructured <b>T</b>hreat <b>I</b>nformation e<b>X</b>pression）は、脅威情報を書く形式。",
           "children": [
-           "TAXII（<b>T</b>rusted <b>A</b>utomated e<b>X</b>change of <b>I</b>ndicator <b>I</b>nformation）は、その情報を交換する手順。"
+           "TAXII（検知指標情報自動交換手順：<b>T</b>rusted <b>A</b>utomated e<b>X</b>change of <b>I</b>ndicator <b>I</b>nformation）は、その情報を交換する手順。"
           ]
          }
         ]
@@ -1678,7 +1678,7 @@
       "type": "list",
       "items": [
        {
-        "html": "パスキーは、FIDO（Fast IDentity Online）の仕組みを使うログイン方法。",
+        "html": "パスキーは、FIDO（高速オンライン認証：Fast IDentity Online）の仕組みを使うログイン方法。",
         "children": [
          "登録のとき、スマートフォンで秘密鍵と公開鍵を作り、公開鍵だけをIdPに渡す。"
         ]
@@ -1957,7 +1957,7 @@
         "html": "ア",
         "children": [
          {
-          "html": "SAML（<b>S</b>ecurity <b>A</b>ssertion <b>M</b>arkup <b>L</b>anguage）は、IdPが認証結果をXMLの文書（アサーション）で渡す方式。",
+          "html": "SAML（セキュリティ表明マークアップ言語：<b>S</b>ecurity <b>A</b>ssertion <b>M</b>arkup <b>L</b>anguage）は、IdPが認証結果をXMLの文書（アサーション）で渡す方式。",
           "children": [
            "URL形式の利用者IDを使うのは、OpenID（旧版）の特徴。"
           ]
@@ -2435,7 +2435,7 @@
      {
       "type": "list",
       "items": [
-       "DMARC（<b>D</b>omain-based <b>M</b>essage <b>A</b>uthentication, <b>R</b>eporting and <b>C</b>onformance）は、SPFとDKIMの結果を使う仕組み。",
+       "DMARC（ドメインベースのメッセージ認証・報告・適合：<b>D</b>omain-based <b>M</b>essage <b>A</b>uthentication, <b>R</b>eporting and <b>C</b>onformance）は、SPFとDKIMの結果を使う仕組み。",
        {
         "html": "送信側のドメイン管理者は、失敗したときの方針をDNSに書いておく（図の⑤）。",
         "children": [
@@ -2463,7 +2463,7 @@
         "html": "ア",
         "children": [
          {
-          "html": "DKIM（<b>D</b>omain<b>K</b>eys <b>I</b>dentified <b>M</b>ail）は、電子署名で送信元を確かめる方式。",
+          "html": "DKIM（ドメイン鍵で識別するメール：<b>D</b>omain<b>K</b>eys <b>I</b>dentified <b>M</b>ail）は、電子署名で送信元を確かめる方式。",
           "children": [
            "失敗したときの扱いを指定する仕組みはない。"
           ]
@@ -2485,7 +2485,7 @@
         "html": "エ",
         "children": [
          {
-          "html": "SPF（<b>S</b>ender <b>P</b>olicy <b>F</b>ramework）は、送信元のIPアドレスで送信元を確かめる方式。",
+          "html": "SPF（送信者ポリシーの枠組み：<b>S</b>ender <b>P</b>olicy <b>F</b>ramework）は、送信元のIPアドレスで送信元を確かめる方式。",
           "children": [
            "失敗したときの扱いを指定する仕組みはない。"
           ]
@@ -2674,7 +2674,7 @@
    {
     "type": "list",
     "items": [
-     "SOAR（<b>S</b>ecurity <b>O</b>rchestration, <b>A</b>utomation and <b>R</b>esponse）は、脅威情報を活用し、セキュリティ運用を自動化して、インシデント対応を効率化する技術。"
+     "SOAR（セキュリティの連携・自動化・対応：<b>S</b>ecurity <b>O</b>rchestration, <b>A</b>utomation and <b>R</b>esponse）は、脅威情報を活用し、セキュリティ運用を自動化して、インシデント対応を効率化する技術。"
     ]
    },
    {
@@ -2742,7 +2742,7 @@
         "html": "ウ",
         "children": [
          {
-          "html": "TAXII（<b>T</b>rusted <b>A</b>utomated e<b>X</b>change of <b>I</b>ndicator <b>I</b>nformation）の説明。",
+          "html": "TAXII（検知指標情報自動交換手順：<b>T</b>rusted <b>A</b>utomated e<b>X</b>change of <b>I</b>ndicator <b>I</b>nformation）の説明。",
           "children": [
            "脅威情報構造化記述形式（STIX）の情報を、組織間で交換する手順。"
           ]
@@ -2753,7 +2753,7 @@
         "html": "エ",
         "children": [
          {
-          "html": "SIEM（<b>S</b>ecurity <b>I</b>nformation and <b>E</b>vent <b>M</b>anagement）の説明。",
+          "html": "SIEM（セキュリティ情報・イベント管理：<b>S</b>ecurity <b>I</b>nformation and <b>E</b>vent <b>M</b>anagement）の説明。",
           "children": [
            "複数の製品のログを集めて、相関分析する。"
           ]
@@ -3688,7 +3688,7 @@
    {
     "type": "list",
     "items": [
-     "DTLS（<b>D</b>atagram <b>T</b>ransport <b>L</b>ayer <b>S</b>ecurity）は、UDPのペイロード（中身のデータ）を暗号化できるプロトコル。"
+     "DTLS（データグラム用TLS：<b>D</b>atagram <b>T</b>ransport <b>L</b>ayer <b>S</b>ecurity）は、UDPのペイロード（中身のデータ）を暗号化できるプロトコル。"
     ]
    },
    {
@@ -4196,7 +4196,7 @@
         ]
        },
        {
-        "html": "アクセスポイントは、PCから受け取った認証情報を、RADIUS（<b>R</b>emote <b>A</b>uthentication <b>D</b>ial <b>I</b>n <b>U</b>ser <b>S</b>ervice）でサーバに問い合わせる。",
+        "html": "アクセスポイントは、PCから受け取った認証情報を、RADIUS（リモート認証ダイヤルインユーザーサービス：<b>R</b>emote <b>A</b>uthentication <b>D</b>ial <b>I</b>n <b>U</b>ser <b>S</b>ervice）でサーバに問い合わせる。",
         "children": [
          "RADIUSで問い合わせる側を、RADIUSクライアントと呼ぶ。"
         ]
@@ -4495,7 +4495,7 @@
         "html": "イ",
         "children": [
          {
-          "html": "L2TP（<b>L</b>ayer <b>2</b> <b>T</b>unneling <b>P</b>rotocol）は、データリンク層のフレームを運ぶトンネリング。",
+          "html": "L2TP（第2層トンネリングプロトコル：<b>L</b>ayer <b>2</b> <b>T</b>unneling <b>P</b>rotocol）は、データリンク層のフレームを運ぶトンネリング。",
           "children": [
            "名前の「Layer 2」が、データリンク層を表す。"
           ]
@@ -4506,7 +4506,7 @@
         "html": "ウ",
         "children": [
          {
-          "html": "PPTP（<b>P</b>oint-to-<b>P</b>oint <b>T</b>unneling <b>P</b>rotocol）は、PPPのフレームを運ぶトンネリング。",
+          "html": "PPTP（2点間トンネリングプロトコル：<b>P</b>oint-to-<b>P</b>oint <b>T</b>unneling <b>P</b>rotocol）は、PPPのフレームを運ぶトンネリング。",
           "children": [
            "PPPはデータリンク層のプロトコル。"
           ]
@@ -4517,7 +4517,7 @@
         "html": "エ",
         "children": [
          {
-          "html": "RSTP（<b>R</b>apid <b>S</b>panning <b>T</b>ree <b>P</b>rotocol）は、スイッチの経路のループを防ぐプロトコル。",
+          "html": "RSTP（高速スパニングツリープロトコル：<b>R</b>apid <b>S</b>panning <b>T</b>ree <b>P</b>rotocol）は、スイッチの経路のループを防ぐプロトコル。",
           "children": [
            "トンネリングの技術ではない。"
           ]
@@ -5384,7 +5384,7 @@
     "type": "list",
     "items": [
      {
-      "html": "GoF（Gang of Four）のデザインパターンは、オブジェクト指向開発のためのパターン。",
+      "html": "GoF（4人組：Gang of Four）のデザインパターンは、オブジェクト指向開発のためのパターン。",
       "children": [
        "生成・構造・振る舞いの3つに分類される。"
       ]

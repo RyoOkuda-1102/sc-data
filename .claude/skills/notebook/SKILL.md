@@ -53,9 +53,9 @@ description: 学習ノート（このリポジトリの notebooks/ の問題集�
   - 中身の構成（見出しの並び・部品の使い分け）は `GUIDE.md` と既存のファイルに合わせる
   - 図はSVGで書き、色は `var(--ink)` などのCSS変数を使う
 - 新しく出た用語は `cards.json` にカードとして追加する（同じ語・表記ゆれがあれば追加しない）
-  - `term`・`reading`（任意）・`gloss`・`group`・`meaning`・`points`・`related`・`from`（出典の問題 id）
+  - `term`・`reading`（任意）・`gloss`・`group`・`meaning`・`related`・`from`（出典の問題 id）
   - `group` は `notebook.json` のカードの区分の `groups` から選ぶ（新しい分野は作らない。各分野に入れるものは `GUIDE.md`）
-  - `meaning`・`points`・`related` は既存のカードと同じくらい書く。問題の中だけの言葉（登場する仕組みの名前など）はカードにしない
+  - `meaning` の書き方は `GUIDE.md`。`related` は既存のカードと同じくらい書く。問題の中だけの言葉（登場する仕組みの名前など）はカードにしない
   - 足したら `npm run sort-cards` で並べ直す
 - 編集はスクリプト（Python など）で読み込み→書き換え→書き出しにしてよい
 

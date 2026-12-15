@@ -191,7 +191,8 @@ if (existsSync(cardFile)) {
     if (!need(isObj(c), `${at}: カードの形が違う`)) return;
     need(isStr(c.term) && typeof c.gloss === 'string', `${at}: term か gloss がない`);
     need(groups.includes(c.group), `${at}: 分野 ${c.group} が notebook.json の groups に無い`);
-    for (const k of ['meaning', 'points', 'related', 'from']) need(Array.isArray(c[k]), `${at}: ${k} が配列でない`);
+    need(!('points' in c), `${at}: points（試験のポイント）は使わない。意味に入れる`);
+    for (const k of ['meaning', 'related', 'from']) need(Array.isArray(c[k]), `${at}: ${k} が配列でない`);
     need(c.meaning?.length > 0, `${at}: 意味がない`);
     for (const id of list(c.from)) need(problems.has(id), `${at}: 出典の問題 ${id} が無い`);
     const n = norm(String(c.term ?? ''));

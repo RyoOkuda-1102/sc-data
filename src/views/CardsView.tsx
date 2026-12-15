@@ -165,7 +165,6 @@ function Back({ x }: { x: Card }) {
       {x.reading && <div className="sub">読み：{x.reading}</div>}
       {x.gloss && <div className="sub">{x.gloss}</div>}
       <List a={x.meaning} title="意味" />
-      <List a={x.points} title="試験のポイント" />
       <List a={x.related} title="関連" />
       <div className="sub">{src.href ? <a href={src.href}>{src.link}</a> : src.label}</div>
     </div>

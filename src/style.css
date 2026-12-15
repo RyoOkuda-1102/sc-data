@@ -735,7 +735,7 @@ section.ex .expanel {
 
 /* ===== 選択肢（components/ChoiceOptions.tsx） =====
    ふつうの一覧（.copt）：左のア〜エは四角いボタン（押すと答える）、右の文章は地の上にそのまま置く（押すと取消線）
-   表（.ctab）：左端のマスが答える場所、ほかのマスで取消線
+   表（.ctab）：左端のア〜エはふつうの一覧と同じ四角いボタン（押すと答える）。ほかのマスは枠なしで、押すと取消線
    図や式（.craw）：行全体が答える場所
    答えたあと：正解は緑、選んだ不正解は赤。答える場所は押せる形に見せない（aria-disabled） */
 .pframe {
@@ -805,7 +805,7 @@ section.ex .expanel {
   margin-top: 24px;
 }
 
-.copt .cb {
+.copt .cb, .ctab .cb {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -820,7 +820,7 @@ section.ex .expanel {
   line-height: 1;
 }
 
-.copt .canswer:not([aria-disabled]):hover .cb {
+.copt .canswer:not([aria-disabled]):hover .cb, .ctab .canswer:not([aria-disabled]):hover .cb {
   background: color-mix(in srgb, var(--ac) 36%, var(--bg));
 }
 
@@ -894,34 +894,33 @@ section.ex .expanel {
 }
 
 .ctab td {
-  border-top: 1px solid var(--bd);
-  border-bottom: 1px solid var(--bd);
   padding: 8px;
   word-break: keep-all;
+  vertical-align: middle;
 }
 
-.ctab td:first-child {
-  border-left: 1px solid var(--bd);
-  border-radius: 8px 0 0 8px;
+/* 本文のマス：枠は付けず、行の下に細い線だけ */
+.ctab td.ctext {
+  border-bottom: 1px solid var(--bd);
 }
 
-.ctab td:last-child {
-  border-right: 1px solid var(--bd);
-  border-radius: 0 8px 8px 0;
+.ctab td.canswer {
+  width: 1px; /* ボタンの幅だけにする */
+  padding: 4px 12px 4px 0;
 }
 
-.ctab tr:has(.canswer:not([aria-disabled])):hover td {
-  border-color: var(--ac);
-}
-
-.ctab tr.ok td {
+.ctab tr.ok .cb, .ctab tr.ok td.ctext {
   background: var(--okbg);
   border-color: var(--grn);
 }
 
-.ctab tr.ng td {
+.ctab tr.ng .cb, .ctab tr.ng td.ctext {
   background: var(--ngbg);
   border-color: var(--red);
+}
+
+.ctab tr.ok .cb, .ctab tr.ng .cb {
+  color: var(--ink); /* 答えたあとの文字は元の色のまま */
 }
 
 /* 取消線（消去法）：文章を押すと付け外しする */

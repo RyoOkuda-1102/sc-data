@@ -411,7 +411,7 @@
    {
     "type": "list",
     "items": [
-     "SAML（<b>S</b>ecurity <b>A</b>ssertion <b>M</b>arkup <b>L</b>anguage）は、認証情報に加えて属性情報と認可情報を、異なるドメインに伝えるための仕様。"
+     "SAML（セキュリティ表明マークアップ言語：<b>S</b>ecurity <b>A</b>ssertion <b>M</b>arkup <b>L</b>anguage）は、認証情報に加えて属性情報と認可情報を、異なるドメインに伝えるための仕様。"
     ]
    },
    {
@@ -475,7 +475,7 @@
        {
         "html": "ウ",
         "children": [
-         "デジタル署名の鍵情報を管理するWebサービスの仕様は、XKMS（XML Key Management Specification）。"
+         "デジタル署名の鍵情報を管理するWebサービスの仕様は、XKMS（XML鍵管理仕様：XML Key Management Specification）。"
         ]
        }
       ]
@@ -2163,7 +2163,7 @@
       "type": "list",
       "items": [
        {
-        "html": "CRYPTREC（<b>Crypt</b>ography <b>R</b>esearch and <b>E</b>valuation <b>C</b>ommittees）は、暗号技術を評価・検討する国のプロジェクト。",
+        "html": "CRYPTREC（暗号技術検討会及び関連委員会：<b>Crypt</b>ography <b>R</b>esearch and <b>E</b>valuation <b>C</b>ommittees）は、暗号技術を評価・検討する国のプロジェクト。",
         "children": [
          "デジタル庁・総務省・経済産業省などが運営する。"
         ]
@@ -2631,7 +2631,7 @@
       "items": [
        "クラウドサービスは、プロバイダがどこまで用意するかで区分される（図）。",
        {
-        "html": "PaaS（<b>P</b>latform <b>a</b>s <b>a</b> <b>S</b>ervice）は、アプリを動かす土台（OS・DBMSなど）までをプロバイダが用意する。",
+        "html": "PaaS（サービスとしてのプラットフォーム：<b>P</b>latform <b>a</b>s <b>a</b> <b>S</b>ervice）は、アプリを動かす土台（OS・DBMSなど）までをプロバイダが用意する。",
         "children": [
          "カスタマは、自分のアプリケーションだけに責任を負う。"
         ]
@@ -2657,7 +2657,7 @@
         "html": "ア",
         "children": [
          {
-          "html": "HaaS（Hardware as a Service）は、IaaSとほぼ同じ意味の呼び方。",
+          "html": "HaaS（サービスとしてのハードウェア：Hardware as a Service）は、IaaSとほぼ同じ意味の呼び方。",
           "children": [
            "JIS X 9401の区分にはなく、カスタマがOSも受け持つ。"
           ]
@@ -2668,7 +2668,7 @@
         "html": "イ",
         "children": [
          {
-          "html": "IaaS（<b>I</b>nfrastructure <b>a</b>s <b>a</b> <b>S</b>ervice）では、カスタマがOSやDBMSも受け持つ。",
+          "html": "IaaS（サービスとしてのインフラ：<b>I</b>nfrastructure <b>a</b>s <b>a</b> <b>S</b>ervice）では、カスタマがOSやDBMSも受け持つ。",
           "children": [
            "プロバイダが受け持つのは、ハードウェアなどの基盤だけ。"
           ]
@@ -2679,7 +2679,7 @@
         "html": "エ",
         "children": [
          {
-          "html": "SaaS（<b>S</b>oftware <b>a</b>s <b>a</b> <b>S</b>ervice）では、アプリケーションもプロバイダが用意する。",
+          "html": "SaaS（サービスとしてのソフトウェア：<b>S</b>oftware <b>a</b>s <b>a</b> <b>S</b>ervice）では、アプリケーションもプロバイダが用意する。",
           "children": [
            "カスタマはアプリの開発をしない。"
           ]
@@ -2878,7 +2878,7 @@
      {
       "type": "list",
       "items": [
-       "DNSSEC（DNS Security Extensions）は、DNSの応答にデジタル署名を付ける仕組み。",
+       "DNSSEC（DNSセキュリティ拡張：DNS Security Extensions）は、DNSの応答にデジタル署名を付ける仕組み。",
        "権威DNSサーバは、リソースレコードに秘密鍵で署名を付けておく（図の②）。",
        {
         "html": "DNSキャッシュサーバは、受け取った応答の署名を公開鍵で検証する（図の③）。",
@@ -3072,7 +3072,7 @@
    {
     "type": "list",
     "items": [
-     "HSTS（HTTP Strict Transport Security）では、一度アクセスしたサイトには、指定された期間、ブラウザが全てHTTPSで接続する。"
+     "HSTS（HTTP厳格通信保護：HTTP Strict Transport Security）では、一度アクセスしたサイトには、指定された期間、ブラウザが全てHTTPSで接続する。"
     ]
    },
    {
@@ -3548,7 +3548,7 @@
      {
       "type": "list",
       "items": [
-       "IMAP（<b>I</b>nternet <b>M</b>essage <b>A</b>ccess <b>P</b>rotocol）は、メールをサーバに置いたまま読むための受信のプロトコル。",
+       "IMAP（インターネットメッセージアクセスプロトコル：<b>I</b>nternet <b>M</b>essage <b>A</b>ccess <b>P</b>rotocol）は、メールをサーバに置いたまま読むための受信のプロトコル。",
        {
         "html": "IMAPSは、IMAPの通信全体をTLSで暗号化したもの（図の表）。",
         "children": [
@@ -3792,7 +3792,7 @@
         ]
        },
        {
-        "html": "アクセスポイントは、PCから受け取った認証情報を、RADIUS（<b>R</b>emote <b>A</b>uthentication <b>D</b>ial <b>I</b>n <b>U</b>ser <b>S</b>ervice）でサーバに問い合わせる。",
+        "html": "アクセスポイントは、PCから受け取った認証情報を、RADIUS（リモート認証ダイヤルインユーザーサービス：<b>R</b>emote <b>A</b>uthentication <b>D</b>ial <b>I</b>n <b>U</b>ser <b>S</b>ervice）でサーバに問い合わせる。",
         "children": [
          "RADIUSで問い合わせる側を、RADIUSクライアントと呼ぶ。"
         ]
@@ -4017,7 +4017,7 @@
      {
       "type": "list",
       "items": [
-       "CSMA/CA（<b>C</b>arrier <b>S</b>ense <b>M</b>ultiple <b>A</b>ccess with <b>C</b>ollision <b>A</b>voidance）は、衝突を「避ける」方式。",
+       "CSMA/CA（搬送波感知多重アクセス／衝突回避：<b>C</b>arrier <b>S</b>ense <b>M</b>ultiple <b>A</b>ccess with <b>C</b>ollision <b>A</b>voidance）は、衝突を「避ける」方式。",
        {
         "html": "回線が空いても、すぐには送らない（図の上）。",
         "children": [
@@ -4046,7 +4046,7 @@
         "html": "イ",
         "children": [
          {
-          "html": "CSMA/CD（Collision Detection）は、衝突を検出して送り直す方式。",
+          "html": "CSMA/CD（衝突検出：Collision Detection）は、衝突を検出して送り直す方式。",
           "children": [
            "昔の有線LAN（イーサネット）で使われた。"
           ]
@@ -4218,7 +4218,7 @@
    {
     "type": "list",
     "items": [
-     "インターネットに接続したPCの時刻合わせに使うプロトコルは、SNTP（<b>S</b>imple <b>N</b>etwork <b>T</b>ime <b>P</b>rotocol）。"
+     "インターネットに接続したPCの時刻合わせに使うプロトコルは、SNTP（簡易ネットワーク時刻プロトコル：<b>S</b>imple <b>N</b>etwork <b>T</b>ime <b>P</b>rotocol）。"
     ]
    },
    {
@@ -4246,7 +4246,7 @@
       "type": "list",
       "items": [
        {
-        "html": "SNTPは、NTP（Network Time Protocol）を簡単にしたもの。",
+        "html": "SNTPは、NTP（ネットワーク時刻プロトコル：Network Time Protocol）を簡単にしたもの。",
         "children": [
          "PCなどが時刻サーバに問い合わせ、自分の時計を合わせる。"
         ]
@@ -4271,19 +4271,19 @@
        {
         "html": "ア",
         "children": [
-         "NNTP（<b>N</b>etwork <b>N</b>ews <b>T</b>ransfer <b>P</b>rotocol）は、ネットニュースの記事を配るプロトコル。"
+         "NNTP（ネットニュース転送プロトコル：<b>N</b>etwork <b>N</b>ews <b>T</b>ransfer <b>P</b>rotocol）は、ネットニュースの記事を配るプロトコル。"
         ]
        },
        {
         "html": "イ",
         "children": [
-         "RTCP（<b>R</b>TP <b>C</b>ontrol <b>P</b>rotocol）は、音声や映像を送るRTPの品質などを伝えるプロトコル。"
+         "RTCP（RTP制御プロトコル：<b>R</b>TP <b>C</b>ontrol <b>P</b>rotocol）は、音声や映像を送るRTPの品質などを伝えるプロトコル。"
         ]
        },
        {
         "html": "エ",
         "children": [
-         "TFTP（<b>T</b>rivial <b>F</b>ile <b>T</b>ransfer <b>P</b>rotocol）は、認証なしでファイルを送る簡単なプロトコル。"
+         "TFTP（簡易ファイル転送プロトコル：<b>T</b>rivial <b>F</b>ile <b>T</b>ransfer <b>P</b>rotocol）は、認証なしでファイルを送る簡単なプロトコル。"
         ]
        }
       ]
@@ -4487,7 +4487,7 @@
         ]
        },
        {
-        "html": "STP（<b>S</b>panning <b>T</b>ree <b>P</b>rotocol）は、一部のポートを止めて、ループの無い木の形にする。",
+        "html": "STP（全域木プロトコル：<b>S</b>panning <b>T</b>ree <b>P</b>rotocol）は、一部のポートを止めて、ループの無い木の形にする。",
         "children": [
          "使っている経路が切れたら、止めたポートを開いて別の経路にする。"
         ]
@@ -4507,19 +4507,19 @@
        {
         "html": "ア",
         "children": [
-         "IGMP（<b>I</b>nternet <b>G</b>roup <b>M</b>anagement <b>P</b>rotocol）は、マルチキャストのグループへの参加を伝えるプロトコル。"
+         "IGMP（インターネットグループ管理プロトコル：<b>I</b>nternet <b>G</b>roup <b>M</b>anagement <b>P</b>rotocol）は、マルチキャストのグループへの参加を伝えるプロトコル。"
         ]
        },
        {
         "html": "イ",
         "children": [
-         "RIP（<b>R</b>outing <b>I</b>nformation <b>P</b>rotocol）は、ルータどうしで経路を教え合うプロトコル。"
+         "RIP（経路情報プロトコル：<b>R</b>outing <b>I</b>nformation <b>P</b>rotocol）は、ルータどうしで経路を教え合うプロトコル。"
         ]
        },
        {
         "html": "ウ",
         "children": [
-         "SIP（<b>S</b>ession <b>I</b>nitiation <b>P</b>rotocol）は、IP電話などの通話を始めたり終えたりするプロトコル。"
+         "SIP（セッション開始プロトコル：<b>S</b>ession <b>I</b>nitiation <b>P</b>rotocol）は、IP電話などの通話を始めたり終えたりするプロトコル。"
         ]
        }
       ]

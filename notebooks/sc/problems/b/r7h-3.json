@@ -666,7 +666,7 @@
         "tone": "terms",
         "terms": [
          {
-          "term": "SAN（Subject Alternative Name）",
+          "term": "SAN（サブジェクト代替名：Subject Alternative Name）",
           "desc": "証明書が有効なホスト名を並べる欄。ブラウザはここと接続先を照合する"
          }
         ]

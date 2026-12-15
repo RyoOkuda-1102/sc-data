@@ -663,7 +663,7 @@
        {
         "html": "情報は、SAMLアサーション（Assertion：表明）という形で渡す。",
         "children": [
-         "アサーションは、XML（Extensible Markup Language）で書かれた文書。",
+         "アサーションは、XML（拡張可能なマークアップ言語：Extensible Markup Language）で書かれた文書。",
          "IdPがデジタル署名を付けるので、途中で書き換えられない。"
         ]
        },
@@ -699,7 +699,7 @@
         "html": "ウ",
         "children": [
          {
-          "html": "XKMS（XML Key Management Specification）は、公開鍵の登録・検索などを行う仕様。",
+          "html": "XKMS（XML鍵管理仕様：XML Key Management Specification）は、公開鍵の登録・検索などを行う仕様。",
           "children": [
            "鍵の管理の規格で、認証結果の交換ではない。"
           ]
@@ -1857,7 +1857,7 @@
         "html": "ア",
         "children": [
          {
-          "html": "SAML（<b>S</b>ecurity <b>A</b>ssertion <b>M</b>arkup <b>L</b>anguage）は、IdPが認証結果をXMLの文書（アサーション）で渡す方式。",
+          "html": "SAML（セキュリティ表明マークアップ言語：<b>S</b>ecurity <b>A</b>ssertion <b>M</b>arkup <b>L</b>anguage）は、IdPが認証結果をXMLの文書（アサーション）で渡す方式。",
           "children": [
            "URL形式の利用者IDを使うのは、OpenID（旧版）の特徴。"
           ]
@@ -2035,7 +2035,7 @@
           "秘密鍵が後で漏れても過去の暗号文は解読されない性質",
           "通信ごとに使い捨ての鍵を使って実現",
           "試験：漏えい前の通信は守られる",
-          "試験：PFS（Perfect Forward Secrecy）とも"
+          "試験：PFS（完全前方秘匿性：Perfect Forward Secrecy）とも"
          ]
         },
         {
@@ -3079,7 +3079,7 @@
         "html": "イ",
         "children": [
          {
-          "html": "SPF（<b>S</b>ender <b>P</b>olicy <b>F</b>ramework）は、メールの送信元ドメインを確かめる仕組み。",
+          "html": "SPF（送信者ポリシーの枠組み：<b>S</b>ender <b>P</b>olicy <b>F</b>ramework）は、メールの送信元ドメインを確かめる仕組み。",
           "children": [
            "ブロックチェーンとは関係ない。"
           ]
@@ -3290,7 +3290,7 @@
       "type": "list",
       "items": [
        {
-        "html": "IPsec（<b>IP</b> <b>sec</b>urity）は、IPパケットを暗号化・認証する仕組み（図）。",
+        "html": "IPsec（IPセキュリティ：<b>IP</b> <b>sec</b>urity）は、IPパケットを暗号化・認証する仕組み（図）。",
         "children": [
          "ネットワーク層で働くので、上の層のアプリは変えなくてよい。"
         ]
@@ -3311,7 +3311,7 @@
         "html": "イ",
         "children": [
          {
-          "html": "PPP（Point-to-Point Protocol）は、2点間をつなぐデータリンク層のプロトコル。",
+          "html": "PPP（2点間プロトコル：Point-to-Point Protocol）は、2点間をつなぐデータリンク層のプロトコル。",
           "children": [
            "暗号化のためのものではない。"
           ]
@@ -3549,13 +3549,13 @@
        {
         "html": "ア",
         "children": [
-         "動的IPアドレスから外部のメールサーバへの25番の接続を禁止するのは、OP25B（Outbound Port 25 Blocking）。"
+         "動的IPアドレスから外部のメールサーバへの25番の接続を禁止するのは、OP25B（外向き25番ポートの遮断：Outbound Port 25 Blocking）。"
         ]
        },
        {
         "html": "イ",
         "children": [
-         "送信元のメールサーバがDNSに登録されているかを確かめるのは、SPF（Sender Policy Framework）。"
+         "送信元のメールサーバがDNSに登録されているかを確かめるのは、SPF（送信者ポリシーの枠組み：Sender Policy Framework）。"
         ]
        },
        {
@@ -3753,7 +3753,7 @@
      {
       "type": "list",
       "items": [
-       "SPF（<b>S</b>ender <b>P</b>olicy <b>F</b>ramework）は、メールの送信元ドメインが詐称されていないかを確かめる仕組み。",
+       "SPF（送信者ポリシーの枠組み：<b>S</b>ender <b>P</b>olicy <b>F</b>ramework）は、メールの送信元ドメインが詐称されていないかを確かめる仕組み。",
        {
         "html": "ドメインの所有者は、メールの送信に使うサーバのIPアドレスを、SPFレコードとしてDNSに登録する（図の上）。",
         "children": [
@@ -4941,7 +4941,7 @@
      {
       "type": "list",
       "items": [
-       "VRRP（<b>V</b>irtual <b>R</b>outer <b>R</b>edundancy <b>P</b>rotocol）は、複数のルータを1台の仮想ルータに見せる仕組み（図）。",
+       "VRRP（仮想ルータ冗長化プロトコル：<b>V</b>irtual <b>R</b>outer <b>R</b>edundancy <b>P</b>rotocol）は、複数のルータを1台の仮想ルータに見せる仕組み（図）。",
        {
         "html": "ルータどうしで、1つの仮想IPアドレスを共有する。",
         "children": [
@@ -4968,14 +4968,14 @@
        {
         "html": "ア",
         "children": [
-         "RARP（Reverse ARP）は、MACアドレスからIPアドレスを調べるプロトコル。"
+         "RARP（逆アドレス解決プロトコル：Reverse ARP）は、MACアドレスからIPアドレスを調べるプロトコル。"
         ]
        },
        {
         "html": "イ",
         "children": [
          {
-          "html": "RSTP（Rapid Spanning Tree Protocol）は、スパニングツリーの切り替えを速くしたもの。",
+          "html": "RSTP（高速スパニングツリープロトコル：Rapid Spanning Tree Protocol）は、スパニングツリーの切り替えを速くしたもの。",
           "children": [
            "スイッチのループを防ぐもので、ゲートウェイの冗長化ではない。"
           ]
@@ -4985,7 +4985,7 @@
        {
         "html": "ウ",
         "children": [
-         "RTSP（Real Time Streaming Protocol）は、音声や映像のストリーミングを制御するプロトコル。"
+         "RTSP（リアルタイムストリーミングプロトコル：Real Time Streaming Protocol）は、音声や映像のストリーミングを制御するプロトコル。"
         ]
        }
       ]
@@ -5589,7 +5589,7 @@
    {
     "type": "list",
     "items": [
-     "SDメモリカードに使われる著作権保護技術は、CPRM（Content Protection for Recordable Media）。"
+     "SDメモリカードに使われる著作権保護技術は、CPRM（記録媒体向けコンテンツ保護：Content Protection for Recordable Media）。"
     ]
    },
    {

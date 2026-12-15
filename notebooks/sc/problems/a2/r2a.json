@@ -411,7 +411,7 @@
    {
     "type": "list",
     "items": [
-     "SAML（<b>S</b>ecurity <b>A</b>ssertion <b>M</b>arkup <b>L</b>anguage）は、認証情報に加えて属性情報と認可情報を、異なるドメインに伝えるための仕様。"
+     "SAML（セキュリティ表明マークアップ言語：<b>S</b>ecurity <b>A</b>ssertion <b>M</b>arkup <b>L</b>anguage）は、認証情報に加えて属性情報と認可情報を、異なるドメインに伝えるための仕様。"
     ]
    },
    {
@@ -475,7 +475,7 @@
        {
         "html": "ウ",
         "children": [
-         "デジタル署名の鍵情報を管理するWebサービスの仕様は、XKMS（XML Key Management Specification）。"
+         "デジタル署名の鍵情報を管理するWebサービスの仕様は、XKMS（XML鍵管理仕様：XML Key Management Specification）。"
         ]
        }
       ]
@@ -1134,7 +1134,7 @@
         "html": "イ",
         "children": [
          {
-          "html": "SPF（<b>S</b>ender <b>P</b>olicy <b>F</b>ramework）は、メールの送信元ドメインを確かめる仕組み。",
+          "html": "SPF（送信者ポリシーの枠組み：<b>S</b>ender <b>P</b>olicy <b>F</b>ramework）は、メールの送信元ドメインを確かめる仕組み。",
           "children": [
            "ブロックチェーンとは関係ない。"
           ]
@@ -1706,7 +1706,7 @@
       "type": "list",
       "items": [
        {
-        "html": "CRYPTREC（<b>Crypt</b>ography <b>R</b>esearch and <b>E</b>valuation <b>C</b>ommittees）は、暗号技術を評価・検討する国のプロジェクト。",
+        "html": "CRYPTREC（暗号技術検討会及び関連委員会：<b>Crypt</b>ography <b>R</b>esearch and <b>E</b>valuation <b>C</b>ommittees）は、暗号技術を評価・検討する国のプロジェクト。",
         "children": [
          "デジタル庁・総務省・経済産業省などが運営する。"
         ]
@@ -2386,7 +2386,7 @@
       "items": [
        "クラウドサービスは、プロバイダがどこまで用意するかで区分される（図）。",
        {
-        "html": "PaaS（<b>P</b>latform <b>a</b>s <b>a</b> <b>S</b>ervice）は、アプリを動かす土台（OS・DBMSなど）までをプロバイダが用意する。",
+        "html": "PaaS（サービスとしてのプラットフォーム：<b>P</b>latform <b>a</b>s <b>a</b> <b>S</b>ervice）は、アプリを動かす土台（OS・DBMSなど）までをプロバイダが用意する。",
         "children": [
          "カスタマは、自分のアプリケーションだけに責任を負う。"
         ]
@@ -2412,7 +2412,7 @@
         "html": "ア",
         "children": [
          {
-          "html": "HaaS（Hardware as a Service）は、IaaSとほぼ同じ意味の呼び方。",
+          "html": "HaaS（サービスとしてのハードウェア：Hardware as a Service）は、IaaSとほぼ同じ意味の呼び方。",
           "children": [
            "JIS X 9401の区分にはなく、カスタマがOSも受け持つ。"
           ]
@@ -2423,7 +2423,7 @@
         "html": "イ",
         "children": [
          {
-          "html": "IaaS（<b>I</b>nfrastructure <b>a</b>s <b>a</b> <b>S</b>ervice）では、カスタマがOSやDBMSも受け持つ。",
+          "html": "IaaS（サービスとしてのインフラ：<b>I</b>nfrastructure <b>a</b>s <b>a</b> <b>S</b>ervice）では、カスタマがOSやDBMSも受け持つ。",
           "children": [
            "プロバイダが受け持つのは、ハードウェアなどの基盤だけ。"
           ]
@@ -2434,7 +2434,7 @@
         "html": "エ",
         "children": [
          {
-          "html": "SaaS（<b>S</b>oftware <b>a</b>s <b>a</b> <b>S</b>ervice）では、アプリケーションもプロバイダが用意する。",
+          "html": "SaaS（サービスとしてのソフトウェア：<b>S</b>oftware <b>a</b>s <b>a</b> <b>S</b>ervice）では、アプリケーションもプロバイダが用意する。",
           "children": [
            "カスタマはアプリの開発をしない。"
           ]
@@ -3324,7 +3324,7 @@
      {
       "type": "list",
       "items": [
-       "DNSSEC（DNS Security Extensions）は、DNSの応答にデジタル署名を付ける仕組み。",
+       "DNSSEC（DNSセキュリティ拡張：DNS Security Extensions）は、DNSの応答にデジタル署名を付ける仕組み。",
        "権威DNSサーバは、リソースレコードに秘密鍵で署名を付けておく（図の②）。",
        {
         "html": "DNSキャッシュサーバは、受け取った応答の署名を公開鍵で検証する（図の③）。",
@@ -3586,13 +3586,13 @@
        {
         "html": "ア",
         "children": [
-         "動的IPアドレスから外部のメールサーバへの25番の接続を禁止するのは、OP25B（Outbound Port 25 Blocking）。"
+         "動的IPアドレスから外部のメールサーバへの25番の接続を禁止するのは、OP25B（外向き25番ポートの遮断：Outbound Port 25 Blocking）。"
         ]
        },
        {
         "html": "イ",
         "children": [
-         "送信元のメールサーバがDNSに登録されているかを確かめるのは、SPF（Sender Policy Framework）。"
+         "送信元のメールサーバがDNSに登録されているかを確かめるのは、SPF（送信者ポリシーの枠組み：Sender Policy Framework）。"
         ]
        },
        {
@@ -3780,7 +3780,7 @@
      {
       "type": "list",
       "items": [
-       "IP25B（Inbound Port 25 Blocking）は、外から入ってくる25番ポートの通信を止める。",
+       "IP25B（内向き25番ポートの遮断：Inbound Port 25 Blocking）は、外から入ってくる25番ポートの通信を止める。",
        {
         "html": "動的IPアドレスの利用者は、ふつう自分のISPのメールサーバを使ってメールを送る。",
         "children": [
@@ -3803,7 +3803,7 @@
         "html": "ア",
         "children": [
          {
-          "html": "自社の動的IPアドレスから他社のメールサーバへの通信を止めるのは、OP25B（Outbound Port 25 Blocking）。",
+          "html": "自社の動的IPアドレスから他社のメールサーバへの通信を止めるのは、OP25B（外向き25番ポートの遮断：Outbound Port 25 Blocking）。",
           "children": [
            "向きが逆。"
           ]
@@ -4245,7 +4245,7 @@
      {
       "type": "list",
       "items": [
-       "RADIUS（<b>R</b>emote <b>A</b>uthentication <b>D</b>ial <b>I</b>n <b>U</b>ser <b>S</b>ervice）は、アクセスサーバと認証サーバの間で使うプロトコル。",
+       "RADIUS（リモート認証ダイヤルインユーザーサービス：<b>R</b>emote <b>A</b>uthentication <b>D</b>ial <b>I</b>n <b>U</b>ser <b>S</b>ervice）は、アクセスサーバと認証サーバの間で使うプロトコル。",
        {
         "html": "アクセスサーバは、利用者の認証情報をRADIUSサーバに問い合わせる。",
         "children": [
@@ -4493,7 +4493,7 @@
         ]
        },
        {
-        "html": "STP（<b>S</b>panning <b>T</b>ree <b>P</b>rotocol）は、一部のポートを止めて、ループの無い木の形にする。",
+        "html": "STP（全域木プロトコル：<b>S</b>panning <b>T</b>ree <b>P</b>rotocol）は、一部のポートを止めて、ループの無い木の形にする。",
         "children": [
          "使っている経路が切れたら、止めたポートを開いて別の経路にする。"
         ]
@@ -4513,19 +4513,19 @@
        {
         "html": "ア",
         "children": [
-         "IGMP（<b>I</b>nternet <b>G</b>roup <b>M</b>anagement <b>P</b>rotocol）は、マルチキャストのグループへの参加を伝えるプロトコル。"
+         "IGMP（インターネットグループ管理プロトコル：<b>I</b>nternet <b>G</b>roup <b>M</b>anagement <b>P</b>rotocol）は、マルチキャストのグループへの参加を伝えるプロトコル。"
         ]
        },
        {
         "html": "イ",
         "children": [
-         "RIP（<b>R</b>outing <b>I</b>nformation <b>P</b>rotocol）は、ルータどうしで経路を教え合うプロトコル。"
+         "RIP（経路情報プロトコル：<b>R</b>outing <b>I</b>nformation <b>P</b>rotocol）は、ルータどうしで経路を教え合うプロトコル。"
         ]
        },
        {
         "html": "ウ",
         "children": [
-         "SIP（<b>S</b>ession <b>I</b>nitiation <b>P</b>rotocol）は、IP電話などの通話を始めたり終えたりするプロトコル。"
+         "SIP（セッション開始プロトコル：<b>S</b>ession <b>I</b>nitiation <b>P</b>rotocol）は、IP電話などの通話を始めたり終えたりするプロトコル。"
         ]
        }
       ]

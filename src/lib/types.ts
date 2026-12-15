@@ -154,8 +154,7 @@ export interface Card {
   reading?: string;
   gloss: string; // 英語の正式名や言いかえ
   group: string; // 分野（cards の groups のどれか）
-  meaning: string[];
-  points: string[];
+  meaning: string[]; // なんのためにあるか・しくみ・弱みなどを、短い項目で
   related: string[];
   from: string[]; // 出典の問題 id
 }

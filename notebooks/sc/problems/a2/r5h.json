@@ -151,7 +151,7 @@
      {
       "type": "list",
       "items": [
-       "CRYPTREC（<b>Crypt</b>ography <b>R</b>esearch and <b>E</b>valuation <b>C</b>ommittees）暗号リストは、電子政府で使う暗号を選ぶための一覧。",
+       "CRYPTREC（暗号技術検討会及び関連委員会：<b>Crypt</b>ography <b>R</b>esearch and <b>E</b>valuation <b>C</b>ommittees）暗号リストは、電子政府で使う暗号を選ぶための一覧。",
        {
         "html": "3つのリストからなる（図）。",
         "children": [
@@ -632,7 +632,7 @@
      {
       "type": "list",
       "items": [
-       "SAML（<b>S</b>ecurity <b>A</b>ssertion <b>M</b>arkup <b>L</b>anguage）は、認証の結果をXMLの文書で受け渡す仕組み。",
+       "SAML（セキュリティ表明マークアップ言語：<b>S</b>ecurity <b>A</b>ssertion <b>M</b>arkup <b>L</b>anguage）は、認証の結果をXMLの文書で受け渡す仕組み。",
        "登場するのは、IdP（認証する側：<b>I</b>dentity <b>P</b>rovider）とSP（サービスを提供する側：<b>S</b>ervice <b>P</b>rovider）（図）。",
        {
         "html": "IdPは、利用者を認証したら、アサーション（認証結果の証明書）を発行する（図の④）。",
@@ -1180,7 +1180,7 @@
         "html": "イ",
         "children": [
          {
-          "html": "SPF（<b>S</b>ender <b>P</b>olicy <b>F</b>ramework）は、メールの送信元が詐称されていないかを確かめる仕組み。",
+          "html": "SPF（送信者ポリシーの枠組み：<b>S</b>ender <b>P</b>olicy <b>F</b>ramework）は、メールの送信元が詐称されていないかを確かめる仕組み。",
           "children": [
            "DNSのキャッシュを守るものではない。"
           ]
@@ -1668,7 +1668,7 @@
       "type": "list",
       "items": [
        {
-        "html": "CTR（Counter）モードは、カウンタの値をブロック暗号で暗号化して、鍵ストリームを作る（図の上）。",
+        "html": "CTR（カウンタ：Counter）モードは、カウンタの値をブロック暗号で暗号化して、鍵ストリームを作る（図の上）。",
         "children": [
          "カウンタは、ブロックごとに1ずつ増やす。"
         ]
@@ -3242,7 +3242,7 @@
       "type": "list",
       "items": [
        {
-        "html": "WPA3（Wi-Fi Protected Access 3）は、無線LANの暗号化の規格。",
+        "html": "WPA3（Wi-Fi保護アクセス3：Wi-Fi Protected Access 3）は、無線LANの暗号化の規格。",
         "children": [
          "家庭向けのPersonalと、企業向けのEnterpriseがある。"
         ]
@@ -3250,7 +3250,7 @@
        {
         "html": "Enterpriseでは、IEEE 802.1Xで利用者を1人ずつ認証する（図の①）。",
         "children": [
-         "認証するのは、RADIUS（<b>R</b>emote <b>A</b>uthentication <b>D</b>ial <b>I</b>n <b>U</b>ser <b>S</b>ervice）サーバ。"
+         "認証するのは、RADIUS（リモート認証ダイヤルインユーザーサービス：<b>R</b>emote <b>A</b>uthentication <b>D</b>ial <b>I</b>n <b>U</b>ser <b>S</b>ervice）サーバ。"
         ]
        },
        {
@@ -3274,7 +3274,7 @@
         "html": "ア",
         "children": [
          {
-          "html": "EAP（<b>E</b>xtensible <b>A</b>uthentication <b>P</b>rotocol）は、認証情報をやり取りする手順。",
+          "html": "EAP（拡張可能な認証プロトコル：<b>E</b>xtensible <b>A</b>uthentication <b>P</b>rotocol）は、認証情報をやり取りする手順。",
           "children": [
            "あらかじめ登録した共通鍵で暗号化する規格ではない。"
           ]
@@ -3296,7 +3296,7 @@
         "html": "ウ",
         "children": [
          {
-          "html": "SSID（<b>S</b>ervice <b>S</b>et <b>Id</b>entifier）は、無線LANのネットワークの名前。",
+          "html": "SSID（無線LANのネットワーク識別子：<b>S</b>ervice <b>S</b>et <b>Id</b>entifier）は、無線LANのネットワークの名前。",
           "children": [
            "秘密鍵ではない。"
           ]
@@ -3463,7 +3463,7 @@
    {
     "type": "list",
     "items": [
-     "DKIM（<b>D</b>omain<b>K</b>eys <b>I</b>dentified <b>M</b>ail）は、送信側のサーバがメールのヘッダーに電子署名を付け、受信側のサーバが公開鍵で検証する仕組み。"
+     "DKIM（ドメイン鍵で識別するメール：<b>D</b>omain<b>K</b>eys <b>I</b>dentified <b>M</b>ail）は、送信側のサーバがメールのヘッダーに電子署名を付け、受信側のサーバが公開鍵で検証する仕組み。"
     ]
    },
    {
@@ -3519,13 +3519,13 @@
        {
         "html": "ウ",
         "children": [
-         "送信元のIPアドレスを検証する仕組みは、SPF（<b>S</b>ender <b>P</b>olicy <b>F</b>ramework）。"
+         "送信元のIPアドレスを検証する仕組みは、SPF（送信者ポリシーの枠組み：<b>S</b>ender <b>P</b>olicy <b>F</b>ramework）。"
         ]
        },
        {
         "html": "エ",
         "children": [
-         "外部のメールサーバの25番への直接の通信を禁止する仕組みは、OP25B（<b>O</b>utbound <b>P</b>ort <b>25</b> <b>B</b>locking）。"
+         "外部のメールサーバの25番への直接の通信を禁止する仕組みは、OP25B（外向き25番ポートの遮断：<b>O</b>utbound <b>P</b>ort <b>25</b> <b>B</b>locking）。"
         ]
        }
       ]
@@ -3703,7 +3703,7 @@
       "type": "list",
       "items": [
        {
-        "html": "OP25B（<b>O</b>utbound <b>P</b>ort <b>25</b> <b>B</b>locking）は、ISPの管理下から外へ向かう25番の通信を遮断する仕組み（図）。",
+        "html": "OP25B（外向き25番ポートの遮断：<b>O</b>utbound <b>P</b>ort <b>25</b> <b>B</b>locking）は、ISPの管理下から外へ向かう25番の通信を遮断する仕組み（図）。",
         "children": [
          "Outboundは「外向き」という意味。"
         ]

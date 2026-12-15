@@ -174,9 +174,9 @@
       "type": "list",
       "items": [
        {
-        "html": "FIDO（<b>F</b>ast <b>ID</b>entity <b>O</b>nline）は、パスワードを使わない認証の仕様。",
+        "html": "FIDO（高速オンライン認証：<b>F</b>ast <b>ID</b>entity <b>O</b>nline）は、パスワードを使わない認証の仕様。",
         "children": [
-         "UAF（Universal Authentication Framework）は、端末の生体認証などを使う方式。"
+         "UAF（汎用認証フレームワーク：Universal Authentication Framework）は、端末の生体認証などを使う方式。"
         ]
        },
        "最初に、端末で鍵ペアを作り、公開鍵だけを認証サーバに登録する。",
@@ -648,7 +648,7 @@
        {
         "html": "VAは、失効の情報をもとに「有効・失効・不明」を答える（図の下）。",
         "children": [
-         "問い合わせの手順には、OCSP（<b>O</b>nline <b>C</b>ertificate <b>S</b>tatus <b>P</b>rotocol）を使う。"
+         "問い合わせの手順には、OCSP（オンライン証明書状態プロトコル：<b>O</b>nline <b>C</b>ertificate <b>S</b>tatus <b>P</b>rotocol）を使う。"
         ]
        }
       ]
@@ -905,7 +905,7 @@
         "html": "ウ",
         "children": [
          {
-          "html": "CMS（<b>C</b>ryptographic <b>M</b>essage <b>S</b>yntax）は、S/MIMEなどで使う署名の書式。",
+          "html": "CMS（暗号メッセージ構文：<b>C</b>ryptographic <b>M</b>essage <b>S</b>yntax）は、S/MIMEなどで使う署名の書式。",
           "children": [
            "XML署名は、XMLで書く。"
           ]
@@ -2593,7 +2593,7 @@
    {
     "type": "list",
     "items": [
-     "DKIM（<b>D</b>omain<b>K</b>eys <b>I</b>dentified <b>M</b>ail）は、送信側のサーバがメールのヘッダーに電子署名を付け、受信側のサーバが公開鍵で検証する仕組み。"
+     "DKIM（ドメイン鍵で識別するメール：<b>D</b>omain<b>K</b>eys <b>I</b>dentified <b>M</b>ail）は、送信側のサーバがメールのヘッダーに電子署名を付け、受信側のサーバが公開鍵で検証する仕組み。"
     ]
    },
    {
@@ -2649,13 +2649,13 @@
        {
         "html": "ウ",
         "children": [
-         "送信元のIPアドレスを検証する仕組みは、SPF（<b>S</b>ender <b>P</b>olicy <b>F</b>ramework）。"
+         "送信元のIPアドレスを検証する仕組みは、SPF（送信者ポリシーの枠組み：<b>S</b>ender <b>P</b>olicy <b>F</b>ramework）。"
         ]
        },
        {
         "html": "エ",
         "children": [
-         "外部のメールサーバの25番への直接の通信を禁止する仕組みは、OP25B（<b>O</b>utbound <b>P</b>ort <b>25</b> <b>B</b>locking）。"
+         "外部のメールサーバの25番への直接の通信を禁止する仕組みは、OP25B（外向き25番ポートの遮断：<b>O</b>utbound <b>P</b>ort <b>25</b> <b>B</b>locking）。"
         ]
        }
       ]
@@ -3954,7 +3954,7 @@
          "reading": "バインド",
          "lines": [
           "DNS",
-          "BIND（Berkeley Internet Name Domain）",
+          "BIND（バークレー・インターネット・ネーム・ドメイン：Berkeley Internet Name Domain）",
           "代表的なDNSサーバソフト",
           "試験：DNSSECはBINDの代替ではない"
          ]
@@ -4028,7 +4028,7 @@
      {
       "type": "list",
       "items": [
-       "DNSSEC（DNS Security Extensions）は、DNSの応答にデジタル署名を付ける仕組み。",
+       "DNSSEC（DNSセキュリティ拡張：DNS Security Extensions）は、DNSの応答にデジタル署名を付ける仕組み。",
        "権威DNSサーバは、リソースレコードに秘密鍵で署名を付けておく（図の②）。",
        {
         "html": "DNSキャッシュサーバは、署名を公開鍵で検証する（図の③）。",

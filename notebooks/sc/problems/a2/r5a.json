@@ -352,7 +352,7 @@
    {
     "type": "list",
     "items": [
-     "TLS 1.3の暗号スイートは、AEAD（Authenticated Encryption with Associated Data）とハッシュアルゴリズムの組でできている。"
+     "TLS 1.3の暗号スイートは、AEAD（認証付き暗号：Authenticated Encryption with Associated Data）とハッシュアルゴリズムの組でできている。"
     ]
    },
    {
@@ -640,7 +640,7 @@
        {
         "html": "VAは、失効の情報をもとに「有効・失効・不明」を答える（図の下）。",
         "children": [
-         "問い合わせの手順には、OCSP（<b>O</b>nline <b>C</b>ertificate <b>S</b>tatus <b>P</b>rotocol）を使う。"
+         "問い合わせの手順には、OCSP（オンライン証明書状態プロトコル：<b>O</b>nline <b>C</b>ertificate <b>S</b>tatus <b>P</b>rotocol）を使う。"
         ]
        }
       ]
@@ -897,7 +897,7 @@
         "html": "ウ",
         "children": [
          {
-          "html": "CMS（<b>C</b>ryptographic <b>M</b>essage <b>S</b>yntax）は、S/MIMEなどで使う署名の書式。",
+          "html": "CMS（暗号メッセージ構文：<b>C</b>ryptographic <b>M</b>essage <b>S</b>yntax）は、S/MIMEなどで使う署名の書式。",
           "children": [
            "XML署名は、XMLで書く。"
           ]
@@ -1743,7 +1743,7 @@
    {
     "type": "list",
     "items": [
-     "SAML（<b>S</b>ecurity <b>A</b>ssertion <b>M</b>arkup <b>L</b>anguage）は、異なるドメインの間で認証の情報を共有して、シングルサインオンに使うXMLの規格。"
+     "SAML（セキュリティ表明マークアップ言語：<b>S</b>ecurity <b>A</b>ssertion <b>M</b>arkup <b>L</b>anguage）は、異なるドメインの間で認証の情報を共有して、シングルサインオンに使うXMLの規格。"
     ]
    },
    {
@@ -1809,7 +1809,7 @@
         "html": "エ",
         "children": [
          {
-          "html": "SGMLをインターネット用に最適化したものは、XML（<b>E</b>xtensible <b>M</b>arkup <b>L</b>anguage）。",
+          "html": "SGMLをインターネット用に最適化したものは、XML（拡張可能なマークアップ言語：<b>E</b>xtensible <b>M</b>arkup <b>L</b>anguage）。",
           "children": [
            "SAMLは、XMLを使って書く規格。"
           ]
@@ -2686,7 +2686,7 @@
         "html": "ア",
         "children": [
          {
-          "html": "FIPS（<b>F</b>ederal <b>I</b>nformation <b>P</b>rocessing <b>S</b>tandards）は、米国政府の情報処理の標準。",
+          "html": "FIPS（米国連邦情報処理規格：<b>F</b>ederal <b>I</b>nformation <b>P</b>rocessing <b>S</b>tandards）は、米国政府の情報処理の標準。",
           "children": [
            "例：FIPS 140-3（暗号モジュールの要求事項）。"
           ]
@@ -2696,13 +2696,13 @@
        {
         "html": "ウ",
         "children": [
-         "SIEM（<b>S</b>ecurity <b>I</b>nformation and <b>E</b>vent <b>M</b>anagement）は、ログを集めて相関分析する仕組み。"
+         "SIEM（セキュリティ情報・イベント管理：<b>S</b>ecurity <b>I</b>nformation and <b>E</b>vent <b>M</b>anagement）は、ログを集めて相関分析する仕組み。"
         ]
        },
        {
         "html": "エ",
         "children": [
-         "SOAR（<b>S</b>ecurity <b>O</b>rchestration, <b>A</b>utomation and <b>R</b>esponse）は、インシデント対応を自動化する技術。"
+         "SOAR（セキュリティの連携・自動化・対応：<b>S</b>ecurity <b>O</b>rchestration, <b>A</b>utomation and <b>R</b>esponse）は、インシデント対応を自動化する技術。"
         ]
        }
       ]
@@ -2894,7 +2894,7 @@
      {
       "type": "list",
       "items": [
-       "DNSSEC（DNS Security Extensions）は、DNSの応答にデジタル署名を付ける仕組み。",
+       "DNSSEC（DNSセキュリティ拡張：DNS Security Extensions）は、DNSの応答にデジタル署名を付ける仕組み。",
        "権威DNSサーバは、自分のリソースレコードに、秘密鍵で署名を付けておく（図の②）。",
        {
         "html": "リゾルバは、応答を受け取ったら、公開鍵で署名を検証する（図の③）。",
@@ -3328,7 +3328,7 @@
    {
     "type": "list",
     "items": [
-     "通信の暗号化と利用者認証の機能をもち、遠隔のコンピュータに安全にログインするプロトコルは、SSH（<b>S</b>ecure <b>Sh</b>ell）。"
+     "通信の暗号化と利用者認証の機能をもち、遠隔のコンピュータに安全にログインするプロトコルは、SSH（安全なシェル：<b>S</b>ecure <b>Sh</b>ell）。"
     ]
    },
    {
@@ -3382,20 +3382,20 @@
        {
         "html": "ア",
         "children": [
-         "L2TP（<b>L</b>ayer <b>2</b> <b>T</b>unneling <b>P</b>rotocol）は、データリンク層のフレームを運ぶトンネリングのプロトコル。"
+         "L2TP（第2層トンネリングプロトコル：<b>L</b>ayer <b>2</b> <b>T</b>unneling <b>P</b>rotocol）は、データリンク層のフレームを運ぶトンネリングのプロトコル。"
         ]
        },
        {
         "html": "イ",
         "children": [
-         "LDAP（<b>L</b>ightweight <b>D</b>irectory <b>A</b>ccess <b>P</b>rotocol）は、利用者情報などのディレクトリを検索するプロトコル。"
+         "LDAP（軽量ディレクトリアクセスプロトコル：<b>L</b>ightweight <b>D</b>irectory <b>A</b>ccess <b>P</b>rotocol）は、利用者情報などのディレクトリを検索するプロトコル。"
         ]
        },
        {
         "html": "ウ",
         "children": [
          {
-          "html": "RADIUS（<b>R</b>emote <b>A</b>uthentication <b>D</b>ial <b>I</b>n <b>U</b>ser <b>S</b>ervice）は、ネットワークに接続するときの認証などを行うプロトコル。",
+          "html": "RADIUS（リモート認証ダイヤルインユーザーサービス：<b>R</b>emote <b>A</b>uthentication <b>D</b>ial <b>I</b>n <b>U</b>ser <b>S</b>ervice）は、ネットワークに接続するときの認証などを行うプロトコル。",
           "children": [
            "遠隔ログインのためのものではない。"
           ]
@@ -3578,7 +3578,7 @@
      {
       "type": "list",
       "items": [
-       "IMAP（<b>I</b>nternet <b>M</b>essage <b>A</b>ccess <b>P</b>rotocol）は、メールをサーバに置いたまま読むための受信のプロトコル。",
+       "IMAP（インターネットメッセージアクセスプロトコル：<b>I</b>nternet <b>M</b>essage <b>A</b>ccess <b>P</b>rotocol）は、メールをサーバに置いたまま読むための受信のプロトコル。",
        {
         "html": "IMAPSは、IMAPの通信全体をTLSで暗号化したもの（図の表）。",
         "children": [
@@ -4534,7 +4534,7 @@
       "type": "list",
       "items": [
        {
-        "html": "ARP（<b>A</b>ddress <b>R</b>esolution <b>P</b>rotocol）は、IPアドレスからMACアドレスを調べるプロトコル。",
+        "html": "ARP（アドレス解決プロトコル：<b>A</b>ddress <b>R</b>esolution <b>P</b>rotocol）は、IPアドレスからMACアドレスを調べるプロトコル。",
         "children": [
          "LANの全員に「このIPアドレスの人は？」と聞く。"
         ]
@@ -4582,7 +4582,7 @@
        {
         "html": "エ",
         "children": [
-         "RARP（<b>R</b>everse <b>ARP</b>）は、MACアドレスから自分のIPアドレスを求める古いプロトコル。"
+         "RARP（逆アドレス解決プロトコル：<b>R</b>everse <b>ARP</b>）は、MACアドレスから自分のIPアドレスを求める古いプロトコル。"
         ]
        }
       ]

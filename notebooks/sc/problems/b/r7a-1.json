@@ -309,7 +309,7 @@
         "tone": "terms",
         "terms": [
          {
-          "term": "CSP（Content Security Policy）",
+          "term": "CSP（コンテンツセキュリティポリシー：Content Security Policy）",
           "desc": "サーバがレスポンスヘッダーで“このページはどこからスクリプト等を読み込んでよいか”をブラウザに指示する仕組み。XSSの被害を減らす"
          },
          {
