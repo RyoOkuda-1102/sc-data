@@ -5,6 +5,7 @@
 //   - 外す予定の問題（<区分>:solved）：間違えた問題の並びから開いて正解した id。一覧に戻ったときにまとめて外す
 //     （並びをたどっている間は並びを動かさず、前後に行き来できるようにする）
 //   - 解説を閉じた問題（<区分>:closed）：答えを消すまで閉じたままにする
+//   - ヒントを開いた問題（<区分>:hint）：答えを消すまで開いたままにする（間違えた問題の並びから開いた画面でも残す）
 //   まとめて採点する区分（graded）
 //   - 採点の結果（<区分>:graded）：問題ごとの「要点を満たした」のチェックと点数
 import { PROBLEM_BY_ID, PROBLEMS } from './notebook';
@@ -27,6 +28,7 @@ export interface InstantState {
   answers: Record<string, string>;
   wrong: string[];
   closed: Record<string, 1>;
+  hint: Record<string, 1>;
   solved: string[];
 }
 
@@ -37,38 +39,46 @@ export function useInstantRecords(section: string) {
   const [answers, setAnswers] = useStored<Record<string, string>>(`${section}:answers`, {});
   const [wrong, setWrong] = useStored<string[]>(`${section}:wrong`, []);
   const [closed, setClosed] = useStored<Record<string, 1>>(`${section}:closed`, {});
+  const [hint, setHint] = useStored<Record<string, 1>>(`${section}:hint`, {});
   const [solved, setSolved] = useStored<string[]>(`${section}:solved`, []);
-  return instantRecords({ answers, wrong, closed, solved }, { setAnswers, setWrong, setClosed, setSolved });
+  return instantRecords({ answers, wrong, closed, hint, solved }, { setAnswers, setWrong, setClosed, setHint, setSolved });
 }
 
 /** 見本の記録（使い方の図用）。変えても何も起きない */
 export function sampleInstantRecords(answers: Record<string, string>, wrong: string[]) {
   const ignore = () => {};
-  return instantRecords({ answers, wrong, closed: {}, solved: [] }, { setAnswers: ignore, setWrong: ignore, setClosed: ignore, setSolved: ignore });
+  return instantRecords(
+    { answers, wrong, closed: {}, hint: {}, solved: [] },
+    { setAnswers: ignore, setWrong: ignore, setClosed: ignore, setHint: ignore, setSolved: ignore },
+  );
 }
 
 export type InstantRecords = ReturnType<typeof instantRecords>;
 
 /** 記録の決まり（保存のしかたとは切り離してある） */
-function instantRecords(state: InstantState, { setAnswers, setWrong, setClosed, setSolved }: Setters) {
-  const { answers, wrong: wrongAll, closed, solved } = state;
+function instantRecords(state: InstantState, { setAnswers, setWrong, setClosed, setHint, setSolved }: Setters) {
+  const { answers, wrong: wrongAll, closed, hint, solved } = state;
 
-  // 答えを消す（もう一度解く・リセット）。解説を閉じたことも忘れる。間違えた問題の並びは変えない
+  // 答えを消す（もう一度解く・リセット）。解説を閉じたこと・ヒントを開いたことも忘れる。間違えた問題の並びは変えない
   const clear = (ids: string[]) => {
     const next = { ...answers };
     const nextClosed = { ...closed };
+    const nextHint = { ...hint };
     for (const id of ids) {
       delete next[id];
       delete nextClosed[id];
+      delete nextHint[id];
     }
     setAnswers(next);
     setClosed(nextClosed);
+    setHint(nextHint);
   };
 
   return {
     answers,
     wrong: PROBLEMS.filter((p) => wrongAll.includes(p.id)).map((p) => p.id), // 一覧と同じ並び（まとまり順、その中は番号順）。問題が消えていれば出さない
     closed,
+    hint,
     /** ids のうち、答えた数と正解の数 */
     score(ids: string[]) {
       const answered = ids.filter((id) => id in answers && PROBLEM_BY_ID[id]);
@@ -114,6 +124,12 @@ function instantRecords(state: InstantState, { setAnswers, setWrong, setClosed, 
       if (open) delete next[id];
       else next[id] = 1;
       setClosed(next);
+    },
+    toggleHint(id: string, open: boolean) {
+      const next = { ...hint };
+      if (open) next[id] = 1;
+      else delete next[id];
+      setHint(next);
     },
   };
 }

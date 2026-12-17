@@ -50,7 +50,18 @@ for (const s of list(nb.sections, 'notebook.json: sections が配列でない'))
     need(['instant', 'graded'].includes(s.layout), `notebook.json: ${s.id} の layout は instant か graded`);
     need(isStr(s.listLabel), `notebook.json: ${s.id} に listLabel がない`);
     if (s.review !== undefined) need(isStr(s.review) && s.layout === 'instant', `notebook.json: ${s.id} の review は instant の区分に文字で書く`);
-  } else need(s.kind === 'cards' && Array.isArray(s.groups), `notebook.json: ${s.id} の kind が違う`);
+    if (s.cardsTitle !== undefined) need(isStr(s.cardsTitle) && s.layout === 'instant', `notebook.json: ${s.id} の cardsTitle は instant の区分に文字で書く`);
+  } else if (need(s.kind === 'cards' && Array.isArray(s.groups), `notebook.json: ${s.id} の kind が違う`)) {
+    // カードを開いたときに出す項目：key はカードのどの項目か、type はその形（text＝文字、list＝文字の配列、links＝カードへのリンクの語の配列）
+    const FIELD_TYPE = { reading: 'text', gloss: 'text', meaning: 'list', related: 'links' };
+    const fields = list(s.fields, `notebook.json: ${s.id} の fields（カードに出す項目の並び）が配列でない`);
+    for (const f of fields) {
+      if (!need(isObj(f) && isStr(f.label), `notebook.json: ${s.id} の fields に label がない ${JSON.stringify(f)}`)) continue;
+      need(f.key in FIELD_TYPE, `notebook.json: ${s.id} の fields の key が違う ${f.key}（${Object.keys(FIELD_TYPE).join('・')}）`);
+      need(!(f.key in FIELD_TYPE) || f.type === FIELD_TYPE[f.key], `notebook.json: ${s.id} の fields の ${f.key} の type は ${FIELD_TYPE[f.key]}`);
+    }
+    need(new Set(fields.map((f) => f?.key)).size === fields.length, `notebook.json: ${s.id} の fields に同じ key が2回ある`);
+  }
 }
 const cardSection = [...sections.values()].find((s) => s.kind === 'cards');
 
@@ -78,11 +89,6 @@ function checkBlocks(blocks, at) {
       case 'section':
         need(isStr(b.title), `${a}: 見出しがない`);
         return checkBlocks(b.blocks, a);
-      case 'terms':
-        return list(b.terms, `${a}: terms が配列でない`).forEach((t) => {
-          if (!need(isObj(t) && isStr(t.term), `${a}: 用語がない`)) return;
-          checkItems(t.lines, a);
-        });
       case 'notes':
         need(isStr(b.title) && TONES.includes(b.tone), `${a}: title か tone が違う`);
         return need(list(b.items, `${a}: items が配列でない`).every(isStr), `${a}: items が文字の配列でない`);
@@ -125,6 +131,12 @@ function checkInstant(p, at) {
     need(isObj(p.hint) && isStr(p.hint.title), `${at}: hint の title がない`);
     checkBlocks(p.hint?.blocks, at + ' hint');
   }
+  // カード：名前の並び（重複なし）。ヒントの「用語の解説」に裏面を並べるので、ヒントのある問題にだけ書く
+  const names = p.cards === undefined ? [] : list(p.cards, `${at}: cards が配列でない`);
+  need(names.every(isStr), `${at}: cards がカードの名前（文字）の並びでない`);
+  need(new Set(names).size === names.length, `${at}: cards に同じカードが2回ある`);
+  need(p.cards === undefined || names.length > 0, `${at}: cards が空（カードが無いなら cards を書かない）`);
+  need(p.cards === undefined || p.hint !== undefined, `${at}: cards があるのに hint が無い（カードはヒントに出す）`);
   const c = isObj(p.choice) ? p.choice : (ng.push(`${at}: choice がない`), {});
   need(['list', 'table', 'raw'].includes(c.layout), `${at}: choice.layout が違う`);
   const options = list(c.options, `${at}: choice.options が配列でない`);
@@ -193,7 +205,16 @@ if (existsSync(cardFile)) {
     need(groups.includes(c.group), `${at}: 分野 ${c.group} が notebook.json の groups に無い`);
     need(!('points' in c), `${at}: points（試験のポイント）は使わない。意味に入れる`);
     for (const k of ['meaning', 'related', 'from']) need(Array.isArray(c[k]), `${at}: ${k} が配列でない`);
-    need(c.meaning?.length > 0, `${at}: 意味がない`);
+    need(c.meaning?.length > 0, `${at}: 解説がない`);
+    // 解説の1項目：文字か、{ text, items }（下の段。同じ形で何段でも）
+    const item = (t, where) => {
+      if (typeof t === 'string') return need(t.trim() !== '', `${at}: 解説の${where}が空`);
+      if (!need(isObj(t) && isStr(t.text) && Array.isArray(t.items) && t.items.length > 0, `${at}: 解説の${where}の形が違う（文字か、text と items）`)) return;
+      const extra = Object.keys(t).filter((k) => k !== 'text' && k !== 'items');
+      need(!extra.length, `${at}: 解説の「${t.text}」に知らない項目 ${extra.join('・')}`);
+      t.items.forEach((u, n) => item(u, `「${t.text}」の${n + 1}つ目`));
+    };
+    list(c.meaning).forEach((t, n) => item(t, `${n + 1}つ目`));
     for (const id of list(c.from)) need(problems.has(id), `${at}: 出典の問題 ${id} が無い`);
     const n = norm(String(c.term ?? ''));
     need(!terms.has(n), `${at}: 「${terms.get(n)}」と重複（表記ゆれを含む）`);
@@ -201,8 +222,15 @@ if (existsSync(cardFile)) {
   });
   const firstUnsorted = cards.findIndex((c, i) => i > 0 && order(cards[i - 1], c) > 0);
   need(firstUnsorted < 0, `cards.json: 並び順が崩れている（${cards[firstUnsorted]?.term} のあたり）。npm run sort-cards で直す`);
-  const missingRel = new Set(cards.flatMap((c) => list(c?.related)).filter(isStr).filter((r) => !terms.has(norm(r))));
-  if (missingRel.size) warn.push(`カードの関連に、カードが無い語が ${missingRel.size}個（${[...missingRel].slice(0, 8).join('・')}…）`);
+  // 問題の cards の名前は、カードの用語と同じ書き方にする（違うと、その問題でカードが出ない）
+  const termSet = new Set(cards.map((c) => c?.term));
+  for (const [id, p] of problems)
+    for (const t of Array.isArray(p.cards) ? p.cards : []) need(termSet.has(t), `${id}: cards の「${t}」に当たるカードが無い`);
+  // カードの出典の問題が cards を持つなら、そのカードを含める
+  for (const c of cards) {
+    const p = problems.get(list(c?.from)[0]);
+    if (Array.isArray(p?.cards)) need(p.cards.includes(c.term), `cards.json ${c.term}: 出典の問題 ${c.from[0]} の cards に入っていない`);
+  }
 }
 
 // ---------- 結果 ----------

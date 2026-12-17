@@ -87,7 +87,8 @@
    "cardSource": {
     "label": "{set} 問{no}",
     "link": "解説：{label}"
-   }
+   },
+   "cardsTitle": "用語の解説（基礎から順に）"
   },
   {
    "id": "b",
@@ -114,6 +115,28 @@
     "マネジメント・法規",
     "開発・テスト",
     "基礎・その他"
+   ],
+   "fields": [
+    {
+     "key": "reading",
+     "label": "読み",
+     "type": "text"
+    },
+    {
+     "key": "gloss",
+     "label": "正式名・別名",
+     "type": "text"
+    },
+    {
+     "key": "meaning",
+     "label": "解説",
+     "type": "list"
+    },
+    {
+     "key": "related",
+     "label": "関連",
+     "type": "links"
+    }
    ]
   }
  ],

@@ -5,7 +5,7 @@
 //   #<カードの区分> → 単語帳
 // # はブラウザの「戻る」「進む」やアドレス欄でも変わるので、React の外の値として読む（useSyncExternalStore）
 import { useSyncExternalStore } from 'react';
-import { NOTEBOOK, PROBLEM_BY_ID, SECTIONS } from './notebook';
+import { CARD_SECTION, NOTEBOOK, PROBLEM_BY_ID, SECTIONS } from './notebook';
 import type { Problem } from './types';
 
 /** 古い形の # を新しい形に直す（notebook.json の redirects） */
@@ -30,25 +30,52 @@ export function go(hash: string): void {
   location.hash = hash;
 }
 
+/** 単語帳のカードを開く合図の名前（受け取るのは views/CardsView.tsx） */
+export const OPEN_CARD = 'opencard';
+
+/** 単語帳へ移り、その用語のカードを答えつきで開く（同じ語を続けて押しても開くよう、# でなく合図で渡す） */
+export function openCard(term: string): void {
+  if (!CARD_SECTION) return;
+  dispatchEvent(new CustomEvent(OPEN_CARD, { detail: term }));
+  go(CARD_SECTION.id);
+}
+
 /**
- * 起動時に1回だけ呼ぶ：古い形の # を書き換え、# が変わるたびに画面の先頭へ戻す
- * （ボタンでも「戻る」「進む」でも同じように動く）
+ * 起動時に1回だけ呼ぶ：古い形の # を書き換え、# が変わるたびにスクロール位置を決める
+ *   ほかのタブから、そのタブで最後に見ていた画面へ戻ったとき：前のスクロール位置へ戻す
+ *   それ以外（同じタブの中で移ったとき・別の画面を開いたとき）：画面の先頭へ戻す
+ *   （ボタンでも「戻る」「進む」でも同じように動く）
  */
 export function installRouting(): void {
   const fix = () => {
     const h = location.hash.slice(1);
     if (currentHash() !== h) history.replaceState(null, '', '#' + currentHash());
   };
-  // 問題の要素は id が # と同じなので、ブラウザがそこへ飛ぶ。描画のあとにも先頭へ戻して打ち消す
-  const top = () => {
-    window.scrollTo(0, 0);
-    requestAnimationFrame(() => window.scrollTo(0, 0));
+  // タブごとに、最後に見ていた画面（#）とそのスクロール位置
+  const seen: Record<string, { hash: string; y: number }> = {};
+  let hash = currentHash();
+  let restoring = false; // 位置を戻し終えるまで、記録しない（隠れた画面の分だけページが縮んで動いた位置を残さない）
+  addEventListener('scroll', () => {
+    if (!restoring) seen[parseHash(hash).section] = { hash, y: scrollY };
+  });
+  // 問題の要素は id が # と同じなので、ブラウザがそこへ飛ぶ。描画のあとにも同じ位置へ動かして打ち消す
+  const scrollTo = (y: number) => {
+    restoring = true;
+    window.scrollTo(0, y);
+    requestAnimationFrame(() => {
+      window.scrollTo(0, y);
+      restoring = false;
+    });
   };
   fix();
-  top();
+  scrollTo(0);
   addEventListener('hashchange', () => {
     fix();
-    top();
+    const from = parseHash(hash).section;
+    hash = currentHash();
+    const to = parseHash(hash).section;
+    const back = seen[to];
+    scrollTo(to !== from && back?.hash === hash ? back.y : 0);
   });
 }
 
@@ -57,9 +84,8 @@ function subscribe(onChange: () => void) {
   return () => removeEventListener('hashchange', onChange);
 }
 
-/** 今の # と、それが指す区分・問題。review は間違えた問題のまとまりから開いたか */
-export function useRoute() {
-  const hash = useSyncExternalStore(subscribe, currentHash);
+/** # が指す区分・問題。review は間違えた問題のまとまりから開いたか */
+export function parseHash(hash: string) {
   let problem: Problem | undefined = PROBLEM_BY_ID[hash];
   let review = false;
   const i = hash.indexOf(REVIEW);
@@ -68,5 +94,11 @@ export function useRoute() {
     review = !!problem;
   }
   const section = problem?.section ?? SECTIONS.find((s) => s.id === hash)?.id ?? SECTIONS[0].id;
-  return { hash, section, problem, review };
+  return { section, problem, review };
+}
+
+/** 今の # と、それが指す区分・問題 */
+export function useRoute() {
+  const hash = useSyncExternalStore(subscribe, currentHash);
+  return { hash, ...parseHash(hash) };
 }

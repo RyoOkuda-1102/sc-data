@@ -3,12 +3,16 @@
 //   狭い画面では1列で、問題文 → 選択肢 → 結果と解説 → ヒント
 //   一度選んだら選び直せない。選び直すときは「もう一度解く」（上の段。選んだあとだけ押せる）
 //   解説は開閉できる。答えたときは開いて出し、閉じたら（保存する画面では）解き直すまで閉じたまま
+//   ヒントは開閉できる。答えたときは解説と一緒に開く。開いたら（保存する画面では）解き直すまで開いたまま。次の問題へ移って戻っても残る
 import { useRef, useState } from 'react';
+import BackToListButton from '../components/BackToListButton';
+import Blocks from '../components/Blocks';
 import ChoiceOptions from '../components/ChoiceOptions';
+import Hint from '../components/Hint';
 import Kbd from '../components/Kbd';
 import NavButtons from '../components/NavButtons';
-import { blocksHtml, html } from '../lib/blocks';
-import { go } from '../lib/route';
+import RetryButton from '../components/RetryButton';
+import { html } from '../lib/blocks';
 import type { Problem, ProblemSection } from '../lib/types';
 
 interface Props {
@@ -16,21 +20,35 @@ interface Props {
   section: ProblemSection;
   saved?: string; // 前に選んだ答え（あれば答えた状態で開く）
   savedClosed?: boolean; // 解説を閉じていたか
+  savedHintOpen?: boolean; // ヒントを開いていたか
   nav: { prev: string; next: string }; // 前後の問題の #
   onAnswer: (label: string) => void;
   onRetry: () => void;
   onExplanationToggle: (open: boolean) => void;
+  onHintToggle: (open: boolean) => void;
   sampleStruck?: Record<string, 1>; // はじめから取消線を付けておく選択肢（使い方の図用）
 }
 
-export default function InstantProblem({ p, section, saved, savedClosed, nav, onAnswer, onRetry, onExplanationToggle, sampleStruck }: Props) {
+export default function InstantProblem({
+  p,
+  section,
+  saved,
+  savedClosed,
+  savedHintOpen,
+  nav,
+  onAnswer,
+  onRetry,
+  onExplanationToggle,
+  onHintToggle,
+  sampleStruck,
+}: Props) {
   const [sel, setSel] = useState<string | null>(saved ?? null); // 選んだ選択肢
   const [struck, setStruck] = useState<Record<string, 1>>(sampleStruck ?? {}); // 取消線を付けた選択肢（保存しない）
   const [explanationOpen, setExplanationOpen] = useState(!savedClosed);
+  const [hintOpen, setHintOpen] = useState(!!savedHintOpen);
   // 前後は開いたときのまま（間違えた問題の並びから開いて正解すると、その並びから外れるため）
   const [{ prev, next }] = useState(nav);
   const done = sel !== null; // 結果と解説を出しているか
-  const hintRef = useRef<HTMLDetailsElement>(null);
   const stemRef = useRef<HTMLDivElement>(null);
   const resultRef = useRef<HTMLDivElement>(null);
   const { answer } = p.choice;
@@ -39,6 +57,7 @@ export default function InstantProblem({ p, section, saved, savedClosed, nav, on
     if (done) return;
     setSel(c);
     setExplanationOpen(true);
+    if (p.hint) toggleHint(true); // ヒントも一緒に開く
     onAnswer(c);
     // 結果が画面の外に出たら、見えるところまで送る
     requestAnimationFrame(() => resultRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }));
@@ -53,14 +72,18 @@ export default function InstantProblem({ p, section, saved, savedClosed, nav, on
   const retry = () => {
     setStruck({});
     setSel(null);
-    onRetry();
-    if (hintRef.current) hintRef.current.open = false;
+    onRetry(); // 保存した答えと解説の開閉を消す
+    toggleHint(false); // ヒントも閉じる（間違えた問題の並びから開いた画面でも）
     stemRef.current?.scrollIntoView({ block: 'start' }); // 解説が消えて問題文が隠れないよう、問題文の先頭へ戻す
   };
   const toggleExplanation = (open: boolean) => {
     if (open === explanationOpen) return;
     setExplanationOpen(open);
     onExplanationToggle(open);
+  };
+  const toggleHint = (open: boolean) => {
+    setHintOpen(open);
+    onHintToggle(open);
   };
 
   const mark = (c: string) => (!done ? '' : c === answer ? 'ok' : c === sel ? 'ng' : '');
@@ -69,13 +92,9 @@ export default function InstantProblem({ p, section, saved, savedClosed, nav, on
   return (
     <>
       <div className="exbar">
-        <button className="back" data-key="Escape" onClick={() => go(section.id)}>
-          一覧<Kbd k="Esc" />
-        </button>
+        <BackToListButton section={section.id} className="back" />
         <span className="qnav">
-          <button className="retry" data-key="r" disabled={!done} onClick={retry}>
-            もう一度解く<Kbd k="R" />
-          </button>
+          <RetryButton disabled={!done} onRetry={retry} />
           <NavButtons prev={prev} next={next} />
         </span>
       </div>
@@ -83,7 +102,7 @@ export default function InstantProblem({ p, section, saved, savedClosed, nav, on
         <div className="src" {...html(p.source)} />
         <div className="exgrid">
           <div className="exmain">
-            <div className="q" ref={stemRef} {...html(blocksHtml(p.stem))} />
+            <Blocks className="q" ref={stemRef} blocks={p.stem} />
             {done && (
               <div className="pbody">
                 <div className={'res ' + (ok ? 'okc' : 'ngc')} ref={resultRef}>
@@ -93,11 +112,11 @@ export default function InstantProblem({ p, section, saved, savedClosed, nav, on
                   <summary data-key="k">
                     解説<Kbd k="K" />
                   </summary>
-                  <div {...html(blocksHtml(p.explanation))} />
+                  <Blocks blocks={p.explanation} />
                 </details>
               </div>
             )}
-            {p.hint && <details className="hint" ref={hintRef} {...html(`<summary data-key="h">${p.hint.title}<kbd class="kbd" aria-hidden="true">H</kbd></summary>` + blocksHtml(p.hint.blocks))} />}
+            {p.hint && <Hint hint={p.hint} cards={p.cards ?? []} cardsTitle={section.cardsTitle} open={hintOpen} onToggle={toggleHint} />}
           </div>
           <aside className="expanel">
             <div className="pq">

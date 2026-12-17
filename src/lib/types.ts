@@ -36,6 +36,7 @@ export interface ProblemSection {
   listLabel: string; // 一覧の1行の書き方（{no}・{title}）
   review?: string; // 間違えた問題のまとまりの名前（instant の区分だけ）。一覧のいちばん上に出す
   cardSource?: { label: string; link: string }; // カードの出典の書き方（{set}・{no}・{label}）
+  cardsTitle?: string; // ヒントに問題の cards を並べるときの見出し（instant の区分だけ）
 }
 
 export interface CardSection {
@@ -43,7 +44,14 @@ export interface CardSection {
   label: string;
   kind: 'cards';
   groups: string[]; // 分野の並び
+  fields: CardField[]; // カードを開いたときに出す項目の並び（見出しと、データのどの項目か）
 }
+
+/** カードに出す1項目。text＝1行、list＝箇条書き、links＝押すとそのカードへ飛ぶ語の箇条書き。データが空なら見出しごと出さない */
+export type CardField =
+  | { key: 'reading' | 'gloss'; label: string; type: 'text' }
+  | { key: 'meaning'; label: string; type: 'list' }
+  | { key: 'related'; label: string; type: 'links' };
 
 /**
  * 問題の画面の形
@@ -72,15 +80,8 @@ export type Block =
   | { type: 'text'; text: string; tone?: Tone } // 文字だけの1段落
   | { type: 'list'; items: Item[] } // 箇条書き
   | { type: 'section'; title: Html; blocks: Block[] } // 見出しと中身
-  | { type: 'terms'; terms: Term[] } // 用語の解説
   | { type: 'notes'; title: string; tone: Tone; items: Html[] } // 見出し付きのメモ（根拠・考え方など）
   | { type: 'glossary'; title: string; tone: Tone; terms: { term: Html; desc: Html }[] }; // 用語と説明の対
-
-export interface Term {
-  term: Html;
-  reading?: string;
-  lines: Item[];
-}
 
 // ---------- 問題 ----------
 
@@ -96,6 +97,7 @@ interface ProblemBase {
 export interface InstantProblem extends ProblemBase {
   stem: Block[]; // 問題文
   choice: Choice; // 選択肢と正解
+  cards?: string[]; // この問題に紐づくカード（単語帳の用語の名前。基礎から順）。ヒントの「用語の解説」に並べる
   hint?: { title: Html; blocks: Block[] }; // 開閉できるヒント
   explanation: Block[]; // 解答後に出す解説
 }
@@ -149,12 +151,15 @@ export type Problem =
 
 // ---------- 単語帳 ----------
 
+/** 箇条書きの1項目：文字だけか、下の段（items）を持つ項目。下の段も同じ形なので何段でも書ける */
+export type ListItem = string | { text: string; items: ListItem[] };
+
 export interface Card {
   term: string;
   reading?: string;
   gloss: string; // 英語の正式名や言いかえ
   group: string; // 分野（cards の groups のどれか）
-  meaning: string[]; // なんのためにあるか・しくみ・弱みなどを、短い項目で
+  meaning: ListItem[]; // なんのためにあるか・しくみ・弱みなどを、短い項目で（下の段も書ける）
   related: string[];
   from: string[]; // 出典の問題 id
 }

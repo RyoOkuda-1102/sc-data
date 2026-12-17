@@ -286,7 +286,7 @@ html[data-keys-off] .kbd {
   display: none;
 }
 
-/* 単語帳の「カードを裏返す［Space］」は、オフでも場所を残す（下のボタンが上下に動かない） */
+/* 単語帳の「答えを表示・非表示［Space］」は、オフでも場所を残す（下のボタンが上下に動かない） */
 html[data-keys-off] .khint {
   visibility: hidden;
 }
@@ -591,12 +591,6 @@ details.explanation {
   }
 }
 
-.yomi {
-  color: var(--mu);
-  font-size: .9em;
-  margin-left: .2em;
-}
-
 /* ヒント・解説：開け閉めできる囲み。読むところなので、問題文と同じ大きさ */
 details.hint {
   color: var(--mu);
@@ -631,7 +625,8 @@ details.hint[open] {
   padding-bottom: 14px;
 }
 
-details.hint>h2:first-of-type {
+/* 囲みの中の最初の見出し（問題の要点）：開いた直後なので上を詰める */
+details.hint:not(.explanation) h2:first-child {
   margin-top: 8px;
 }
 
@@ -952,12 +947,23 @@ section.ex .expanel {
   margin: 8px 0 12px;
 }
 
-.card {
-  min-height: 280px;
+/* 用語のカードの枠（components/TermCard.tsx）。単語帳でもヒントでも同じ */
+.tcard {
   border: 1px solid var(--bd);
   border-radius: 16px;
   background: var(--card);
   padding: 24px;
+  color: var(--ink);
+}
+
+/* ヒントの中：カードを縦に並べ、間をあける */
+.hint .tcard + .tcard {
+  margin-top: 12px;
+}
+
+/* 単語帳のカード（components/Flashcard.tsx）：高さをそろえ、押せる */
+.card {
+  min-height: 280px;
   cursor: pointer;
   display: flex;
   flex-direction: column;
@@ -965,18 +971,32 @@ section.ex .expanel {
 }
 
 .term {
-  font-size: 28px;
+  font-size: 20px;
   font-weight: 600;
-  text-align: center;
 }
 
-.back ul {
+/* カードの中の小さい文字（読み・英語名など）：左にそろえる（.sub はほかの所では真ん中） */
+.tcard .sub {
+  text-align: left;
+}
+
+/* 1行の項目（type: text）：箇条書きと同じ間隔 */
+.tcard p {
+  margin: 4px 0 10px;
+  line-height: 1.7;
+}
+
+.tcard ul {
   margin: 4px 0 10px;
   padding-left: 1.2em;
   line-height: 1.7;
 }
 
-.back h3 {
+.tcard li > ul {
+  margin: 0;
+}
+
+.tcard h3 {
   font-size: 13px;
   color: var(--ac);
   margin: 10px 0 0;

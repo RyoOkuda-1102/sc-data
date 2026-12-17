@@ -10,6 +10,7 @@ import { go, reviewHash } from '../lib/route';
 import { matches, searchWords } from '../lib/search';
 import { useStored } from '../lib/storage';
 import ConfirmButton from './ConfirmButton';
+import GroupDetails from './GroupDetails';
 import type { Problem, ProblemSection, QuestionSet } from '../lib/types';
 
 /** 問題の行の右に出す印（✓・点数など）。null なら出さない */
@@ -54,16 +55,31 @@ export default function Toc({ section, mark, progress, review, open: fixedOpen, 
 
   return (
     <div className="toc">
-      {search && <SearchBox query={search.query} onChange={search.onChange} hits={searching ? hits : null} />}
+      {search && (
+        <SearchBox
+          query={search.query}
+          onChange={search.onChange}
+          hits={searching ? hits : null}
+          unit="問"
+          placeholder="用語・問題文・解説から探す"
+          label="問題を探す"
+        />
+      )}
       {searching && hits === 0 && <p className="tocnone">見つからない</p>}
       {review && !searching && (
-        <details className="review" open={!!open[REVIEW_KEY]} onToggle={toggle(REVIEW_KEY)}>
-          <summary>
-            {review.label}（{review.problems.length}問）
+        <GroupDetails
+          className="review"
+          open={!!open[REVIEW_KEY]}
+          onToggle={toggle(REVIEW_KEY)}
+          title={review.label}
+          count={review.problems.length}
+          unit="問"
+          extra={
             <span className="prog">
               <ResetButton onReset={review.onReset} />
             </span>
-          </summary>
+          }
+        >
           {review.problems.length === 0 && (
             <ul>
               <li className="empty">間違えた問題がここに入ります。正解したら消えます。</li>
@@ -80,24 +96,42 @@ export default function Toc({ section, mark, progress, review, open: fixedOpen, 
                 <ul>{ps.map((p) => row(p, reviewHash(p), label(p), null))}</ul>
               </div>
             ))}
-        </details>
+        </GroupDetails>
       )}
       {groups.map(([set, problems]) => (
         // 検索中は別の要素として描く（開いた状態で出し、閉じても覚えない）
-        <details key={(searching ? 'search:' : '') + set.id} open={searching || !!open[set.id]} onToggle={toggle(set.id)}>
-          <summary>
-            {set.label}（{problems.length}問）
-            {progress?.(set, allOf[set.id])/* 検索中も、正解率・リセットはまとまりの全部の問題で */}
-          </summary>
+        <GroupDetails
+          key={(searching ? 'search:' : '') + set.id}
+          open={searching || !!open[set.id]}
+          onToggle={toggle(set.id)}
+          title={set.label}
+          count={problems.length}
+          unit="問"
+          extra={progress?.(set, allOf[set.id]) /* 検索中も、正解率・リセットはまとまりの全部の問題で */}
+        >
           <ul>{problems.map((p) => row(p, p.id, label(p), mark(p)))}</ul>
-        </details>
+        </GroupDetails>
       ))}
     </div>
   );
 }
 
-/** 検索欄：入れた文字・当たった数（探していないときは null）・消すボタン */
-function SearchBox({ query, onChange, hits }: { query: string; onChange: (q: string) => void; hits: number | null }) {
+/** 検索欄：入れた文字・当たった数（探していないときは null）・消すボタン。問題の一覧と単語帳の一覧で使う */
+export function SearchBox({
+  query,
+  onChange,
+  hits,
+  unit,
+  placeholder,
+  label,
+}: {
+  query: string;
+  onChange: (q: string) => void;
+  hits: number | null;
+  unit: string; // 当たった数の単位（問・語）
+  placeholder: string;
+  label: string; // 読み上げ用の名前
+}) {
   return (
     <div className="tocsearch">
       <span className="tocfield">
@@ -109,8 +143,8 @@ function SearchBox({ query, onChange, hits }: { query: string; onChange: (q: str
         <input
         type="text"
         value={query}
-        placeholder="用語・問題文・解説から探す"
-        aria-label="問題を探す"
+        placeholder={placeholder}
+        aria-label={label}
         onChange={(e) => onChange(e.currentTarget.value)}
         />
       </span>
@@ -119,7 +153,12 @@ function SearchBox({ query, onChange, hits }: { query: string; onChange: (q: str
           ×
         </button>
       )}
-      {hits !== null && <span className="tochits">{hits}問</span>}
+      {hits !== null && (
+        <span className="tochits">
+          {hits}
+          {unit}
+        </span>
+      )}
     </div>
   );
 }

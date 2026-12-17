@@ -12,7 +12,8 @@ interface Props {
 }
 
 export default function SectionView({ section, active, problem, review }: Props) {
-  const p = active ? problem : undefined;
+  // ほかのタブを見ている間も、開いていた問題を隠したまま残す（戻ったとき、ヒントの開閉などがそのまま）
+  const p = problem;
   // 一覧の検索欄に入れた文字。この画面は区分ごとに描かれたままなので、問題を開いて戻っても残る
   const [query, setQuery] = useState('');
   const search = { query, onChange: setQuery };

@@ -1,6 +1,6 @@
 // 中身の部品を HTML にする。部品の種類ごとに書き方が決まり、並びはデータの順のまま
 //   画面では、入れ物の要素にこの HTML をそのまま入れる
-import type { Block, Html, Item, Term, Tone } from './types';
+import type { Block, Html, Item, Tone } from './types';
 
 /** HTML として表示する文字の & < > を書き換える */
 export const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -9,11 +9,6 @@ const list = (items: Html[]) => '<ul>' + items.map((t) => `<li>${t}</li>`).join(
 
 function item(it: Item): Html {
   return typeof it === 'string' ? it : it.html + list(it.children.map(item));
-}
-
-function term(t: Term): Html {
-  const reading = t.reading === undefined ? '' : `<span class="yomi">（${t.reading}）</span>`;
-  return t.term + reading + list(t.lines.map(item));
 }
 
 /** 見た目の種類 → CSSのクラス。ここに無い種類のメモは「小見出し＋箇条書き」で書く */
@@ -39,8 +34,6 @@ function block(b: Block): Html {
     }
     case 'list':
       return list(b.items.map(item));
-    case 'terms':
-      return list(b.terms.map(term));
     case 'section':
       return `<h2>${b.title}</h2>` + blocksHtml(b.blocks);
     case 'notes': {

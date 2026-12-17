@@ -2,13 +2,13 @@
 //   採点すると、解答例・自己採点のチェック・まとめが出て、左は「問題文／解説」を切り替えられる
 import { useCallback, useRef, useState } from 'react';
 import AnswerInput from '../components/AnswerInput';
-import ConfirmButton from '../components/ConfirmButton';
-import Kbd from '../components/Kbd';
+import BackToListButton from '../components/BackToListButton';
+import Blocks from '../components/Blocks';
 import NavButtons from '../components/NavButtons';
+import RetryButton from '../components/RetryButton';
 import { blocksHtml, escape, html } from '../lib/blocks';
 import { narrow, normalizeAnswer, observeSize } from '../lib/dom';
 import { neighbors } from '../lib/notebook';
-import { go } from '../lib/route';
 import { gradedKey, loadGraded } from '../lib/records';
 import { load, save } from '../lib/storage';
 import type { GradedProblem as G, Problem, ProblemSection } from '../lib/types';
@@ -112,16 +112,12 @@ export default function GradedProblem({ p, section, sample }: Props) {
   return (
     <section className="bq" id={p.id}>
       <div className="bhd">
-        <button className="bback" data-key="Escape" onClick={() => go(section.id)}>
-          一覧<Kbd k="Esc" />
-        </button>
+        <BackToListButton section={section.id} className="bback" />
         <div className="bht">
           <h1 className="bh1" {...html(p.source)} />
         </div>
         <span className="bnav">
-          <ConfirmButton className="retry" dataKey="r" disabled={!graded} onConfirm={retry}>
-            もう一度解く<Kbd k="R" />
-          </ConfirmButton>
+          <RetryButton confirm disabled={!graded} onRetry={retry} />
           <NavButtons prev={prev} next={next} prevClass="bprev" nextClass="bnext" />
         </span>
       </div>
@@ -130,20 +126,19 @@ export default function GradedProblem({ p, section, sample }: Props) {
           {p.explanation ? (
             <>
               <div className="btabs" hidden={!graded}>
-                <button className={'btab' + (tab === 'q' ? ' on' : '')} aria-pressed={tab === 'q'} onClick={() => showTab('q')}>
-                  問題文
-                </button>
-                <button className={'btab' + (tab === 'e' ? ' on' : '')} aria-pressed={tab === 'e'} onClick={() => showTab('e')}>
-                  解説
-                </button>
+                {BODY_TABS.map(([v, label]) => (
+                  <button key={v} className={'btab' + (tab === v ? ' on' : '')} aria-pressed={tab === v} onClick={() => showTab(v)}>
+                    {label}
+                  </button>
+                ))}
               </div>
-              <div className="btxt" hidden={tab !== 'q'} {...html(blocksHtml(p.body))} />
+              <Blocks className="btxt" hidden={tab !== 'q'} blocks={p.body} />
               <div className="bexp" hidden={tab !== 'e'}>
                 <Explanation p={p} flash={flash} />
               </div>
             </>
           ) : (
-            <div style={{ display: 'contents' }} {...html(blocksHtml(p.body))} />
+            <Blocks style={{ display: 'contents' }} blocks={p.body} />
           )}
         </div>
         <aside className={'bpanel' + (graded ? ' graded' : '') + (open ? ' open' : '')} ref={panel}>
@@ -157,7 +152,7 @@ export default function GradedProblem({ p, section, sample }: Props) {
           <div className="bcont" ref={contRef}>
             <div className="bsum" hidden={!graded}>
               <div className="bscore">{graded ? `自己採点　${score}／${total}点` : ''}</div>
-              <div style={{ display: 'contents' }} {...html(blocksHtml(p.summary))} />
+              <Blocks style={{ display: 'contents' }} blocks={p.summary} />
             </div>
             {p.questions.map((g, gi) => (
               <div key={gi} className={'bg' + (g.level === 1 ? ' btop' : '')}>
@@ -187,6 +182,12 @@ export default function GradedProblem({ p, section, sample }: Props) {
     </section>
   );
 }
+
+/** 左の列の切り替え：q＝問題文、e＝解説 */
+const BODY_TABS = [
+  ['q', '問題文'],
+  ['e', '解説'],
+] as const;
 
 function isAccepted(value: string, accept: string[]): boolean {
   return !!value.trim() && accept.some((a) => normalizeAnswer(a) === normalizeAnswer(value));
@@ -218,7 +219,7 @@ function Explanation({ p, flash }: { p: G & { id: string }; flash: string | null
               )}
             />
           ))}
-          <div style={{ display: 'contents' }} {...html(blocksHtml(g.after))} />
+          <Blocks style={{ display: 'contents' }} blocks={g.after} />
         </section>
       ))}
     </>

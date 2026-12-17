@@ -23,6 +23,18 @@ export const PROBLEM_BY_ID: Record<string, Problem> = Object.fromEntries(PROBLEM
 
 export const CARDS: Card[] = data.cards;
 
+/** 用語の名前 → カード（問題の cards から引く） */
+export const CARD_BY_TERM: Record<string, Card> = Object.fromEntries(CARDS.map((c) => [c.term, c]));
+
+/** カードの出典の表示とリンク先（区分の cardSource の書き方で作る） */
+export function sourceOfCard(x: Card): { label: string; link?: string; href?: string } {
+  const p = PROBLEM_BY_ID[x.from[0]];
+  const fmt = PROBLEM_SECTIONS.find((s) => s.id === p?.section)?.cardSource;
+  if (!p || !fmt) return { label: x.from[0] ?? '' };
+  const label = fill(fmt.label, { set: SETS[p.set].label, no: p.no });
+  return { label, link: fill(fmt.link, { label }), href: '#' + p.id };
+}
+
 /** 「{no}　{title}」のような書き方に値を入れる */
 export function fill(template: string, values: Record<string, string | number>): string {
   return template.replace(/\{(\w+)\}/g, (m, k) => (k in values ? String(values[k]) : m));

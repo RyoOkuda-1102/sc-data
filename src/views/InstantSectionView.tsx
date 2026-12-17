@@ -1,5 +1,5 @@
 // すぐ正誤が出る区分：問題を開いていなければ全体の正解率と一覧、開いていればその問題
-//   記録（答え・間違えた問題・閉じた解説）の決まりは lib/records.ts
+//   記録（答え・間違えた問題・閉じた解説・開いたヒント）の決まりは lib/records.ts
 import ScoreBar from '../components/ScoreBar';
 import Toc, { ResetButton, type Mark, type Search } from '../components/Toc';
 import InstantProblem from '../layouts/InstantProblem';
@@ -41,10 +41,12 @@ export default function InstantSectionView({ section, active, problem: p, review
       section={section}
       saved={review ? undefined : rec.answers[p.id]}
       savedClosed={!review && p.id in rec.closed}
+      savedHintOpen={p.id in rec.hint}
       nav={nav()}
       onAnswer={(label) => rec.answer(p.id, label, review)}
       onRetry={() => !review && rec.clear([p.id])}
       onExplanationToggle={(open) => !review && rec.toggleExplanation(p.id, open)}
+      onHintToggle={(open) => rec.toggleHint(p.id, open)}
     />
   );
 }

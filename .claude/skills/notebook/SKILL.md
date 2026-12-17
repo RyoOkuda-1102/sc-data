@@ -47,16 +47,17 @@ description: 学習ノート（このリポジトリの notebooks/ の問題集�
 - 新しい試験回なら、`notebook.json` の `sets` に1行足す（`id`・`label`・`order`。付け方は `GUIDE.md`）
 - 問題は `notebooks/<問題集>/problems/<区分>/*.json`。1ファイルに1問でも、配列で何問でもよい（分け方は `GUIDE.md`）
   - 問題の id は `<区分>-<set>-<no>`。ファイルには書かない（読み込むときに作る）
-  - 問題文・ヒント・解説は部品（`html`・`figure`・`text`・`list`・`section`・`terms`・`notes`・`glossary`）の並びで書く
-  - 区分の `layout` が `instant`（選ぶとすぐ正誤が出る）なら：`set`・`no`・`title`・`source`・`stem`・`choice`（`layout`＝ふつうの一覧 `list`／表 `table`／図や式 `raw`・`options`・`answer`＝正解の記号）・`hint`（任意。`title`・`blocks`）・`explanation`
+  - 問題文・ヒント・解説は部品（`html`・`figure`・`text`・`list`・`section`・`notes`・`glossary`）の並びで書く
+  - 区分の `layout` が `instant`（選ぶとすぐ正誤が出る）なら：`set`・`no`・`title`・`source`・`stem`・`choice`（`layout`＝ふつうの一覧 `list`／表 `table`／図や式 `raw`・`options`・`answer`＝正解の記号）・`hint`（任意。`title`・`blocks`）・`cards`（任意。紐づくカードの名前を基礎から順に。ヒントに並べる）・`explanation`
   - `graded`（解答欄をまとめて採点する）なら：`set`・`no`・`title`・`source`・`body`・`questions`（設問・解答欄・配点・`accept`・`model`）・`summary`・`explanation`（`intro`・`groups`。解答欄ごとの解説と、設問ごとのまとめ）
   - 中身の構成（見出しの並び・部品の使い分け）は `GUIDE.md` と既存のファイルに合わせる
   - 図はSVGで書き、色は `var(--ink)` などのCSS変数を使う
 - 新しく出た用語は `cards.json` にカードとして追加する（同じ語・表記ゆれがあれば追加しない）
   - `term`・`reading`（任意）・`gloss`・`group`・`meaning`・`related`・`from`（出典の問題 id）
   - `group` は `notebook.json` のカードの区分の `groups` から選ぶ（新しい分野は作らない。各分野に入れるものは `GUIDE.md`）
-  - `meaning` の書き方は `GUIDE.md`。`related` は既存のカードと同じくらい書く。問題の中だけの言葉（登場する仕組みの名前など）はカードにしない
+  - `meaning` の書き方は `GUIDE.md`。`related` は既存のカードと同じくらい書く。`related` に書いた語は、カードが無ければ作る。問題の中だけの言葉（登場する仕組みの名前など）はカードにしない
   - 足したら `npm run sort-cards` で並べ直す
+  - 出典の問題が `cards` を持つなら、その問題の `cards` にも入れる
 - 編集はスクリプト（Python など）で読み込み→書き換え→書き出しにしてよい
 
 ### 4. 点検

@@ -183,6 +183,7 @@ function InstantProblemHelp({ s }: { s: ProblemSection }) {
           onAnswer={ignore}
           onRetry={ignore}
           onExplanationToggle={ignore}
+          onHintToggle={ignore}
           sampleStruck={struck !== chosen ? { [struck]: 1 } : {}}
         />
       </div>
@@ -228,7 +229,7 @@ function CardsHelp({ s }: { s: CardSection }) {
         ['.bar select + select', '「すべて／未習得／習得済」で絞る'],
         ['[data-key="s"]', 'カードの順番を混ぜる（S）'],
         ['.cnt', '今が何枚目か、覚えた（習得済の）数'],
-        ['.card', 'カード：押すと裏返り、意味や要点、関連する用語が出る（Space）'],
+        ['.card', `カード：押すと、${s.fields.map((f) => f.label).join('・')}を表示・非表示（Space）`],
         ['[data-key="x"]', '覚えたかどうかの印を付ける（未習得 X・習得済 O）'],
         ['[data-key="ArrowRight"]', '前・次のカードへ（← →）'],
       ]}
