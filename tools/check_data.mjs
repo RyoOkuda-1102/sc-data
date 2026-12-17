@@ -147,6 +147,25 @@ function checkInstant(p, at) {
     const cols = list(c.head, `${at}: 表の見出し（choice.head）が配列でない`).length;
     need(options.every((o) => Array.isArray(o?.cells) && o.cells.length === cols), `${at}: 表の列の数が見出しと合わない`);
   }
+  // タイトル（一覧に出る）が答えを示さないこと：正解の選択肢の文を含まない。問題文に無い、正解の選択肢の一部でもない
+  const answer = options.find((o) => o?.label === c.answer);
+  const answerText = plain([answer?.html ?? '', ...(answer?.cells ?? [])].join(' '));
+  const stemText = plain((Array.isArray(p.stem) ? p.stem : []).map((b) => b?.html ?? '').join(' '));
+  const title = plain(String(p.title ?? '')).replace(/（\d+回）$/, '');
+  if (answerText.length >= 2) need(!title.includes(answerText), `${at}: タイトルに正解の選択肢「${answerText}」が入っている`);
+  if (title) need(!answerText.includes(title) || stemText.includes(title), `${at}: タイトル「${title}」が正解の選択肢の一部で、答えが分かる`);
+}
+
+/** HTML を、比べるための文字だけにする */
+function plain(h) {
+  return h
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
 function checkGraded(p, at) {

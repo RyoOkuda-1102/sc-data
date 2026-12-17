@@ -20,7 +20,7 @@ export default function InstantSectionView({ section, active, problem: p, review
   const rec = useInstantRecords(section.id);
 
   if (!p) {
-    // 一覧を見たときに、「不正解」から解き直して正解した問題を並びから外す
+    // 一覧を見たときに、「不正解」から解き直して正解した問題を並びから外し、並びから開いた画面の答えを消す
     //   （描く途中で記録を直す形。直したあと React がすぐ描き直す。外すものが無ければ何もしない）
     if (active) rec.removeSolved();
     return <InstantList section={section} rec={rec} search={search} />;
@@ -39,14 +39,14 @@ export default function InstantSectionView({ section, active, problem: p, review
       key={(review ? 'review:' : '') + p.id}
       p={p}
       section={section}
-      saved={review ? undefined : rec.answers[p.id]}
+      saved={review ? rec.reviewAnswers[p.id] : rec.answers[p.id]}
       savedClosed={!review && p.id in rec.closed}
-      savedHintOpen={p.id in rec.hint}
+      savedHintOpen={p.id in (review ? rec.reviewHint : rec.hint)}
       nav={nav()}
       onAnswer={(label) => rec.answer(p.id, label, review)}
-      onRetry={() => !review && rec.clear([p.id])}
+      onRetry={() => (review ? rec.clearReview(p.id) : rec.clear([p.id]))}
       onExplanationToggle={(open) => !review && rec.toggleExplanation(p.id, open)}
-      onHintToggle={(open) => rec.toggleHint(p.id, open)}
+      onHintToggle={(open) => rec.toggleHint(p.id, open, review)}
     />
   );
 }
@@ -69,12 +69,13 @@ export function InstantList({
   const total = rec.score(Object.keys(rec.answers));
   const mark = (x: Problem): Mark =>
     !(x.id in rec.answers) ? null : isCorrect(x.id, rec.answers[x.id]) ? { text: '✓', cls: 'ok' } : { text: '✗', cls: 'ng' };
-  // まとまりの見出しの右：正解率とリセット
+  // まとまりの見出しの右：正解率・未回答の数（全部答えたら出さない）とリセット
   const progress = (_set: QuestionSet, problems: Problem[]) => {
     const s = rec.score(problems.map((x) => x.id));
+    const left = problems.length - s.answered;
     return (
       <span className="prog">
-        正解率 {rate(s.correct, s.answered)}（{s.correct}／{s.answered}）
+        正解率 {rate(s.correct, s.answered)}（{s.correct}／{s.answered}）{left > 0 && `・未回答 ${left}問`}
         <ResetButton onReset={() => rec.clear(problems.map((x) => x.id))} />
       </span>
     );

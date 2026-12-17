@@ -134,7 +134,7 @@ function InstantListHelp({ s }: { s: ProblemSection }) {
     );
   }
   items.push(
-    ['.toc details:not(.review)>summary', '試験回：見出しを押すと開け閉めできる（開いたものは覚えている）。右はその回の正解率'],
+    ['.toc details:not(.review)>summary', '試験回：見出しを押すと開け閉めできる（開いたものは覚えている）。右はその回の正解率と、まだ答えていない問題の数（全部答えたら出ない）'],
     ['.toc details:not(.review)>summary .treset', 'その回の答えを消す（確かめてから消す）'],
     ['.toc details:not(.review) li:nth-child(2)', '問題：押すと開く。✓＝正解、✗＝不正解、印なし＝まだ答えていない'],
   );

@@ -49,6 +49,7 @@ description: 学習ノート（このリポジトリの notebooks/ の問題集�
   - 問題の id は `<区分>-<set>-<no>`。ファイルには書かない（読み込むときに作る）
   - 問題文・ヒント・解説は部品（`html`・`figure`・`text`・`list`・`section`・`notes`・`glossary`）の並びで書く
   - 区分の `layout` が `instant`（選ぶとすぐ正誤が出る）なら：`set`・`no`・`title`・`source`・`stem`・`choice`（`layout`＝ふつうの一覧 `list`／表 `table`／図や式 `raw`・`options`・`answer`＝正解の記号）・`hint`（任意。`title`・`blocks`）・`cards`（任意。紐づくカードの名前を基礎から順に。ヒントに並べる）・`explanation`
+    - `title` は一覧に出るので、何を問う問題かを書き、正解の選択肢の言葉や言い換えを入れない（答えが分かってしまう）
   - `graded`（解答欄をまとめて採点する）なら：`set`・`no`・`title`・`source`・`body`・`questions`（設問・解答欄・配点・`accept`・`model`）・`summary`・`explanation`（`intro`・`groups`。解答欄ごとの解説と、設問ごとのまとめ）
   - 中身の構成（見出しの並び・部品の使い分け）は `GUIDE.md` と既存のファイルに合わせる
   - 図はSVGで書き、色は `var(--ink)` などのCSS変数を使う
