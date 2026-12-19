@@ -5,6 +5,12 @@
 
 画面のコードには試験の名前や区分（午前・午後など）を書かない。区分・試験回・見出し・カードの分野は、すべて問題集の設定（`notebook.json`）とデータで決める。
 
+## 公開
+
+- 学習ノートは Cloudflare Pages で公開している：https://sc-kakomon-study.pages.dev/
+- `main` へ push すると自動でビルド・反映される（ビルドコマンドは `npm run build && cp dist/セキスペ過去問.html dist/index.html`、出力は `dist`）
+- 解いた記録の同期は Cloudflare Workers の API（`worker/`）を使う。ページの「同期」ボタンから合言葉を入れると、同じ合言葉の端末どうしで記録がそろう
+
 ## フォルダ
 
 | 場所 | 中身 |
