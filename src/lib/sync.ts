@@ -231,14 +231,23 @@ export async function reconcileSync(force = false): Promise<void> {
   return inFlight;
 }
 
-/** 閉じるとき・タブを離れるときの送信（失敗したら次に開いたときに合わせ直す） */
+/** 閉じるとき・タブを離れるときの送信（失敗したら次に開いたときに合わせ直す）
+ *  閉じる瞬間は事前確認（プリフライト）付きの通信が途中で切れることがあるため、
+ *  合言葉を本文に入れた単純な形で送る */
 export function sendSyncOnClose(): void {
   const settings = getSettings();
   const meta = getMeta();
-  if (!settings.apiUrl || !settings.passphrase || !meta.dirty || inFlight) return;
-  void putServer(settings, meta.revision, collectRecords(), true)
-    .then((result) => {
-      if (result.ok) setMeta({ revision: result.state.revision, dirty: false, updatedAt: result.state.updatedAt ?? new Date().toISOString() });
+  if (!settings.apiUrl || !settings.passphrase || !meta.dirty) return;
+  void fetch(`${settings.apiUrl}/records`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+    body: JSON.stringify({ version: VERSION, baseRevision: meta.revision, records: collectRecords(), passphrase: settings.passphrase }),
+    keepalive: true,
+  })
+    .then(async (res) => {
+      if (!res.ok) return;
+      const state = normalizeState(await res.json());
+      setMeta({ revision: state.revision, dirty: false, updatedAt: state.updatedAt ?? new Date().toISOString() });
     })
     .catch(() => {});
 }

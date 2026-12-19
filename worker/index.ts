@@ -69,11 +69,12 @@ export default {
     if (!env.RECORDS) return json(request, { error: 'RECORDS KV binding is missing' }, 500);
 
     const auth = request.headers.get('Authorization') ?? '';
-    const passphrase = auth.startsWith('Bearer ') ? auth.slice(7).trim() : '';
-    if (!passphrase) return json(request, { error: 'unauthorized' }, 401);
+    let passphrase = auth.startsWith('Bearer ') ? auth.slice(7).trim() : '';
 
-    const key = await recordKey(passphrase);
-    if (request.method === 'GET') return json(request, await readState(env, key));
+    if (request.method === 'GET') {
+      if (!passphrase) return json(request, { error: 'unauthorized' }, 401);
+      return json(request, await readState(env, await recordKey(passphrase)));
+    }
     if (request.method !== 'PUT') return json(request, { error: 'method not allowed' }, 405);
 
     const text = await request.text();
@@ -84,6 +85,10 @@ export default {
     } catch {
       return json(request, { error: 'invalid json' }, 400);
     }
+    // 閉じるときの送信は事前確認（プリフライト）を避けるため、合言葉を本文に入れて送る
+    if (!passphrase && isRecord(body) && typeof body.passphrase === 'string') passphrase = body.passphrase.trim();
+    if (!passphrase) return json(request, { error: 'unauthorized' }, 401);
+    const key = await recordKey(passphrase);
     if (!isRecord(body) || typeof body.baseRevision !== 'number' || !isRecord(body.records)) {
       return json(request, { error: 'invalid body' }, 400);
     }
