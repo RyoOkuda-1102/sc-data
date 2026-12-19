@@ -1,7 +1,8 @@
 // ブラウザへの保存。キーは「<storage>:<区分>:<名前>」。古いキーからの引き継ぎと、使わないキーの片付けもここで行う
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { NOTEBOOK, SETS } from './notebook';
 import { redirect } from './route';
+import { SYNC_EXTERNAL_EVENT, isSyncedStorageName, markSyncDirty } from './sync';
 
 const key = (name: string) => `${NOTEBOOK.storage}:${name}`;
 
@@ -16,6 +17,7 @@ export function load<T>(name: string, fallback: T): T {
 export function save(name: string, value: unknown): void {
   try {
     localStorage.setItem(key(name), JSON.stringify(value));
+    if (isSyncedStorageName(name)) markSyncDirty();
   } catch {
     /* 保存できなくても画面は動かす */
   }
@@ -24,6 +26,14 @@ export function save(name: string, value: unknown): void {
 /** 保存される状態。set すると保存もする */
 export function useStored<T>(name: string, fallback: T): [T, (v: T) => void] {
   const [value, setValue] = useState<T>(() => load(name, fallback));
+  useEffect(() => {
+    const onExternal = (e: Event) => {
+      const names = (e as CustomEvent<{ names?: string[] }>).detail?.names;
+      if (!names || names.includes(name)) setValue(load(name, fallback));
+    };
+    addEventListener(SYNC_EXTERNAL_EVENT, onExternal);
+    return () => removeEventListener(SYNC_EXTERNAL_EVENT, onExternal);
+  }, [name, fallback]);
   return [
     value,
     (v) => {

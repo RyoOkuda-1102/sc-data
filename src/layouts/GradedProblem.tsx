@@ -1,6 +1,6 @@
 // 解答欄をまとめて採点する問題：問題文（左）と、設問・解答欄（右。狭い画面では下に重なる）
 //   採点すると、解答例・自己採点のチェック・まとめが出て、左は「問題文／解説」を切り替えられる
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import AnswerInput from '../components/AnswerInput';
 import BackToListButton from '../components/BackToListButton';
 import Blocks from '../components/Blocks';
@@ -11,6 +11,7 @@ import { narrow, normalizeAnswer, observeSize } from '../lib/dom';
 import { neighbors } from '../lib/notebook';
 import { gradedKey, loadGraded } from '../lib/records';
 import { load, save } from '../lib/storage';
+import { SYNC_EXTERNAL_EVENT } from '../lib/sync';
 import type { GradedProblem as G, Problem, ProblemSection } from '../lib/types';
 
 interface Props {
@@ -36,6 +37,21 @@ export default function GradedProblem({ p, section, sample }: Props) {
   const panelRef = useRef<HTMLElement | null>(null);
   const contRef = useRef<HTMLDivElement>(null);
   const { prev, next } = neighbors(p);
+
+  // 同期で記録が取り込まれたら、開いている問題の答えと採点も読み直す
+  useEffect(() => {
+    if (sample) return;
+    const onExternal = (e: Event) => {
+      const names = (e as CustomEvent<{ names?: string[] }>).detail?.names;
+      if (names && !names.includes(ANSWERS) && !names.includes(gradedKey(section.id))) return;
+      const result = loadGraded(section.id)[p.id];
+      setAns(load<Record<string, Record<string, string>>>(ANSWERS, {})[p.id] ?? {});
+      setChecked(result?.checked ?? {});
+      setGraded(!!result);
+    };
+    addEventListener(SYNC_EXTERNAL_EVENT, onExternal);
+    return () => removeEventListener(SYNC_EXTERNAL_EVENT, onExternal);
+  }, [ANSWERS, p.id, section.id, sample]);
 
   const storeAnswers = (value: Record<string, string>) => {
     const all = load<Record<string, Record<string, string>>>(ANSWERS, {});

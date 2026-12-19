@@ -1,0 +1,7 @@
+name = "sc-data-sync"
+main = "index.ts"
+compatibility_date = "2026-12-19"
+
+[[kv_namespaces]]
+binding = "RECORDS"
+id = "91ab34b98e8945efbd79067de6da2807"

@@ -1,4 +1,5 @@
 // ビルド後の点検：出来上がりのHTMLに外部読み込みが無いことを確かめる（あれば失敗にする）
+// 同期APIへのfetchだけは許可する。URLを直接書いたfetchは外部読み込みとして止める
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, notebookConfig } from './notebook.mjs';
@@ -11,7 +12,7 @@ const rules = [
   [/url\(["']?(https?:)?\/\//i, 'CSSの外部url()'],
   [/<iframe/i, 'iframe'],
   [/<img[^>]+src=["']?(https?:)?\/\//i, '外部画像'],
-  [/fetch\(/i, 'fetch'],
+  [/fetch\(\s*["'`]\s*(https?:)?\/\//i, 'URLを直接書いたfetch'],
 ];
 let bad = 0;
 for (const [re, name] of rules) {

@@ -1714,6 +1714,72 @@ dialog.help::backdrop {
   background: rgba(0,0,0,.45);
 }
 
+/* ===== 同期の設定の窓（components/SyncSettings.tsx） ===== */
+dialog.syncdlg {
+  width: min(520px, calc(100vw - 24px));
+  max-height: calc(100dvh - 48px);
+  padding: 0;
+  border: 1px solid var(--bd);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: 0 12px 40px rgba(0,0,0,.3);
+}
+
+dialog.syncdlg::backdrop {
+  background: rgba(0,0,0,.45);
+}
+
+.syncbody {
+  padding: 0 20px 20px;
+}
+
+.synchead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0 10px;
+  border-bottom: 1px solid var(--bd);
+}
+
+.synchead h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.syncfield {
+  display: grid;
+  gap: 6px;
+  margin-top: 14px;
+  font-size: 14px;
+}
+
+.syncfield input {
+  font: inherit;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1px solid var(--bd);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.syncerr {
+  color: var(--red);
+  font-size: 14px;
+}
+
+.syncstate {
+  color: var(--mu);
+  font-size: 14px;
+}
+
+.syncrow {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
 .helpbody {
   padding: 0 24px 24px;
 }

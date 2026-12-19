@@ -10,10 +10,11 @@ interface Props {
   keysOn: boolean;
   onToggleKeys: () => void;
   onHelp: () => void;
+  onSync: () => void;
   navRef?: Ref<HTMLElement>;
 }
 
-export default function Tabs({ current, onPick, keysOn, onToggleKeys, onHelp, navRef }: Props) {
+export default function Tabs({ current, onPick, keysOn, onToggleKeys, onHelp, onSync, navRef }: Props) {
   return (
     <nav className="tabs" ref={navRef}>
       {SECTIONS.map((s, i) => (
@@ -23,6 +24,9 @@ export default function Tabs({ current, onPick, keysOn, onToggleKeys, onHelp, na
         </button>
       ))}
       <span className="tabtools">
+        <button className="syncbtn" aria-label="記録の同期" onClick={onSync}>
+          同期
+        </button>
         <button className="helpbtn" aria-label="使い方" onClick={onHelp}>
           <span className="long">使い方</span>
           <span className="short">?</span>

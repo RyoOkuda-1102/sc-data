@@ -1,13 +1,15 @@
 // 画面全体：上のタブ（notebook.json の sections の順）と、URL の # に応じた画面の切り替え
 //   スクロール位置（先頭へ戻す・タブを戻ったら前の位置）は lib/route.ts、キー操作は lib/keys.ts で行う
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Help from './components/Help';
+import SyncSettings from './components/SyncSettings';
 import Tabs from './components/Tabs';
 import { trackTabHeight } from './lib/dom';
 import { applyKeysSetting, KEYS_SETTING } from './lib/keys';
 import { SECTIONS } from './lib/notebook';
 import { go, parseHash, useRoute } from './lib/route';
 import { useStored } from './lib/storage';
+import { SYNC_EXTERNAL_EVENT, initSync } from './lib/sync';
 import CardsView from './views/CardsView';
 import SectionView from './views/SectionView';
 
@@ -18,6 +20,14 @@ export default function App() {
   last.current[section] = hash || section;
   const [keysOn, setKeysOn] = useStored(KEYS_SETTING, true);
   const helpRef = useRef<HTMLDialogElement>(null);
+  const syncRef = useRef<HTMLDialogElement>(null);
+  const [, setSyncTick] = useState(0);
+  useEffect(() => {
+    initSync();
+    const onExternal = () => setSyncTick((t) => t + 1);
+    addEventListener(SYNC_EXTERNAL_EVENT, onExternal);
+    return () => removeEventListener(SYNC_EXTERNAL_EVENT, onExternal);
+  }, []);
   const toggleKeys = () => {
     setKeysOn(!keysOn);
     applyKeysSetting(!keysOn);
@@ -37,6 +47,7 @@ export default function App() {
         keysOn={keysOn}
         onToggleKeys={toggleKeys}
         onHelp={() => helpRef.current?.showModal()}
+        onSync={() => syncRef.current?.showModal()}
         navRef={trackTabHeight}
       />
       <main>
@@ -49,6 +60,7 @@ export default function App() {
         )}
       </main>
       <Help dialogRef={helpRef} />
+      <SyncSettings dialogRef={syncRef} />
     </>
   );
 }
