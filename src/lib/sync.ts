@@ -10,11 +10,12 @@ const PREFIX = `${NOTEBOOK.storage}:`;
 const SETTINGS_NAME = 'sync:settings';
 const META_NAME = 'sync:meta';
 const VERSION = 1;
+// 同期APIはこのページ専用のものなので、URLはここに決め打ちする（設定画面では合言葉だけ入れる）
+const API_URL = 'https://sc-data-sync.ryookuda-sc.workers.dev';
 
 type Records = Record<string, unknown>;
 
 interface SyncSettings {
-  apiUrl: string;
   passphrase: string;
 }
 
@@ -75,8 +76,8 @@ export function isSyncedStorageName(name: string): boolean {
 }
 
 function getSettings(): SyncSettings {
-  const s = readJson<SyncSettings>(SETTINGS_NAME, { apiUrl: '', passphrase: '' });
-  return { apiUrl: (s.apiUrl ?? '').trim().replace(/\/+$/, ''), passphrase: s.passphrase ?? '' };
+  const s = readJson<SyncSettings>(SETTINGS_NAME, { passphrase: '' });
+  return { passphrase: s.passphrase ?? '' };
 }
 
 export function getSyncSettingsForForm(): SyncSettings {
@@ -97,7 +98,7 @@ function updateStatus(message: string): void {
   const settings = getSettings();
   const meta = getMeta();
   status = {
-    configured: !!settings.apiUrl && !!settings.passphrase,
+    configured: !!settings.passphrase,
     dirty: meta.dirty,
     revision: meta.revision,
     message,
@@ -164,7 +165,7 @@ function normalizeState(data: unknown): ServerState {
 }
 
 async function fetchServer(settings: SyncSettings): Promise<ServerState> {
-  const res = await fetch(`${settings.apiUrl}/records`, {
+  const res = await fetch(`${API_URL}/records`, {
     headers: { Authorization: `Bearer ${settings.passphrase}` },
   });
   if (res.status === 404) return { version: VERSION, revision: 0, records: {}, updatedAt: null };
@@ -173,7 +174,7 @@ async function fetchServer(settings: SyncSettings): Promise<ServerState> {
 }
 
 async function putServer(settings: SyncSettings, baseRevision: number, records: Records, keepalive = false) {
-  const res = await fetch(`${settings.apiUrl}/records`, {
+  const res = await fetch(`${API_URL}/records`, {
     method: 'PUT',
     headers: { Authorization: `Bearer ${settings.passphrase}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({ version: VERSION, baseRevision, records }),
@@ -200,7 +201,7 @@ async function sendCurrent(settings: SyncSettings): Promise<void> {
 export async function reconcileSync(force = false): Promise<void> {
   if (inFlight) return inFlight;
   const settings = getSettings();
-  if (!settings.apiUrl || !settings.passphrase) {
+  if (!settings.passphrase) {
     updateStatus('未設定');
     return;
   }
@@ -237,14 +238,14 @@ export async function reconcileSync(force = false): Promise<void> {
 export function sendSyncOnClose(): void {
   const settings = getSettings();
   const meta = getMeta();
-  if (!settings.apiUrl || !settings.passphrase || !meta.dirty) return;
+  if (!settings.passphrase || !meta.dirty) return;
   const payload = JSON.stringify({ version: VERSION, baseRevision: meta.revision, records: collectRecords(), passphrase: settings.passphrase });
   // ビーコンはブラウザが送信を引き受けるので、ページが閉じても届く
   const beaconed = typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function'
-    ? navigator.sendBeacon(`${settings.apiUrl}/records`, new Blob([payload], { type: 'text/plain;charset=UTF-8' }))
+    ? navigator.sendBeacon(`${API_URL}/records`, new Blob([payload], { type: 'text/plain;charset=UTF-8' }))
     : false;
   if (beaconed) return;
-  void fetch(`${settings.apiUrl}/records`, {
+  void fetch(`${API_URL}/records`, {
     method: 'PUT',
     headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
     body: payload,
@@ -262,26 +263,17 @@ export async function syncNow(): Promise<void> {
   await reconcileSync(true);
 }
 
-/** 設定を保存する。問題があれば理由を返し、保存しない */
-export function saveSyncSettings(apiUrl: string, passphrase: string): string {
-  const url = apiUrl.trim().replace(/\/+$/, '');
+/** 合言葉を保存する（空にすると同期を止める） */
+export function saveSyncSettings(passphrase: string): string {
   const pass = passphrase.trim();
-  if (!url && !pass) {
-    writeJson(SETTINGS_NAME, { apiUrl: '', passphrase: '' });
+  if (!pass) {
+    writeJson(SETTINGS_NAME, { passphrase: '' });
     updateStatus('未設定');
     return '';
   }
-  if (!url || !pass) return 'APIのURLと合言葉の両方を入れてください';
-  try {
-    const u = new URL(url);
-    const local = u.hostname === 'localhost' || u.hostname === '127.0.0.1';
-    if (u.protocol !== 'https:' && !local) return 'APIのURLは https:// で始まるものにしてください';
-  } catch {
-    return 'APIのURLの形が正しくありません';
-  }
   const before = getSettings();
-  writeJson(SETTINGS_NAME, { apiUrl: url, passphrase: pass });
-  if (before.apiUrl !== url || before.passphrase !== pass) {
+  writeJson(SETTINGS_NAME, { passphrase: pass });
+  if (before.passphrase !== pass) {
     writeJson(META_NAME, { revision: 0, dirty: Object.keys(collectRecords()).length > 0 });
   }
   updateStatus('同期中');
@@ -293,7 +285,7 @@ export function saveSyncSettings(apiUrl: string, passphrase: string): string {
 export function initSync(): void {
   if (initialized) return;
   initialized = true;
-  updateStatus(getSettings().apiUrl ? '同期中' : '未設定');
+  updateStatus(getSettings().passphrase ? '同期中' : '未設定');
   addEventListener('pagehide', sendSyncOnClose);
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') sendSyncOnClose();

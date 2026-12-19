@@ -1941,3 +1941,22 @@ dialog.syncdlg::backdrop {
   padding: 2px 10px;
   font-size: 13px;
 }
+
+/* 合言葉の入力欄と、表示・非表示を切り替える目のボタン */
+.syncpass {
+  display: flex;
+  gap: 6px;
+  align-items: stretch;
+}
+
+.syncpass input {
+  flex: 1;
+}
+
+.synceye {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  padding: 2px 8px;
+}
