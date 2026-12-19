@@ -238,10 +238,16 @@ export function sendSyncOnClose(): void {
   const settings = getSettings();
   const meta = getMeta();
   if (!settings.apiUrl || !settings.passphrase || !meta.dirty) return;
+  const payload = JSON.stringify({ version: VERSION, baseRevision: meta.revision, records: collectRecords(), passphrase: settings.passphrase });
+  // ビーコンはブラウザが送信を引き受けるので、ページが閉じても届く
+  const beaconed = typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function'
+    ? navigator.sendBeacon(`${settings.apiUrl}/records`, new Blob([payload], { type: 'text/plain;charset=UTF-8' }))
+    : false;
+  if (beaconed) return;
   void fetch(`${settings.apiUrl}/records`, {
     method: 'PUT',
     headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
-    body: JSON.stringify({ version: VERSION, baseRevision: meta.revision, records: collectRecords(), passphrase: settings.passphrase }),
+    body: payload,
     keepalive: true,
   })
     .then(async (res) => {

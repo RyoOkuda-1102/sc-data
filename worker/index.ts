@@ -23,7 +23,7 @@ function corsHeaders(request: Request): Record<string, string> {
   const allowed = ALLOWED_ORIGINS.has(origin) ? origin : 'https://ryookuda-1102.github.io';
   return {
     'Access-Control-Allow-Origin': allowed,
-    'Access-Control-Allow-Methods': 'GET, PUT, OPTIONS',
+    'Access-Control-Allow-Methods': 'GET, PUT, POST, OPTIONS',
     'Access-Control-Allow-Headers': 'Authorization, Content-Type',
     'Access-Control-Max-Age': '86400',
     Vary: 'Origin',
@@ -75,7 +75,8 @@ export default {
       if (!passphrase) return json(request, { error: 'unauthorized' }, 401);
       return json(request, await readState(env, await recordKey(passphrase)));
     }
-    if (request.method !== 'PUT') return json(request, { error: 'method not allowed' }, 405);
+    // POST は閉じるときのビーコン送信（sendBeacon）用で、PUT と同じ扱い
+    if (request.method !== 'PUT' && request.method !== 'POST') return json(request, { error: 'method not allowed' }, 405);
 
     const text = await request.text();
     if (new TextEncoder().encode(text).length > MAX_BODY_BYTES) return json(request, { error: 'too large' }, 413);
