@@ -14,13 +14,16 @@ interface ServerState {
   updatedAt: string | null;
 }
 
-const ALLOWED_ORIGINS = new Set(['https://ryookuda-1102.github.io']);
+// 移行中は旧GitHub Pagesと新Cloudflare Pagesの両方を許可する。プレビュー用URL（*.sc-kakomon-study.pages.dev）も許可
+const ALLOWED_ORIGINS = new Set(['https://ryookuda-1102.github.io', 'https://sc-kakomon-study.pages.dev']);
+const isAllowedOrigin = (origin: string): boolean =>
+  ALLOWED_ORIGINS.has(origin) || origin.endsWith('.sc-kakomon-study.pages.dev');
 const VERSION = 1;
 const MAX_BODY_BYTES = 1024 * 1024;
 
 function corsHeaders(request: Request): Record<string, string> {
   const origin = request.headers.get('Origin') ?? '';
-  const allowed = ALLOWED_ORIGINS.has(origin) ? origin : 'https://ryookuda-1102.github.io';
+  const allowed = isAllowedOrigin(origin) ? origin : 'https://sc-kakomon-study.pages.dev';
   return {
     'Access-Control-Allow-Origin': allowed,
     'Access-Control-Allow-Methods': 'GET, PUT, POST, OPTIONS',

@@ -1,5 +1,6 @@
 // 記録の同期：サーバーを正本、ブラウザの保存を作業コピーにする
-//   送信はページを閉じるとき・タブを離れるときだけ。取得は開いたとき・画面に戻ったとき・通信が戻ったとき
+//   送信は記録が変わったとき（文章入力中は入力欄から離れたとき）と、ページを閉じるとき・タブを離れるとき
+//   取得は開いたとき・画面に戻ったとき・通信が戻ったとき
 //   競合は全体の版番号で判定する。サーバーが進んでいたら、古い端末の未送信分は捨ててサーバーの記録を取り込む
 import { NOTEBOOK, SECTIONS } from './notebook';
 
@@ -111,11 +112,41 @@ export function getSyncStatus(): SyncStatus {
   return status;
 }
 
-/** 同期する記録が変わったことを覚える（送信は閉じるとき・タブを離れるとき） */
+/** 同期する記録が変わったことを覚えて、その場で送る（文章入力中は入力欄から離れるまで待つ） */
 export function markSyncDirty(): void {
   const meta = getMeta();
   if (!meta.dirty) setMeta({ ...meta, dirty: true });
   updateStatus('未送信');
+  queueSend();
+}
+
+let sendTimer: ReturnType<typeof setTimeout> | null = null;
+
+/** 文章を入力中か（科目Bの解答欄。合言葉の欄は対象外） */
+function isTextEditing(): boolean {
+  const el = document.activeElement;
+  if (!el) return false;
+  if (el.tagName === 'TEXTAREA') return true;
+  if (el.tagName === 'INPUT') {
+    const t = (el as HTMLInputElement).type;
+    return t === 'text' || t === 'search' || t === '';
+  }
+  return false;
+}
+
+/** 少しだけまとめてから送る（1回の操作で何度も保存されても送信は1回に寄せる） */
+function queueSend(): void {
+  if (sendTimer) clearTimeout(sendTimer);
+  sendTimer = setTimeout(() => {
+    sendTimer = null;
+    if (isTextEditing()) return; // 入力欄から離れたときに送る
+    void flushSend();
+  }, 300);
+}
+
+async function flushSend(): Promise<void> {
+  await reconcileSync(true);
+  if (getMeta().dirty && !isTextEditing()) queueSend();
 }
 
 function collectRecords(): Records {
@@ -287,6 +318,10 @@ export function initSync(): void {
   initialized = true;
   updateStatus(getSettings().passphrase ? '同期中' : '未設定');
   addEventListener('pagehide', sendSyncOnClose);
+  // 文章入力中は送らず、入力欄から離れた時点で送る
+  document.addEventListener('focusout', () => {
+    if (getMeta().dirty) queueSend();
+  });
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') sendSyncOnClose();
     else void reconcileSync();
