@@ -7,16 +7,17 @@
 :root {
   color-scheme: light dark;
   --bg: light-dark(#ffffff,#14161b);
-  --ink: light-dark(#1b1d22,#e9eaee);
-  --mu: light-dark(#5f6470,#a3a8b4);
-  --bd: light-dark(#e2e4ea,#2c3039);
+  --ink: light-dark(#1f2937,#e9eaee);
+  --mu: light-dark(#6b7280,#9aa3b2);
+  --bd: light-dark(#d1d5db,#2f3540);
   --red: light-dark(#c1121f,#ff6b6b);
   --blue: light-dark(#0b4f8a,#7fb6ff);
-  --ac: light-dark(#534AB7,#AFA9EC);
-  --soft: light-dark(#f5f6f9,#1c1f26);
-  --card: light-dark(#f6f5fb,#22232b);
-  --qbg: light-dark(#EEEDFE,#221d4d);
-  --qbd: light-dark(#CECBF6,#3C3489);
+  --ac: light-dark(#2563eb,#7aa5ff);
+  --onac: light-dark(#ffffff,#14161b); /* 青で塗った面の上の文字 */
+  --soft: light-dark(#f3f4f6,#1c2027);
+  --card: light-dark(#f3f4f6,#20242d);
+  --qbg: light-dark(#eef1f6,#212833);
+  --qbd: light-dark(#c9d4e3,#3a4657);
   --qsoft: color-mix(in srgb, var(--qbg) 50%, var(--bg)); /* A の問題文と選択肢の枠の背景（--qbg より薄い） */
   --grn: light-dark(#1f7a3a,#6fd08c);
   --okbg: light-dark(#e8f5ec,#16301f);
@@ -55,15 +56,15 @@ main {
   display: none!important;
 }
 
-/* ボタン：背景は地の色、枠と文字は同じ色（枠は文字の色を使う）。色を変えるときは color だけを変える
-   ボタンは紫、消す操作だけ赤系（danger）。選ぶ欄（select）は本文の色。押せないときは全体を薄くする */
+/* ボタン：背景は地の色、枠は灰色、文字は本文の色。主役のボタン（次へ進むなど）だけ青で塗る
+   消す操作だけ赤系（danger）。選ぶ欄（select）は本文の色。押せないときは全体を薄くする */
 button, select {
   font: inherit;
   font-size: 15px;
   min-height: 40px;
-  padding: 6px 12px;
-  border: 1px solid currentColor;
-  border-radius: 8px;
+  padding: 6px 14px;
+  border: 1px solid var(--bd);
+  border-radius: 10px;
   background: var(--bg);
   color: var(--ink);
   cursor: pointer;
@@ -74,19 +75,17 @@ button:disabled {
   cursor: default;
 }
 
-/* ボタンの色：名前を付けるだけで決まる（画面ごとに色を書かない）。名前なし：紫／danger：消す操作 */
-button {
-  color: var(--ac);
-}
-
+/* ボタンの色：名前を付けるだけで決まる（画面ごとに色を書かない）。名前なし：灰色の枠／danger：消す操作 */
 button.danger {
   color: var(--danger);
+  border-color: color-mix(in srgb, var(--danger) 55%, var(--bd));
 }
 
-/* ホバーで、背景をボタンの色（紫・赤）でうっすら色づける。押せないボタン・キー操作のスイッチは除く */
+/* ホバーで、背景を青でうっすら色づけ、枠も青寄りにする。押せないボタン・キー操作のスイッチは除く */
 @media (hover:hover) {
   button:not(:disabled, [aria-disabled=true], .keysw):hover {
-    background: color-mix(in srgb, currentColor 12%, var(--bg));
+    background: color-mix(in srgb, var(--ac) 10%, var(--bg));
+    border-color: color-mix(in srgb, var(--ac) 50%, var(--bd));
   }
 }
 
@@ -131,20 +130,26 @@ code {
   padding: 8px;
 }
 
-/* タブ（区分の切り替え）：ボタンではなくタブの見た目。選んでいるタブだけ紫と下線 */
+/* タブ（区分の切り替え）：丸いボタンの並び。選んでいるタブだけ青で塗る */
 .tabs>button {
-  border: 0;
-  border-radius: 0;
-  border-bottom: 3px solid transparent;
-  background: none;
-  color: var(--ink);
+  border: 1px solid var(--bd);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--mu);
   min-width: 120px;
 }
 
 .tabs>button[aria-current=true] {
-  border-bottom-color: var(--ac);
-  color: var(--ac);
+  background: var(--ac);
+  border-color: var(--ac);
+  color: var(--onac);
   font-weight: 600;
+}
+
+/* 選んでいるタブの中のキー表示も、青地に合わせて読みやすくする */
+.tabs>button[aria-current=true] .kbd {
+  color: var(--onac);
+  border-color: color-mix(in srgb, var(--onac) 55%, transparent);
 }
 
 /* 狭い画面：タブの幅を名前の長さに合わせて分け合う（同じ幅にすると長い名前がはみ出す）。
@@ -185,7 +190,7 @@ code {
   display: none;
 }
 
-/* キー操作のスイッチ：ボタンではなく切り替えの部品なので、枠は付けず、スイッチの中を塗って オン（紫・つまみが右）／オフ（灰色・つまみが左）を示す */
+/* キー操作のスイッチ：ボタンではなく切り替えの部品なので、枠は付けず、スイッチの中を塗って オン（青・つまみが右）／オフ（灰色・つまみが左）を示す */
 .tabs .keysw {
   display: inline-flex;
   align-items: center;
@@ -597,7 +602,7 @@ details.hint {
   font-size: 16px;
   margin-top: 28px;
   border: 1px solid var(--bd);
-  border-radius: 8px;
+  border-radius: 12px;
   padding: 0 14px;
 }
 
@@ -729,15 +734,14 @@ section.ex .expanel {
 }
 
 /* ===== 選択肢（components/ChoiceOptions.tsx） =====
-   ふつうの一覧（.copt）：左のア〜エは四角いボタン（押すと答える）、右の文章は地の上にそのまま置く（押すと取消線）
+   ふつうの一覧（.copt）：選択肢ひとつがカード1枚。左のア〜エはボタン（押すと答える）、右の文章はカードの中（押すと取消線）
    表（.ctab）：左端のア〜エはふつうの一覧と同じ四角いボタン（押すと答える）。ほかのマスは枠なしで、押すと取消線
    図や式（.craw）：行全体が答える場所
    答えたあと：正解は緑、選んだ不正解は赤。答える場所は押せる形に見せない（aria-disabled） */
 .pframe {
   background: var(--qsoft);
-  border: 1px solid color-mix(in srgb, var(--qbd) 50%, var(--bg));
-  border-left: 5px solid color-mix(in srgb, var(--ac) 40%, var(--bg));
-  border-radius: 8px;
+  border: 1px solid var(--qbd);
+  border-radius: 12px;
   padding: 14px 18px;
   font-size: 16px;
 }
@@ -787,17 +791,21 @@ section.ex .expanel {
   }
 }
 
-/* ふつうの一覧 */
+/* ふつうの一覧：選択肢ひとつがカード1枚。ア〜エのボタンで答え、文章を押すと取消線（消去法） */
 .copt {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 12px;
   margin: 0;
+  border: 1px solid var(--bd);
+  border-radius: 12px;
+  background: var(--bg);
+  padding: 10px 12px;
 }
 
 /* 選択肢と選択肢の間だけを空ける（最初の上・最後の下は空けない） */
 .copt + .copt {
-  margin-top: 24px;
+  margin-top: 10px;
 }
 
 .copt .cb, .ctab .cb {
@@ -806,17 +814,19 @@ section.ex .expanel {
   justify-content: center;
   width: 50px;
   height: 40px;
-  border: 2px solid var(--ac); /* ほかのボタンと同じく、背景は地の色、枠と文字は同じ色 */
-  border-radius: 6px;
-  background: var(--bg); /* 枠の薄い紫の上で、ボタンは地の色 */
-  color: var(--ac);
+  border: 1px solid var(--bd);
+  border-radius: 8px;
+  background: var(--soft);
+  color: var(--ink);
   font-size: 18px;
   font-weight: 600;
   line-height: 1;
 }
 
 .copt .canswer:not([aria-disabled]):hover .cb, .ctab .canswer:not([aria-disabled]):hover .cb {
-  background: color-mix(in srgb, var(--ac) 36%, var(--bg));
+  background: color-mix(in srgb, var(--ac) 18%, var(--bg));
+  border-color: var(--ac);
+  color: var(--ac);
 }
 
 .copt>.ct {
@@ -826,13 +836,23 @@ section.ex .expanel {
   border-radius: 6px;
 }
 
-.copt.ok .cb, .copt.ok>.ct {
+.copt.ok {
   background: var(--okbg);
   border-color: var(--grn);
 }
 
-.copt.ng .cb, .copt.ng>.ct {
+.copt.ng {
   background: var(--ngbg);
+  border-color: var(--red);
+}
+
+.copt.ok .cb {
+  background: var(--bg);
+  border-color: var(--grn);
+}
+
+.copt.ng .cb {
+  background: var(--bg);
   border-color: var(--red);
 }
 
@@ -846,9 +866,10 @@ section.ex .expanel {
   gap: 10px;
   align-items: flex-start;
   margin: 6px 0;
-  padding: 8px 12px;
+  padding: 10px 12px;
   border: 1px solid var(--bd);
-  border-radius: 8px;
+  border-radius: 12px;
+  background: var(--bg);
   cursor: pointer;
 }
 
@@ -918,7 +939,11 @@ section.ex .expanel {
   color: var(--ink); /* 答えたあとの文字は元の色のまま */
 }
 
-/* 取消線（消去法）：文章を押すと付け外しする */
+/* 取消線（消去法）：文章を押すと付け外しする。カードの枠も少し薄くする */
+.copt.struck {
+  border-color: color-mix(in srgb, var(--bd) 55%, var(--bg));
+}
+
 .copt.struck>.ct, .ctab tr.struck .ctext {
   text-decoration: line-through;
   opacity: .45;
@@ -1521,7 +1546,7 @@ section.bq .bbody {
   margin-bottom: 10px;
 }
 
-/* 問題文｜解説の切り替え。例外：選んでいる方を紫で塗りつぶし、どちらを見ているか分かるようにする */
+/* 問題文｜解説の切り替え。例外：選んでいる方を青で塗りつぶし、どちらを見ているか分かるようにする */
 .btab {
   min-height: 32px;
   padding: 4px 16px;
@@ -1531,7 +1556,7 @@ section.bq .bbody {
 .btab.on, .btab.on:hover {
   background: var(--ac);
   border-color: var(--ac);
-  color: var(--bg);
+  color: var(--onac);
   font-weight: 600;
   cursor: default;
 }
@@ -1818,7 +1843,7 @@ dialog.syncdlg::backdrop {
   color: var(--ac);
 }
 
-/* 図の枠：窓の背景と区別できるよう紫の線で囲む。中身の縮め方と番号の位置は Help.tsx が決める */
+/* 図の枠：窓の背景と区別できるよう青の線で囲む。中身の縮め方と番号の位置は Help.tsx が決める */
 .hfig {
   position: relative;
   z-index: 0; /* 窓の見出し（上に貼り付く）より下に描く */
