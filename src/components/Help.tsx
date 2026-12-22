@@ -12,6 +12,7 @@ import { sampleInstantRecords } from '../lib/records';
 import type { CardSection, Problem, ProblemSection } from '../lib/types';
 import CardsView from '../views/CardsView';
 import { InstantList } from '../views/InstantSectionView';
+import { SyncForm } from './SyncSettings';
 import Tabs from './Tabs';
 import { REVIEW_KEY } from './Toc';
 
@@ -101,11 +102,43 @@ function TabsHelp() {
         ['.tabs button[aria-current=true]', <>問題の種類や単語帳を切り替える（キー 1〜{Math.min(SECTIONS.length, 9)}）。ほかのタブから戻ると、そのタブで最後に見ていた画面が開く</>],
         ['.syncbtn', '記録の同期の設定を開く（同じ合言葉を入れた端末どうしで記録をそろえる）'],
         ['.helpbtn', 'この使い方を開く（狭い画面では「?」）'],
-        ['.keysw', 'キーで押す操作のスイッチ。押すたびに切り替わる（紫で右がオン）。オフにするとキーが効かなくなり、ボタンの中のキーの表示も消える（キーボードのある広い画面だけに出る）'],
+        ['.keysw', 'キーで押す操作のスイッチ。押すたびに切り替わる（青で右がオン）。オフにするとキーが効かなくなり、ボタンの中のキーの表示も消える（キーボードのある広い画面だけに出る）'],
       ]}
     >
       <Tabs current={SECTIONS[0].id} onPick={ignore} keysOn onToggleKeys={ignore} onHelp={ignore} onSync={ignore} />
     </Screen>
+  );
+}
+
+// 見本の合言葉と状態（本物の合言葉は図に出さない）
+const SYNC_SAMPLE = { passphrase: '見本の合言葉', status: { configured: true, dirty: false, revision: 12, message: '同期済み' } };
+
+function SyncHelp() {
+  return (
+    <Screen
+      title="記録の同期"
+      items={[
+        ['.syncfield input', '合言葉：記録をそろえたい端末すべてで、同じものを入れる。知られると記録を見られたり変えられたりするので、長くて、ほかで使っていないものにする'],
+        ['.synceye', '合言葉を表示・非表示。忘れたときは、同期している端末でこれを押すと見られる'],
+        ['.syncstate', '今の状態。「同期済み」ならそろっている。「未送信」「同期できなかった」のときも、記録はこの端末に残っていて、あとで自動で送り直す'],
+        ['.syncrow button', '合言葉を保存して、同期を始める。合言葉を空にして押すと、この端末の同期をやめる（記録は消えない）'],
+        ['.syncrow button + button', 'すぐに同期する。ふだんは、答えたとき・ページを開いたとき・画面に戻ったときに自動で同期する'],
+      ]}
+    >
+      <SyncForm sample={SYNC_SAMPLE} />
+    </Screen>
+  );
+}
+
+/** 図の要らない、同期の決まり */
+function SyncRules() {
+  return (
+    <ul className="hnote">
+      <li>そろうもの：答え、正解・不正解、採点の結果、解答欄に書いた文、フラッシュカードの習得済など</li>
+      <li>そろわないもの：「不正解」から解き直している途中の答え、キー操作のオン・オフ、一覧の開け閉め</li>
+      <li>別々の端末で解いた記録は、問題ごとに合わせる。同じ問題を両方で変えていたときは、あとから同期した端末の方が残る</li>
+      <li>どれかの端末でリセットすると、同じ合言葉のほかの端末でも消える</li>
+    </ul>
   );
 }
 
@@ -256,9 +289,11 @@ export default function Help({ dialogRef }: { dialogRef: RefObject<HTMLDialogEle
           <button onClick={close}>閉じる</button>
         </div>
         <p className="hnote">
-          図は本物の画面を小さくしたもので、押しても動かない。番号の説明を見てほしい。（ ）の英字や矢印は、キーボードで押せるキー。解いた記録はこのブラウザの中に保存され、閉じても残る（別のブラウザとは共有されない）
+          図は本物の画面を小さくしたもので、押しても動かない。番号の説明を見てほしい。（ ）の英字や矢印は、キーボードで押せるキー。解いた記録はこのブラウザの中に保存され、閉じても残る。別の端末やブラウザとそろえたいときは「同期」を使う
         </p>
         <TabsHelp />
+        <SyncHelp />
+        <SyncRules />
         {SECTIONS.map((s) =>
           s.kind === 'cards' ? (
             <CardsHelp key={s.id} s={s} />

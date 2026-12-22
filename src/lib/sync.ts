@@ -1,8 +1,9 @@
 // 記録の同期：サーバーを正本、ブラウザの保存を作業コピーにする
 //   送信は記録が変わったとき（文章入力中は入力欄から離れたとき）と、ページを閉じるとき・タブを離れるとき
 //   取得は開いたとき・画面に戻ったとき・通信が戻ったとき
-//   競合は全体の版番号で判定する。サーバーが進んでいたら、古い端末の未送信分は捨ててサーバーの記録を取り込む
+//   サーバーが進んでいたら、この端末の未送信分と問題ごとに合わせてから送る（合わせ方は lib/syncMerge.ts）
 import { NOTEBOOK, SECTIONS } from './notebook';
+import { isRecord, mergeRecords, same, type Records } from './syncMerge';
 
 export const SYNC_EXTERNAL_EVENT = 'sc-sync-external';
 export const SYNC_STATUS_EVENT = 'sc-sync-status';
@@ -14,8 +15,6 @@ const VERSION = 1;
 // 同期APIはこのページ専用のものなので、URLはここに決め打ちする（設定画面では合言葉だけ入れる）
 const API_URL = 'https://sc-data-sync.ryookuda-sc.workers.dev';
 
-type Records = Record<string, unknown>;
-
 interface SyncSettings {
   passphrase: string;
 }
@@ -24,6 +23,8 @@ interface SyncMeta {
   revision: number;
   dirty: boolean;
   updatedAt?: string;
+  /** 前に合わせたときのサーバーの記録。どちらの端末が変えたかを見分けるのに使う */
+  base?: Records;
 }
 
 interface ServerState {
@@ -47,7 +48,6 @@ let lastFetchAt = 0;
 let inFlight: Promise<void> | null = null;
 
 const rawKey = (name: string) => `${PREFIX}${name}`;
-const isRecord = (v: unknown): v is Records => typeof v === 'object' && v !== null && !Array.isArray(v);
 
 function readJson<T>(name: string, fallback: T): T {
   try {
@@ -87,7 +87,7 @@ export function getSyncSettingsForForm(): SyncSettings {
 
 function getMeta(): SyncMeta {
   const m = readJson<SyncMeta>(META_NAME, { revision: 0, dirty: false });
-  return { revision: typeof m.revision === 'number' ? m.revision : 0, dirty: !!m.dirty, updatedAt: m.updatedAt };
+  return { revision: typeof m.revision === 'number' ? m.revision : 0, dirty: !!m.dirty, updatedAt: m.updatedAt, base: isRecord(m.base) ? m.base : undefined };
 }
 
 function setMeta(meta: SyncMeta): void {
@@ -135,18 +135,13 @@ function isTextEditing(): boolean {
 }
 
 /** 少しだけまとめてから送る（1回の操作で何度も保存されても送信は1回に寄せる） */
-function queueSend(): void {
+function queueSend(delay = 300): void {
   if (sendTimer) clearTimeout(sendTimer);
   sendTimer = setTimeout(() => {
     sendTimer = null;
     if (isTextEditing()) return; // 入力欄から離れたときに送る
-    void flushSend();
-  }, 300);
-}
-
-async function flushSend(): Promise<void> {
-  await reconcileSync(true);
-  if (getMeta().dirty && !isTextEditing()) queueSend();
+    void reconcileSync(true);
+  }, delay);
 }
 
 function collectRecords(): Records {
@@ -165,24 +160,16 @@ function collectRecords(): Records {
   return records;
 }
 
+/** 記録を保存し直す。変わったものだけ書き、画面に知らせる */
 function applyRecords(records: Records): void {
-  const next: Records = {};
-  for (const [name, value] of Object.entries(records)) if (isSyncedStorageName(name)) next[name] = value;
+  const now = collectRecords();
   const changed: string[] = [];
-  for (let i = localStorage.length - 1; i >= 0; i--) {
-    const key = localStorage.key(i);
-    if (!key?.startsWith(PREFIX)) continue;
-    const name = key.slice(PREFIX.length);
-    if (isSyncedStorageName(name) && !(name in next)) {
-      localStorage.removeItem(key);
-      changed.push(name);
-    }
-  }
-  for (const [name, value] of Object.entries(next)) {
+  for (const [name, value] of Object.entries(records)) {
+    if (!isSyncedStorageName(name) || (name in now && same(now[name], value))) continue;
     localStorage.setItem(rawKey(name), JSON.stringify(value));
     changed.push(name);
   }
-  dispatchEvent(new CustomEvent(SYNC_EXTERNAL_EVENT, { detail: { names: changed } }));
+  if (changed.length) dispatchEvent(new CustomEvent(SYNC_EXTERNAL_EVENT, { detail: { names: changed } }));
 }
 
 function normalizeState(data: unknown): ServerState {
@@ -204,31 +191,68 @@ async function fetchServer(settings: SyncSettings): Promise<ServerState> {
   return normalizeState(await res.json());
 }
 
-async function putServer(settings: SyncSettings, baseRevision: number, records: Records, keepalive = false) {
+async function putServer(settings: SyncSettings, baseRevision: number, records: Records) {
   const res = await fetch(`${API_URL}/records`, {
     method: 'PUT',
     headers: { Authorization: `Bearer ${settings.passphrase}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({ version: VERSION, baseRevision, records }),
-    keepalive,
   });
   if (res.status === 409) return { ok: false as const, state: normalizeState(await res.json()) };
   if (!res.ok) throw new Error(`sync put failed: ${res.status}`);
   return { ok: true as const, state: normalizeState(await res.json()) };
 }
 
-function acceptServer(state: ServerState, message: string): void {
-  applyRecords(state.records);
-  setMeta({ revision: state.revision, dirty: false, updatedAt: state.updatedAt ?? new Date().toISOString() });
-  updateStatus(message);
+/** サーバーの記録と、この端末の今の記録を合わせて保存する。まだ送るものが残っていれば true */
+function absorb(state: ServerState, base: Records): boolean {
+  const merged = mergeRecords(base, collectRecords(), state.records);
+  applyRecords(merged);
+  const dirty = !same(merged, state.records);
+  setMeta({ revision: state.revision, dirty, updatedAt: state.updatedAt ?? undefined, base: state.records });
+  return dirty;
 }
 
-async function sendCurrent(settings: SyncSettings): Promise<void> {
+/** どこから変わったかの基準。分からないときは空にする（両方の記録を残す） */
+function baseFor(state: ServerState): Records {
   const meta = getMeta();
-  const result = await putServer(settings, meta.revision, collectRecords());
-  acceptServer(result.state, result.ok ? '同期済み' : 'サーバーの記録を取り込んだ');
+  if (state.revision === 0 || meta.revision === 0) return {}; // はじめて合わせる・サーバーの記録が消えた
+  if (state.revision === meta.revision && meta.updatedAt && state.updatedAt !== meta.updatedAt) return {}; // 同時に送って、同じ版番号のまま中身が分かれた
+  if (meta.base) return meta.base;
+  // 基準を持たない頃の記録：版番号が同じならサーバーの記録、未送信が無ければこの端末の記録が基準になる
+  if (state.revision === meta.revision) return state.records;
+  return meta.dirty ? {} : collectRecords();
 }
 
-/** サーバーと合わせる。未送信分は、サーバーが進んでいなければ送り、進んでいたら捨てる */
+const RETRY_MS = 15000; // サーバーが古い記録を返したときに、待ってから合わせ直す時間
+const MAX_ROUNDS = 5;
+
+/** サーバーと合わせて、未送信分を送る。送っている間に変わった分は、続けて送る */
+async function syncRounds(settings: SyncSettings): Promise<string> {
+  const changed = () => getSettings().passphrase !== settings.passphrase; // 通信中に合言葉が変わった
+  let state = await fetchServer(settings);
+  lastFetchAt = Date.now();
+  for (let round = 0; round < MAX_ROUNDS; round++) {
+    if (changed()) return '同期中';
+    // 保存した直後は、サーバーが少し前の記録を返すことがある。取り込むと戻ってしまうので待つ
+    if (state.revision > 0 && state.revision < getMeta().revision) {
+      queueSend(RETRY_MS);
+      return getMeta().dirty ? '未送信' : '同期済み';
+    }
+    if (!absorb(state, baseFor(state))) return '同期済み';
+    if (isTextEditing()) return '未送信'; // 入力欄から離れたときに送る
+    const sent = collectRecords();
+    const result = await putServer(settings, state.revision, sent);
+    if (changed()) return '同期中';
+    if (result.ok) {
+      if (!absorb(result.state, sent)) return '同期済み';
+      if (isTextEditing()) return '未送信';
+    }
+    state = result.state;
+  }
+  queueSend(RETRY_MS);
+  return '未送信';
+}
+
+/** サーバーと合わせる */
 export async function reconcileSync(force = false): Promise<void> {
   if (inFlight) return inFlight;
   const settings = getSettings();
@@ -240,22 +264,10 @@ export async function reconcileSync(force = false): Promise<void> {
   inFlight = (async () => {
     try {
       updateStatus('同期中');
-      const server = await fetchServer(settings);
-      lastFetchAt = Date.now();
-      const meta = getMeta();
-      const local = collectRecords();
-      const hasLocal = Object.keys(local).length > 0;
-      if (server.revision === meta.revision && (meta.dirty || (server.revision === 0 && hasLocal))) {
-        await sendCurrent(settings);
-        return;
-      }
-      if (server.revision !== meta.revision) {
-        acceptServer(server, '同期済み');
-        return;
-      }
-      updateStatus(meta.dirty ? '未送信' : '同期済み');
+      updateStatus(await syncRounds(settings));
     } catch {
       updateStatus('同期できなかった');
+      if (getMeta().dirty) queueSend(RETRY_MS);
     } finally {
       inFlight = null;
     }
@@ -281,13 +293,7 @@ export function sendSyncOnClose(): void {
     headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
     body: payload,
     keepalive: true,
-  })
-    .then(async (res) => {
-      if (!res.ok) return;
-      const state = normalizeState(await res.json());
-      setMeta({ revision: state.revision, dirty: false, updatedAt: state.updatedAt ?? new Date().toISOString() });
-    })
-    .catch(() => {});
+  }).catch(() => {});
 }
 
 export async function syncNow(): Promise<void> {
@@ -305,10 +311,11 @@ export function saveSyncSettings(passphrase: string): string {
   const before = getSettings();
   writeJson(SETTINGS_NAME, { passphrase: pass });
   if (before.passphrase !== pass) {
-    writeJson(META_NAME, { revision: 0, dirty: Object.keys(collectRecords()).length > 0 });
+    // 基準を空にして、この端末の記録とサーバーの記録の両方を残す
+    writeJson(META_NAME, { revision: 0, dirty: Object.keys(collectRecords()).length > 0, base: {} });
   }
   updateStatus('同期中');
-  void reconcileSync(true);
+  void (inFlight ?? Promise.resolve()).then(() => reconcileSync(true));
   return '';
 }
 

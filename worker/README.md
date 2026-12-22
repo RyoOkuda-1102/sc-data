@@ -13,7 +13,7 @@ Cloudflare Workers + KV で動く小さなAPIです。合言葉ごとに記録�
 - Cloudflare で KV 名前空間を作る
 - Worker を作り、`index.ts` の中身を入れる
 - Worker の設定で KV を `RECORDS` として結び付ける
-- デプロイして出てくる `https://...workers.dev` のURLを、学習ノートの「同期」設定に入れる
-- PCとスマホで同じ合言葉を入れる
+- デプロイして出てくる `https://...workers.dev` のURLを、`src/lib/sync.ts` の `API_URL` に書く（今のURLと同じなら変えなくてよい）
+- 学習ノートの「同期」で、PCとスマホに同じ合言葉を入れる
 
 Wrangler を使う場合は、`wrangler.toml` の `REPLACE_WITH_KV_NAMESPACE_ID` を KV 名前空間のIDに置き換えてからデプロイします。

@@ -14,8 +14,8 @@ interface ServerState {
   updatedAt: string | null;
 }
 
-// 移行中は旧GitHub Pagesと新Cloudflare Pagesの両方を許可する。プレビュー用URL（*.sc-kakomon-study.pages.dev）も許可
-const ALLOWED_ORIGINS = new Set(['https://ryookuda-1102.github.io', 'https://sc-kakomon-study.pages.dev']);
+// Cloudflare Pages だけを許可する。プレビュー用URL（*.sc-kakomon-study.pages.dev）も許可
+const ALLOWED_ORIGINS = new Set(['https://sc-kakomon-study.pages.dev']);
 const isAllowedOrigin = (origin: string): boolean =>
   ALLOWED_ORIGINS.has(origin) || origin.endsWith('.sc-kakomon-study.pages.dev');
 const VERSION = 1;
