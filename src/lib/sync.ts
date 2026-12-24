@@ -1,6 +1,7 @@
 // 記録の同期：サーバーを正本、ブラウザの保存を作業コピーにする
 //   送信は記録が変わったとき（文章入力中は入力欄から離れたとき。ランダムで問題を移っただけのときは、次の送信まで待つ）と、ページを閉じるとき・タブを離れるとき
 //   取得は開いたとき・画面に戻ったとき・通信が戻ったとき。送る前には取得しない（ずれていたらサーバーが 409 で断り、最新の記録を返す）
+//   「同期しない」にしている間は、送信も取得もしない（合言葉と記録はこの端末に残る。戻したときに、間に変わった分も合わせる）
 //   失敗しても自動で送り直さない。残った分は、次に記録が変わったとき・取得するときに一緒に送る
 //   サーバーが進んでいたら、この端末の未送信分と問題ごとに合わせてから送る（合わせ方は lib/syncMerge.ts）
 import { NOTEBOOK, SECTIONS } from './notebook';
@@ -18,6 +19,7 @@ const API_URL = 'https://sc-data-sync.ryookuda-sc.workers.dev';
 
 interface SyncSettings {
   passphrase: string;
+  off?: boolean; // 「同期しない」にチェックが入っているか
 }
 
 interface SyncMeta {
@@ -36,14 +38,14 @@ interface ServerState {
 }
 
 export interface SyncStatus {
-  configured: boolean;
+  off: boolean; // 「同期しない」にしているか
   dirty: boolean;
   revision: number;
   message: string;
   lastSyncedAt?: string;
 }
 
-let status: SyncStatus = { configured: false, dirty: false, revision: 0, message: '未設定' };
+let status: SyncStatus = { off: false, dirty: false, revision: 0, message: '未設定' };
 let initialized = false;
 let lastFetchAt = 0;
 let inFlight: Promise<void> | null = null;
@@ -79,7 +81,13 @@ export function isSyncedStorageName(name: string): boolean {
 
 function getSettings(): SyncSettings {
   const s = readJson<SyncSettings>(SETTINGS_NAME, { passphrase: '' });
-  return { passphrase: s.passphrase ?? '' };
+  return { passphrase: s.passphrase ?? '', off: !!s.off };
+}
+
+/** 同期に使う合言葉。同期しないとき（まだ決めていない・「同期しない」にしている）は空 */
+function activePassphrase(): string {
+  const { passphrase, off } = getSettings();
+  return off ? '' : passphrase;
 }
 
 export function getSyncSettingsForForm(): SyncSettings {
@@ -96,14 +104,15 @@ function setMeta(meta: SyncMeta): void {
   updateStatus(status.message);
 }
 
+/** 状態を変えて画面に知らせる。同期しないときは、渡した状態の代わりにそのことを出す */
 function updateStatus(message: string): void {
   const settings = getSettings();
   const meta = getMeta();
   status = {
-    configured: !!settings.passphrase,
+    off: !!settings.off,
     dirty: meta.dirty,
     revision: meta.revision,
-    message,
+    message: settings.off ? '同期していない' : settings.passphrase ? message : '未設定',
     lastSyncedAt: meta.updatedAt,
   };
   dispatchEvent(new CustomEvent(SYNC_STATUS_EVENT));
@@ -251,7 +260,7 @@ function lastKnownServer(): ServerState | undefined {
 
 /** サーバーと合わせて、未送信分を送る。送っている間に変わった分は、続けて送る。receive が false なら、先に受け取らずに送る */
 async function syncRounds(settings: SyncSettings, receive: boolean): Promise<string> {
-  const changed = () => getSettings().passphrase !== settings.passphrase; // 通信中に合言葉が変わった
+  const changed = () => activePassphrase() !== settings.passphrase; // 通信中に合言葉が変わった・「同期しない」にした
   let state = receive ? undefined : lastKnownServer();
   if (!state) {
     state = await fetchServer(settings);
@@ -283,7 +292,7 @@ async function syncRounds(settings: SyncSettings, receive: boolean): Promise<str
 /** サーバーと合わせる。receive が false なら、先に受け取らずに未送信分だけを送る */
 export async function reconcileSync(force = false, receive = true): Promise<void> {
   if (inFlight) return inFlight;
-  const settings = getSettings();
+  const settings = { passphrase: activePassphrase() };
   if (!settings.passphrase) {
     updateStatus('未設定');
     return;
@@ -307,7 +316,7 @@ export async function reconcileSync(force = false, receive = true): Promise<void
  *  閉じる瞬間は事前確認（プリフライト）付きの通信が途中で切れることがあるため、
  *  合言葉を本文に入れた単純な形で送る */
 export function sendSyncOnClose(): void {
-  const settings = getSettings();
+  const settings = { passphrase: activePassphrase() };
   const meta = getMeta();
   if (!settings.passphrase || !meta.dirty) return;
   const payload = JSON.stringify({ version: VERSION, baseRevision: meta.revision, records: collectRecords(), passphrase: settings.passphrase });
@@ -324,34 +333,37 @@ export function sendSyncOnClose(): void {
   }).catch(() => {});
 }
 
-export async function syncNow(): Promise<void> {
-  await reconcileSync(true);
+/** 通信中ならそれが終わってから、サーバーと合わせる */
+function syncAfterCurrent(): void {
+  updateStatus('同期中');
+  void (inFlight ?? Promise.resolve()).then(() => reconcileSync(true));
 }
 
-/** 合言葉を保存する（空にすると同期を止める） */
-export function saveSyncSettings(passphrase: string): string {
+/** 「同期しない」を切り替える。戻したら、覚えている合言葉ですぐ同期する */
+export function setSyncOff(off: boolean): void {
+  writeJson(SETTINGS_NAME, { ...getSettings(), off });
+  if (off) updateStatus('');
+  else syncAfterCurrent();
+}
+
+/** 合言葉を保存して同期する（前と同じ合言葉なら、同期だけする）。空なら何もしない */
+export function saveAndSync(passphrase: string): void {
   const pass = passphrase.trim();
-  if (!pass) {
-    writeJson(SETTINGS_NAME, { passphrase: '' });
-    updateStatus('未設定');
-    return '';
-  }
+  if (!pass) return;
   const before = getSettings();
   writeJson(SETTINGS_NAME, { passphrase: pass });
   if (before.passphrase !== pass) {
     // 基準を空にして、この端末の記録とサーバーの記録の両方を残す
     writeJson(META_NAME, { revision: 0, dirty: Object.keys(collectRecords()).length > 0, base: {} });
   }
-  updateStatus('同期中');
-  void (inFlight ?? Promise.resolve()).then(() => reconcileSync(true));
-  return '';
+  syncAfterCurrent();
 }
 
 /** 起動時に1回だけ呼ぶ */
 export function initSync(): void {
   if (initialized) return;
   initialized = true;
-  updateStatus(getSettings().passphrase ? '同期中' : '未設定');
+  updateStatus('同期中');
   addEventListener('pagehide', sendSyncOnClose);
   // 文章入力中は送らず、入力欄から離れた時点で送る
   document.addEventListener('focusout', () => {

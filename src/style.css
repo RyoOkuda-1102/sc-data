@@ -1992,9 +1992,38 @@ dialog.syncdlg::backdrop {
   color: var(--red);
 }
 
-.syncerr {
-  color: var(--red);
-  font-size: 14px;
+/* 「同期しない」：合言葉の欄の上。チェックを入れると、合言葉のまわりを暗くする */
+.syncoff {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  min-height: 40px;
+  margin-top: 8px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.syncoff input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--ac);
+}
+
+.syncset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.syncset:disabled {
+  opacity: .35;
+}
+
+.syncset:disabled button {
+  opacity: 1; /* 囲みごと薄くしているので、ボタンは重ねて薄くしない */
 }
 
 .syncstate {
