@@ -3,10 +3,11 @@ import { createRoot } from 'react-dom/client';
 import App from './App';
 import { installKeys } from './lib/keys';
 import { installRouting } from './lib/route';
-import { migrateLegacyStorage, removeObsoleteStorage } from './lib/storage';
+import { migrateLegacyStorage, migrateRandomRun, removeObsoleteStorage } from './lib/storage';
 import './style.css';
 
 migrateLegacyStorage();
+migrateRandomRun();
 removeObsoleteStorage();
 installRouting();
 installKeys();

@@ -1,7 +1,7 @@
 // すぐ正誤が出る区分：問題を開いていなければ全体の正解率と一覧、開いていればその問題
 //   一覧の並べ方（まとまりごと・分類ごと）は区分ごとに覚える。前後の問題も、その並びで移る
 //   ランダム：選んだ範囲の問題を、ばらばらの順に答える前の状態で出す。答えると、その問題の記録を新しい答えに書き換える（記録は1つのまま）
-//     範囲・並びと、今回の出題で答えたもの・最後に開いた問題（前後へ移って戻ったとき・続きから始めるときに使う）は区分ごとに覚える。始めるたびに並べ直し、答えたものを忘れる
+//     今の出題（始めたときの範囲・並び・今回答えたもの・最後に開いた問題）は、1つの記録として区分ごとに覚えて同期する。始めるたびに新しくする
 //   記録（答え・間違えた問題・閉じた解説・開いたヒント）の決まりは lib/records.ts
 import { useEffect } from 'react';
 import RateText from '../components/RateText';
@@ -12,7 +12,9 @@ import { groupProblems, groupsOf, neighbors, pickedProblems, PROBLEM_BY_ID, shuf
 import { isCorrect, useInstantRecords, type InstantRecords } from '../lib/records';
 import { go, randomHash, reviewHash } from '../lib/route';
 import { useStored } from '../lib/storage';
-import type { ListView, Problem, ProblemSection } from '../lib/types';
+import type { ListView, Problem, ProblemSection, RandomRun } from '../lib/types';
+
+const NO_ANSWERS: Record<string, string> = {};
 
 interface Props {
   section: ProblemSection;
@@ -27,28 +29,25 @@ export default function InstantSectionView({ section, active, problem: p, review
   const rec = useInstantRecords(section.id);
   const [stored, setBy] = useStored<ListView>(`${section.id}:groupBy`, 'set');
   const [picked, setPicked] = useStored<string[]>(`${section.id}:picked`, []); // ランダムに出す範囲（チェックを入れたグループ）
-  const [order, setOrder] = useStored<string[]>(`${section.id}:random`, []); // ランダムに出す問題の並び
-  const [randomPicked, setRandomPicked] = useStored<string[]>(`${section.id}:randomPicked`, []); // 今の出題を始めたときの範囲（「続きから」に出す）
-  const [randomAnswers, setRandomAnswers] = useStored<Record<string, string>>(`${section.id}:randomAnswers`, {}); // 今回の出題で答えたもの
+  const [run, setRun] = useStored<RandomRun | null>(`${section.id}:randomRun`, null); // ランダムの今の出題（まだ始めていなければ null）
+  const randomAnswers = run?.answers ?? NO_ANSWERS;
   const view = section.byCategory ? stored : 'set';
   const by = view === 'random' ? 'set' : view; // 前後の問題と、間違えた問題の並びの分け方
   const start = () => {
     const list = shuffled(pickedProblems(section.id, picked));
-    setOrder(list.map((x) => x.id));
-    setRandomPicked(picked);
-    setRandomAnswers({});
+    setRun({ startedAt: Date.now(), picked, order: list.map((x) => x.id), answers: {}, at: list[0].id });
     go(randomHash(list[0]));
   };
-  const randomList = order.map((id) => PROBLEM_BY_ID[id]).filter(Boolean); // ランダムに出す問題（出す順）。問題が消えていれば飛ばす
+  const randomList = (run?.order ?? []).map((id) => PROBLEM_BY_ID[id]).filter(Boolean); // ランダムに出す問題（出す順）。問題が消えていれば飛ばす
   // 続きから：最後に開いていた問題を、やめたときの状態（答えていれば答えと解説が出た状態）のまま開く
-  const [lastOpened, setLastOpened] = useStored<string>(`${section.id}:randomAt`, '');
   const openedId = random ? p?.id : undefined;
   useEffect(() => {
-    if (openedId && openedId !== lastOpened) setLastOpened(openedId);
+    // 問題を移っただけでは同期を送らない（次に答えたとき・タブを離れるときに一緒に送る）
+    if (run && openedId && openedId !== run.at && run.order.includes(openedId)) setRun({ ...run, at: openedId }, true);
   }, [openedId]);
-  const resumeAt = Math.max(0, randomList.findIndex((x) => x.id === lastOpened));
-  const resume = randomList.length
-    ? { at: resumeAt + 1, total: randomList.length, picked: randomPicked, onResume: () => go(randomHash(randomList[resumeAt])) }
+  const resumeAt = Math.max(0, randomList.findIndex((x) => x.id === run?.at));
+  const resume = run && randomList.length
+    ? { at: resumeAt + 1, total: randomList.length, picked: run.picked, onResume: () => go(randomHash(randomList[resumeAt])) }
     : undefined; // まだ一度も始めていない
   const grouping: Grouping = { by: view, onChange: setBy, picked, onPick: setPicked, onStart: start, resume };
 
@@ -80,18 +79,18 @@ export default function InstantSectionView({ section, active, problem: p, review
   const answer = (label: string) => {
     rec.answer(p.id, label, review);
     if (!random) return;
-    setRandomAnswers({ ...randomAnswers, [p.id]: label });
+    if (run) setRun({ ...run, answers: { ...run.answers, [p.id]: label } });
     if (p.id in rec.closed) rec.toggleExplanation(p.id, true); // 前に閉じた解説も、答え直したら開いておく
   };
   const retry = () => {
     if (review) return rec.clearReview(p.id);
     rec.clear([p.id]);
-    if (random) setRandomAnswers(Object.fromEntries(Object.entries(randomAnswers).filter(([id]) => id !== p.id)));
+    if (random && run) setRun({ ...run, answers: Object.fromEntries(Object.entries(run.answers).filter(([id]) => id !== p.id)) });
   };
 
   return (
     <InstantProblem
-      key={(review ? 'review:' : random ? 'random:' : '') + p.id}
+      key={(review ? 'review:' : random ? `random${run?.startedAt}:` : '') + p.id}
       p={p}
       section={section}
       saved={review ? rec.reviewAnswers[p.id] : random ? randomAnswers[p.id] : rec.answers[p.id]}

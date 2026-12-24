@@ -2,6 +2,12 @@ name = "sc-data-sync"
 main = "index.ts"
 compatibility_date = "2026-12-19"
 
+[[d1_databases]]
+binding = "DB"
+database_name = "sc-data-sync"
+database_id = "ce2f8237-b6f1-4704-8987-2758a50bc160"
+
+# 前の保存場所。全部の端末の記録が D1 に写ったら消してよい
 [[kv_namespaces]]
 binding = "RECORDS"
 id = "91ab34b98e8945efbd79067de6da2807"

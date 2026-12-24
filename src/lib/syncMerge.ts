@@ -30,13 +30,27 @@ function mergeObject(base: Records, local: Records, server: Records, deep: boole
   return out;
 }
 
+/**
+ * ランダムの出題（<区分>:randomRun）：同じ出題なら、答えを問題ごとに合わせる
+ *   違う出題なら混ぜない（順番が壊れるため）。前に合わせた後に新しく始めた方を残し、両方で始めていたら後から始めた方を残す
+ */
+function mergeRun(base: unknown, local: Records, server: unknown): Records {
+  if (!isRecord(server)) return local;
+  const sameRun = (a: unknown, b: Records) => isRecord(a) && a.startedAt === b.startedAt && same(a.order, b.order);
+  if (sameRun(local, server)) return mergeObject(sameRun(base, local) ? (base as Records) : {}, local, server, true);
+  if (sameRun(base, local)) return server;
+  if (sameRun(base, server)) return local;
+  return Number(local.startedAt) > Number(server.startedAt) ? local : server;
+}
+
 /** 保存名ごとに、問題（午後の答えは解答欄）ごとに合わせる。採点の結果は点数とチェックが食い違わないよう、問題ごとにまとめて扱う */
 export function mergeRecords(base: Records, local: Records, server: Records): Records {
   const out: Records = { ...server };
   for (const [name, l] of Object.entries(local)) {
     const b = base[name];
     const s = server[name];
-    if (Array.isArray(l)) out[name] = mergeList(Array.isArray(b) ? b : [], l, Array.isArray(s) ? s : []);
+    if (name.endsWith(':randomRun') && isRecord(l)) out[name] = mergeRun(b, l, s);
+    else if (Array.isArray(l)) out[name] = mergeList(Array.isArray(b) ? b : [], l, Array.isArray(s) ? s : []);
     else if (isRecord(l)) out[name] = mergeObject(isRecord(b) ? b : {}, l, isRecord(s) ? s : {}, !name.endsWith(':graded'));
     else out[name] = l;
   }

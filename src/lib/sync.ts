@@ -1,6 +1,7 @@
 // 記録の同期：サーバーを正本、ブラウザの保存を作業コピーにする
-//   送信は記録が変わったとき（文章入力中は入力欄から離れたとき）と、ページを閉じるとき・タブを離れるとき
-//   取得は開いたとき・画面に戻ったとき・通信が戻ったとき
+//   送信は記録が変わったとき（文章入力中は入力欄から離れたとき。ランダムで問題を移っただけのときは、次の送信まで待つ）と、ページを閉じるとき・タブを離れるとき
+//   取得は開いたとき・画面に戻ったとき・通信が戻ったとき。送る前には取得しない（ずれていたらサーバーが 409 で断り、最新の記録を返す）
+//   失敗しても自動で送り直さない。残った分は、次に記録が変わったとき・取得するときに一緒に送る
 //   サーバーが進んでいたら、この端末の未送信分と問題ごとに合わせてから送る（合わせ方は lib/syncMerge.ts）
 import { NOTEBOOK, SECTIONS } from './notebook';
 import { isRecord, mergeRecords, same, type Records } from './syncMerge';
@@ -72,7 +73,7 @@ export function isSyncedStorageName(name: string): boolean {
   const section = SECTIONS.find((s) => s.id === sectionId);
   if (!section || !field) return false;
   if (section.kind === 'cards') return field === 'known';
-  if (section.layout === 'instant') return ['answers', 'wrong'].includes(field);
+  if (section.layout === 'instant') return ['answers', 'wrong', 'randomRun'].includes(field);
   return ['answers', 'graded'].includes(field);
 }
 
@@ -112,11 +113,15 @@ export function getSyncStatus(): SyncStatus {
   return status;
 }
 
-/** 同期する記録が変わったことを覚えて、その場で送る（文章入力中は入力欄から離れるまで待つ） */
-export function markSyncDirty(): void {
+let urgent = false; // その場で送りたい記録が残っているか
+
+/** 同期する記録が変わったことを覚えて、その場で送る（文章入力中は入力欄から離れるまで待つ）。later なら覚えるだけで、次の送信（答えたとき・タブを離れるときなど）に一緒に送る */
+export function markSyncDirty(later = false): void {
   const meta = getMeta();
   if (!meta.dirty) setMeta({ ...meta, dirty: true });
   updateStatus('未送信');
+  if (later) return;
+  urgent = true;
   queueSend();
 }
 
@@ -135,13 +140,13 @@ function isTextEditing(): boolean {
 }
 
 /** 少しだけまとめてから送る（1回の操作で何度も保存されても送信は1回に寄せる） */
-function queueSend(delay = 300): void {
+function queueSend(): void {
   if (sendTimer) clearTimeout(sendTimer);
   sendTimer = setTimeout(() => {
     sendTimer = null;
     if (isTextEditing()) return; // 入力欄から離れたときに送る
-    void reconcileSync(true);
-  }, delay);
+    void reconcileSync(true, false);
+  }, 300);
 }
 
 function collectRecords(): Records {
@@ -228,6 +233,7 @@ function absorb(state: ServerState, base: Records): boolean {
 function baseFor(state: ServerState): Records {
   const meta = getMeta();
   if (state.revision === 0 || meta.revision === 0) return {}; // はじめて合わせる・サーバーの記録が消えた
+  if (state.revision < meta.revision) return {}; // サーバーの記録が古いものに戻った（この端末の記録を消さない）
   if (state.revision === meta.revision && meta.updatedAt && state.updatedAt !== meta.updatedAt) return {}; // 同時に送って、同じ版番号のまま中身が分かれた
   if (meta.base) return meta.base;
   // 基準を持たない頃の記録：版番号が同じならサーバーの記録、未送信が無ければこの端末の記録が基準になる
@@ -235,38 +241,47 @@ function baseFor(state: ServerState): Records {
   return meta.dirty ? {} : collectRecords();
 }
 
-const RETRY_MS = 15000; // サーバーが古い記録を返したときに、待ってから合わせ直す時間
 const MAX_ROUNDS = 5;
 
-/** サーバーと合わせて、未送信分を送る。送っている間に変わった分は、続けて送る */
-async function syncRounds(settings: SyncSettings): Promise<string> {
+/** 前に合わせたときのサーバーの記録。まだ合わせたことが無ければ undefined */
+function lastKnownServer(): ServerState | undefined {
+  const { revision, base, updatedAt } = getMeta();
+  return revision > 0 && base ? { version: VERSION, revision, records: base, updatedAt } : undefined;
+}
+
+/** サーバーと合わせて、未送信分を送る。送っている間に変わった分は、続けて送る。receive が false なら、先に受け取らずに送る */
+async function syncRounds(settings: SyncSettings, receive: boolean): Promise<string> {
   const changed = () => getSettings().passphrase !== settings.passphrase; // 通信中に合言葉が変わった
-  let state = await fetchServer(settings);
-  lastFetchAt = Date.now();
+  let state = receive ? undefined : lastKnownServer();
+  if (!state) {
+    state = await fetchServer(settings);
+    lastFetchAt = Date.now();
+  }
   for (let round = 0; round < MAX_ROUNDS; round++) {
     if (changed()) return '同期中';
-    // 保存した直後は、サーバーが少し前の記録を返すことがある。取り込むと戻ってしまうので待つ
-    if (state.revision > 0 && state.revision < getMeta().revision) {
-      queueSend(RETRY_MS);
-      return getMeta().dirty ? '未送信' : '同期済み';
+    if (!absorb(state, baseFor(state))) {
+      urgent = false;
+      return '同期済み';
     }
-    if (!absorb(state, baseFor(state))) return '同期済み';
-    if (isTextEditing()) return '未送信'; // 入力欄から離れたときに送る
+    if (isTextEditing()) {
+      urgent = true; // 入力欄から離れたときに送る
+      return '未送信';
+    }
     const sent = collectRecords();
+    urgent = false; // 送っている間に変わったら、また true になる
     const result = await putServer(settings, state.revision, sent);
     if (changed()) return '同期中';
     if (result.ok) {
       if (!absorb(result.state, sent)) return '同期済み';
-      if (isTextEditing()) return '未送信';
+      if (!urgent || isTextEditing()) return '未送信'; // 次の送信に一緒に送る・入力欄から離れたときに送る
     }
     state = result.state;
   }
-  queueSend(RETRY_MS);
   return '未送信';
 }
 
-/** サーバーと合わせる */
-export async function reconcileSync(force = false): Promise<void> {
+/** サーバーと合わせる。receive が false なら、先に受け取らずに未送信分だけを送る */
+export async function reconcileSync(force = false, receive = true): Promise<void> {
   if (inFlight) return inFlight;
   const settings = getSettings();
   if (!settings.passphrase) {
@@ -277,10 +292,10 @@ export async function reconcileSync(force = false): Promise<void> {
   inFlight = (async () => {
     try {
       updateStatus('同期中');
-      updateStatus(await syncRounds(settings));
+      updateStatus(await syncRounds(settings, receive));
     } catch {
+      urgent = false; // 自動では送り直さない
       updateStatus('同期できなかった');
-      if (getMeta().dirty) queueSend(RETRY_MS);
     } finally {
       inFlight = null;
     }
@@ -340,7 +355,7 @@ export function initSync(): void {
   addEventListener('pagehide', sendSyncOnClose);
   // 文章入力中は送らず、入力欄から離れた時点で送る
   document.addEventListener('focusout', () => {
-    if (getMeta().dirty) queueSend();
+    if (urgent && getMeta().dirty) queueSend();
   });
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') sendSyncOnClose();

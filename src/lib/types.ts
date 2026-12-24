@@ -77,6 +77,15 @@ export type GroupBy = 'set' | 'category';
 /** 一覧の切り替えで選べるもの：並べ方の2つと、ランダム（出す範囲を選ぶ画面） */
 export type ListView = GroupBy | 'random';
 
+/** ランダムの1回の出題（<区分>:randomRun）。同期して、ほかの端末でも続きから開けるようにする */
+export interface RandomRun {
+  startedAt: number; // 始めた時刻。どの出題かを見分けるのにも使う
+  picked: string[]; // 始めたときに選んでいたグループの id
+  order: string[]; // 出す問題の id（出す順）
+  answers: Record<string, string>; // 今回答えたもの
+  at: string; // 最後に開いた問題の id
+}
+
 // ---------- 中身の部品 ----------
 
 /** 箇条書きの1行。入れ子にできる */
