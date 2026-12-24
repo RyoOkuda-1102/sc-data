@@ -13,6 +13,7 @@ export interface Notebook {
   choiceKeys?: Record<string, string>; // 選択肢の名前と、それを選ぶキー（例：ア → a）
   sets: QuestionSet[]; // 問題のまとまり（試験回など）
   categories?: string[]; // 問題の分類の並び（問題の category はこの中から選ぶ）
+  categoryGroups?: { label: string; categories: string[] }[]; // 分類をまとめる見出し（ランダムに出す範囲を選ぶ画面で使う）
   sections: Section[]; // 上のタブの並び
   redirects?: [pattern: string, replacement: string][]; // 古いURLの # を新しい形へ移す（正規表現）
   legacyStorage?: LegacyStorage[]; // 古い保存キーからの引き継ぎ
@@ -72,6 +73,9 @@ export interface LegacyStorage {
 
 /** 一覧の並べ方：まとまり（試験回など）ごとか、分類ごとか */
 export type GroupBy = 'set' | 'category';
+
+/** 一覧の切り替えで選べるもの：並べ方の2つと、ランダム（出す範囲を選ぶ画面） */
+export type ListView = GroupBy | 'random';
 
 // ---------- 中身の部品 ----------
 

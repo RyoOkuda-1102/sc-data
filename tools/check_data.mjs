@@ -41,6 +41,13 @@ for (const s of list(nb.sets, 'notebook.json: sets が配列でない')) {
   need(!sets.has(s.id), `notebook.json: sets の id が重複 ${s.id}`);
   sets.set(s.id, s);
 }
+// 分類の見出し：全部の分類を、どれか1つの見出しに1回ずつ入れる（入れ忘れた分類は、ランダムの画面で選べなくなる）
+if (nb.categoryGroups !== undefined) {
+  const groups = list(nb.categoryGroups, 'notebook.json: categoryGroups が配列でない');
+  need(groups.every((g) => isObj(g) && isStr(g.label) && Array.isArray(g.categories)), 'notebook.json: categoryGroups の書き方が違う');
+  const inside = groups.flatMap((g) => g?.categories ?? []);
+  need(JSON.stringify([...inside].sort()) === JSON.stringify([...(nb.categories ?? [])].sort()), 'notebook.json: categoryGroups に、categories の全部の分類を1回ずつ入れる');
+}
 const sections = new Map();
 for (const s of list(nb.sections, 'notebook.json: sections が配列でない')) {
   if (!need(isObj(s) && isStr(s.id), `notebook.json: sections の書き方が違う ${JSON.stringify(s)}`)) continue;

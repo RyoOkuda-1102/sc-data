@@ -4,7 +4,7 @@
 //   一度選んだら選び直せない。選び直すときは「もう一度解く」（上の段。選んだあとだけ押せる）
 //   解説は開閉できる。答えたときは開いて出し、閉じたら（保存する画面では）解き直すまで閉じたまま
 //   ヒントは開閉できる。答えたときは解説と一緒に開く。開いたら（保存する画面では）解き直すまで開いたまま。次の問題へ移って戻っても残る
-import { useRef, useState } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 import BackToListButton from '../components/BackToListButton';
 import Blocks from '../components/Blocks';
 import ChoiceOptions from '../components/ChoiceOptions';
@@ -22,6 +22,7 @@ interface Props {
   savedClosed?: boolean; // 解説を閉じていたか
   savedHintOpen?: boolean; // ヒントを開いていたか
   nav: { prev: string; next: string }; // 前後の問題の #
+  rate: ReactNode; // 開いた元の範囲の正解率と未回答の数（上の段に出す）
   onAnswer: (label: string) => void;
   onRetry: () => void;
   onExplanationToggle: (open: boolean) => void;
@@ -36,6 +37,7 @@ export default function InstantProblem({
   savedClosed,
   savedHintOpen,
   nav,
+  rate,
   onAnswer,
   onRetry,
   onExplanationToggle,
@@ -93,6 +95,7 @@ export default function InstantProblem({
     <>
       <div className="exbar">
         <BackToListButton section={section.id} className="back" />
+        <span className="exrate">{rate}</span>
         <span className="qnav">
           <RetryButton disabled={!done} onRetry={retry} />
           <NavButtons prev={prev} next={next} />

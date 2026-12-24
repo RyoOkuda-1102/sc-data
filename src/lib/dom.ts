@@ -44,10 +44,11 @@ export function asButton(onPress: () => void) {
   };
 }
 
-/** キー操作を受け付けてよいか（修飾キーや入力欄の中では受け付けない） */
+/** キー操作を受け付けてよいか（修飾キーや入力欄の中では受け付けない。チェックボックスは文字を入れないので受け付ける） */
 export function plainKey(e: KeyboardEvent): boolean {
-  const tag = (e.target as HTMLElement).tagName;
-  return !(e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || /^(INPUT|SELECT|TEXTAREA)$/.test(tag));
+  const el = e.target as HTMLElement;
+  const typing = /^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName) && (el as HTMLInputElement).type !== 'checkbox';
+  return !(e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || typing);
 }
 
 /** "display:flex;gap:12px" のような文字列を React の style に変える */

@@ -2,6 +2,7 @@
 //   #<区分>        → その区分の一覧
 //   #<問題 id>     → その問題（id は「区分-まとまり-番号」）
 //   #<区分>-wrong-<まとまり>-<番号> → 間違えた問題のまとまりから開いたその問題（元の問題の答えとは別に解き直す）
+//   #<区分>-random-<まとまり>-<番号> → ランダムの出題で開いたその問題（答える前の状態で出し、前後はばらばらの順で移る）
 //   #<カードの区分> → 単語帳
 // # はブラウザの「戻る」「進む」やアドレス欄でも変わるので、React の外の値として読む（useSyncExternalStore）
 import { useSyncExternalStore } from 'react';
@@ -24,6 +25,13 @@ const REVIEW = '-wrong-';
 /** 間違えた問題のまとまりから開くときの # */
 export function reviewHash(p: Problem): string {
   return `${p.section}${REVIEW}${p.set}-${p.no}`;
+}
+
+const RANDOM = '-random-';
+
+/** ランダムの出題で開くときの # */
+export function randomHash(p: Problem): string {
+  return `${p.section}${RANDOM}${p.set}-${p.no}`;
 }
 
 export function go(hash: string): void {
@@ -84,17 +92,20 @@ function subscribe(onChange: () => void) {
   return () => removeEventListener('hashchange', onChange);
 }
 
-/** # が指す区分・問題。review は間違えた問題のまとまりから開いたか */
+/** # が指す区分・問題。review は間違えた問題のまとまりから、random はランダムの出題で開いたか */
 export function parseHash(hash: string) {
   let problem: Problem | undefined = PROBLEM_BY_ID[hash];
-  let review = false;
-  const i = hash.indexOf(REVIEW);
-  if (!problem && i > 0) {
-    problem = PROBLEM_BY_ID[hash.slice(0, i) + '-' + hash.slice(i + REVIEW.length)];
-    review = !!problem;
-  }
+  // 間の印（-wrong- など）を外して問題を探す
+  const via = (mark: string): boolean => {
+    const i = hash.indexOf(mark);
+    if (problem || i <= 0) return false;
+    problem = PROBLEM_BY_ID[hash.slice(0, i) + '-' + hash.slice(i + mark.length)];
+    return !!problem;
+  };
+  const review = via(REVIEW);
+  const random = via(RANDOM);
   const section = problem?.section ?? SECTIONS.find((s) => s.id === hash)?.id ?? SECTIONS[0].id;
-  return { section, problem, review };
+  return { section, problem, review, random };
 }
 
 /** 今の # と、それが指す区分・問題 */

@@ -14,6 +14,8 @@ import CardsView from '../views/CardsView';
 import { InstantList } from '../views/InstantSectionView';
 import { SyncForm } from './SyncSettings';
 import Tabs from './Tabs';
+import RandomSetup from './RandomSetup';
+import RateText from './RateText';
 import { REVIEW_KEY } from './Toc';
 
 /** 説明の1項目：図の中の要素（CSS セレクタ）と、その説明。要素が図に無いとき（狭い画面で隠れるものなど）は番号の丸だけ出さない */
@@ -135,7 +137,7 @@ function SyncRules() {
   return (
     <ul className="hnote">
       <li>そろうもの：答え、正解・不正解、採点の結果、解答欄に書いた文、フラッシュカードの習得済など</li>
-      <li>そろわないもの：「不正解」から解き直している途中の答え、解説・ヒントの開け閉め、キー操作のオン・オフ、一覧の並べ方と開け閉め</li>
+      <li>そろわないもの：「不正解」から解き直している途中の答え、解説・ヒントの開け閉め、キー操作のオン・オフ、一覧の並べ方と開け閉め、ランダムの範囲と順番</li>
       <li>別々の端末で解いた記録は、問題ごとに合わせる。同じ問題を両方で変えていたときは、あとから同期した端末の方が残る</li>
       <li>どれかの端末でリセットすると、同じ合言葉のほかの端末でも消える</li>
     </ul>
@@ -158,10 +160,13 @@ function InstantListHelp({ s }: { s: ProblemSection }) {
     ['.areset', `全ての答えを消す${s.review ? `。「${s.review}」も空になる` : ''}（確かめてから消す）`],
   ];
   if (s.byCategory)
-    items.push([
-      '.tocby',
-      `並べ方の切り替え：「${s.byCategory.setLabel}」ごとか「${s.byCategory.label}」ごとに、同じ問題を並べ替える。どちらから解いても記録は同じ。前・次も選んだ並びで動く`,
-    ]);
+    items.push(
+      [
+        '.tocby',
+        `並べ方の切り替え：「${s.byCategory.setLabel}」ごとか「${s.byCategory.label}」ごとに、同じ問題を並べ替える。どちらから解いても記録は同じ。前・次も選んだ並びで動く`,
+      ],
+      ['.tocby button:last-child', 'ランダム：出す範囲を選ぶ画面を開く'],
+    );
   if (s.review) {
     items.push(
       ['.toc details.review>summary', `「${s.review}」：間違えた問題が、一覧と同じ分け方で入る。見出しを押すと開け閉めできる`],
@@ -180,7 +185,33 @@ function InstantListHelp({ s }: { s: ProblemSection }) {
   return (
     <Screen title={`${s.label}：一覧`} items={items}>
       <div className="view v-instant">
-        <InstantList section={s} rec={rec} open={open} grouping={{ by: 'set', onChange: ignore }} />
+        <InstantList section={s} rec={rec} open={open} grouping={{ by: 'set', onChange: ignore, picked: [], onPick: ignore, onStart: ignore }} />
+      </div>
+    </Screen>
+  );
+}
+
+/** ランダムに出す範囲を選ぶ画面。見本：最初のまとまりを選んだところ */
+function RandomHelp({ s }: { s: ProblemSection }) {
+  const first = groupsOf(s.id, 'set')[0];
+  if (!s.byCategory || !first) return null;
+  const { setLabel, label } = s.byCategory;
+  const items: Item[] = [
+    ['.rchosen', '途中でやめた出題の、始めたときに選んだもの。下のチェックを変えても、「出題開始」を押すまで変わらない'],
+    ['.rresume', '途中でやめた出題を、最後に開いていた問題から続ける（同じ問題・同じ順）。答えた後にやめたなら、答えと解説が出た状態で開く。「出題開始」を押すと、前の続きには戻れない'],
+    ['.rgrid label', `${setLabel}：出したいものにチェックを入れる`],
+    ['.rparent', `${label}：出したいものにチェックを入れる。見出しのチェックで、中をまとめて選べる。「${setLabel}」と「${label}」の両方に入れると、どちらかに入る問題が全部出る（重なる問題は1回だけ）`],
+    ['.rfoot button:first-child', '全部にチェックを入れる'],
+    ['.rfoot button:nth-child(2)', 'チェックを全部外す'],
+    ['.rcount', '出る問題の数'],
+    ['.rstart', '出題を始める。ばらばらの順に、答える前の状態で出る。前・次もその順で動く。答えると、その問題の記録は新しい答えに変わる'],
+  ];
+  return (
+    <Screen title={`${s.label}：ランダム`} items={items}>
+      <div className="view v-instant">
+        <div className="toc">
+          <RandomSetup section={s} picked={[first.id]} onPick={ignore} onStart={ignore} resume={{ at: 17, total: 25, picked: [first.id], onResume: ignore }} />
+        </div>
       </div>
     </Screen>
   );
@@ -201,6 +232,7 @@ function InstantProblemHelp({ s }: { s: ProblemSection }) {
       height={[760, 1100]}
       items={[
         ['[data-key="Escape"]', '一覧に戻る（Esc）'],
+        ['.exrate', '正解率と、まだ答えていない問題の数。試験回から開けばその試験回、分類から開けばその分類、ランダムなら今回の出題の分'],
         ['.retry', '答えを消して、選び直す（R）。答えるまでは押せない'],
         ['[data-key="ArrowRight"]', '前・次の問題へ（← →）'],
         ['.res', '選ぶとすぐ結果が出る。答えは保存され、開き直しても残る'],
@@ -219,6 +251,7 @@ function InstantProblemHelp({ s }: { s: ProblemSection }) {
           section={s}
           saved={chosen}
           nav={neighbors(p)}
+          rate={<RateText problems={ps.filter((x) => x.set === p.set)} answers={{ [p.id]: chosen }} />}
           onAnswer={ignore}
           onRetry={ignore}
           onExplanationToggle={ignore}
@@ -307,6 +340,7 @@ export default function Help({ dialogRef }: { dialogRef: RefObject<HTMLDialogEle
           ) : (
             <div key={s.id}>
               <InstantListHelp s={s} />
+              <RandomHelp s={s} />
               <InstantProblemHelp s={s} />
             </div>
           ),

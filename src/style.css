@@ -415,7 +415,7 @@ html[data-keys-off] .khint {
   margin: 0;
 }
 
-/* 並べ方の切り替え：2つのボタンをつなげた形。選んでいる方を青でうっすら塗る */
+/* 並べ方の切り替え：3つのボタンをつなげた形。選んでいるものを青でうっすら塗る */
 .tocby {
   display: flex;
   width: fit-content;
@@ -434,6 +434,9 @@ html[data-keys-off] .khint {
 
 .tocby button:last-child {
   border-radius: 0 10px 10px 0;
+}
+
+.tocby button + button {
   margin-left: -1px; /* 境目の線を1本にする */
 }
 
@@ -443,6 +446,140 @@ html[data-keys-off] .khint {
   border-color: var(--ac);
   color: var(--ac);
   font-weight: 600;
+}
+
+/* ===== ランダムに出す範囲を選ぶ画面（components/RandomSetup.tsx） ===== */
+.rsetup {
+  padding: 12px 0;
+}
+
+/* まとまり・分類の見出し */
+.rsetup h2 {
+  margin: 0 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--bd);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.rsetup .rgrid + h2,
+.rlast + h2 {
+  margin-top: 24px;
+}
+
+.rsetup label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.rsetup input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--ac);
+  cursor: pointer;
+}
+
+.rgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 8px;
+}
+
+.rgrid label {
+  padding: 4px 10px;
+  border: 1px solid var(--bd);
+  border-radius: 8px;
+}
+
+.rfamilies {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.rsetup .rparent {
+  font-weight: 600;
+}
+
+.rkids {
+  margin-left: 9px;
+  padding-left: 18px;
+  border-left: 1px solid var(--bd);
+}
+
+/* 分類の問題の数 */
+.rnum {
+  padding: 1px 8px;
+  border: 1px solid var(--bd);
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--mu);
+}
+
+.rfoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.rcount {
+  margin-left: auto;
+  font-weight: 600;
+}
+
+/* 続きから：始めたときに選んでいたもの（まとまり・分類）の箇条書き */
+.rchosen {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 8px 16px;
+  margin-bottom: 12px;
+}
+
+.rchosen h3 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--mu);
+}
+
+.toc .rchosen ul {
+  margin: 4px 0 0;
+  padding-left: 20px;
+  font-size: 15px;
+}
+
+.toc .rchosen li {
+  display: list-item;
+  list-style: disc;
+  padding: 2px 0;
+  border: 0;
+  cursor: auto;
+}
+
+.toc .rchosen li:hover {
+  background: none;
+}
+
+.rfoot .rstart,
+.rlast .rresume {
+  border-color: var(--ac);
+  color: var(--ac);
+  font-weight: 600;
+}
+
+.rempty {
+  margin: 8px 0 0;
+  text-align: right;
+  font-size: 14px;
+  color: var(--red);
 }
 
 /* 間違えた問題のまとまり */
@@ -548,6 +685,20 @@ html[data-keys-off] .khint {
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
+}
+
+/* 開いた元の範囲の正解率・未回答：「一覧」の右。狭い画面ではボタンの下に1行で出す */
+.exrate {
+  margin-right: auto;
+  font-size: 13px;
+  color: var(--mu);
+}
+
+@media (max-width:767px) {
+  .exrate {
+    order: 1;
+    flex-basis: 100%;
+  }
 }
 
 .qnav {

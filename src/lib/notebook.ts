@@ -75,6 +75,24 @@ export function groupsOf(section: string, by: GroupBy): Group[] {
   );
 }
 
+/** 分類の見出し（ランダムに出す範囲を選ぶ画面で、分類をまとめる） */
+export const CATEGORY_GROUPS = NOTEBOOK.categoryGroups ?? [];
+
+/** 選んだグループ（まとまり・分類の id）のどれか1つにでも入る問題。重なる問題は1回だけ */
+export function pickedProblems(section: string, picked: string[]): Problem[] {
+  return PROBLEMS.filter((p) => p.section === section && (['set', 'category'] as const).some((by) => picked.includes(groupOf(p, by).id)));
+}
+
+/** ばらばらの順に並べ替えた新しい配列 */
+export function shuffled<T>(list: T[]): T[] {
+  const a = list.slice();
+  for (let n = a.length - 1; n > 0; n--) {
+    const r = Math.floor(Math.random() * (n + 1));
+    [a[n], a[r]] = [a[r], a[n]];
+  }
+  return a;
+}
+
 /** 同じグループ（一覧の並べ方に合わせる）の前後の問題 */
 export function neighbors(p: Problem, by: GroupBy = 'set'): { prev: string; next: string } {
   const same = PROBLEMS.filter((x) => x.section === p.section && groupOf(x, by).id === groupOf(p, by).id);

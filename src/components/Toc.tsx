@@ -1,5 +1,6 @@
 // 一覧：まとまり（試験回など）ごとに開閉できる。はじめは閉じていて、開いたものを覚える
-//   grouping を渡すと、検索欄の下に並べ方の切り替え（まとまりごと・分類ごと）を出す。同じ問題を並べ替えるだけで、記録は変わらない
+//   grouping を渡すと、検索欄の下に切り替え（まとまりごと・分類ごと・ランダム）を出す。同じ問題を並べ替えるだけで、記録は変わらない
+//     ランダムを選んでいる間は、一覧の代わりに、出す範囲を選ぶ画面（RandomSetup.tsx）を出す。検索している間は、まとまりごとの一覧で出す
 //   問題ごとの印と、まとまりの見出しの右に出すもの（進み具合など）は、区分の形ごとに呼ぶ側が決める
 //   review を渡すと、いちばん上に間違えた問題のまとまりを出す。中は一覧と同じ分け方（試験回・分類）の小さい見出しで分ける（ここから開くと答える前の状態で開く）
 //   search を渡すと、いちばん上に検索欄を出す。入れている間は、当たった問題だけをまとまりごとに出し、
@@ -12,7 +13,8 @@ import { matches, searchWords } from '../lib/search';
 import { useStored } from '../lib/storage';
 import ConfirmButton from './ConfirmButton';
 import GroupDetails from './GroupDetails';
-import type { GroupBy, Problem, ProblemSection } from '../lib/types';
+import RandomSetup, { type Resume } from './RandomSetup';
+import type { ListView, Problem, ProblemSection } from '../lib/types';
 
 /** 問題の行の右に出す印（✓・点数など）。null なら出さない */
 export type Mark = { text: string; cls: string } | null;
@@ -30,10 +32,18 @@ interface Props {
 /** 一覧の検索欄に入れた文字と、変えるときの関数 */
 export type Search = { query: string; onChange: (query: string) => void };
 
-/** 一覧の並べ方と、変えるときの関数 */
-export type Grouping = { by: GroupBy; onChange: (by: GroupBy) => void };
+/** 一覧の並べ方と、ランダムに出す範囲。変えるときの関数 */
+export interface Grouping {
+  by: ListView;
+  onChange: (by: ListView) => void;
+  picked: string[]; // ランダムに出す範囲（チェックを入れたグループの id）
+  onPick: (picked: string[]) => void;
+  onStart: () => void; // ランダムの出題を始める
+  resume?: Resume; // 途中でやめたランダムの出題の続き
+}
 
 export const REVIEW_KEY = '__review'; // 間違えた問題のまとまりの開閉を覚えるキー
+const RANDOM_LABEL = 'ランダム';
 
 export default function Toc({ section, mark, progress, review, open: fixedOpen, search, grouping }: Props) {
   const [stored, setStored] = useStored<Record<string, 0 | 1>>(`${section.id}:toc`, {});
@@ -41,7 +51,9 @@ export default function Toc({ section, mark, progress, review, open: fixedOpen, 
   const searching = words.length > 0;
   const open = fixedOpen ?? stored;
   const setOpen = (v: Record<string, 0 | 1>) => !fixedOpen && !searching && setStored(v);
-  const by = (section.byCategory && grouping?.by) || 'set';
+  const view = (section.byCategory && grouping?.by) || 'set';
+  const setup = view === 'random' && !searching; // ランダムに出す範囲を選ぶ画面を出すか
+  const by = view === 'random' ? 'set' : view;
   const all = groupsOf(section.id, by);
   if (!all.length) return <p className="sub">まだ解説なし</p>;
   const groups = searching
@@ -75,15 +87,16 @@ export default function Toc({ section, mark, progress, review, open: fixedOpen, 
       )}
       {section.byCategory && grouping && (
         <div className="tocby" role="group" aria-label="一覧の並べ方">
-          {(['set', 'category'] as const).map((k) => (
-            <button key={k} type="button" aria-pressed={by === k} onClick={() => grouping.onChange(k)}>
-              {k === 'set' ? section.byCategory!.setLabel : section.byCategory!.label}
+          {(['set', 'category', 'random'] as const).map((k) => (
+            <button key={k} type="button" aria-pressed={view === k} onClick={() => grouping.onChange(k)}>
+              {k === 'set' ? section.byCategory!.setLabel : k === 'category' ? section.byCategory!.label : RANDOM_LABEL}
             </button>
           ))}
         </div>
       )}
       {searching && hits === 0 && <p className="tocnone">見つからない</p>}
-      {review && !searching && (
+      {setup && <RandomSetup section={section} picked={grouping!.picked} onPick={grouping!.onPick} onStart={grouping!.onStart} resume={grouping!.resume} />}
+      {review && !searching && !setup && (
         <GroupDetails
           className="review"
           open={!!open[REVIEW_KEY]}
@@ -112,7 +125,7 @@ export default function Toc({ section, mark, progress, review, open: fixedOpen, 
           ))}
         </GroupDetails>
       )}
-      {groups.map((g) => (
+      {!setup && groups.map((g) => (
         // 検索中は別の要素として描く（開いた状態で出し、閉じても覚えない）
         <GroupDetails
           key={(searching ? 'search:' : '') + g.id}

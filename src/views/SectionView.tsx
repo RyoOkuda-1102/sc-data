@@ -9,9 +9,10 @@ interface Props {
   active: boolean;
   problem?: Problem;
   review: boolean; // 間違えた問題のまとまりから開いたか
+  random: boolean; // ランダムの出題で開いたか
 }
 
-export default function SectionView({ section, active, problem, review }: Props) {
+export default function SectionView({ section, active, problem, review, random }: Props) {
   // ほかのタブを見ている間も、開いていた問題を隠したまま残す（戻ったとき、ヒントの開閉などがそのまま）
   const p = problem;
   // 一覧の検索欄に入れた文字。この画面は区分ごとに描かれたままなので、問題を開いて戻っても残る
@@ -20,7 +21,7 @@ export default function SectionView({ section, active, problem, review }: Props)
   return (
     <div className={'view v-' + section.layout} hidden={!active}>
       {section.layout === 'instant' ? (
-        <InstantSectionView section={section} active={active} problem={p?.layout === 'instant' ? p : undefined} review={review} search={search} />
+        <InstantSectionView section={section} active={active} problem={p?.layout === 'instant' ? p : undefined} review={review} random={random} search={search} />
       ) : (
         <GradedSectionView section={section} problem={p?.layout === 'graded' ? p : undefined} search={search} />
       )}

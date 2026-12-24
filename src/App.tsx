@@ -35,8 +35,8 @@ export default function App() {
 
   // そのタブで開いている問題（無ければ一覧）
   const shown = (h: string) => {
-    const { problem, review } = parseHash(h);
-    return { problem, review };
+    const { problem, review, random } = parseHash(h);
+    return { problem, review, random };
   };
 
   return (
