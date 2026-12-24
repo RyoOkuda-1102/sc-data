@@ -2,8 +2,9 @@
 //   画面ごとに、本物の部品に見本の値を渡して小さく縮めて出し（押せない）、番号で「ここを押すとこうなる」を説明する
 //   図は本物の部品なので、画面を直せば図も同じ見た目になる。番号の丸は、部品の中の要素の位置に重ねる
 //   区分の名前・試験回・問題・カードは notebook.json と本物のデータから作る（ここに区分の名前は書かない）
+//   いちばん上の目次で、見たい画面の説明へ移る。上の段の「目次」で戻る（この段はスクロールしても残る）
 //   閉じる：「閉じる」ボタン、Esc、窓の外を押す
-import { useCallback, useState, type ReactNode, type RefObject } from 'react';
+import { useCallback, useRef, useState, type ReactNode, type RefObject } from 'react';
 import GradedProblem from '../layouts/GradedProblem';
 import InstantProblem from '../layouts/InstantProblem';
 import { narrow, observeSize } from '../lib/dom';
@@ -25,6 +26,8 @@ const WIDE = 1240;
 const NARROW = 400;
 
 const ignore = () => {};
+const NO_SEARCH = { query: '', onChange: ignore }; // 図に出す検索欄（何も入れていない）
+const searchText = (from: string) => `検索欄：入れた言葉を含む問題だけを出す（${from}から探す）。空白で区切ると、全部を含むものだけになる。「×」で消すと元の一覧に戻る`;
 const keyLabel = (label: string) => NOTEBOOK.choiceKeys?.[label]?.toUpperCase();
 
 // ---------- 図 ----------
@@ -123,7 +126,7 @@ function SyncHelp() {
         ['.synceye', '合言葉を表示・非表示。忘れたときは、同期している端末でこれを押すと見られる'],
         ['.syncstate', '今の状態。「同期済み」ならそろっている。「未送信」「同期できなかった」のときも、記録はこの端末に残っていて、次に答えたとき・ページを開いたとき・画面に戻ったときなどに送る'],
         ['.syncrow button', '合言葉を保存して、同期を始める。合言葉を空にして押すと、この端末の同期をやめる（記録は消えない）'],
-        ['.syncrow button + button', 'すぐに同期する。ふだんは、答えたとき・ページを開いたとき・画面に戻ったときに自動で同期する'],
+        ['.syncrow button + button', 'すぐに同期する。ふだんは、答えたとき・ページを開いたとき・画面に戻ったとき・ネットにつながり直したときに自動で同期する。ページを閉じるときや、ほかのタブに移るときも、送っていない記録があれば送る'],
       ]}
     >
       <SyncForm sample={SYNC_SAMPLE} />
@@ -158,6 +161,7 @@ function InstantListHelp({ s }: { s: ProblemSection }) {
   const items: Item[] = [
     ['.ascoreT', '全体の正解率。答えた問題のうち、正解した割合'],
     ['.areset', `全ての答えを消す${s.review ? `。「${s.review}」も空になる` : ''}（確かめてから消す）`],
+    ['.tocsearch input', `${searchText('題名・問題文・選択肢・ヒント・解説')}${s.review ? `。探している間は「${s.review}」を隠す` : ''}`],
   ];
   if (s.review) {
     items.push(
@@ -185,7 +189,7 @@ function InstantListHelp({ s }: { s: ProblemSection }) {
   return (
     <Screen title={`${s.label}：一覧`} items={items}>
       <div className="view v-instant">
-        <InstantList section={s} rec={rec} open={open} grouping={{ by: 'set', onChange: ignore, picked: [], onPick: ignore, onStart: ignore }} />
+        <InstantList section={s} rec={rec} open={open} search={NO_SEARCH} grouping={{ by: 'set', onChange: ignore, picked: [], onPick: ignore, onStart: ignore }} />
       </div>
     </Screen>
   );
@@ -246,7 +250,7 @@ function InstantProblemHelp({ s }: { s: ProblemSection }) {
       height={[760, 1100]}
       items={[
         ['[data-key="Escape"]', '一覧に戻る（Esc）'],
-        ['.exrate', '正解率と、まだ答えていない問題の数。試験回から開けばその試験回、分類から開けばその分類、ランダムなら今回の出題の分'],
+        ['.exrate', '正解率と、まだ答えていない問題の数。試験回から開けばその試験回、分類から開けばその分類、ランダムなら今回の出題の分' + (s.review ? `。「${s.review}」から開けば「${s.review}」に入っている問題の分` : '')],
         ['.retry', '答えを消して、選び直す（R）。答えるまでは押せない'],
         ['[data-key="ArrowRight"]', '前・次の問題へ（← →）'],
         ['.res', '選ぶとすぐ結果が出る。答えは保存され、開き直しても残る'],
@@ -272,6 +276,28 @@ function InstantProblemHelp({ s }: { s: ProblemSection }) {
           onHintToggle={ignore}
           sampleStruck={struck !== chosen ? { [struck]: 1 } : {}}
         />
+      </div>
+    </Screen>
+  );
+}
+
+/** まとめて採点する区分の一覧。見本：最初の問題だけ採点した状態 */
+function GradedListHelp({ s }: { s: ProblemSection }) {
+  const first = groupsOf(s.id, 'set')[0];
+  if (!first) return null;
+  const done = first.problems[0];
+  return (
+    <Screen
+      title={`${s.label}：一覧`}
+      items={[
+        ['.tocsearch input', searchText('題名・問題文・設問・解答例・解説')],
+        ['.toc summary', '試験回：見出しを押すと開け閉めできる（開いたものは覚えている）'],
+        ['.toc details li', '問題：押すと開く'],
+        ['.toc .mark', '自己採点の点数。採点した問題にだけ出る'],
+      ]}
+    >
+      <div className="view v-graded">
+        <Toc section={s} mark={(p) => (p === done ? { text: '40／50点', cls: 'done' } : null)} open={{ [first.id]: 1 }} search={NO_SEARCH} />
       </div>
     </Screen>
   );
@@ -310,7 +336,7 @@ function CardsHelp({ s }: { s: CardSection }) {
     <Screen
       title={s.label}
       items={[
-        ['[data-key="Escape"]', '用語の一覧を出す（Esc）。用語を押すと、そのカードへ移る。一覧を出している間は「カードに戻る」になり、Esc でも戻れる'],
+        ['[data-key="Escape"]', '用語の一覧を出す（Esc）。用語を押すと、そのカードへ移る。一覧の上の検索欄に言葉を入れると、それを含むカードだけになる。一覧を出している間は「カードに戻る」になり、Esc でも戻れる'],
         ['.bar select', '分野で絞る'],
         ['.bar select + select', '「すべて／未習得／習得済」で絞る'],
         ['[data-key="s"]', 'カードの順番を混ぜる（S）'],
@@ -327,8 +353,57 @@ function CardsHelp({ s }: { s: CardSection }) {
 
 // ---------- 窓 ----------
 
+/** 目次の1項目と、押すと移る説明 */
+interface Page {
+  name: string;
+  body: ReactNode;
+}
+
+/** 区分の説明。画面ごとに分ける */
+function pagesOf(s: (typeof SECTIONS)[number]): Page[] {
+  if (s.kind === 'cards') return [{ name: 'カード', body: <CardsHelp s={s} /> }];
+  if (!groupsOf(s.id, 'set').length) return []; // まだ問題が無い区分
+  if (s.layout === 'graded')
+    return [
+      { name: '一覧', body: <GradedListHelp s={s} /> },
+      { name: '問題', body: <GradedHelp s={s} /> },
+    ];
+  return [
+    { name: '一覧', body: <InstantListHelp s={s} /> },
+    ...(s.byCategory ? [{ name: 'ランダム', body: <RandomHelp s={s} /> }] : []),
+    { name: '問題', body: <InstantProblemHelp s={s} /> },
+  ];
+}
+
+/** 目次の行（共通と、区分ごと）。説明もこの順に並べる */
+const CHAPTERS: { label: string; pages: Page[] }[] = [
+  {
+    label: '共通',
+    pages: [
+      { name: '上のタブ', body: <TabsHelp /> },
+      {
+        name: '記録の同期',
+        body: (
+          <>
+            <SyncHelp />
+            <SyncRules />
+          </>
+        ),
+      },
+    ],
+  },
+  ...SECTIONS.map((s) => ({ label: s.label, pages: pagesOf(s) })),
+].filter((c) => c.pages.length);
+
 export default function Help({ dialogRef }: { dialogRef: RefObject<HTMLDialogElement | null> }) {
+  const pageRefs = useRef<Record<string, HTMLDivElement | null>>({});
   const close = () => dialogRef.current?.close();
+  // 移った先を選んだ状態にして、続けてキーで動かせるようにする（ハッシュは画面の切り替えに使うので、リンクにはしない）
+  const jump = (key: string) => {
+    const el = pageRefs.current[key];
+    el?.scrollIntoView({ block: 'start' });
+    el?.focus({ preventScroll: true });
+  };
   return (
     <dialog
       className="help"
@@ -338,26 +413,39 @@ export default function Help({ dialogRef }: { dialogRef: RefObject<HTMLDialogEle
       <div className="helpbody">
         <div className="helphead">
           <h2>使い方</h2>
+          <button onClick={() => dialogRef.current?.scrollTo({ top: 0 })}>目次</button>
           <button onClick={close}>閉じる</button>
         </div>
         <p className="hnote">
           図は本物の画面を小さくしたもので、押しても動かない。番号の説明を見てほしい。（ ）の英字や矢印は、キーボードで押せるキー。解いた記録はこのブラウザの中に保存され、閉じても残る。別の端末やブラウザとそろえたいときは「同期」を使う
         </p>
-        <TabsHelp />
-        <SyncHelp />
-        <SyncRules />
-        {SECTIONS.map((s) =>
-          s.kind === 'cards' ? (
-            <CardsHelp key={s.id} s={s} />
-          ) : s.layout === 'graded' ? (
-            <GradedHelp key={s.id} s={s} />
-          ) : (
-            <div key={s.id}>
-              <InstantListHelp s={s} />
-              <RandomHelp s={s} />
-              <InstantProblemHelp s={s} />
+        <nav className="htoc" aria-label="使い方の目次">
+          {CHAPTERS.map((c, i) => (
+            <div key={i} className="htocrow">
+              <span className="htoclabel">{c.label}</span>
+              <span className="htocpages">
+                {c.pages.map((p) => (
+                  <button key={p.name} onClick={() => jump(`${i}:${p.name}`)}>
+                    {p.name}
+                  </button>
+                ))}
+              </span>
             </div>
-          ),
+          ))}
+        </nav>
+        {CHAPTERS.map((c, i) =>
+          c.pages.map((p) => (
+            <div
+              key={`${i}:${p.name}`}
+              className="hpage"
+              tabIndex={-1}
+              ref={(el) => {
+                pageRefs.current[`${i}:${p.name}`] = el;
+              }}
+            >
+              {p.body}
+            </div>
+          )),
         )}
       </div>
     </dialog>

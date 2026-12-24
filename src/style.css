@@ -1986,6 +1986,11 @@ dialog.syncdlg::backdrop {
   color: var(--ink);
 }
 
+/* 合言葉の欄のすぐ下の注釈 */
+.hnote.syncwarn {
+  margin-top: 6px;
+}
+
 .syncerr {
   color: var(--red);
   font-size: 14px;
@@ -2011,7 +2016,7 @@ dialog.syncdlg::backdrop {
   top: 0;
   z-index: 1;
   display: flex;
-  justify-content: space-between;
+  gap: 8px;
   align-items: center;
   padding: 14px 0 10px;
   background: var(--bg);
@@ -2019,7 +2024,7 @@ dialog.syncdlg::backdrop {
 }
 
 .helphead h2 {
-  margin: 0;
+  margin: 0 auto 0 0; /* ボタンを右に寄せる */
   font-size: 18px;
 }
 
@@ -2027,6 +2032,57 @@ dialog.syncdlg::backdrop {
   margin: 12px 0 0;
   font-size: 13px;
   color: var(--mu);
+}
+
+/* 目次：区分ごとに1行。左に区分の名前、右に画面の名前のボタン */
+.htoc {
+  margin-top: 16px;
+  padding: 4px 16px;
+  border: 1px solid var(--bd);
+  border-radius: 12px;
+}
+
+.htocrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+.htocrow + .htocrow {
+  border-top: 1px solid var(--bd);
+}
+
+.htoclabel {
+  flex: none;
+  width: 8.5em; /* いちばん長い「フラッシュカード」が1行に入る幅 */
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.htocpages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.htocpages button {
+  color: var(--ac);
+}
+
+/* 狭い画面：名前の下にボタンを並べる（横に置くとボタンが縦に積まれる） */
+@media (max-width:600px) {
+  .htocrow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+}
+
+/* 目次から移る先：上に残る段（使い方・目次・閉じる）に隠れない位置で止める */
+.hpage {
+  scroll-margin-top: 80px;
+  outline: none;
 }
 
 /* 画面ごと：見出し、本物の部品を縮めた図、番号ごとの説明 */

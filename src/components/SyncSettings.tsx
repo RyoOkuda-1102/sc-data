@@ -50,6 +50,7 @@ export function SyncForm({ sample }: { sample?: { passphrase: string; status: Sy
           </button>
         </span>
       </label>
+      <p className="hnote syncwarn">※ほかの人と同じだと記録が混ざります。かぶらないものにしてください。</p>
       {error && <p className="syncerr">{error}</p>}
       <p className="syncstate">状態：{status.message}（版番号 {status.revision}{status.dirty ? '・未送信あり' : ''}）</p>
       <div className="syncrow">
