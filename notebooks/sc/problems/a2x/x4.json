@@ -4,6 +4,7 @@
   "no": 1,
   "title": "AIシステムに対するレッドチーミングの説明",
   "source": "練習4 問1",
+  "category": "情報セキュリティ対策",
   "stem": [
    {
     "type": "html",
@@ -168,6 +169,7 @@
   "no": 2,
   "title": "DNSトンネリングの説明",
   "source": "練習4 問2",
+  "category": "情報セキュリティ",
   "stem": [
    {
     "type": "html",
@@ -337,6 +339,7 @@
   "no": 3,
   "title": "Kerberos認証に対するゴールデンチケット攻撃の説明",
   "source": "練習4 問3",
+  "category": "情報セキュリティ",
   "stem": [
    {
     "type": "html",
@@ -514,6 +517,7 @@
   "no": 4,
   "title": "HTTPリクエストスマグリングの説明",
   "source": "練習4 問4",
+  "category": "情報セキュリティ",
   "stem": [
    {
     "type": "html",
@@ -690,6 +694,7 @@
   "no": 5,
   "title": "安全でないデシリアライゼーションの説明",
   "source": "練習4 問5",
+  "category": "情報セキュリティ",
   "stem": [
    {
     "type": "html",
@@ -860,6 +865,7 @@
   "no": 6,
   "title": "匿名化の指標であるk-匿名性の説明",
   "source": "練習4 問6",
+  "category": "情報セキュリティ対策",
   "stem": [
    {
     "type": "html",
@@ -1035,6 +1041,7 @@
   "no": 7,
   "title": "TLS 1.3の0-RTTデータの注意点",
   "source": "練習4 問7",
+  "category": "セキュリティ実装技術",
   "stem": [
    {
     "type": "html",
@@ -1209,6 +1216,7 @@
   "no": 8,
   "title": "SCIMの用途",
   "source": "練習4 問8",
+  "category": "情報セキュリティ",
   "stem": [
    {
     "type": "html",
@@ -1385,6 +1393,7 @@
   "no": 9,
   "title": "強制アクセス制御（MAC）の説明",
   "source": "練習4 問9",
+  "category": "セキュリティ実装技術",
   "stem": [
    {
     "type": "html",
@@ -1562,6 +1571,7 @@
   "no": 10,
   "title": "JC-STARの説明",
   "source": "練習4 問10",
+  "category": "セキュリティ技術評価",
   "stem": [
    {
     "type": "html",
@@ -1738,6 +1748,7 @@
   "no": 11,
   "title": "IEC 62443の対象",
   "source": "練習4 問11",
+  "category": "セキュリティ技術評価",
   "stem": [
    {
     "type": "html",
@@ -1914,6 +1925,7 @@
   "no": 12,
   "title": "J-CRATの活動",
   "source": "練習4 問12",
+  "category": "情報セキュリティ管理",
   "stem": [
    {
     "type": "html",
@@ -2077,6 +2089,7 @@
   "no": 13,
   "title": "TLPTの説明",
   "source": "練習4 問13",
+  "category": "セキュリティ技術評価",
   "stem": [
    {
     "type": "html",
@@ -2252,6 +2265,7 @@
   "no": 14,
   "title": "UEFIのセキュアブートの機能",
   "source": "練習4 問14",
+  "category": "情報セキュリティ対策",
   "stem": [
    {
     "type": "html",
@@ -2422,6 +2436,7 @@
   "no": 15,
   "title": "YARAルールの用途",
   "source": "練習4 問15",
+  "category": "情報セキュリティ対策",
   "stem": [
    {
     "type": "html",
@@ -2592,6 +2607,7 @@
   "no": 16,
   "title": "メールの認証に用いるARCの目的",
   "source": "練習4 問16",
+  "category": "セキュリティ実装技術",
   "stem": [
    {
     "type": "html",
@@ -2762,6 +2778,7 @@
   "no": 17,
   "title": "SASEの説明",
   "source": "練習4 問17",
+  "category": "情報セキュリティ対策",
   "stem": [
    {
     "type": "html",
@@ -2931,6 +2948,7 @@
   "no": 18,
   "title": "IPv6のSLAACの説明",
   "source": "練習4 問18",
+  "category": "ネットワーク",
   "stem": [
    {
     "type": "html",
@@ -3100,6 +3118,7 @@
   "no": 19,
   "title": "無線LANの隠れ端末問題への対策",
   "source": "練習4 問19",
+  "category": "ネットワーク",
   "stem": [
    {
     "type": "html",
@@ -3269,6 +3288,7 @@
   "no": 20,
   "title": "回線の伝送時間の計算",
   "source": "練習4 問20",
+  "category": "ネットワーク",
   "stem": [
    {
     "type": "html",
@@ -3424,6 +3444,7 @@
   "no": 21,
   "title": "2相ロッキングプロトコルの説明",
   "source": "練習4 問21",
+  "category": "データベース",
   "stem": [
    {
     "type": "html",
@@ -3601,6 +3622,7 @@
   "no": 22,
   "title": "限界値分析によるテストデータ",
   "source": "練習4 問22",
+  "category": "システム開発技術",
   "stem": [
    {
     "type": "html",
@@ -3774,6 +3796,7 @@
   "no": 23,
   "title": "ベロシティを用いたスプリント数の予測",
   "source": "練習4 問23",
+  "category": "ソフトウェア開発管理技術",
   "stem": [
    {
     "type": "html",
@@ -3931,6 +3954,7 @@
   "no": 24,
   "title": "変更管理における標準変更の説明",
   "source": "練習4 問24",
+  "category": "サービスマネジメント",
   "stem": [
    {
     "type": "html",
@@ -4104,6 +4128,7 @@
   "no": 25,
   "title": "統制自己評価（CSA）の説明",
   "source": "練習4 問25",
+  "category": "システム監査",
   "stem": [
    {
     "type": "html",

@@ -7,7 +7,7 @@ import { useCallback, useState, type ReactNode, type RefObject } from 'react';
 import GradedProblem from '../layouts/GradedProblem';
 import InstantProblem from '../layouts/InstantProblem';
 import { narrow, observeSize } from '../lib/dom';
-import { groupBySet, neighbors, NOTEBOOK, PROBLEMS, SECTIONS } from '../lib/notebook';
+import { groupsOf, neighbors, NOTEBOOK, PROBLEMS, SECTIONS } from '../lib/notebook';
 import { sampleInstantRecords } from '../lib/records';
 import type { CardSection, Problem, ProblemSection } from '../lib/types';
 import CardsView from '../views/CardsView';
@@ -135,7 +135,7 @@ function SyncRules() {
   return (
     <ul className="hnote">
       <li>そろうもの：答え、正解・不正解、採点の結果、解答欄に書いた文、フラッシュカードの習得済など</li>
-      <li>そろわないもの：「不正解」から解き直している途中の答え、キー操作のオン・オフ、一覧の開け閉め</li>
+      <li>そろわないもの：「不正解」から解き直している途中の答え、キー操作のオン・オフ、一覧の並べ方と開け閉め</li>
       <li>別々の端末で解いた記録は、問題ごとに合わせる。同じ問題を両方で変えていたときは、あとから同期した端末の方が残る</li>
       <li>どれかの端末でリセットすると、同じ合言葉のほかの端末でも消える</li>
     </ul>
@@ -143,23 +143,28 @@ function SyncRules() {
 }
 
 function InstantListHelp({ s }: { s: ProblemSection }) {
-  const groups = groupBySet(s.id);
+  const groups = groupsOf(s.id, 'set');
   if (!groups.length) return null;
   // 見本：最初の試験回の1問目は正解、2問目は不正解（「不正解」に入る）、3問目からはまだ答えていない
-  const [first, second] = groups[0][1].filter((p): p is Instant => p.layout === 'instant');
+  const [first, second] = groups[0].problems.filter((p): p is Instant => p.layout === 'instant');
   const answers: Record<string, string> = {};
   if (first) answers[first.id] = first.choice.answer;
   if (second) answers[second.id] = wrongLabel(second);
   const rec = sampleInstantRecords(answers, second ? [second.id] : []);
-  const open = { [REVIEW_KEY]: 1, [groups[0][0].id]: 1 } as Record<string, 0 | 1>;
+  const open = { [REVIEW_KEY]: 1, [groups[0].id]: 1 } as Record<string, 0 | 1>;
 
   const items: Item[] = [
     ['.ascoreT', '全体の正解率。答えた問題のうち、正解した割合'],
     ['.areset', `全ての答えを消す${s.review ? `。「${s.review}」も空になる` : ''}（確かめてから消す）`],
   ];
+  if (s.byCategory)
+    items.push([
+      '.tocby',
+      `並べ方の切り替え：「${s.byCategory.setLabel}」ごとか「${s.byCategory.label}」ごとに、同じ問題を並べ替える。どちらから解いても記録は同じ。前・次も選んだ並びで動く`,
+    ]);
   if (s.review) {
     items.push(
-      ['.toc details.review>summary', `「${s.review}」：間違えた問題が、試験回ごとに分けて入る。見出しを押すと開け閉めできる`],
+      ['.toc details.review>summary', `「${s.review}」：間違えた問題が、一覧と同じ分け方で入る。見出しを押すと開け閉めできる`],
       ['.toc details.review .treset', `「${s.review}」を空にする（確かめてから消す）。答えや ✓／✗ は消えない`],
       [
         '.toc .rvset li',
@@ -175,7 +180,7 @@ function InstantListHelp({ s }: { s: ProblemSection }) {
   return (
     <Screen title={`${s.label}：一覧`} items={items}>
       <div className="view v-instant">
-        <InstantList section={s} rec={rec} open={open} />
+        <InstantList section={s} rec={rec} open={open} grouping={{ by: 'set', onChange: ignore }} />
       </div>
     </Screen>
   );

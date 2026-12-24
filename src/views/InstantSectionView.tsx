@@ -1,12 +1,14 @@
 // すぐ正誤が出る区分：問題を開いていなければ全体の正解率と一覧、開いていればその問題
+//   一覧の並べ方（まとまりごと・分類ごと）は区分ごとに覚える。前後の問題も、その並びで移る
 //   記録（答え・間違えた問題・閉じた解説・開いたヒント）の決まりは lib/records.ts
 import ScoreBar from '../components/ScoreBar';
-import Toc, { ResetButton, type Mark, type Search } from '../components/Toc';
+import Toc, { ResetButton, type Grouping, type Mark, type Search } from '../components/Toc';
 import InstantProblem from '../layouts/InstantProblem';
-import { neighbors, PROBLEM_BY_ID } from '../lib/notebook';
+import { groupProblems, neighbors, PROBLEM_BY_ID } from '../lib/notebook';
 import { isCorrect, rate, useInstantRecords, type InstantRecords } from '../lib/records';
 import { reviewHash } from '../lib/route';
-import type { Problem, ProblemSection, QuestionSet } from '../lib/types';
+import { useStored } from '../lib/storage';
+import type { GroupBy, Problem, ProblemSection } from '../lib/types';
 
 interface Props {
   section: ProblemSection;
@@ -18,19 +20,22 @@ interface Props {
 
 export default function InstantSectionView({ section, active, problem: p, review, search }: Props) {
   const rec = useInstantRecords(section.id);
+  const [stored, setBy] = useStored<GroupBy>(`${section.id}:groupBy`, 'set');
+  const by = section.byCategory ? stored : 'set';
 
   if (!p) {
     // 一覧を見たときに、「不正解」から解き直して正解した問題を並びから外し、並びから開いた画面の答えを消す
     //   （描く途中で記録を直す形。直したあと React がすぐ描き直す。外すものが無ければ何もしない）
     if (active) rec.removeSolved();
-    return <InstantList section={section} rec={rec} search={search} />;
+    return <InstantList section={section} rec={rec} search={search} grouping={{ by, onChange: setBy }} />;
   }
 
-  // 間違えた問題の並びから開いたときは、前後もその並びで移る
+  // 前後は一覧と同じ並びで移る。間違えた問題の並びから開いたときは、その並びで移る
   const nav = () => {
-    if (!review) return neighbors(p);
-    const i = rec.wrong.indexOf(p.id);
-    const at = (j: number) => (i >= 0 && rec.wrong[j] ? reviewHash(PROBLEM_BY_ID[rec.wrong[j]]) : '');
+    if (!review) return neighbors(p, by);
+    const list = groupProblems(rec.wrong.map((id) => PROBLEM_BY_ID[id]), by).flatMap((g) => g.problems);
+    const i = list.indexOf(p);
+    const at = (j: number) => (i >= 0 && list[j] ? reviewHash(list[j]) : '');
     return { prev: at(i - 1), next: at(i + 1) };
   };
 
@@ -53,24 +58,26 @@ export default function InstantSectionView({ section, active, problem: p, review
 
 /**
  * 一覧：全体の正解率と、まとまりごとの問題（印・正解率・リセット）
- *   open を渡すと、まとまりの開閉をその値で固定する（使い方の図用）。search を渡したときだけ検索欄を出す
+ *   open を渡すと、まとまりの開閉をその値で固定する（使い方の図用）。search を渡したときだけ検索欄を、grouping を渡したときだけ並べ方の切り替えを出す
  */
 export function InstantList({
   section,
   rec,
   open,
   search,
+  grouping,
 }: {
   section: ProblemSection;
   rec: InstantRecords;
   open?: Record<string, 0 | 1>;
   search?: Search;
+  grouping?: Grouping;
 }) {
   const total = rec.score(Object.keys(rec.answers));
   const mark = (x: Problem): Mark =>
     !(x.id in rec.answers) ? null : isCorrect(x.id, rec.answers[x.id]) ? { text: '✓', cls: 'ok' } : { text: '✗', cls: 'ng' };
   // まとまりの見出しの右：正解率・未回答の数（全部答えたら出さない）とリセット
-  const progress = (_set: QuestionSet, problems: Problem[]) => {
+  const progress = (problems: Problem[]) => {
     const s = rec.score(problems.map((x) => x.id));
     const left = problems.length - s.answered;
     return (
@@ -89,6 +96,7 @@ export function InstantList({
         progress={progress}
         open={open}
         search={search}
+        grouping={grouping}
         review={section.review ? { label: section.review, problems: rec.wrong.map((id) => PROBLEM_BY_ID[id]), onReset: rec.clearWrong } : undefined}
       />
     </>

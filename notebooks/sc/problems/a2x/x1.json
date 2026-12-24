@@ -4,6 +4,7 @@
   "no": 1,
   "title": "間接的プロンプトインジェクションに当たるもの",
   "source": "練習1 問1",
+  "category": "情報セキュリティ",
   "stem": [
    {
     "type": "html",
@@ -181,6 +182,7 @@
   "no": 2,
   "title": "多要素認証疲労攻撃の説明",
   "source": "練習1 問2",
+  "category": "情報セキュリティ",
   "stem": [
    {
     "type": "html",
@@ -361,6 +363,7 @@
   "no": 3,
   "title": "ランダムサブドメイン攻撃の説明",
   "source": "練習1 問3",
+  "category": "情報セキュリティ",
   "stem": [
    {
     "type": "html",
@@ -540,6 +543,7 @@
   "no": 4,
   "title": "準同型暗号の特徴",
   "source": "練習1 問4",
+  "category": "情報セキュリティ",
   "stem": [
    {
     "type": "html",
@@ -716,6 +720,7 @@
   "no": 5,
   "title": "TLP 2.0で共有を自組織の中に限る表示",
   "source": "練習1 問5",
+  "category": "セキュリティ技術評価",
   "stem": [
    {
     "type": "html",
@@ -897,6 +902,7 @@
   "no": 6,
   "title": "RASPの機能",
   "source": "練習1 問6",
+  "category": "情報セキュリティ対策",
   "stem": [
    {
     "type": "html",
@@ -1074,6 +1080,7 @@
   "no": 7,
   "title": "暗号化消去に当たるもの",
   "source": "練習1 問7",
+  "category": "情報セキュリティ対策",
   "stem": [
    {
     "type": "html",
@@ -1249,6 +1256,7 @@
   "no": 8,
   "title": "CSPMの説明",
   "source": "練習1 問8",
+  "category": "情報セキュリティ対策",
   "stem": [
    {
     "type": "html",
@@ -1421,6 +1429,7 @@
   "no": 9,
   "title": "UEBAの説明",
   "source": "練習1 問9",
+  "category": "情報セキュリティ対策",
   "stem": [
    {
     "type": "html",
@@ -1600,6 +1609,7 @@
   "no": 10,
   "title": "Certificate Transparencyの目的",
   "source": "練習1 問10",
+  "category": "情報セキュリティ対策",
   "stem": [
    {
     "type": "html",
@@ -1777,6 +1787,7 @@
   "no": 11,
   "title": "年間予想損失額の計算",
   "source": "練習1 問11",
+  "category": "情報セキュリティ管理",
   "stem": [
    {
     "type": "html",
@@ -1940,6 +1951,7 @@
   "no": 12,
   "title": "CVSS v4.0の評価基準",
   "source": "練習1 問12",
+  "category": "セキュリティ技術評価",
   "stem": [
    {
     "type": "html",
@@ -2110,6 +2122,7 @@
   "no": 13,
   "title": "ストレッチングの目的",
   "source": "練習1 問13",
+  "category": "セキュリティ実装技術",
   "stem": [
    {
     "type": "html",
@@ -2281,6 +2294,7 @@
   "no": 14,
   "title": "CORSのプリフライトリクエストの説明",
   "source": "練習1 問14",
+  "category": "セキュリティ実装技術",
   "stem": [
    {
     "type": "html",
@@ -2458,6 +2472,7 @@
   "no": 15,
   "title": "WPA3-Personalで使われるSAEの特徴",
   "source": "練習1 問15",
+  "category": "セキュリティ実装技術",
   "stem": [
    {
     "type": "html",
@@ -2635,6 +2650,7 @@
   "no": 16,
   "title": "HSTSプリロードの効果",
   "source": "練習1 問16",
+  "category": "セキュリティ実装技術",
   "stem": [
    {
     "type": "html",
@@ -2810,6 +2826,7 @@
   "no": 17,
   "title": "マルウェアのパッカーの説明",
   "source": "練習1 問17",
+  "category": "セキュリティ実装技術",
   "stem": [
    {
     "type": "html",
@@ -2983,6 +3000,7 @@
   "no": 18,
   "title": "HTTP/3で正しい記述",
   "source": "練習1 問18",
+  "category": "ネットワーク",
   "stem": [
    {
     "type": "html",
@@ -3162,6 +3180,7 @@
   "no": 19,
   "title": "BGPの説明",
   "source": "練習1 問19",
+  "category": "ネットワーク",
   "stem": [
    {
     "type": "html",
@@ -3334,6 +3353,7 @@
   "no": 20,
   "title": "呼量の計算",
   "source": "練習1 問20",
+  "category": "ネットワーク",
   "stem": [
    {
     "type": "html",
@@ -3499,6 +3519,7 @@
   "no": 21,
   "title": "3つの現象のうち一つだけを防ぐ隔離性水準",
   "source": "練習1 問21",
+  "category": "データベース",
   "stem": [
    {
     "type": "html",
@@ -3678,6 +3699,7 @@
   "no": 22,
   "title": "ミューテーションテストの説明",
   "source": "練習1 問22",
+  "category": "システム開発技術",
   "stem": [
    {
     "type": "html",
@@ -3850,6 +3872,7 @@
   "no": 23,
   "title": "ソフトウェアデリバリーの指標「変更のリードタイム」",
   "source": "練習1 問23",
+  "category": "ソフトウェア開発管理技術",
   "stem": [
    {
     "type": "html",
@@ -4022,6 +4045,7 @@
   "no": 24,
   "title": "エラーバジェットの計算",
   "source": "練習1 問24",
+  "category": "サービスマネジメント",
   "stem": [
    {
     "type": "html",
@@ -4192,6 +4216,7 @@
   "no": 25,
   "title": "システム監査における監査調書の説明",
   "source": "練習1 問25",
+  "category": "システム監査",
   "stem": [
    {
     "type": "html",

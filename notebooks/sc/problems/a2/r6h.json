@@ -4,6 +4,7 @@
   "no": 1,
   "title": "CSRF対策として効果がないもの",
   "source": "令和6年春期 午前Ⅱ 問1",
+  "category": "セキュリティ実装技術",
   "stem": [
    {
     "type": "html",
@@ -210,6 +211,7 @@
   "no": 2,
   "title": "MACを第三者に転送したときに言えること",
   "source": "令和6年春期 午前Ⅱ 問2",
+  "category": "情報セキュリティ",
   "stem": [
    {
     "type": "html",
@@ -408,6 +410,7 @@
   "no": 3,
   "title": "PKIのRAの役割",
   "source": "令和6年春期 午前Ⅱ 問3",
+  "category": "情報セキュリティ",
   "stem": [
    {
     "type": "html",
@@ -587,6 +590,7 @@
   "no": 4,
   "title": "OASISが策定した認証・認可の情報を交換する仕様",
   "source": "令和6年春期 午前Ⅱ 問4",
+  "category": "情報セキュリティ",
   "stem": [
    {
     "type": "html",
@@ -781,6 +785,7 @@
   "no": 5,
   "title": "未使用アドレス宛のSYN/ACKから推定できる攻撃",
   "source": "令和6年春期 午前Ⅱ 問5",
+  "category": "情報セキュリティ",
   "stem": [
    {
     "type": "html",
@@ -1011,6 +1016,7 @@
   "no": 6,
   "title": "X.509のCRLで正しい記述",
   "source": "令和6年春期 午前Ⅱ 問6",
+  "category": "情報セキュリティ",
   "stem": [
    {
     "type": "html",
@@ -1206,6 +1212,7 @@
   "no": 7,
   "title": "ISMAP-LIUで正しい記述",
   "source": "令和6年春期 午前Ⅱ 問7",
+  "category": "情報セキュリティ管理",
   "stem": [
    {
     "type": "html",
@@ -1389,6 +1396,7 @@
   "no": 8,
   "title": "インシデント管理の成熟度を評価するモデル",
   "source": "令和6年春期 午前Ⅱ 問8",
+  "category": "情報セキュリティ管理",
   "stem": [
    {
     "type": "html",
@@ -1562,6 +1570,7 @@
   "no": 9,
   "title": "CWEの説明",
   "source": "令和6年春期 午前Ⅱ 問9",
+  "category": "セキュリティ技術評価",
   "stem": [
    {
     "type": "html",
@@ -1735,6 +1744,7 @@
   "no": 10,
   "title": "FIPS PUB 140-3の内容",
   "source": "令和6年春期 午前Ⅱ 問10",
+  "category": "セキュリティ技術評価",
   "stem": [
    {
     "type": "html",
@@ -1905,6 +1915,7 @@
   "no": 11,
   "title": "CASBを使ったときの効果",
   "source": "令和6年春期 午前Ⅱ 問11",
+  "category": "情報セキュリティ対策",
   "stem": [
    {
     "type": "html",
@@ -2085,6 +2096,7 @@
   "no": 12,
   "title": "Enhanced Openで新しく決まった仕様",
   "source": "令和6年春期 午前Ⅱ 問12",
+  "category": "情報セキュリティ対策",
   "stem": [
    {
     "type": "html",
@@ -2258,6 +2270,7 @@
   "no": 13,
   "title": "HSTSの動作",
   "source": "令和6年春期 午前Ⅱ 問13",
+  "category": "セキュリティ実装技術",
   "stem": [
    {
     "type": "html",
@@ -2433,6 +2446,7 @@
   "no": 14,
   "title": "IEEE 802.1Xのサプリカント",
   "source": "令和6年春期 午前Ⅱ 問14",
+  "category": "セキュリティ実装技術",
   "stem": [
    {
     "type": "html",
@@ -2611,6 +2625,7 @@
   "no": 15,
   "title": "DNS CAAレコードの効果",
   "source": "令和6年春期 午前Ⅱ 問15",
+  "category": "情報セキュリティ対策",
   "stem": [
    {
     "type": "html",
@@ -2780,6 +2795,7 @@
   "no": 16,
   "title": "メール暗号化と公開鍵の単位",
   "source": "令和6年春期 午前Ⅱ 問16",
+  "category": "セキュリティ実装技術",
   "stem": [
    {
     "type": "html",
@@ -2988,6 +3004,7 @@
   "no": 17,
   "title": "SBOMの説明",
   "source": "令和6年春期 午前Ⅱ 問17",
+  "category": "情報セキュリティ対策",
   "stem": [
    {
     "type": "html",
@@ -3161,6 +3178,7 @@
   "no": 18,
   "title": "TCPヘッダーに含まれる情報",
   "source": "令和6年春期 午前Ⅱ 問18",
+  "category": "ネットワーク",
   "stem": [
    {
     "type": "html",
@@ -3335,6 +3353,7 @@
   "no": 19,
   "title": "サブミッションポート（587番）の説明",
   "source": "令和6年春期 午前Ⅱ 問19",
+  "category": "ネットワーク",
   "stem": [
    {
     "type": "html",
@@ -3508,6 +3527,7 @@
   "no": 20,
   "title": "応答をキャッシュに残させないHTTPヘッダー",
   "source": "令和6年春期 午前Ⅱ 問20",
+  "category": "ネットワーク",
   "stem": [
    {
     "type": "html",
@@ -3675,6 +3695,7 @@
   "no": 21,
   "title": "SQL文の実行で得られる社員番号",
   "source": "令和6年春期 午前Ⅱ 問21",
+  "category": "データベース",
   "stem": [
    {
     "type": "html",
@@ -3856,6 +3877,7 @@
   "no": 22,
   "title": "作成者を含む複数人で机上で動きを追う手法",
   "source": "令和6年春期 午前Ⅱ 問22",
+  "category": "システム開発技術",
   "stem": [
    {
     "type": "html",
@@ -4025,6 +4047,7 @@
   "no": 23,
   "title": "形式手法による検証の説明",
   "source": "令和6年春期 午前Ⅱ 問23",
+  "category": "システム開発技術",
   "stem": [
    {
     "type": "html",
@@ -4198,6 +4221,7 @@
   "no": 24,
   "title": "逓減課金方式のグラフ",
   "source": "令和6年春期 午前Ⅱ 問24",
+  "category": "サービスマネジメント",
   "stem": [
    {
     "type": "html",
@@ -4378,6 +4402,7 @@
   "no": 25,
   "title": "ITに係る全般統制に当たるもの",
   "source": "令和6年春期 午前Ⅱ 問25",
+  "category": "システム監査",
   "stem": [
    {
     "type": "html",

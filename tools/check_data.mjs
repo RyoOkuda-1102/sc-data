@@ -50,6 +50,8 @@ for (const s of list(nb.sections, 'notebook.json: sections が配列でない'))
     need(['instant', 'graded'].includes(s.layout), `notebook.json: ${s.id} の layout は instant か graded`);
     need(isStr(s.listLabel), `notebook.json: ${s.id} に listLabel がない`);
     if (s.review !== undefined) need(isStr(s.review) && s.layout === 'instant', `notebook.json: ${s.id} の review は instant の区分に文字で書く`);
+    if (s.byCategory !== undefined)
+      need(isObj(s.byCategory) && ['setLabel', 'label', 'listLabel'].every((k) => isStr(s.byCategory[k])) && s.layout === 'instant', `notebook.json: ${s.id} の byCategory は instant の区分に setLabel・label・listLabel を文字で書く`);
     if (s.cardsTitle !== undefined) need(isStr(s.cardsTitle) && s.layout === 'instant', `notebook.json: ${s.id} の cardsTitle は instant の区分に文字で書く`);
   } else if (need(s.kind === 'cards' && Array.isArray(s.groups), `notebook.json: ${s.id} の kind が違う`)) {
     // カードを開いたときに出す項目：key はカードのどの項目か、type はその形（text＝文字、list＝文字の配列、links＝カードへのリンクの語の配列）
@@ -63,6 +65,8 @@ for (const s of list(nb.sections, 'notebook.json: sections が配列でない'))
     need(new Set(fields.map((f) => f?.key)).size === fields.length, `notebook.json: ${s.id} の fields に同じ key が2回ある`);
   }
 }
+const categories = nb.categories === undefined ? [] : list(nb.categories, 'notebook.json: categories が配列でない');
+need(categories.every(isStr) && new Set(categories).size === categories.length, 'notebook.json: categories は重複のない文字の配列');
 const cardSection = [...sections.values()].find((s) => s.kind === 'cards');
 
 // ---------- 部品 ----------
@@ -117,11 +121,18 @@ for (const sec of existsSync(pdir) ? readdirSync(pdir, { withFileTypes: true }).
       need(Number.isInteger(p.no), `${at}: no が整数でない`);
       need(isStr(p.title) && isStr(p.source), `${at}: title か source がない`);
       need(!problems.has(id), `${at}: id が重複`);
+      need(p.category === undefined || categories.includes(p.category), `${at}: 分類 ${p.category} が notebook.json の categories に無い`);
       problems.set(id, p);
       if (s.layout === 'instant') checkInstant(p, at);
       else checkGraded(p, at);
     }
   }
+}
+
+// 分類：一覧を分類ごとに並べる区分（byCategory）と、1問でも付けた区分は、全部の問題に付ける（付け忘れを防ぐ）
+for (const sec of sections.keys()) {
+  const ps = [...problems].filter(([id]) => id.startsWith(`${sec}-`));
+  if (sections.get(sec).byCategory !== undefined || ps.some(([, p]) => p.category !== undefined)) for (const [id, p] of ps) need(p.category !== undefined, `${id}: category（分類）がない`);
 }
 
 function checkInstant(p, at) {

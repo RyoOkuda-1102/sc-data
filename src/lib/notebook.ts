@@ -1,7 +1,7 @@
 // 問題集の読み込み：notebooks/<名前>/ の設定・問題・カードをまとめ、画面で使う形にそろえる
 //   virtual:notebook は vite.config.js が、ビルドする問題集のファイルをまとめて作る
 import data from 'virtual:notebook';
-import type { Card, CardSection, Notebook, Problem, ProblemSection, QuestionSet } from './types';
+import type { Card, CardSection, GroupBy, Notebook, Problem, ProblemSection, QuestionSet } from './types';
 
 export const NOTEBOOK: Notebook = data.config;
 
@@ -40,16 +40,44 @@ export function fill(template: string, values: Record<string, string | number>):
   return template.replace(/\{(\w+)\}/g, (m, k) => (k in values ? String(values[k]) : m));
 }
 
-/** 区分の中の問題を、まとまりごとに分ける（新しいまとまりが先） */
-export function groupBySet(section: string): [QuestionSet, Problem[]][] {
-  const groups = new Map<string, Problem[]>();
-  for (const p of PROBLEMS) if (p.section === section) groups.set(p.set, [...(groups.get(p.set) ?? []), p]);
-  return [...groups].map(([id, ps]) => [SETS[id], ps]);
+/** 一覧の1つのグループ（まとまり1つか、分類1つ）。id は開閉を覚えるキーにも使う */
+export interface Group {
+  id: string;
+  label: string;
+  problems: Problem[];
 }
 
-/** 同じまとまりの前後の問題 */
-export function neighbors(p: Problem): { prev: string; next: string } {
-  const same = PROBLEMS.filter((x) => x.section === p.section && x.set === p.set);
+const categories = NOTEBOOK.categories ?? [];
+
+/** その問題が入るグループの id と名前 */
+function groupOf(p: Problem, by: GroupBy): { id: string; label: string } {
+  if (by === 'set') return { id: p.set, label: SETS[p.set].label };
+  return { id: 'category:' + p.category, label: p.category ?? '' };
+}
+
+/** 問題をグループに分ける。まとまりは渡した並びで出てきた順、分類は notebook.json の categories の順。グループの中は渡した並びのまま */
+export function groupProblems(problems: Problem[], by: GroupBy): Group[] {
+  const groups = new Map<string, Group>();
+  for (const p of problems) {
+    const { id, label } = groupOf(p, by);
+    if (!groups.has(id)) groups.set(id, { id, label, problems: [] });
+    groups.get(id)!.problems.push(p);
+  }
+  const all = [...groups.values()];
+  return by === 'category' ? all.sort((a, b) => categories.indexOf(a.label) - categories.indexOf(b.label)) : all;
+}
+
+/** 区分の問題を、グループに分ける（まとまりは新しい順） */
+export function groupsOf(section: string, by: GroupBy): Group[] {
+  return groupProblems(
+    PROBLEMS.filter((p) => p.section === section),
+    by,
+  );
+}
+
+/** 同じグループ（一覧の並べ方に合わせる）の前後の問題 */
+export function neighbors(p: Problem, by: GroupBy = 'set'): { prev: string; next: string } {
+  const same = PROBLEMS.filter((x) => x.section === p.section && groupOf(x, by).id === groupOf(p, by).id);
   const i = same.indexOf(p);
   return { prev: same[i - 1]?.id ?? '', next: same[i + 1]?.id ?? '' };
 }

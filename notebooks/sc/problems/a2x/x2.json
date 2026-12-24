@@ -4,6 +4,7 @@
   "no": 1,
   "title": "連合学習の説明",
   "source": "練習2 問1",
+  "category": "情報セキュリティ対策",
   "stem": [
    {
     "type": "html",
@@ -171,6 +172,7 @@
   "no": 2,
   "title": "水飲み場型攻撃の説明",
   "source": "練習2 問2",
+  "category": "情報セキュリティ",
   "stem": [
    {
     "type": "html",
@@ -348,6 +350,7 @@
   "no": 3,
   "title": "ランサムウェアによる二重脅迫の説明",
   "source": "練習2 問3",
+  "category": "情報セキュリティ",
   "stem": [
    {
     "type": "html",
@@ -523,6 +526,7 @@
   "no": 4,
   "title": "メタモーフィック型マルウェアの特徴",
   "source": "練習2 問4",
+  "category": "情報セキュリティ",
   "stem": [
    {
     "type": "html",
@@ -698,6 +702,7 @@
   "no": 5,
   "title": "ファイルレスマルウェアの特徴",
   "source": "練習2 問5",
+  "category": "情報セキュリティ",
   "stem": [
    {
     "type": "html",
@@ -868,6 +873,7 @@
   "no": 6,
   "title": "ブラインド署名の説明",
   "source": "練習2 問6",
+  "category": "情報セキュリティ",
   "stem": [
    {
     "type": "html",
@@ -1042,6 +1048,7 @@
   "no": 7,
   "title": "タイムスタンプサービスで証明できること",
   "source": "練習2 問7",
+  "category": "情報セキュリティ",
   "stem": [
    {
     "type": "html",
@@ -1212,6 +1219,7 @@
   "no": 8,
   "title": "AEAD（認証付き暗号）の説明",
   "source": "練習2 問8",
+  "category": "情報セキュリティ",
   "stem": [
    {
     "type": "html",
@@ -1387,6 +1395,7 @@
   "no": 9,
   "title": "生体認証のしきい値と誤りの割合の関係",
   "source": "練習2 問9",
+  "category": "情報セキュリティ",
   "stem": [
    {
     "type": "html",
@@ -1559,6 +1568,7 @@
   "no": 10,
   "title": "ISO/IEC 27002:2022で変わった管理策の分類",
   "source": "練習2 問10",
+  "category": "情報セキュリティ管理",
   "stem": [
    {
     "type": "html",
@@ -1727,6 +1737,7 @@
   "no": 11,
   "title": "イミュータブルバックアップの説明",
   "source": "練習2 問11",
+  "category": "情報セキュリティ対策",
   "stem": [
    {
     "type": "html",
@@ -1901,6 +1912,7 @@
   "no": 12,
   "title": "ハニーポットの説明",
   "source": "練習2 問12",
+  "category": "セキュリティ実装技術",
   "stem": [
    {
     "type": "html",
@@ -2077,6 +2089,7 @@
   "no": 13,
   "title": "NIST SP 800-207が示すゼロトラストの考え方",
   "source": "練習2 問13",
+  "category": "情報セキュリティ対策",
   "stem": [
    {
     "type": "html",
@@ -2253,6 +2266,7 @@
   "no": 14,
   "title": "ソフトウェア構成分析（SCA）の説明",
   "source": "練習2 問14",
+  "category": "情報セキュリティ対策",
   "stem": [
    {
     "type": "html",
@@ -2423,6 +2437,7 @@
   "no": 15,
   "title": "cookieのSameSite属性にLaxを指定したときの動作",
   "source": "練習2 問15",
+  "category": "セキュリティ実装技術",
   "stem": [
    {
     "type": "html",
@@ -2597,6 +2612,7 @@
   "no": 16,
   "title": "IPsecのESPをトンネルモードで使うときの特徴",
   "source": "練習2 問16",
+  "category": "セキュリティ実装技術",
   "stem": [
    {
     "type": "html",
@@ -2776,6 +2792,7 @@
   "no": 17,
   "title": "DHCPスヌーピングの機能",
   "source": "練習2 問17",
+  "category": "セキュリティ実装技術",
   "stem": [
    {
     "type": "html",
@@ -2951,6 +2968,7 @@
   "no": 18,
   "title": "TCPのスロースタートの動作",
   "source": "練習2 問18",
+  "category": "ネットワーク",
   "stem": [
    {
     "type": "html",
@@ -3124,6 +3142,7 @@
   "no": 19,
   "title": "Wi-Fi 6で採用されたOFDMAの特徴",
   "source": "練習2 問19",
+  "category": "ネットワーク",
   "stem": [
    {
     "type": "html",
@@ -3299,6 +3318,7 @@
   "no": 20,
   "title": "SNMPのトラップの説明",
   "source": "練習2 問20",
+  "category": "ネットワーク",
   "stem": [
    {
     "type": "html",
@@ -3476,6 +3496,7 @@
   "no": 21,
   "title": "第3正規形にするための表の分割",
   "source": "練習2 問21",
+  "category": "データベース",
   "stem": [
    {
     "type": "html",
@@ -3649,6 +3670,7 @@
   "no": 22,
   "title": "ブルーグリーンデプロイメントの説明",
   "source": "練習2 問22",
+  "category": "システム開発技術",
   "stem": [
    {
     "type": "html",
@@ -3823,6 +3845,7 @@
   "no": 23,
   "title": "プランニングポーカーの説明",
   "source": "練習2 問23",
+  "category": "ソフトウェア開発管理技術",
   "stem": [
    {
     "type": "html",
@@ -3991,6 +4014,7 @@
   "no": 24,
   "title": "インシデント管理の階層的エスカレーションの例",
   "source": "練習2 問24",
+  "category": "サービスマネジメント",
   "stem": [
    {
     "type": "html",
@@ -4157,6 +4181,7 @@
   "no": 25,
   "title": "システム監査技法のITF法の説明",
   "source": "練習2 問25",
+  "category": "システム監査",
   "stem": [
    {
     "type": "html",

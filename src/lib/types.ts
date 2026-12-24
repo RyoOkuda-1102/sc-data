@@ -12,6 +12,7 @@ export interface Notebook {
   storage: string; // ブラウザへの保存のキーの頭
   choiceKeys?: Record<string, string>; // 選択肢の名前と、それを選ぶキー（例：ア → a）
   sets: QuestionSet[]; // 問題のまとまり（試験回など）
+  categories?: string[]; // 問題の分類の並び（問題の category はこの中から選ぶ）
   sections: Section[]; // 上のタブの並び
   redirects?: [pattern: string, replacement: string][]; // 古いURLの # を新しい形へ移す（正規表現）
   legacyStorage?: LegacyStorage[]; // 古い保存キーからの引き継ぎ
@@ -37,6 +38,9 @@ export interface ProblemSection {
   review?: string; // 間違えた問題のまとまりの名前（instant の区分だけ）。一覧のいちばん上に出す
   cardSource?: { label: string; link: string }; // カードの出典の書き方（{set}・{no}・{label}）
   cardsTitle?: string; // ヒントに問題の cards を並べるときの見出し（instant の区分だけ）
+  // 一覧を分類ごとにも並べられるようにする（instant の区分だけ）。一覧の上に出す切り替えの名前（まとまりごと・分類ごと）と、
+  // 分類ごとに並べたときの1行の書き方（{set}・{no}・{title}）
+  byCategory?: { setLabel: string; label: string; listLabel: string };
 }
 
 export interface CardSection {
@@ -66,6 +70,9 @@ export interface LegacyStorage {
   keys: 'id' | 'setLabel' | 'same'; // 中身のキーの直し方：問題 id を redirects で直す／試験回の名前を id に直す／そのまま
 }
 
+/** 一覧の並べ方：まとまり（試験回など）ごとか、分類ごとか */
+export type GroupBy = 'set' | 'category';
+
 // ---------- 中身の部品 ----------
 
 /** 箇条書きの1行。入れ子にできる */
@@ -91,6 +98,7 @@ interface ProblemBase {
   no: number;
   title: string;
   source: Html; // 出典
+  category?: string; // 分類（notebook.json の categories のどれか）
 }
 
 /** 選ぶとすぐ正誤が出る問題 */

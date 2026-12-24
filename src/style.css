@@ -337,6 +337,7 @@ html[data-keys-off] .khint {
 
 /* 一覧の進み具合：まとまりの見出しの右に解答数など、問題の行の右に ✓／✗ や点数 */
 .toc summary .prog {
+  display: inline-block; /* 見出しの横に入らないときは、途中で折り返さず、まとめて次の行に送る */
   margin-left: 12px;
   font-size: 13px;
   font-weight: 400;
@@ -412,6 +413,36 @@ html[data-keys-off] .khint {
   color: var(--mu);
   padding: 12px 4px;
   margin: 0;
+}
+
+/* 並べ方の切り替え：2つのボタンをつなげた形。選んでいる方を青でうっすら塗る */
+.tocby {
+  display: flex;
+  width: fit-content;
+  margin: 8px 0 4px;
+}
+
+.tocby button {
+  min-width: 96px;
+  border-radius: 0;
+  color: var(--mu);
+}
+
+.tocby button:first-child {
+  border-radius: 10px 0 0 10px;
+}
+
+.tocby button:last-child {
+  border-radius: 0 10px 10px 0;
+  margin-left: -1px; /* 境目の線を1本にする */
+}
+
+.tocby button[aria-pressed=true] {
+  position: relative; /* 枠を隣のボタンより前に出す */
+  background: color-mix(in srgb, var(--ac) 12%, var(--bg));
+  border-color: var(--ac);
+  color: var(--ac);
+  font-weight: 600;
 }
 
 /* 間違えた問題のまとまり */

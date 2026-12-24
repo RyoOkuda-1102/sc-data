@@ -47,6 +47,7 @@ description: 学習ノート（このリポジトリの notebooks/ の問題集�
 - 新しい試験回なら、`notebook.json` の `sets` に1行足す（`id`・`label`・`order`。付け方は `GUIDE.md`）
 - 問題は `notebooks/<問題集>/problems/<区分>/*.json`。1ファイルに1問でも、配列で何問でもよい（分け方は `GUIDE.md`）
   - 問題の id は `<区分>-<set>-<no>`。ファイルには書かない（読み込むときに作る）
+  - `category`（分類）を使う区分では、`notebook.json` の `categories` から1つ選んで付ける（新しい分類は作らない。選び方は `GUIDE.md`）
   - 問題文・ヒント・解説は部品（`html`・`figure`・`text`・`list`・`section`・`notes`・`glossary`）の並びで書く
   - 区分の `layout` が `instant`（選ぶとすぐ正誤が出る）なら：`set`・`no`・`title`・`source`・`stem`・`choice`（`layout`＝ふつうの一覧 `list`／表 `table`／図や式 `raw`・`options`・`answer`＝正解の記号）・`hint`（任意。`title`・`blocks`）・`cards`（任意。紐づくカードの名前を基礎から順に。ヒントに並べる）・`explanation`
     - `title` は一覧に出るので、何を問う問題かを書き、正解の選択肢の言葉や言い換えを入れない（答えが分かってしまう）

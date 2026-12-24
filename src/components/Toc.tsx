@@ -1,17 +1,18 @@
 // 一覧：まとまり（試験回など）ごとに開閉できる。はじめは閉じていて、開いたものを覚える
+//   grouping を渡すと、検索欄の下に並べ方の切り替え（まとまりごと・分類ごと）を出す。同じ問題を並べ替えるだけで、記録は変わらない
 //   問題ごとの印と、まとまりの見出しの右に出すもの（進み具合など）は、区分の形ごとに呼ぶ側が決める
-//   review を渡すと、いちばん上に間違えた問題のまとまりを出す。中はまとまり（試験回など）ごとの小さい見出しで分ける（ここから開くと答える前の状態で開く）
+//   review を渡すと、いちばん上に間違えた問題のまとまりを出す。中は一覧と同じ分け方（試験回・分類）の小さい見出しで分ける（ここから開くと答える前の状態で開く）
 //   search を渡すと、いちばん上に検索欄を出す。入れている間は、当たった問題だけをまとまりごとに出し、
-//     当たったまとまりは開く（開閉は覚えない）。間違えた問題のまとまりは隠す（同じ問題が試験回のまとまりに出るため）
+//     当たったまとまりは開く（開閉は覚えない）。間違えた問題のまとまりは隠す（同じ問題がほかのまとまりに出るため）
 import type { ReactNode, SyntheticEvent } from 'react';
 import { asButton } from '../lib/dom';
-import { fill, groupBySet, SETS } from '../lib/notebook';
+import { fill, groupProblems, groupsOf, SETS } from '../lib/notebook';
 import { go, reviewHash } from '../lib/route';
 import { matches, searchWords } from '../lib/search';
 import { useStored } from '../lib/storage';
 import ConfirmButton from './ConfirmButton';
 import GroupDetails from './GroupDetails';
-import type { Problem, ProblemSection, QuestionSet } from '../lib/types';
+import type { GroupBy, Problem, ProblemSection } from '../lib/types';
 
 /** 問題の行の右に出す印（✓・点数など）。null なら出さない */
 export type Mark = { text: string; cls: string } | null;
@@ -19,31 +20,38 @@ export type Mark = { text: string; cls: string } | null;
 interface Props {
   section: ProblemSection;
   mark: (p: Problem) => Mark;
-  progress?: (set: QuestionSet, problems: Problem[]) => ReactNode; // まとまりの見出しの右に出すもの
+  progress?: (problems: Problem[]) => ReactNode; // まとまりの見出しの右に出すもの
   review?: { label: string; problems: Problem[]; onReset: () => void };
   open?: Record<string, 0 | 1>; // まとまりの開閉を固定する（使い方の図用。渡したときは開閉を覚えない）
   search?: Search; // 検索欄（入れた文字は呼ぶ側が持つ。問題を開いて戻っても残す）
+  grouping?: Grouping; // 並べ方の切り替え（区分に byCategory があるときだけ出す。渡さなければまとまりごと）
 }
 
 /** 一覧の検索欄に入れた文字と、変えるときの関数 */
 export type Search = { query: string; onChange: (query: string) => void };
 
+/** 一覧の並べ方と、変えるときの関数 */
+export type Grouping = { by: GroupBy; onChange: (by: GroupBy) => void };
+
 export const REVIEW_KEY = '__review'; // 間違えた問題のまとまりの開閉を覚えるキー
 
-export default function Toc({ section, mark, progress, review, open: fixedOpen, search }: Props) {
+export default function Toc({ section, mark, progress, review, open: fixedOpen, search, grouping }: Props) {
   const [stored, setStored] = useStored<Record<string, 0 | 1>>(`${section.id}:toc`, {});
   const words = searchWords(search?.query ?? '');
   const searching = words.length > 0;
   const open = fixedOpen ?? stored;
   const setOpen = (v: Record<string, 0 | 1>) => !fixedOpen && !searching && setStored(v);
-  const all = groupBySet(section.id);
+  const by = (section.byCategory && grouping?.by) || 'set';
+  const all = groupsOf(section.id, by);
   if (!all.length) return <p className="sub">まだ解説なし</p>;
   const groups = searching
-    ? all.map(([set, ps]) => [set, ps.filter((p) => matches(p, words))] as const).filter(([, ps]) => ps.length)
+    ? all.map((g) => ({ ...g, problems: g.problems.filter((p) => matches(p, words)) })).filter((g) => g.problems.length)
     : all;
-  const hits = groups.reduce((n, [, ps]) => n + ps.length, 0);
-  const allOf = Object.fromEntries(all.map(([set, ps]) => [set.id, ps]));
-  const label = (p: Problem) => fill(SETS[p.set].listLabel ?? section.listLabel, { no: p.no, title: p.title });
+  const hits = groups.reduce((n, g) => n + g.problems.length, 0);
+  const allOf = Object.fromEntries(all.map((g) => [g.id, g.problems]));
+  // 分類ごとに並べたときは、どの回の問題か分かるように書く
+  const template = (p: Problem) => (by === 'category' && section.byCategory?.listLabel) || (SETS[p.set].listLabel ?? section.listLabel);
+  const label = (p: Problem) => fill(template(p), { set: SETS[p.set].label, no: p.no, title: p.title });
 
   const toggle = (id: string) => (e: SyntheticEvent<HTMLDetailsElement>) => setOpen({ ...open, [id]: e.currentTarget.open ? 1 : 0 });
   const row = (p: Problem, hash: string, text: string, m: Mark) => (
@@ -65,6 +73,15 @@ export default function Toc({ section, mark, progress, review, open: fixedOpen, 
           label="問題を探す"
         />
       )}
+      {section.byCategory && grouping && (
+        <div className="tocby" role="group" aria-label="一覧の並べ方">
+          {(['set', 'category'] as const).map((k) => (
+            <button key={k} type="button" aria-pressed={by === k} onClick={() => grouping.onChange(k)}>
+              {k === 'set' ? section.byCategory!.setLabel : section.byCategory!.label}
+            </button>
+          ))}
+        </div>
+      )}
       {searching && hits === 0 && <p className="tocnone">見つからない</p>}
       {review && !searching && (
         <GroupDetails
@@ -85,31 +102,28 @@ export default function Toc({ section, mark, progress, review, open: fixedOpen, 
               <li className="empty">間違えた問題がここに入ります。正解したら消えます。</li>
             </ul>
           )}
-          {groups
-            .map(([set]) => [set, review.problems.filter((p) => p.set === set.id)] as const)
-            .filter(([, ps]) => ps.length)
-            .map(([set, ps]) => (
-              <div key={set.id} className="rvset">
-                <div className="rvhead">
-                  {set.label}（{ps.length}問）
-                </div>
-                <ul>{ps.map((p) => row(p, reviewHash(p), label(p), null))}</ul>
+          {groupProblems(review.problems, by).map((g) => (
+            <div key={g.id} className="rvset">
+              <div className="rvhead">
+                {g.label}（{g.problems.length}問）
               </div>
-            ))}
+              <ul>{g.problems.map((p) => row(p, reviewHash(p), label(p), null))}</ul>
+            </div>
+          ))}
         </GroupDetails>
       )}
-      {groups.map(([set, problems]) => (
+      {groups.map((g) => (
         // 検索中は別の要素として描く（開いた状態で出し、閉じても覚えない）
         <GroupDetails
-          key={(searching ? 'search:' : '') + set.id}
-          open={searching || !!open[set.id]}
-          onToggle={toggle(set.id)}
-          title={set.label}
-          count={problems.length}
+          key={(searching ? 'search:' : '') + g.id}
+          open={searching || !!open[g.id]}
+          onToggle={toggle(g.id)}
+          title={g.label}
+          count={g.problems.length}
           unit="問"
-          extra={progress?.(set, allOf[set.id]) /* 検索中も、正解率・リセットはまとまりの全部の問題で */}
+          extra={progress?.(allOf[g.id]) /* 検索中も、正解率・リセットはまとまりの全部の問題で */}
         >
-          <ul>{problems.map((p) => row(p, p.id, label(p), mark(p)))}</ul>
+          <ul>{g.problems.map((p) => row(p, p.id, label(p), mark(p)))}</ul>
         </GroupDetails>
       ))}
     </div>

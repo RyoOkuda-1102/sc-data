@@ -96,6 +96,19 @@
    "order": 20192
   }
  ],
+ "categories": [
+  "情報セキュリティ",
+  "情報セキュリティ管理",
+  "セキュリティ技術評価",
+  "情報セキュリティ対策",
+  "セキュリティ実装技術",
+  "データベース",
+  "ネットワーク",
+  "システム開発技術",
+  "ソフトウェア開発管理技術",
+  "サービスマネジメント",
+  "システム監査"
+ ],
  "sections": [
   {
    "id": "a2",
@@ -108,7 +121,12 @@
     "label": "{set} 問{no}",
     "link": "解説：{label}"
    },
-   "cardsTitle": "用語の解説（基礎から順に）"
+   "cardsTitle": "用語の解説（基礎から順に）",
+   "byCategory": {
+    "setLabel": "出題回",
+    "label": "分類",
+    "listLabel": "{set} 問{no}　{title}"
+   }
   },
   {
    "id": "a2x",
@@ -121,7 +139,12 @@
     "label": "{set} 問{no}",
     "link": "解説：{label}"
    },
-   "cardsTitle": "用語の解説（基礎から順に）"
+   "cardsTitle": "用語の解説（基礎から順に）",
+   "byCategory": {
+    "setLabel": "出題回",
+    "label": "分類",
+    "listLabel": "{set} 問{no}　{title}"
+   }
   },
   {
    "id": "b",
