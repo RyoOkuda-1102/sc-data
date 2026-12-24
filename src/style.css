@@ -419,7 +419,27 @@ html[data-keys-off] .khint {
 .tocby {
   display: flex;
   width: fit-content;
-  margin: 8px 0 4px;
+  margin: 16px 0 4px;
+}
+
+/* すぐ正誤が出る区分の一覧の上の方：検索欄・間違えた問題のまとまり・「問題を選ぶ」の、それぞれの上を、見た目で同じ 28px あける
+     （まとまりの見出しは内側に 12px、「問題を選ぶ」は行の高さの分の 4px の余白があるので、その分を引く） */
+.v-instant .tocsearch {
+  margin: 28px 0 0;
+}
+
+.tocsearch + .review {
+  margin-top: 16px;
+}
+
+/* 切り替えの上の見出し。間違えた問題のまとまりと、問題を選ぶ場所を分ける */
+.tocpick {
+  margin: 24px 0 0;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--bd);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.4;
 }
 
 .tocby button {
@@ -450,7 +470,7 @@ html[data-keys-off] .khint {
 
 /* ===== ランダムに出す範囲を選ぶ画面（components/RandomSetup.tsx） ===== */
 .rsetup {
-  padding: 12px 0;
+  padding: 24px 0 12px;
 }
 
 /* まとまり・分類の見出し */

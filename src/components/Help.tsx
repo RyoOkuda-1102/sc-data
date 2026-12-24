@@ -159,14 +159,6 @@ function InstantListHelp({ s }: { s: ProblemSection }) {
     ['.ascoreT', '全体の正解率。答えた問題のうち、正解した割合'],
     ['.areset', `全ての答えを消す${s.review ? `。「${s.review}」も空になる` : ''}（確かめてから消す）`],
   ];
-  if (s.byCategory)
-    items.push(
-      [
-        '.tocby',
-        `並べ方の切り替え：「${s.byCategory.setLabel}」ごとか「${s.byCategory.label}」ごとに、同じ問題を並べ替える。どちらから解いても記録は同じ。前・次も選んだ並びで動く`,
-      ],
-      ['.tocby button:last-child', 'ランダム：出す範囲を選ぶ画面を開く'],
-    );
   if (s.review) {
     items.push(
       ['.toc details.review>summary', `「${s.review}」：間違えた問題が入る。並べ方を切り替えても、並び・開け閉めは同じ。見出しを押すと開け閉めできる`],
@@ -177,6 +169,14 @@ function InstantListHelp({ s }: { s: ProblemSection }) {
       ],
     );
   }
+  if (s.byCategory)
+    items.push(
+      [
+        '.tocby',
+        `並べ方の切り替え：「${s.byCategory.setLabel}」ごとか「${s.byCategory.label}」ごとに、同じ問題を並べ替える。どちらから解いても記録は同じ。前・次も選んだ並びで動く`,
+      ],
+      ['.tocby button:last-child', 'ランダム：出す範囲を選ぶ画面を開く'],
+    );
   items.push(
     ['.toc details:not(.review)>summary', '試験回：見出しを押すと開け閉めできる（開いたものは覚えている）。右はその回の正解率と、まだ答えていない問題の数（全部答えたら出ない）'],
     ['.toc details:not(.review)>summary .treset', 'その回の答えを消す（確かめてから消す）'],

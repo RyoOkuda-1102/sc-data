@@ -1,8 +1,8 @@
 // 一覧：まとまり（試験回など）ごとに開閉できる。はじめは閉じていて、開いたものを覚える
-//   grouping を渡すと、検索欄の下に切り替え（まとまりごと・分類ごと・ランダム）を出す。同じ問題を並べ替えるだけで、記録は変わらない
+//   grouping を渡すと、一覧の上に、見出し「問題を選ぶ」と切り替え（まとまりごと・分類ごと・ランダム）を出す。同じ問題を並べ替えるだけで、記録は変わらない
 //     ランダムを選んでいる間は、一覧の代わりに、出す範囲を選ぶ画面（RandomSetup.tsx）を出す。検索している間は、まとまりごとの一覧で出す
 //   問題ごとの印と、まとまりの見出しの右に出すもの（進み具合など）は、区分の形ごとに呼ぶ側が決める
-//   review を渡すと、いちばん上に間違えた問題のまとまりを出す。どの並べ方でも（ランダムの画面でも）同じ並び・書き方・開閉で出す。
+//   review を渡すと、検索欄の下（切り替えの上）に間違えた問題のまとまりを出す。切り替えても変わらず、同じ並び・書き方・開閉で出す。
 //     1問ずつ、まとまりと分類を小さく書いた下に問題の名前を出す（ここから開くと答える前の状態で開く）
 //   search を渡すと、いちばん上に検索欄を出す。入れている間は、当たった問題だけをまとまりごとに出し、
 //     当たったまとまりは開く（開閉は覚えない）。間違えた問題のまとまりは隠す（同じ問題がほかのまとまりに出るため）
@@ -119,17 +119,20 @@ export default function Toc({ section, mark, progress, review, open: fixedOpen, 
           label="問題を探す"
         />
       )}
+      {reviewGroup}
       {section.byCategory && grouping && (
-        <div className="tocby" role="group" aria-label="一覧の並べ方">
-          {(['set', 'category', 'random'] as const).map((k) => (
-            <button key={k} type="button" aria-pressed={view === k} onClick={() => grouping.onChange(k)}>
-              {k === 'set' ? section.byCategory!.setLabel : k === 'category' ? section.byCategory!.label : RANDOM_LABEL}
-            </button>
-          ))}
-        </div>
+        <>
+          <h2 className="tocpick">問題を選ぶ</h2>
+          <div className="tocby" role="group" aria-label="一覧の並べ方">
+            {(['set', 'category', 'random'] as const).map((k) => (
+              <button key={k} type="button" aria-pressed={view === k} onClick={() => grouping.onChange(k)}>
+                {k === 'set' ? section.byCategory!.setLabel : k === 'category' ? section.byCategory!.label : RANDOM_LABEL}
+              </button>
+            ))}
+          </div>
+        </>
       )}
       {searching && hits === 0 && <p className="tocnone">見つからない</p>}
-      {reviewGroup}
       {setup && <RandomSetup section={section} picked={grouping!.picked} onPick={grouping!.onPick} onStart={grouping!.onStart} resume={grouping!.resume} />}
       {!setup && groups.map((g) => (
         // 検索中は別の要素として描く（開いた状態で出し、閉じても覚えない）
