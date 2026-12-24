@@ -1989,6 +1989,7 @@ dialog.syncdlg::backdrop {
 /* 合言葉の欄のすぐ下の注釈 */
 .hnote.syncwarn {
   margin-top: 6px;
+  color: var(--red);
 }
 
 .syncerr {
