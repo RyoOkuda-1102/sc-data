@@ -65,14 +65,14 @@ function writeJson(name: string, value: unknown): void {
   }
 }
 
-/** 同期する保存名か（復習画面だけの一時的な記録と、設定は同期しない） */
+/** 同期する保存名か（復習画面だけの一時的な記録・解説とヒントの開閉・設定は同期しない） */
 export function isSyncedStorageName(name: string): boolean {
   if (name.startsWith('sync:') || name.startsWith('settings:')) return false;
   const [sectionId, field] = name.split(':');
   const section = SECTIONS.find((s) => s.id === sectionId);
   if (!section || !field) return false;
   if (section.kind === 'cards') return field === 'known';
-  if (section.layout === 'instant') return ['answers', 'wrong', 'closed', 'hint'].includes(field);
+  if (section.layout === 'instant') return ['answers', 'wrong'].includes(field);
   return ['answers', 'graded'].includes(field);
 }
 
@@ -160,6 +160,19 @@ function collectRecords(): Records {
   return records;
 }
 
+/** ほかの端末で答えが消えた問題は、この端末の解説・ヒントの開閉も忘れる（開閉は同期しないので、解き直すときに開いたまま残るのを防ぐ）。変えた保存名を返す */
+function forgetToggles(name: string, before: unknown, after: unknown): string[] {
+  const [sectionId, field] = name.split(':');
+  if (field !== 'answers' || !isRecord(before) || !isRecord(after)) return [];
+  const removed = Object.keys(before).filter((id) => !Object.hasOwn(after, id));
+  return [`${sectionId}:closed`, `${sectionId}:hint`].filter((toggle) => {
+    const ids = readJson<Records>(toggle, {});
+    if (!removed.some((id) => Object.hasOwn(ids, id))) return false;
+    writeJson(toggle, Object.fromEntries(Object.entries(ids).filter(([id]) => !removed.includes(id))));
+    return true;
+  });
+}
+
 /** 記録を保存し直す。変わったものだけ書き、画面に知らせる */
 function applyRecords(records: Records): void {
   const now = collectRecords();
@@ -167,7 +180,7 @@ function applyRecords(records: Records): void {
   for (const [name, value] of Object.entries(records)) {
     if (!isSyncedStorageName(name) || (name in now && same(now[name], value))) continue;
     localStorage.setItem(rawKey(name), JSON.stringify(value));
-    changed.push(name);
+    changed.push(name, ...forgetToggles(name, now[name], value));
   }
   if (changed.length) dispatchEvent(new CustomEvent(SYNC_EXTERNAL_EVENT, { detail: { names: changed } }));
 }
