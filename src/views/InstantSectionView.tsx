@@ -8,7 +8,7 @@ import RateText from '../components/RateText';
 import ScoreBar from '../components/ScoreBar';
 import Toc, { ResetButton, type Grouping, type Mark, type Search } from '../components/Toc';
 import InstantProblem from '../layouts/InstantProblem';
-import { groupProblems, groupsOf, neighbors, pickedProblems, PROBLEM_BY_ID, shuffled } from '../lib/notebook';
+import { groupsOf, neighbors, pickedProblems, PROBLEM_BY_ID, shuffled } from '../lib/notebook';
 import { isCorrect, useInstantRecords, type InstantRecords } from '../lib/records';
 import { go, randomHash, reviewHash } from '../lib/route';
 import { useStored } from '../lib/storage';
@@ -32,7 +32,7 @@ export default function InstantSectionView({ section, active, problem: p, review
   const [run, setRun] = useStored<RandomRun | null>(`${section.id}:randomRun`, null); // ランダムの今の出題（まだ始めていなければ null）
   const randomAnswers = run?.answers ?? NO_ANSWERS;
   const view = section.byCategory ? stored : 'set';
-  const by = view === 'random' ? 'set' : view; // 前後の問題と、間違えた問題の並びの分け方
+  const by = view === 'random' ? 'set' : view; // 前後の問題の分け方（間違えた問題の並びは、いつもまとまりの順）
   const start = () => {
     const list = shuffled(pickedProblems(section.id, picked));
     setRun({ startedAt: Date.now(), picked, order: list.map((x) => x.id), answers: {}, at: list[0].id });
@@ -62,7 +62,7 @@ export default function InstantSectionView({ section, active, problem: p, review
   const scope: { problems: Problem[]; answers: Record<string, string> } = random
     ? { problems: randomList, answers: randomAnswers }
     : review
-      ? { problems: groupProblems(rec.wrong.map((id) => PROBLEM_BY_ID[id]), by).flatMap((g) => g.problems), answers: rec.reviewAnswers }
+      ? { problems: rec.wrong.map((id) => PROBLEM_BY_ID[id]), answers: rec.reviewAnswers }
       : { problems: groupsOf(section.id, by).find((g) => g.problems.includes(p))?.problems ?? [], answers: rec.answers };
 
   // 前後は一覧と同じ並びで移る。間違えた問題の並びから開いたとき・ランダムの出題では、その並びで移る

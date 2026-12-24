@@ -463,8 +463,7 @@ html[data-keys-off] .khint {
 }
 
 .rsetup .rgrid + h2,
-.rlast + h2,
-.rsetup .review + h2 {
+.rlast + h2 {
   margin-top: 24px;
 }
 
@@ -536,11 +535,6 @@ html[data-keys-off] .khint {
   font-weight: 600;
 }
 
-/* ランダムの画面の、間違えた問題のまとまり */
-.rlast + .review {
-  margin-top: 16px;
-}
-
 /* 続きから：始めたときに選んでいたもの（まとまり・分類）の箇条書き */
 .rchosen {
   display: grid;
@@ -598,20 +592,11 @@ html[data-keys-off] .khint {
   color: var(--mu);
 }
 
-/* 間違えた問題のまとまりの中：まとまり（試験回など）ごとの小さい見出し。問題の行はさらに一段下げる */
-.toc .rvset {
-  margin-left: 18px;
-}
-
-.toc .rvhead {
-  padding: 6px 4px 2px;
-  font-size: 14px;
-  font-weight: 600;
+/* 間違えた問題のまとまりの行：問題の名前の上に、まとまり（試験回など）と分類を小さく書く */
+.toc .rvfrom {
+  display: block;
+  font-size: 13px;
   color: var(--mu);
-}
-
-.toc .rvset ul {
-  margin-top: 0;
 }
 
 .toc .mark.ok {

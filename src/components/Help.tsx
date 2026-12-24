@@ -169,11 +169,11 @@ function InstantListHelp({ s }: { s: ProblemSection }) {
     );
   if (s.review) {
     items.push(
-      ['.toc details.review>summary', `「${s.review}」：間違えた問題が、一覧と同じ分け方で入る。見出しを押すと開け閉めできる`],
+      ['.toc details.review>summary', `「${s.review}」：間違えた問題が入る。並べ方を切り替えても、並び・開け閉めは同じ。見出しを押すと開け閉めできる`],
       ['.toc details.review .treset', `「${s.review}」を空にする（確かめてから消す）。答えや ✓／✗ は消えない`],
       [
-        '.toc .rvset li',
-        `押すと、答える前の状態で解き直せる。前・次も「${s.review}」の並びで動く。正解すると、一覧に戻ったときに消える（元の問題の ✓／✗ は変わらない）`,
+        '.toc details.review li',
+        `${s.byCategory ? `上の小さい字は${s.byCategory.setLabel}と${s.byCategory.label}。` : ''}押すと、答える前の状態で解き直せる。前・次も「${s.review}」の並びで動く。正解すると、一覧に戻ったときに消える（元の問題の ✓／✗ は変わらない）`,
       ],
     );
   }
@@ -197,11 +197,11 @@ function RandomHelp({ s }: { s: ProblemSection }) {
   if (!s.byCategory || !first) return null;
   const { setLabel, label } = s.byCategory;
   const items: Item[] = [
+    ...(s.review
+      ? ([['.toc details.review>summary', `「${s.review}」：一覧に出るものと同じ（開け閉めも共通）。ランダムで間違えた問題も入る。問題を押すと解き直せる`]] as Item[])
+      : []),
     ['.rchosen', '途中でやめた出題の、始めたときに選んだもの。下のチェックを変えても、「出題開始」を押すまで変わらない'],
     ['.rresume', '途中でやめた出題を、最後に開いていた問題から続ける（同じ問題・同じ順）。答えた後にやめたなら、答えと解説が出た状態で開く。「出題開始」を押すと、前の続きには戻れない。同期していれば、ほかの端末で始めた出題も続けられる'],
-    ...(s.review
-      ? ([['.toc details.review>summary', `「${s.review}」：一覧に出るものと同じ。ランダムで間違えた問題も入る。見出しを押すと開け閉めでき、問題を押すと解き直せる`]] as Item[])
-      : []),
     ['.rgrid label', `${setLabel}：出したいものにチェックを入れる`],
     ['.rparent', `${label}：出したいものにチェックを入れる。見出しのチェックで、中をまとめて選べる。「${setLabel}」と「${label}」の両方に入れると、どちらかに入る問題が全部出る（重なる問題は1回だけ）`],
     ['.rfoot button:first-child', '全部にチェックを入れる'],

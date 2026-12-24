@@ -2,12 +2,13 @@
 //   grouping を渡すと、検索欄の下に切り替え（まとまりごと・分類ごと・ランダム）を出す。同じ問題を並べ替えるだけで、記録は変わらない
 //     ランダムを選んでいる間は、一覧の代わりに、出す範囲を選ぶ画面（RandomSetup.tsx）を出す。検索している間は、まとまりごとの一覧で出す
 //   問題ごとの印と、まとまりの見出しの右に出すもの（進み具合など）は、区分の形ごとに呼ぶ側が決める
-//   review を渡すと、いちばん上に間違えた問題のまとまりを出す。中は一覧と同じ分け方（試験回・分類）の小さい見出しで分ける（ここから開くと答える前の状態で開く）。ランダムの画面にも出す
+//   review を渡すと、いちばん上に間違えた問題のまとまりを出す。どの並べ方でも（ランダムの画面でも）同じ並び・書き方・開閉で出す。
+//     1問ずつ、まとまりと分類を小さく書いた下に問題の名前を出す（ここから開くと答える前の状態で開く）
 //   search を渡すと、いちばん上に検索欄を出す。入れている間は、当たった問題だけをまとまりごとに出し、
 //     当たったまとまりは開く（開閉は覚えない）。間違えた問題のまとまりは隠す（同じ問題がほかのまとまりに出るため）
 import type { ReactNode, SyntheticEvent } from 'react';
 import { asButton } from '../lib/dom';
-import { fill, groupProblems, groupsOf, SETS } from '../lib/notebook';
+import { fill, groupsOf, SETS } from '../lib/notebook';
 import { go, reviewHash } from '../lib/route';
 import { matches, searchWords } from '../lib/search';
 import { useStored } from '../lib/storage';
@@ -43,7 +44,6 @@ export interface Grouping {
 }
 
 export const REVIEW_KEY = '__review'; // 間違えた問題のまとまりの開閉を覚えるキー
-const RANDOM_REVIEW_KEY = '__reviewRandom'; // 同じまとまりを、ランダムの画面に出したときの開閉
 const RANDOM_LABEL = 'ランダム';
 
 export default function Toc({ section, mark, progress, review, open: fixedOpen, search, grouping }: Props) {
@@ -63,24 +63,24 @@ export default function Toc({ section, mark, progress, review, open: fixedOpen, 
   const hits = groups.reduce((n, g) => n + g.problems.length, 0);
   const allOf = Object.fromEntries(all.map((g) => [g.id, g.problems]));
   // 分類ごとに並べたときは、どの回の問題か分かるように書く
-  const template = (p: Problem) => (by === 'category' && section.byCategory?.listLabel) || (SETS[p.set].listLabel ?? section.listLabel);
-  const label = (p: Problem) => fill(template(p), { set: SETS[p.set].label, no: p.no, title: p.title });
+  const setTemplate = (p: Problem) => SETS[p.set].listLabel ?? section.listLabel;
+  const template = (p: Problem) => (by === 'category' && section.byCategory?.listLabel) || setTemplate(p);
+  const label = (p: Problem, t = template(p)) => fill(t, { set: SETS[p.set].label, no: p.no, title: p.title });
 
   const toggle = (id: string) => (e: SyntheticEvent<HTMLDetailsElement>) => setOpen({ ...open, [id]: e.currentTarget.open ? 1 : 0 });
-  const row = (p: Problem, hash: string, text: string, m: Mark) => (
+  const row = (p: Problem, hash: string, text: ReactNode, m: Mark) => (
     <li key={hash} data-id={p.id} {...asButton(() => go(hash))}>
       <span>{text}</span>
       {m && <span className={'mark ' + m.cls}>{m.text}</span>}
     </li>
   );
 
-  // 間違えた問題のまとまり。ランダムの画面では、範囲を選ぶ場所が下がりすぎないよう、開閉を別に覚える（はじめは閉じている）
-  const reviewKey = setup ? RANDOM_REVIEW_KEY : REVIEW_KEY;
+  // 間違えた問題のまとまり
   const reviewGroup = review && !searching && (
     <GroupDetails
       className="review"
-      open={!!open[reviewKey]}
-      onToggle={toggle(reviewKey)}
+      open={!!open[REVIEW_KEY]}
+      onToggle={toggle(REVIEW_KEY)}
       title={review.label}
       count={review.problems.length}
       unit="問"
@@ -90,19 +90,20 @@ export default function Toc({ section, mark, progress, review, open: fixedOpen, 
         </span>
       }
     >
-      {review.problems.length === 0 && (
-        <ul>
-          <li className="empty">間違えた問題がここに入ります。正解したら消えます。</li>
-        </ul>
-      )}
-      {groupProblems(review.problems, by).map((g) => (
-        <div key={g.id} className="rvset">
-          <div className="rvhead">
-            {g.label}（{g.problems.length}問）
-          </div>
-          <ul>{g.problems.map((p) => row(p, reviewHash(p), label(p), null))}</ul>
-        </div>
-      ))}
+      <ul>
+        {review.problems.length === 0 && <li className="empty">間違えた問題がここに入ります。正解したら消えます。</li>}
+        {review.problems.map((p) =>
+          row(
+            p,
+            reviewHash(p),
+            <>
+              <span className="rvfrom">{[SETS[p.set].label, p.category].filter(Boolean).join(' ')}</span>
+              {label(p, setTemplate(p))}
+            </>,
+            null,
+          ),
+        )}
+      </ul>
     </GroupDetails>
   );
 
@@ -128,8 +129,8 @@ export default function Toc({ section, mark, progress, review, open: fixedOpen, 
         </div>
       )}
       {searching && hits === 0 && <p className="tocnone">見つからない</p>}
-      {setup && <RandomSetup section={section} picked={grouping!.picked} onPick={grouping!.onPick} onStart={grouping!.onStart} resume={grouping!.resume} review={reviewGroup} />}
-      {!setup && reviewGroup}
+      {reviewGroup}
+      {setup && <RandomSetup section={section} picked={grouping!.picked} onPick={grouping!.onPick} onStart={grouping!.onStart} resume={grouping!.resume} />}
       {!setup && groups.map((g) => (
         // 検索中は別の要素として描く（開いた状態で出し、閉じても覚えない）
         <GroupDetails
