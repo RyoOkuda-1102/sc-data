@@ -20,6 +20,7 @@ export default function Tabs({ current, onPick, keysOn, onToggleKeys, onHelp, on
       {SECTIONS.map((s, i) => (
         <button key={s.id} id={'tab-' + s.id} data-key={i < 9 ? String(i + 1) : undefined} aria-current={current === s.id} onClick={() => onPick(s.id)}>
           {s.label}
+          {s.tabNote && <span className="tabnote">{s.tabNote}</span>}
           {i < 9 && <Kbd k={String(i + 1)} />}
         </button>
       ))}

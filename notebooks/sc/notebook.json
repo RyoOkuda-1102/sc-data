@@ -136,6 +136,7 @@
   {
    "id": "a2",
    "label": "A-Ⅱ",
+   "tabNote": "おすすめ",
    "kind": "problems",
    "layout": "instant",
    "listLabel": "{no}. {title}",
@@ -153,7 +154,8 @@
   },
   {
    "id": "a2x",
-   "label": "予想",
+   "label": "A-Ⅱ",
+   "tabNote": "予想",
    "kind": "problems",
    "layout": "instant",
    "listLabel": "{no}. {title}",
@@ -172,6 +174,7 @@
   {
    "id": "b",
    "label": "B",
+   "tabNote": "5回分",
    "kind": "problems",
    "layout": "graded",
    "listLabel": "{no}. {title}",

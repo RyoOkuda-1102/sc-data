@@ -33,6 +33,7 @@ export type Section = ProblemSection | CardSection;
 export interface ProblemSection {
   id: string;
   label: string;
+  tabNote?: string; // 上のタブで、名前に小さく添える言葉（例：おすすめ）
   kind: 'problems';
   layout: Layout;
   listLabel: string; // 一覧の1行の書き方（{no}・{title}）
@@ -47,6 +48,7 @@ export interface ProblemSection {
 export interface CardSection {
   id: string;
   label: string;
+  tabNote?: string; // 上のタブで、名前に小さく添える言葉
   kind: 'cards';
   groups: string[]; // 分野の並び
   fields: CardField[]; // カードを開いたときに出す項目の並び（見出しと、データのどの項目か）

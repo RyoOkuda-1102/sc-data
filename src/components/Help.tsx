@@ -10,13 +10,16 @@ import InstantProblem from '../layouts/InstantProblem';
 import { narrow, observeSize } from '../lib/dom';
 import { groupsOf, neighbors, NOTEBOOK, PROBLEMS, SECTIONS } from '../lib/notebook';
 import { sampleInstantRecords } from '../lib/records';
-import type { CardSection, Problem, ProblemSection } from '../lib/types';
+import type { CardSection, Problem, ProblemSection, Section } from '../lib/types';
 import CardsView from '../views/CardsView';
 import { InstantList } from '../views/InstantSectionView';
 import { SyncForm } from './SyncSettings';
 import Tabs from './Tabs';
 import RateText from './RateText';
 import Toc, { REVIEW_KEY } from './Toc';
+
+/** 見出しに出す区分の名前。添える言葉まで付けて、同じ名前の区分を見分けられるようにする */
+const nameOf = (s: Section) => (s.tabNote ? `${s.label} ${s.tabNote}` : s.label);
 
 /** 説明の1項目：図の中の要素（CSS セレクタ）と、その説明。要素が図に無いとき（狭い画面で隠れるものなど）は番号の丸だけ出さない */
 type Item = [selector: string, text: ReactNode];
@@ -187,7 +190,7 @@ function InstantListHelp({ s }: { s: ProblemSection }) {
     ['.toc details:not(.review) li:nth-child(2)', '問題：押すと開く。✓＝正解、✗＝不正解、印なし＝まだ答えていない'],
   );
   return (
-    <Screen title={`${s.label}：一覧`} items={items}>
+    <Screen title={`${nameOf(s)}：一覧`} items={items}>
       <div className="view v-instant">
         <InstantList section={s} rec={rec} open={open} search={NO_SEARCH} grouping={{ by: 'set', onChange: ignore, picked: [], onPick: ignore, onStart: ignore }} />
       </div>
@@ -214,7 +217,7 @@ function RandomHelp({ s }: { s: ProblemSection }) {
     ['.rstart', '出題を始める。ばらばらの順に、答える前の状態で出る。前・次もその順で動く。答えると、その問題の記録は新しい答えに変わる'],
   ];
   return (
-    <Screen title={`${s.label}：ランダム`} items={items}>
+    <Screen title={`${nameOf(s)}：ランダム`} items={items}>
       <div className="view v-instant">
         <Toc
           section={s}
@@ -246,7 +249,7 @@ function InstantProblemHelp({ s }: { s: ProblemSection }) {
   const keys = labels.map(keyLabel).filter(Boolean).join(' ');
   return (
     <Screen
-      title={`${s.label}：問題`}
+      title={`${nameOf(s)}：問題`}
       height={[760, 1100]}
       items={[
         ['[data-key="Escape"]', '一覧に戻る（Esc）'],
@@ -288,7 +291,7 @@ function GradedListHelp({ s }: { s: ProblemSection }) {
   const done = first.problems[0];
   return (
     <Screen
-      title={`${s.label}：一覧`}
+      title={`${nameOf(s)}：一覧`}
       items={[
         ['.tocsearch input', searchText('題名・問題文・設問・解答例・解説')],
         ['.toc summary', '試験回：見出しを押すと開け閉めできる（開いたものは覚えている）'],
@@ -312,7 +315,7 @@ function GradedHelp({ s }: { s: ProblemSection }) {
   const checked = Object.fromEntries(inputs.map((it, i) => [it.key, i < inputs.length - 1]));
   return (
     <Screen
-      title={`${s.label}：問題`}
+      title={`${nameOf(s)}：問題`}
       height={[760, 900]}
       items={[
         ['.bnav .retry', '書いた答えと採点を消して、解き直す（R・確かめてから消す）。採点するまでは押せない'],
@@ -334,7 +337,7 @@ function GradedHelp({ s }: { s: ProblemSection }) {
 function CardsHelp({ s }: { s: CardSection }) {
   return (
     <Screen
-      title={s.label}
+      title={nameOf(s)}
       items={[
         ['[data-key="Escape"]', '用語の一覧を出す（Esc）。用語を押すと、そのカードへ移る。一覧の上の検索欄に言葉を入れると、それを含むカードだけになる。一覧を出している間は「カードに戻る」になり、Esc でも戻れる'],
         ['.bar select', '分野で絞る'],
@@ -392,7 +395,7 @@ const CHAPTERS: { label: string; pages: Page[] }[] = [
       },
     ],
   },
-  ...SECTIONS.map((s) => ({ label: s.label, pages: pagesOf(s) })),
+  ...SECTIONS.map((s) => ({ label: nameOf(s), pages: pagesOf(s) })),
 ].filter((c) => c.pages.length);
 
 export default function Help({ dialogRef }: { dialogRef: RefObject<HTMLDialogElement | null> }) {
