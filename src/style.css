@@ -236,14 +236,18 @@ code {
   }
 }
 
-/* 狭い画面：使い方は「?」の丸いボタンにして、タブの並びの最後に置く */
-@media (max-width:900px) {
+/* 右端に置くとタブに重なる幅では、タブの並びの最後に置く */
+@media (max-width:1060px) {
   .tabs .tabtools {
     position: static;
     transform: none;
     flex: none;
     align-items: center;
   }
+}
+
+/* 狭い画面：使い方は「?」の丸いボタンにする */
+@media (max-width:900px) {
   .tabs .tabtools .helpbtn {
     width: 28px;
     height: 28px;

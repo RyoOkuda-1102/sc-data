@@ -11,6 +11,26 @@
  },
  "sets": [
   {
+   "id": "x1",
+   "label": "練習1",
+   "order": 4
+  },
+  {
+   "id": "x2",
+   "label": "練習2",
+   "order": 3
+  },
+  {
+   "id": "x3",
+   "label": "練習3",
+   "order": 2
+  },
+  {
+   "id": "x4",
+   "label": "練習4",
+   "order": 1
+  },
+  {
    "id": "hin",
    "label": "頻出",
    "order": 99999
@@ -80,6 +100,19 @@
   {
    "id": "a2",
    "label": "A-Ⅱ",
+   "kind": "problems",
+   "layout": "instant",
+   "listLabel": "{no}. {title}",
+   "review": "不正解",
+   "cardSource": {
+    "label": "{set} 問{no}",
+    "link": "解説：{label}"
+   },
+   "cardsTitle": "用語の解説（基礎から順に）"
+  },
+  {
+   "id": "a2x",
+   "label": "練習",
    "kind": "problems",
    "layout": "instant",
    "listLabel": "{no}. {title}",
