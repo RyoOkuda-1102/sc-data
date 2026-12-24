@@ -139,7 +139,7 @@
    "kind": "problems",
    "layout": "instant",
    "listLabel": "{no}. {title}",
-   "review": "不正解",
+   "review": "不正解の問題",
    "cardSource": {
     "label": "{set} 問{no}",
     "link": "解説：{label}"
@@ -157,7 +157,7 @@
    "kind": "problems",
    "layout": "instant",
    "listLabel": "{no}. {title}",
-   "review": "不正解",
+   "review": "不正解の問題",
    "cardSource": {
     "label": "{set} 問{no}",
     "link": "解説：{label}"

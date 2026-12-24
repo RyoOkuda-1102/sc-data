@@ -52,7 +52,7 @@ export default function InstantSectionView({ section, active, problem: p, review
   const grouping: Grouping = { by: view, onChange: setBy, picked, onPick: setPicked, onStart: start, resume };
 
   if (!p) {
-    // 一覧を見たときに、「不正解」から解き直して正解した問題を並びから外し、並びから開いた画面の答えを消す
+    // 一覧を見たときに、「不正解の問題」から解き直して正解した問題を並びから外し、並びから開いた画面の答えを消す
     //   （描く途中で記録を直す形。直したあと React がすぐ描き直す。外すものが無ければ何もしない）
     if (active) rec.removeSolved();
     return <InstantList section={section} rec={rec} search={search} grouping={grouping} />;

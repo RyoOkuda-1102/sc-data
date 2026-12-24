@@ -139,7 +139,7 @@ function SyncRules() {
   return (
     <ul className="hnote">
       <li>そろうもの：答え、正解・不正解、採点の結果、解答欄に書いた文、フラッシュカードの習得済、ランダムの途中の出題（選んだ範囲・順番・今回の答え・最後に開いた問題）など</li>
-      <li>そろわないもの：「不正解」から解き直している途中の答え、解説・ヒントの開け閉め、キー操作のオン・オフ、一覧の並べ方と開け閉め、ランダムで出題を始める前のチェック</li>
+      <li>そろわないもの：「不正解の問題」から解き直している途中の答え、解説・ヒントの開け閉め、キー操作のオン・オフ、一覧の並べ方と開け閉め、ランダムで出題を始める前のチェック</li>
       <li>別々の端末で解いた記録は、問題ごとに合わせる。同じ問題を両方で変えていたときは、あとから同期した端末の方が残る</li>
       <li>ランダムを両方の端末で新しく始めたときは、あとから始めた出題だけが残る</li>
       <li>どれかの端末でリセットすると、同じ合言葉のほかの端末でも消える</li>
@@ -150,7 +150,7 @@ function SyncRules() {
 function InstantListHelp({ s }: { s: ProblemSection }) {
   const groups = groupsOf(s.id, 'set');
   if (!groups.length) return null;
-  // 見本：最初の試験回の1問目は正解、2問目は不正解（「不正解」に入る）、3問目からはまだ答えていない
+  // 見本：最初の試験回の1問目は正解、2問目は不正解（「不正解の問題」に入る）、3問目からはまだ答えていない
   const [first, second] = groups[0].problems.filter((p): p is Instant => p.layout === 'instant');
   const answers: Record<string, string> = {};
   if (first) answers[first.id] = first.choice.answer;
