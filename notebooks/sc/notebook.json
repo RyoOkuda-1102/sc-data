@@ -12,22 +12,22 @@
  "sets": [
   {
    "id": "x1",
-   "label": "練習1",
+   "label": "予想1",
    "order": 4
   },
   {
    "id": "x2",
-   "label": "練習2",
+   "label": "予想2",
    "order": 3
   },
   {
    "id": "x3",
-   "label": "練習3",
+   "label": "予想3",
    "order": 2
   },
   {
    "id": "x4",
-   "label": "練習4",
+   "label": "予想4",
    "order": 1
   },
   {
@@ -130,7 +130,7 @@
   },
   {
    "id": "a2x",
-   "label": "練習",
+   "label": "予想",
    "kind": "problems",
    "layout": "instant",
    "listLabel": "{no}. {title}",
