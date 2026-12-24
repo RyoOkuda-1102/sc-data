@@ -1,8 +1,8 @@
 // ランダムに出す範囲を選ぶ画面：一覧の切り替えで「ランダム」を選んだときに、一覧の代わりに出す
-//   いちばん上に、途中でやめた出題の「続きから」（始めたときに選んだものと、続けるボタン）。その下に、まとまり（試験回など）、分類の順に並べる
+//   いちばん上に、途中でやめた出題の「続きから」（始めたときに選んだものと、続けるボタン）。その下に、間違えた問題のまとまり、まとまり（試験回など）、分類の順に並べる
 //   両方のチェックを合わせ、どれか1つにでも入る問題を全部出す（重なる問題は1回だけ）
 //   分類は notebook.json の categoryGroups の見出しでまとめ、見出しのチェックで中をまとめて選べる
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { CATEGORY_GROUPS, groupsOf, pickedProblems, type Group } from '../lib/notebook';
 import type { ProblemSection } from '../lib/types';
 
@@ -12,12 +12,13 @@ interface Props {
   onPick: (picked: string[]) => void;
   onStart: () => void;
   resume?: Resume; // 途中でやめた出題（無ければ「続きから」の場所ごと出さない）
+  review?: ReactNode; // 間違えた問題のまとまり（一覧と同じもの。Toc.tsx）
 }
 
 /** 途中でやめた出題の続き：何問目を開くか・全部の数・始めたときに選んでいたグループの id・続けるときの関数 */
 export type Resume = { at: number; total: number; picked: string[]; onResume: () => void };
 
-export default function RandomSetup({ section, picked, onPick, onStart, resume }: Props) {
+export default function RandomSetup({ section, picked, onPick, onStart, resume, review }: Props) {
   const [empty, setEmpty] = useState(false); // 何も選ばずに始めようとしたか
   const names = section.byCategory!;
   const sets = groupsOf(section.id, 'set');
@@ -87,6 +88,7 @@ export default function RandomSetup({ section, picked, onPick, onStart, resume }
           </button>
         </section>
       )}
+      {review}
       <h2>{names.setLabel}を指定</h2>
       <div className="rgrid">{sets.map((g) => box(g, false))}</div>
       <h2>{names.label}を指定</h2>

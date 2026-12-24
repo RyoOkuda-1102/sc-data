@@ -14,9 +14,8 @@ import CardsView from '../views/CardsView';
 import { InstantList } from '../views/InstantSectionView';
 import { SyncForm } from './SyncSettings';
 import Tabs from './Tabs';
-import RandomSetup from './RandomSetup';
 import RateText from './RateText';
-import { REVIEW_KEY } from './Toc';
+import Toc, { REVIEW_KEY } from './Toc';
 
 /** 説明の1項目：図の中の要素（CSS セレクタ）と、その説明。要素が図に無いとき（狭い画面で隠れるものなど）は番号の丸だけ出さない */
 type Item = [selector: string, text: ReactNode];
@@ -200,6 +199,9 @@ function RandomHelp({ s }: { s: ProblemSection }) {
   const items: Item[] = [
     ['.rchosen', '途中でやめた出題の、始めたときに選んだもの。下のチェックを変えても、「出題開始」を押すまで変わらない'],
     ['.rresume', '途中でやめた出題を、最後に開いていた問題から続ける（同じ問題・同じ順）。答えた後にやめたなら、答えと解説が出た状態で開く。「出題開始」を押すと、前の続きには戻れない。同期していれば、ほかの端末で始めた出題も続けられる'],
+    ...(s.review
+      ? ([['.toc details.review>summary', `「${s.review}」：一覧に出るものと同じ。ランダムで間違えた問題も入る。見出しを押すと開け閉めでき、問題を押すと解き直せる`]] as Item[])
+      : []),
     ['.rgrid label', `${setLabel}：出したいものにチェックを入れる`],
     ['.rparent', `${label}：出したいものにチェックを入れる。見出しのチェックで、中をまとめて選べる。「${setLabel}」と「${label}」の両方に入れると、どちらかに入る問題が全部出る（重なる問題は1回だけ）`],
     ['.rfoot button:first-child', '全部にチェックを入れる'],
@@ -210,9 +212,20 @@ function RandomHelp({ s }: { s: ProblemSection }) {
   return (
     <Screen title={`${s.label}：ランダム`} items={items}>
       <div className="view v-instant">
-        <div className="toc">
-          <RandomSetup section={s} picked={[first.id]} onPick={ignore} onStart={ignore} resume={{ at: 17, total: 25, picked: [first.id], onResume: ignore }} />
-        </div>
+        <Toc
+          section={s}
+          mark={() => null}
+          open={{}}
+          review={s.review ? { label: s.review, problems: first.problems.slice(0, 3), onReset: ignore } : undefined}
+          grouping={{
+            by: 'random',
+            onChange: ignore,
+            picked: [first.id],
+            onPick: ignore,
+            onStart: ignore,
+            resume: { at: 17, total: 25, picked: [first.id], onResume: ignore },
+          }}
+        />
       </div>
     </Screen>
   );

@@ -463,7 +463,8 @@ html[data-keys-off] .khint {
 }
 
 .rsetup .rgrid + h2,
-.rlast + h2 {
+.rlast + h2,
+.rsetup .review + h2 {
   margin-top: 24px;
 }
 
@@ -533,6 +534,11 @@ html[data-keys-off] .khint {
 .rcount {
   margin-left: auto;
   font-weight: 600;
+}
+
+/* ランダムの画面の、間違えた問題のまとまり */
+.rlast + .review {
+  margin-top: 16px;
 }
 
 /* 続きから：始めたときに選んでいたもの（まとまり・分類）の箇条書き */
